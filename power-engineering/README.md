@@ -1,0 +1,44 @@
+# Power Engineering
+
+An interactive lesson that follows electric power from a spinning magnet to a wall outlet, then opens up the equipment along the way. Tap a numbered part, move a slider, and watch the voltage and current respond.
+
+## Use it
+
+Download [power-engineering.html](power-engineering.html) and open it in a browser. It is one file and works offline, apart from the Overpass font, which falls back to a system font. Progress in the machines chapters is saved in that browser only.
+
+## Pages
+
+| Page | What it covers |
+|---|---|
+| To your outlet | Power plant, transmission line, substation, street and house |
+| Transformer connections | How single transformers are wired into wye, delta and other banks |
+| Commercial customer | A 480Y/277 V building: pad-mount, switchboard, motors, lighting and controls |
+| UL 891 switchboard | A main-tie-gen-tie-main board with breakers you can operate |
+| Magnetics | Fields, cores, air gaps and the real transformer |
+| Magnetics design | Sizing inductors and transformers |
+| High frequency | Skin effect, core loss, planar magnetics and harmonics |
+| Electrical machines | Eight machines on a test bench, with experiments, practice problems, quizzes and an exam |
+
+The last page is a version of the [electrical machines course](../electrical-machines-course) in this repository, restyled to match the lesson. The two are separate copies, so a change to one doesn't reach the other.
+
+## Change it
+
+The source is in `project/`. Edit it there and rebuild. Don't edit the built HTML by hand. You need Node 20 or later and nothing else.
+
+```
+cd project
+node test.mjs
+node build.mjs ../power-engineering.html
+```
+
+[SKILL.md](SKILL.md) lists what each file holds, how to make common changes, and the rules that keep the lesson right. It is also a Claude skill: this folder works as one.
+
+## Limits
+
+This is a teaching model. Ratings, distances and loads are example values, and the footer of each page says which. Don't size or wire real equipment from it.
+
+## Sources and third-party parts
+
+The magnetics pages follow the topics of W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013). The machines page follows J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion*. The words, drawings and calculations here are new, and neither book is included.
+
+The drawing kit in `project/kit` and the checking tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.

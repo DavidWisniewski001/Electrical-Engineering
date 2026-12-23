@@ -1,0 +1,37 @@
+
+<div id="v-magnetics" hidden>
+<style>
+{{MAGCSS}}
+.iso-svg.mg .fl.cf{stroke:#62c4ff}
+.scs.one{grid-template-columns:1fr!important}.scs.one .sc:nth-child(2){display:none}
+.part sub,.part sup,.refs sub,.refs sup{font-size:.72em;line-height:0}
+.ctl{display:grid;gap:12px;margin:14px 0 8px}.ctl label{display:flex;justify-content:space-between;gap:12px}.ctl .cl{color:var(--soft);font-size:14px}.ctl output{font-weight:800}.ctl input{width:100%;height:34px;margin:0;accent-color:var(--sun)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.opts button{padding:4px 12px;font-size:15px}
+.deep{grid-column:1/-1;display:grid;gap:24px 28px;border-top:1px solid var(--line);padding-top:22px}.deep h3,.inside h3,.refs h3{font-size:18px}@media(min-width:760px){.deep{grid-template-columns:1.05fr 1fr}}
+.eqs{margin:12px 0 0;display:grid;gap:12px}.eqs dt{font-weight:800;font-size:19px;color:var(--sun);line-height:1.35;overflow-wrap:anywhere}.eqs dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+.exq{margin-top:12px}.ex{width:100%;border-collapse:collapse;margin-top:10px}.ex td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}.ex td:last-child{text-align:right;font-weight:800;padding-left:14px}
+.inside{margin-top:16px;background:var(--deep);border-radius:10px;padding:14px 16px}.inside p{margin-top:6px}.inside a.go{margin-top:4px}
+.refs{padding-block:8px 34px}.refs h2{font-size:clamp(24px,3vw,32px);margin-top:26px}.refs h2+p{color:var(--soft);margin-top:6px;max-width:75ch}.refs .tw{overflow-x:auto;margin-top:14px}.refs table{border-collapse:collapse;width:100%;min-width:620px}.refs table.wide{min-width:960px}.refs th,.refs td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}.refs th{color:var(--soft);font-weight:600;font-size:14px}.refs td:first-child{font-weight:800}.refs td svg{display:block;width:92px;height:34px}.refs ol{padding-left:1.2em;margin:14px 0 0;max-width:75ch}.refs li{margin:7px 0}.refs li::marker{color:var(--sun);font-weight:800}
+</style>
+<header class="in"><h1>Magnetics: fields, cores and coils</h1><p>Everything electric in this lesson leans on one idea: current makes a magnetic field, and a changing field makes a voltage. Tap an experiment, then move its sliders.</p></header>
+<div id="m-stage" class="stage"><div class="scene">{{SA}}</div><div class="tools"><button id="m-whole">Whole bench</button><button id="m-play">Pause</button></div></div>
+{{PA}}
+{{RA}}
+<footer><div class="in"><p>Example values: the sizes, turns and materials are typical ones, chosen to make each effect easy to see. Every figure is calculated from them. Material data varies by maker and temperature, so use the maker’s data sheet for real work.</p><p>The subject and several worked problems follow <cite>Transformers and Inductors for Power Electronics</cite> by W. G. Hurley and W. H. Wölfle (Wiley, 2013). The explanations, drawings and calculations here are new.</p></div></footer>
+</div>
+
+<div id="v-design" hidden>
+<header class="in"><h1>Designing inductors and transformers</h1><p>A good design balances four things: size, heat, loss and saturation. Each object on this bench is one step of the job, or one finished design you can change.</p></header>
+<div id="d-stage" class="stage"><div class="scene">{{SB}}</div><div class="tools"><button id="d-whole">Whole bench</button><button id="d-play">Pause</button></div></div>
+{{PB}}
+{{RB}}
+<footer><div class="in"><p>Example values: core data, wire sizes and heat-transfer figures are typical. The sizing formulas assume natural air cooling, so treat the first answer as a starting point, then build one and measure it.</p><p>The subject and several worked problems follow <cite>Transformers and Inductors for Power Electronics</cite> by W. G. Hurley and W. H. Wölfle (Wiley, 2013). The explanations, drawings and calculations here are new.</p><p><strong style="color:var(--ink)">Circuits connected to the wall can kill, even after they are unplugged.</strong> Insulation distances for a real product must come from the current edition of the safety standard that applies to it.</p></div></footer>
+</div>
+
+<div id="v-highfreq" hidden>
+<header class="in"><h1>What changes at high frequency</h1><p>Switch faster and magnetics get smaller, but new losses appear in the copper, in the core and in the space between. This bench shows each one, and the usual cure.</p></header>
+<div id="h-stage" class="stage"><div class="scene">{{SC}}</div><div class="tools"><button id="h-whole">Whole bench</button><button id="h-play">Pause</button></div></div>
+{{PC}}
+{{RC}}
+<footer><div class="in"><p>Example values: the windings, cores and circuits are typical ones. Foil and layer formulas treat the winding as flat sheets that fill the core window, which is close for most real windings. The harmonic limits are the Class D figures of IEC 61000-3-2 for 75 to 600 W. Check the current edition before using them.</p><p>The subject and several worked problems follow <cite>Transformers and Inductors for Power Electronics</cite> by W. G. Hurley and W. H. Wölfle (Wiley, 2013). The explanations, drawings and calculations here are new.</p></div></footer>
+</div>

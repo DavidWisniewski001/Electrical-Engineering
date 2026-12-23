@@ -1,0 +1,260 @@
+// Builds the static isometric scene. World units: x right-down, y left-down, z up.
+import * as k from "./kit/iso-kit.mjs";
+import * as G from "./kit/lathe.mjs";
+export const W = 1000, H = 664;
+const place = (X, Y) => [(Y * 2.8284 + X * 1.41421) / 2, (Y * 2.8284 - X * 1.41421) / 2];
+const ISL = { plant: place(0, 0), corr: place(330, -6), sub: place(655, 0), hood: place(330, 262) };
+const g = (isl, p) => [ISL[isl][0] + p[0], ISL[isl][1] + p[1], p[2] ?? 0];
+const ext = [...k.boxCorners({ x: ISL.plant[0] - 120, y: ISL.plant[1] - 100, w: 240, d: 200, r: 0 }, -14, 70),
+  ...k.boxCorners({ x: ISL.sub[0] - 110, y: ISL.sub[1] - 95, w: 220, d: 190, r: 0 }, -14, 90),
+  ...k.boxCorners({ x: ISL.hood[0] - 250, y: ISL.hood[1] - 210, w: 500, d: 420, r: 0 }, -14, 10), g("corr", [-50, 50, 182]), g("corr", [50, -50, 182])];
+export const P = k.fitProjection(ext, W, H, { pad: 16 });
+const u = k.axisVector(P, [1, 0, 0])[0] / Math.SQRT1_2; // screen px per world unit
+let O = ISL.plant;
+const at = ([x, y, z = 0]) => [x + O[0], y + O[1], z];
+const s2 = (p) => k.iso(at(p), P);
+const f1 = (n) => (Math.round(n * 10) / 10);
+const path = (pts, close) => pts.map((p, i) => { const [a, b] = s2(p); return (i ? "L" : "M") + f1(a) + " " + f1(b); }).join("") + (close ? "Z" : "");
+const M = (m, s) => `<g class="m-${m}">${s}</g>`;
+const box = (m, x, y, z, w, d, h, o = {}) => M(m, k.solidSvg(k.slabOf({ x: x + O[0], y: y + O[1], w, d, r: o.r ?? 1 }, z, h, P, o.r > 3 ? 6 : 3, o.b ?? 0), { tone: "mid", inner: o.inner }));
+const cyl = (m, x, y, z, r, h, n = 28) => M(m, k.solidSvg(k.cylinder(x + O[0], y + O[1], r, z, h, P, n), { tone: "mid" }));
+const lat = (m, prof, o, a) => M(m, k.solidSvg(G.solidOf(prof, G.frameAlong(at(o), a), P), { tone: "mid" }));
+const ball = (m, c, r) => M(m, k.solidSvg(G.sphereOf(at(c), r, P), { tone: "lo" }));
+const poly = (cls, pts) => `<path class="${cls}" d="${path(pts, true)}"/>`;
+const line = (cls, pts) => `<path class="${cls}" d="${path(pts)}"/>`;
+const dots = (pts, size = .6) => k.dotsSvg(pts.map(s2), { size, tone: "hi" });
+const seam = (x, y, w, d, z, r = 1) => k.lineSvg(k.sideSeam({ x: x + O[0], y: y + O[1], w, d, r }, z, P, 3), { tone: "lo" });
+// porcelain insulator standing on z, with sheds
+const shedProf = (h, r, n) => { const p = [[0, r * .5]]; for (let i = 0; i < n; i++) { const a = (h * (i + .15)) / n, b = (h * (i + .75)) / n; p.push([a, r * .5], [a, r], [b, r * .55]); } p.push([h, r * .5]); return p; };
+const ins = (x, y, z, h, r = 3, n = 4, m = "porc", axis = [0, 0, 1]) => lat(m, shedProf(h, r, n), [x, y, z], axis);
+// wires
+const wires = [];
+const sag = (a, b, s, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - s * 4 * t * (1 - t)]; });
+const gpath = (pts) => pts.map((p, i) => { const [a, b] = k.iso(p, P); return (i ? "L" : "M") + f1(a) + " " + f1(b); }).join("");
+const wire = (ph, pts, cls = "") => `<path class="w ${cls}" d="${gpath(pts)}"/><path class="fl ${ph} ${cls}" d="${gpath(pts)}"/>`;
+const lw = (ph, pts, cls) => wire(ph, pts.map(at), cls);
+const pins = {};
+const pin = (id, p) => { const [a, b] = s2(p); pins[id] = [f1(a), f1(b)]; };
+const slab = (m, w, d, r = 10) => `<path class="iso-halo" d="${k.haloOf({ x: O[0] - w / 2, y: O[1] - d / 2, w, d, r }, -14, 14, P)}"/>` + box("soil", -w / 2, -d / 2, -14, w, d, 11, { r }) + box(m, -w / 2, -d / 2, -3, w, d, 3, { r });
+const sorted = (items) => items.sort((a, b) => a[0] - b[0]).map((i) => i[1]).join("");
+const D = (x, y, z = 0) => k.depthOf([x, y, z], P);
+const out = [];
+
+/* ---------- power plant ---------- */
+O = ISL.plant;
+out.push(slab("conc", 240, 200));
+out.push(poly("floorline", [[-106, -82], [106, -82], [106, 88], [-106, 88]]));
+out.push(box("brick", -116, -96, 0, 5, 150, 74), box("brick", -111, -96, 0, 150, 5, 74));
+for (let i = 0; i < 4; i++) out.push(poly("glass", [[-100 + i * 34, -91, 34], [-78 + i * 34, -91, 34], [-78 + i * 34, -91, 62], [-100 + i * 34, -91, 62]]), line("mull", [[-89 + i * 34, -91, 34], [-89 + i * 34, -91, 62]]));
+for (let i = 0; i < 3; i++) out.push(poly("glass", [[-111, -76 + i * 40, 34], [-111, -52 + i * 40, 34], [-111, -52 + i * 40, 62], [-111, -76 + i * 40, 62]]));
+// boiler steam main
+out.push(M("steel", k.solidSvg(k.cylinder(O[0] - 84, O[1] - 60, 5, 0, 82, P, 24), { tone: "mid" })), cyl("steel", -84, -60, 40, 6.5, 4), cyl("steel", -84, -60, 82, 6.5, 3));
+out.push(lat("steel", [[0, 4], [58, 4]], [-84, -56, 78], [0, 1, 0]));
+out.push(cyl("steel", -84, 2, 56, 5, 24));
+out.push(box("conc", -104, -24, 0, 172, 48, 14, { b: 1 }), box("steel", -100, -20, 14, 164, 40, 5));
+const ax = [1, 0, 0], cz = 46;
+out.push(lat("blue", [[0, 5], [3, 5], [3, 10], [18, 17], [20, 19], [23, 19]], [-100, 0, cz], ax));
+out.push(lat("blue", [[0, 12], [2, 21], [5, 21], [5, 19], [30, 19], [30, 21], [33, 21], [33, 13], [36, 9]], [-77, 0, cz], ax));
+out.push(lat("steel", [[0, 5], [8, 5], [8, 8], [11, 8], [11, 5], [16, 5]], [-42, 0, cz], ax));
+for (const x of [-24, 8, 44]) out.push(box("steel", x, -22, 19, 8, 44, 8));
+out.push(lat("copperdk", [[0, 12], [2, 25], [6, 25], [6, 23.5], [66, 23.5], [66, 25], [70, 25], [70, 24.9]], [-22, 0, cz], ax));
+for (const x of [-4, 10, 24]) out.push(line("rib", G.arcPoints ? Array.from({ length: 25 }, (_, i) => { const t = Math.PI * (.02 + .73 * i / 24) - .25; return [x, 23.6 * Math.cos(t), cz + 23.6 * Math.sin(t)]; }) : []));
+// generator end face, drawn in the plane x = 48
+const face = (p) => { const o = s2(p), y = s2([p[0], p[1] + 1, p[2]]), z = s2([p[0], p[1], p[2] + 1]); return `matrix(${[y[0] - o[0], y[1] - o[1], z[0] - o[0], z[1] - o[1], o[0], o[1]].map((n) => n.toFixed(4)).join(" ")})`; };
+let st = `<circle r="24" class="stat"/><circle r="15.6" class="bore"/>`;
+for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, ph = "abc"[[0, 2, 1][i % 3]]; for (const da of [-.24, 0, .24]) st += `<circle class="coil c${ph}" cx="${(18.6 * Math.cos(a + da)).toFixed(2)}" cy="${(18.6 * Math.sin(a + da)).toFixed(2)}" r="1.9"/>`; }
+for (let i = 0; i < 12; i++) st += `<circle class="bolt" cx="${(22.4 * Math.cos(i * Math.PI / 6 + .26)).toFixed(2)}" cy="${(22.4 * Math.sin(i * Math.PI / 6 + .26)).toFixed(2)}" r=".6"/>`;
+out.push(`<g transform="${face([48.2, 0, cz])}">${st}<g id="rotor"><path class="rn" d="M0 -5 L11.5 -8 A14 14 0 0 1 11.5 8 L0 5Z"/><path class="rs" d="M0 -5 L-11.5 -8 A14 14 0 0 0 -11.5 8 L0 5Z"/><circle r="5" class="shaft"/></g></g>`);
+out.push(lat("steel", [[0, 4], [14, 4], [14, 5.5], [18, 5.5]], [48.4, 0, cz], ax));
+pin("gen", [48, 0, cz + 30]);
+// isolated-phase bus to the step-up transformer
+const gsuY = [-70, -56, -42];
+["a", "b", "c"].forEach((ph, i) => out.push(line("bus", [[-6 + i * 9, -14, cz + 19], [-6 + i * 9, -14, 80], [-6 + i * 9 + 0, gsuY[i], 80], [70, gsuY[i], 80], [70, gsuY[i], 58]])));
+const gsu = (() => { let r = box("conc", 58, -86, 0, 54, 62, 3) + box("tank", 64, -78, 3, 40, 46, 38, { b: .8, inner: seam(64, -78, 40, 46, 10) + seam(64, -78, 40, 46, 35) });
+  for (let i = 0; i < 6; i++) r += box("tank", 66 + i * 6, -32, 8, 3.4, 9, 28, { r: .5 });
+  gsuY.forEach((y) => { r += ins(70, y, 41, 14, 2.6, 4); r += ins(92, y, 41, 26, 3.4, 7); });
+  r += lat("tank", [[0, 5], [30, 5]], [100, -74, 56], [0, 1, 0]) + cyl("tank", 100, -70, 41, 1.6, 11, 12) + cyl("tank", 100, -48, 41, 1.6, 11, 12);
+  return r; })();
+out.push(gsu);
+["a", "b", "c"].forEach((ph, i) => out.push(lw(ph, [[-6 + i * 9, -14, cz + 22], [-6 + i * 9, -14, 80], [-6 + i * 9, gsuY[i], 80], [70, gsuY[i], 80], [70, gsuY[i], 56]])));
+pin("gsu", [84, -30, 20]);
+// control desk, barrels, handrail
+out.push(box("steel", -60, 52, 0, 44, 14, 14, { b: .6 }), box("steel", -60, 52, 14, 44, 6, 9));
+out.push(poly("scr", [[-56, 58.1, 16], [-44, 58.1, 16], [-44, 58.1, 22], [-56, 58.1, 22]]), poly("scr", [[-40, 58.1, 16], [-28, 58.1, 16], [-28, 58.1, 22], [-40, 58.1, 22]]));
+for (const [x, y] of [[74, 40], [86, 44], [78, 54]]) out.push(cyl("blue", x, y, 0, 5, 14, 24), M("blue", k.lineSvg(k.sideArc(x + O[0], y + O[1], 5, 7, P, 14), { tone: "lo" })));
+
+/* ---------- transmission corridor ---------- */
+O = ISL.corr;
+out.push(slab("grass", 230, 230));
+const tree = (x, y, s = 1) => cyl("wood", x, y, 0, 2.6 * s, 16 * s, 14) + ball("leaf", [x, y, 26 * s], 13 * s) + ball("leaf", [x + 2, y + 2, 40 * s], 9 * s);
+out.push(tree(-84, -70), tree(-40, -92, .8), tree(-96, -20, .7));
+const tower = (x, y) => { let r = ""; const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]], hw = (z) => z < 118 ? 17 - 12 * z / 118 : 5;
+  for (const [a, b] of q) r += box("conc", x + a * 17 - 4, y + b * 17 - 4, 0, 8, 8, 3);
+  const zs = [3, 32, 58, 82, 102, 118, 134, 150];
+  for (const [a, b] of q) r += line("leg", zs.map((z) => [x + a * hw(z), y + b * hw(z), z]));
+  for (let i = 0; i < zs.length - 1; i++) for (let j = 0; j < 4; j++) { const A = q[j], B = q[(j + 1) % 4], z0 = zs[i], z1 = zs[i + 1]; const c = (Q, z) => [x + Q[0] * hw(z), y + Q[1] * hw(z), z];
+    r += line("brace", [c(A, z0), c(B, z1)]) + line("brace", [c(B, z0), c(A, z1)]) + line("brace", [c(A, z1), c(B, z1)]); }
+  for (const e of [-1, 1]) for (const dx of [-5, 5]) { r += line("leg", [[x + dx, y + 5 * e, 150], [x, y + 40 * e, 142], [x + dx, y + 5 * e, 134]]); const n = 4; for (let i = 0; i < n; i++) { const t = i / n, t2 = (i + 1) / n, X = (t) => x + dx * (1 - t), Y = (t) => y + e * (5 + 35 * t); r += line("brace", [[X(t), Y(t), 134 + 8 * t], [X(t2), Y(t2), 150 - 8 * t2]]) + line("brace", [[X(t), Y(t), 134 + 8 * t], [X(t), Y(t), 150 - 8 * t]]); } }
+  r += line("leg", [[x - 5, y - 5, 150], [x, y, 176], [x + 5, y + 5, 150]]) + line("leg", [[x + 5, y - 5, 150], [x, y, 176], [x - 5, y + 5, 150]]);
+  for (const o of [-36, 0, 36]) r += lat("porc", shedProf(18, 3, 6), [x, y + o, (o ? 142 : 134) - 19], [0, 0, 1]);
+  return r; };
+const T = [[-50, 50], [50, -50]], ty = [-36, 0, 36], tz = [122, 114, 122];
+out.push(sorted(T.map(([x, y]) => [D(x, y), tower(x, y)])));
+out.push(tree(84, 60), tree(20, 92, .75));
+pin("tower", [0, 0, 128]);
+
+/* ---------- substation ---------- */
+O = ISL.sub;
+out.push(slab("gravel", 220, 190));
+const fence = (a, b) => { let r = ""; const n = 9; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; r += line("post", [[...p, 0], [...p, 16]]); } for (const z of [3, 9.5, 16]) r += line("mesh", [[...a, z], [...b, z]]); return r; };
+out.push(fence([-104, -89], [104, -89]), fence([-104, -89], [-104, 89]));
+out.push(box("wall", 24, -82, 0, 60, 26, 28, { inner: seam(24, -82, 60, 26, 24) }), box("roof", 21, -85, 28, 66, 32, 3), poly("door", [[34, -55.9, 0], [44, -55.9, 0], [44, -55.9, 20], [34, -55.9, 20]]), poly("glass", [[54, -55.9, 10], [74, -55.9, 10], [74, -55.9, 20], [54, -55.9, 20]]));
+const gantry = (x, hw, h) => { const post = (y) => box("steel", x - 3, y - 3, 0, 6, 6, h) + line("brace", [[x + 3, y - 3, 6], [x + 3, y + 3, 24], [x + 3, y - 3, 42], [x + 3, y + 3, 60]]); return post(-hw) + post(hw) + box("steel", x - 3, -hw - 5, h, 6, hw * 2 + 10, 6); };
+const py = [-30, 0, 30];
+out.push(gantry(-84, 46, 84));
+py.forEach((y) => out.push(lat("porc", shedProf(16, 2.8, 6), [-84, y, 67], [0, 0, 1])));
+py.forEach((y) => { out.push(box("conc", -48, y - 7, 0, 22, 14, 4), box("steel", -45, y - 5, 4, 16, 10, 16, { b: .5 }), ins(-37, y, 20, 18, 3.4, 5), lat("tank", [[0, 4.4], [1, 5], [27, 5], [28, 4.4]], [-51, y, 42], [1, 0, 0]), dots([[-42, y + 5.1, 14], [-32, y + 5.1, 14]])); });
+out.push(box("conc", 0, -40, 0, 66, 80, 4), box("tank", 8, -32, 4, 48, 60, 46, { b: 1, inner: seam(8, -32, 48, 60, 12) + seam(8, -32, 48, 60, 45) }));
+for (let i = 0; i < 7; i++) out.push(box("tank", 11 + i * 6.2, 28, 10, 3.6, 10, 34, { r: .5 }));
+out.push(poly("plate", [[56.1, 8, 26], [56.1, -8, 26], [56.1, -8, 36], [56.1, 8, 36]]), dots([[56.2, 6, 34], [56.2, -6, 34], [56.2, 6, 28], [56.2, -6, 28]], .5));
+const hv = [-22, -2, 18];
+hv.forEach((y) => out.push(ins(18, y, 50, 28, 3.6, 8)));
+hv.forEach((y) => out.push(ins(46, y, 50, 13, 2.4, 4)));
+out.push(cyl("tank", 32, -26, 50, 1.6, 12, 12), cyl("tank", 32, 14, 50, 1.6, 12, 12), lat("tank", [[0, 4], [1, 6], [51, 6], [52, 4]], [32, -31, 67], [0, 1, 0]));
+out.push(gantry(92, 30, 60));
+const ly = [-20, 0, 20];
+ly.forEach((y) => out.push(lat("porc", shedProf(8, 2.4, 3), [92, y, 51], [0, 0, 1])));
+pin("brk", [-37, 30, 54]); pin("subx", [32, 28, 44]);
+["a", "b", "c"].forEach((ph, i) => {
+  out.push(lw(ph, sag([-84, py[i], 66], [-51, py[i], 43], 3, 8)), lw(ph, sag([-23, py[i], 43], [18, hv[i], 79], 3, 8)), lw(ph, sag([46, hv[2 - i], 64], [92, ly[2 - i], 50], 4, 8), "mv"));
+});
+out.push(`<g class="nearfence">${fence([104, -89], [104, 89])}${fence([-104, 89], [104, 89])}</g>`);
+
+// spans between islands
+const span = (ph, a, b, s, c) => out.push(wire(ph, sag(a, b, s, 22), c));
+["a", "b", "c"].forEach((ph, i) => {
+  const t1 = g("corr", [T[0][0], T[0][1] + ty[i], tz[i]]), t2 = g("corr", [T[1][0], T[1][1] + ty[i], tz[i]]);
+  span(ph, g("plant", [92, gsuY[i], 68]), t1, 7); span(ph, t1, t2, 9); span(ph, t2, g("sub", [-84, py[i], 66]), 8);
+});
+out.push(`<path class="shield" d="${gpath(sag(g("corr", [-50, 50, 176]), g("corr", [50, -50, 176]), 6))}"/>`);
+
+/* ---------- neighbourhood ---------- */
+O = ISL.hood;
+out.push(slab("grass", 500, 420, 12));
+out.push(poly("road", [[60, -210], [132, -210], [132, 210], [60, 210]]), line("kerb", [[60, -210], [60, 210]]), line("kerb", [[132, -210], [132, 210]]));
+for (let y = -200; y < 200; y += 34) out.push(poly("dash", [[94.5, y], [97.5, y], [97.5, y + 18], [94.5, y + 18]]));
+out.push(poly("walk", [[-20, 66], [60, 66], [60, 100], [-20, 100]]));
+const hood = [];
+const H0 = (x, y, s) => hood.push([D(x, y), s]);
+for (const [x, y, s] of [[-222, -160, 1.1], [-165, -185, .9], [-95, -172, 1.15], [-20, -165, .8], [25, -190, 1], [-228, -80, .8], [222, 165, .9], [222, -150, .8], [-225, 190, .75], [225, 60, .6]]) H0(x, y, tree(x, y, s));
+// house
+{ let r = box("conc", -190, -72, 0, 184, 136, 3, { r: 1 });
+  r += box("wall", -180, -60, 3, 160, 120, 75);
+  const gx = -20;
+  r += poly("gable", [[gx, -60, 78], [gx, 60, 78], [gx, 0, 131]]);
+  r += line("clap", [[gx, -60, 78], [gx, 60, 78]]);
+  for (const [y, z] of [[-34, 26], [-34, 26]].slice(0, 1)) r += poly("frame", [[gx + .3, y - 13, z], [gx + .3, y + 13, z], [gx + .3, y + 13, z + 32], [gx + .3, y - 13, z + 32]]) + poly("win", [[gx + .4, y - 11, z + 2], [gx + .4, y + 11, z + 2], [gx + .4, y + 11, z + 30], [gx + .4, y - 11, z + 30]]) + line("mull2", [[gx + .5, y, z + 2], [gx + .5, y, z + 30]]) + line("mull2", [[gx + .5, y - 11, z + 16], [gx + .5, y + 11, z + 16]]);
+  r += poly("frame", [[gx + .3, -14, 86], [gx + .3, 6, 86], [gx + .3, 6, 108], [gx + .3, -14, 108]]) + poly("win", [[gx + .4, -12, 88], [gx + .4, 4, 88], [gx + .4, 4, 106], [gx + .4, -12, 106]]) + line("mull2", [[gx + .5, -4, 88], [gx + .5, -4, 106]]);
+  // cut-open garage: floor, far wall, stubs
+  r += box("conc", -184, 60, 0, 154, 96, 4) + box("wall", -184, 60, 4, 4, 96, 58);
+  r += poly("inwall", [[-180, 60.2, 4], [-30, 60.2, 4], [-30, 60.2, 78], [-180, 60.2, 78]]);
+  r += line("skirt", [[-180, 60.4, 7], [-30, 60.4, 7]]);
+  // roof
+  const rz = (y) => 133 - Math.abs(y) * .89;
+  r += poly("roofA", [[-188, 0, 133], [-12, 0, 133], [-12, 68, rz(68)], [-188, 68, rz(68)]]);
+  for (let i = 1; i < 9; i++) r += line("shing", [[-188, i * 7.5, rz(i * 7.5)], [-12, i * 7.5, rz(i * 7.5)]]);
+  r += poly("fascia", [[-12, 0, 133], [-12, 68, rz(68)], [-12, 68, rz(68) - 4], [-12, 0, 128]]) + poly("fascia", [[-12, 0, 133], [-12, -68, rz(68)], [-12, -68, rz(68) - 4], [-12, 0, 128]]) + poly("fascia2", [[-188, 68, rz(68)], [-12, 68, rz(68)], [-12, 68, rz(68) - 4], [-188, 68, rz(68) - 4]]);
+  r += box("brick", -150, 12, 112, 16, 14, 34) + box("conc", -152, 10, 146, 20, 18, 3);
+  // panel, conduit, outlet, branch circuits
+  r += line("conduit", [[-43, 60.6, 62], [-43, 60.6, 70], [-30, 60.6, 70]]);
+  r += box("panel", -52, 60.4, 26, 18, 4, 36, { r: .5 }) + poly("panelin", [[-49.5, 64.5, 29], [-36.5, 64.5, 29], [-36.5, 64.5, 59], [-49.5, 64.5, 59]]);
+  for (let i = 0; i < 7; i++) r += poly("brkr", [[-48.6, 64.6, 31 + i * 3.6], [-43.6, 64.6, 31 + i * 3.6], [-43.6, 64.6, 33.4 + i * 3.6], [-48.6, 64.6, 33.4 + i * 3.6]]) + poly("brkr", [[-42.4, 64.6, 31 + i * 3.6], [-37.4, 64.6, 31 + i * 3.6], [-37.4, 64.6, 33.4 + i * 3.6], [-42.4, 64.6, 33.4 + i * 3.6]]);
+  r += line("conduit", [[-52, 60.6, 44], [-150, 60.6, 44]]) + line("conduit", [[-102, 60.6, 44], [-102, 60.6, 24]]);
+  r += poly("outlet", [[-105, 60.8, 14], [-98.5, 60.8, 14], [-98.5, 60.8, 24.5], [-105, 60.8, 24.5]]) + dots([[-103, 61, 21.8], [-100.6, 61, 21.8], [-103, 61, 17.2], [-100.6, 61, 17.2]], .5);
+  // worktop, kettle, lamp, heater
+  r += box("wood", -178, 62, 4, 48, 18, 24, { inner: "" }) + box("conc", -180, 61, 28, 52, 20, 2);
+  r += `<g class="ld ld-kettle">${lat("steel", [[0, 5], [8, 4.4], [10, 3], [11, 1.2], [12.5, 1.2]], [-150, 71, 30], [0, 0, 1])}${[0, 3, 6].map((o) => line("steam", [[-152 + o, 71, 45], [-150 + o, 71, 49], [-153 + o, 71, 53], [-150 + o, 71, 58]])).join("")}</g>`;
+  r += `<g class="ld ld-lights">${line("cord", [[-100, 100, 62], [-100, 100, 78]])}${cyl("steel", -168, 71, 30, 3, 2, 14)}${line("cord", [[-168, 71, 32], [-168, 71, 44]])}${lat("lamp", [[0, 7], [9, 4]], [-168, 71, 42], [0, 0, 1])}</g>`;
+  r += `<g class="ld ld-heater">${box("steel", -124, 66, 4, 14, 6, 16, { r: 1 })}${[0, 1, 2].map((i) => line("bar", [[-122.5, 72.2, 8 + i * 4], [-111.5, 72.2, 8 + i * 4]])).join("")}</g>`;
+  // car and charger
+  r += box("steel", -78, 60.4, 28, 9, 4, 14, { r: 1 }) + `<g class="ld ld-ev">${poly("evled", [[-76, 64.6, 37], [-71, 64.6, 37], [-71, 64.6, 39.5], [-76, 64.6, 39.5]])}</g>`;
+  for (const x of [-132, -86]) r += lat("tyre", [[0, 6.5], [4, 6.5]], [x, 138, 10.5], [0, 1, 0]);
+  r += box("car", -148, 102, 9, 78, 38, 14, { r: 5, b: 1 }) + box("carglass", -130, 105, 23, 42, 32, 11, { r: 4 }) + box("car", -128, 107, 34, 38, 28, 1.6, { r: 4 });
+  for (const x of [-132, -86]) r += lat("tyre", [[0, 6.5], [2.6, 6.5], [2.6, 3], [3, 3]], [x, 139, 10.5], [0, 1, 0]);
+  r += line("cable", [[-73, 64.6, 28], [-72, 70, 12], [-70, 84, 6], [-72, 98, 8], [-73, 102, 17]]);
+  r += box("wall", -30, 60, 4, 4, 96, 7) + box("wall", -184, 152, 4, 158, 4, 7);
+  // service on the gable wall: mast, meter, conduit down
+  r += line("mast", [[-17.5, 34, 58], [-17.5, 34, 88]]) + line("mast ugd", [[-17.5, 34, 0], [-17.5, 34, 36]]);
+  for (const z of [66, 80]) r += line("strap", [[-17, 31, z], [-17, 37, z]]);
+  r += lat("steel", [[0, 1.6], [1, 3.4], [5, 3.4], [8, 1.4]], [-16.5, 34, 86], [.55, 0, .84]);
+  r += box("steel", -20, 27, 36, 5, 14, 24, { r: .6 });
+  r += `<g transform="${face([-14.8, 34, 49])}"><circle r="5.6" class="mring"/><circle r="4.8" class="mglass"/><rect x="-3" y="-.6" width="6" height="2.6" class="mlcd"/><path class="mbar" d="M-3 -2.4H3"/></g>`;
+  r += box("steel", -20, 49, 39, 5.5, 8, 10, { r: .6 }) + line("mast", [[-16.5, 41, 44], [-16.5, 49, 44]]);
+  // AC condenser
+  r += `<g class="ld ld-ac">${box("conc", -16, -52, 0, 30, 28, 3)}${box("steel", -14, -50, 3, 26, 24, 22, { r: 2, b: .6 })}${[0, 1, 2, 3, 4].map((i) => line("vent", [[12.2, -48, 7 + i * 3.6], [12.2, -28, 7 + i * 3.6]])).join("")}<g transform="${(() => { const o = s2([-1, -38, 25.2]), X = s2([0, -38, 25.2]), Y = s2([-1, -37, 25.2]); return `matrix(${[X[0] - o[0], X[1] - o[1], Y[0] - o[0], Y[1] - o[1], o[0], o[1]].map((n) => n.toFixed(4)).join(" ")})`; })()}"><circle r="9" class="fanring"/><path class="fan" d="M0 0L8 2A8 8 0 0 0 7 -4ZM0 0L-5.7 6A8 8 0 0 0 0 8ZM0 0L-2.3 -8A8 8 0 0 0 -7 -4Z"/></g></g>`;
+  hood.push([D(-60, 60), r]); }
+pin("head", [-16, 34, 100]); pin("meter", [-14, 40, 42]); pin("panel", [-43, 65, 44]); pin("outlet", [-102, 61, 18]);
+// poles
+const pole = (x, y, o = {}) => { let r = `<path class="iso-halo sm" d="${path([[x - 5, y - 5], [x + 9, y - 5], [x + 9, y + 9], [x - 5, y + 9]], true)}"/>`;
+  r += cyl("wood", x, y, 0, 5, 176, 24);
+  r += box("wood", x - 36, y + 4, 156, 72, 5, 6, { r: .4 });
+  for (const e of [-1, 1]) r += line("strut", [[x + e * 22, y + 9.2, 157], [x + e * 3, y + 5.2, 140]]);
+  r += dots([[x, y + 9.1, 159], [x + 22, y + 9.2, 158.5], [x - 22, y + 9.2, 158.5]], .7);
+  for (const dx of [-32, 14, 32]) r += ins(x + dx, y + 6.5, 162, 12, 3.2, 3);
+  r += line("strut", [[x + 4, y + 2, 126], [x + 21, y + 2, 126]]) + ins(x + 20, y + 2, 126, 6, 2.2, 2);
+  r += line("strap", [[x - 5, y + 3, 62], [x + 5, y + 3, 62]]);
+  return r; };
+const cutout = (x, y, z) => { // bracket, porcelain body, fuse tube (shut and dropped)
+  return line("strut", [[x + 20, y - 4, z + 8], [x + 2, y - 1, z + 8]]) + ins(x + 1, y - 1, z, 17, 2.7, 5) + line("clip", [[x + 1, y - 1, z + 17], [x - 2.5, y + 4, z + 17]]) + line("clip", [[x + 1, y - 1, z], [x - 2.5, y + 4, z]]) +
+    `<g class="shut">${line("tube", [[x - 2.5, y + 4, z + 1], [x - 2.5, y + 4, z + 16]])}</g><g class="open">${line("tube", [[x - 2.5, y + 4, z], [x - 9, y + 12, z - 12]])}</g>`; };
+const A = [168, -70], B = [168, -196], C = [168, 118];
+H0(B[0], B[1], pole(...B));
+{ const [x, y] = A; let r = pole(x, y);
+  r += line("gndw", [[x + 3, y + 4.5, 88], [x + 3, y + 4.5, 0]]);
+  r += box("steel", x - 5, y + 4, 92, 10, 6, 4) + box("steel", x - 5, y + 4, 112, 10, 6, 4);
+  r += lat("tank", [[0, 12.4], [1, 13.4], [30, 13.4], [30, 14.4], [33, 14.4], [36, 9]], [x + 1, y + 23, 86], [0, 0, 1]);
+  r += line("rib2", G.arcPoints ? [] : []) + ins(x - 5, y + 23, 121, 12, 2.6, 4) + line("tank2", [[x - 5, y + 23, 121], [x - 5, y + 23, 122]]);
+  r += lat("arrest", shedProf(15, 2.5, 5), [x + 8, y + 30, 119], [0, 0, 1]);
+  for (const dy of [-6, 0, 6]) r += lat("copper", [[0, 1.4], [4, 1.4]], [x - 11.5, y + 23 + dy, 108], [-1, 0, 0]);
+  r += box("steel", x + 5, y + 33.5, 98, 7, 1.4, 8, { r: .2 });
+  r += `<g class="cA">${cutout(x - 26, y + 6, 134)}</g>`;
+  H0(x, y + 14, r); }
+{ const [x, y] = C; let r = pole(x, y);
+  r += `<g class="cC">${cutout(x - 26, y + 6, 134)}</g>` + line("conduit big", [[x - 6, y + 3, 0], [x - 6, y + 3, 104]]) + lat("steel", [[0, 2], [5, 3], [7, 1]], [x - 6, y + 3, 103], [0, 0, 1]);
+  r += box("conc", x - 5, 196, 0, 10, 10, 2) + `<path class="w guyw" d="${path([[x, y + 3, 150], [x, 201, 2]])}"/>` + line("guard", [[x, y + 3 + 80 * .66, 150 - 148 * .66], [x, 201, 2]]);
+  r += lat("porc", [[0, 1.4], [1, 2.2], [7, 2.2], [8, 1.4]], [x, y + 3 + 80 * .2, 150 - 148 * .2], [0, 80, -148]);
+  H0(x, y, r); }
+// padmount
+let padSvg;
+{ let r = box("conc", 12, 112, 0, 42, 40, 4) + box("pad", 16, 116, 4, 34, 32, 26, { r: 1.5, b: .8, inner: seam(16, 116, 34, 32, 26, 1.5) }) + line("doorl", [[50.1, 132, 4], [50.1, 132, 30]]) + poly("plate", [[50.2, 128, 18], [50.2, 120, 18], [50.2, 120, 24], [50.2, 128, 24]]) + dots([[50.2, 134, 14]], .9);
+  padSvg = r; }
+out.push(sorted(hood));
+pin("line", [168 - 32, 10, 170]); pin("ins", [A[0] + 32, A[1] + 6, 178]); pin("cut", [A[0] - 34, A[1] + 8, 142]); pin("arr", [A[0] + 13, A[1] + 32, 131]); pin("xfm", [A[0] + 4, A[1] + 37, 100]);
+pin("guy", [168, 172, 46]); pin("com", [163, 30, 59]); pin("pad", [33, 148, 26]); pin("gnd", [A[0] + 3, A[1] + 5, 14]);
+// overhead conductors
+const dx = [-32, 14, 32];
+const bPole = dx.map((d) => g("hood", [B[0] + d, B[1] + 6.5, 175]));
+["a", "b", "c"].forEach((ph, i) => { span(ph, g("sub", [92, ly[2 - i], 50]), bPole[i], 8, "mv"); });
+["a", "b", "c"].forEach((ph, i) => { const y = [B, A, C].map((q) => [q[0] + dx[i], q[1] + 6.5, 175]); out.push(lw(ph, sag(y[0], y[1], 6), "mv"), lw(ph, sag(y[1], y[2], 8, 18), "mv")); });
+out.push(lw("n", sag([B[0] + 20, B[1] + 2, 132], [A[0] + 20, A[1] + 2, 132], 5), "mv"), lw("n", sag([A[0] + 20, A[1] + 2, 132], [C[0] + 20, C[1] + 2, 132], 7), "mv"));
+for (const o of [0, 5]) out.push(`<path class="comm" d="${path(sag([163, -207, 62 - o], [163, A[1] + 2, 62 - o], 4))}"/><path class="comm" d="${path(sag([163, A[1] + 2, 62 - o], [163, C[1] + 2, 62 - o], 5))}"/>`);
+// tap: conductor, cutout, transformer
+{ const [x, y] = A; out.push(lw("a", [[x - 32, y + 6.5, 175], [x - 34, y + 8, 160], [x - 25, y + 5, 152]], "mv thin ohd"), lw("a", [[x - 28.5, y + 10, 134], [x - 22, y + 14, 126], [x - 10, y + 22, 128], [x - 5, y + 23, 134]], "mv thin ohd dn"));
+  out.push(`<path class="w thin" d="${path([[x - 5, y + 23, 134], [x + 2, y + 27, 140], [x + 8, y + 30, 135]])}"/>`);
+  const e = [-17.5, 34, 90]; ["l1", "n", "l2"].forEach((ph, i) => { const o = (i - 1) * 6, a = [x - 16, y + 23 + o, 108], q = [e[0] + 6, e[1] + (i - 1) * 2, e[2] + 2]; const s = sag(a, q, 7, 18); out.push(lw(ph, [...s, [e[0] + 5, e[1] + (i - 1) * 1.6, e[2] - 5], [e[0] + 1.5, e[1] + (i - 1), e[2] + 1]], "lv ohd dn")); }); }
+pin("drop", [70, -5, 98]);
+// riser, underground primary, padmount, lateral
+{ const [x, y] = C; out.push(lw("a", [[x - 32, y + 6.5, 175], [x - 34, y + 8, 160], [x - 25, y + 5, 152]], "mv thin ugd"), lw("a", [[x - 28.5, y + 10, 134], [x - 18, y + 8, 122], [x - 6, y + 3, 110], [x - 6, y + 3.5, 0]], "mv thin ugd dn"));
+  out.push(`<path class="trench" d="${path([[x - 6, 134, .2], [54, 134, .2]])}"/><path class="trench" d="${path([[12, 134, .2], [-4, 134, .2], [-4, 34, .2], [-17, 34, .2]])}"/>`);
+  out.push(lw("a", [[x - 6, y + 4, .3], [x - 6, 134, .3], [54, 134, .3]], "mv thin ugd dn bur"));
+  ["l1", "n", "l2"].forEach((ph, i) => { const o = (i - 1) * 2.4; out.push(lw(ph, [[12, 134 + o, .3], [-4 + o, 134 + o, .3], [-4 + o, 34 + o, .3], [-17, 34 + o, .3], [-17, 34 + o * .5, 36]], "lv ugd dn bur")); }); }
+out.push(padSvg);
+// house flows: meter to panel, panel to outlet
+O = ISL.hood;
+out.push(lw("l1", [[-15.5, 41, 45], [-15.5, 49, 45]], "lv dn"), lw("l2", [[-15.5, 41, 43], [-15.5, 49, 43]], "lv dn"));
+out.push(lw("l1", [[-52, 60.7, 44.6], [-102, 60.7, 44.6], [-102, 60.7, 25]], "lv dn hid"));
+const lab = (id, t, isl, p) => { O = ISL[isl]; const [a, b] = s2(p); return { id, t, x: f1(a), y: f1(b) }; };
+const lab0 = [lab("plant", "Power plant", "plant", [-60, 124]), lab("corr", "Transmission", "corr", [10, 138]), lab("sub", "Substation", "sub", [112, 20]), lab("hood", "Your street", "hood", [-120, 236])];
+export const labels = lab0.map((l) => ({ ...l, x: Math.min(905, Math.max(95, l.x)), y: l.id === "plant" ? 236 : l.y }));
+export { pins };
+export const svg = out.join("\n");
