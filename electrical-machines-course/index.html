@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Electrical machines</title>
+<meta name="claude:search" content="An interactive course in electrical machines following Gieras's textbook, chapter by chapter. Learners run an isometric cutaway test bench: transformer, switched reluctance, DC, induction, synchronous and brushless motors, with live curves, guided experiments, randomised calculations, spaced-repetition quizzes and an exam. White page with motor-enamel blue and copper.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="bench.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13151c);--ink:light-dark(#171a26,#e9ebf3);--soft:light-dark(#50566a,#aab0c4);--blue:light-dark(#2c3f9e,#8ea2ff);--fill:light-dark(#2c3f9e,#3b51bd);--band:light-dark(#edeef2,#1a1d27);--rule:light-dark(#cfd2dc,#363b4b);--cu:light-dark(#b4551f,#f0a070);--ok:light-dark(#0b7a4b,#53d79b);--bad:light-dark(#b8281c,#ff8b7d);--card:light-dark(#fff,#20232e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0 0 .4em;text-wrap:balance}h1{font-size:clamp(34px,4.6vw,50px);font-weight:700}h2{font-size:30px;font-weight:700}h3{font-size:21px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}a{color:var(--blue)}small,.fine{font-size:14px;color:var(--soft)}
+.in{max-width:1240px;margin:auto;padding:44px 20px}.narrow{max-width:800px}.band{background:var(--band)}.page{min-height:70vh}
+button,.btn{font:600 16px/1.2 Barlow,sans-serif;min-height:44px;padding:10px 16px;border:0;border-radius:4px;background:var(--fill);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.sec,.tools button,.tabs button,.seg button{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}[aria-pressed=true]{background:var(--fill)!important;color:#fff!important}
+sub,sup{font-size:.72em;line-height:0}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.fr>span+span{padding:1px .25em 0}
+header{position:sticky;top:0;z-index:5;background:#24347f;color:#fff}#nav{display:flex;overflow-x:auto;max-width:1240px;margin:auto;padding:0 12px;scrollbar-width:none}
+#nav a{flex:none;color:#fff;text-decoration:none;font:600 16px/1 "Barlow Condensed",sans-serif;padding:19px 11px 15px;position:relative;opacity:.86}#nav a[aria-current]{opacity:1;background:#fff;color:#24347f}#nav i{position:absolute;left:11px;right:11px;bottom:8px;height:3px;background:linear-gradient(90deg,#f0a070 var(--p),#ffffff40 var(--p))}#nav a[aria-current] i{background:linear-gradient(90deg,#d0672b var(--p),#24347f33 var(--p))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><nav id="nav" aria-label="Chapters"></nav></header>
+<style>
+.hero{background:var(--band)}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}figure{margin:0}figcaption{font-size:14.5px;color:var(--soft);margin-top:6px}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}.path a{display:flex;flex-direction:column;gap:5px;height:100%;padding:16px;background:var(--band);border-radius:4px;color:var(--ink);text-decoration:none}.path a:hover{background:light-dark(#dfe3f3,#262b3d)}.path b{font:700 21px/1.1 "Barlow Condensed",sans-serif}.path .bar{margin-top:auto}
+.bar{display:block;height:8px;background:var(--rule);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#d0672b}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-bottom:12px}
+.top{background:var(--band)}.top .in{padding-top:30px;padding-bottom:30px}.top h1{margin-bottom:.2em}.idea{max-width:80ch;font-size:18px}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:28px;align-items:start}.stage{position:relative}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ct{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;margin-bottom:8px;font-weight:500}.ct output{font-weight:600;color:var(--cu);font-variant-numeric:tabular-nums}.ct input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--fill)}.ct .seg{grid-column:1/-1;display:flex}.seg button{flex:1;border-radius:0;justify-content:center;margin-left:-1px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}.hand{grid-template-columns:1fr 1fr}.hand button{justify-content:center}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:14px 0 0;background:var(--rule);border:1px solid var(--rule)}dl>div{background:var(--card);padding:8px 12px}dt{font-size:14px;color:var(--soft)}dd{margin:0;font:700 24px/1.15 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}dd small{font-size:15px;font-weight:600}
+</style>
+<main id="view"></main>
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chart svg{display:block;width:100%}.chart text{font:500 13px Barlow,sans-serif;fill:var(--soft)}.chart .lab{font-weight:600;fill:var(--ink)}.chart .zt{font-weight:600}.gr{stroke:var(--rule);fill:none}.ax{stroke:var(--soft);fill:none}.vl{stroke:var(--ink);stroke-dasharray:4 4;fill:none;opacity:.55}.zone{fill:var(--band)}.zone.alt{fill:light-dark(#f7e6da,#33261f)}.zone.bad{fill:light-dark(#f8dcd8,#40211f)}
+.ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.thin{stroke-width:2}.c0{stroke:var(--blue)}.c1{stroke:#d0672b}.c2{stroke:var(--fs)}.c3{stroke:var(--fn)}.gh{stroke:light-dark(#9aa0b2,#6b7288);stroke-width:2}.ln.wide{stroke-width:8;opacity:.6}.ln.pa{stroke:var(--pa);stroke-width:2}.ln.pb{stroke:var(--pb);stroke-width:2}.ln.pc{stroke:var(--pc);stroke-width:2}.pt{fill:#d0672b;stroke:var(--bg);stroke-width:2.5}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px}.k::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px;background:var(--q)}.k.c0{--q:var(--blue)}.k.c1{--q:#d0672b}.k.c2{--q:var(--fs)}.k.c3{--q:var(--fn)}.k.gh{--q:light-dark(#9aa0b2,#6b7288)}.k.pa{--q:var(--pa)}.k.pb{--q:var(--pb)}.k.pc{--q:var(--pc)}
+.goal{padding:14px 0;border-top:1px solid var(--rule)}.goal.on{background:light-dark(#e6eafb,#222945);padding:14px;border:0;border-radius:4px}.goal p{margin-bottom:.5em}.live{font-weight:600;color:var(--blue)}.tick{color:var(--ok)}details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.lessons{columns:2;column-gap:44px}.lessons article{break-inside:avoid;margin-bottom:30px}.eq{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:19px;font-weight:500;padding:10px 14px;background:var(--card);border-radius:4px;max-width:none;align-items:center}
+#calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 32px}.calc{padding:18px 0;border-top:1px solid var(--rule)}form,.exin,.exnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input:not([type=range]){font:500 17px Barlow,sans-serif;width:9em;min-height:44px;padding:8px 12px;border:1px solid var(--soft);border-radius:4px;background:var(--card);color:var(--ink)}.res{min-height:1.6em;margin-top:8px;font-weight:600}.right{color:var(--ok)}.wrong{color:var(--bad)}.steps{margin:.3em 0;padding-left:1.4em}.steps li{margin:.45em 0}
+.qq{font:600 24px/1.25 "Barlow Condensed",sans-serif}h1.qq{font-size:28px}.cnt{font-size:15px;color:var(--soft);margin-bottom:6px}.opts{display:grid;gap:8px;margin:14px 0}.opts button{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);text-align:left;font-weight:500;font-size:17px;line-height:1.35}.opts button:disabled{opacity:1}.opts .yes{box-shadow:inset 0 0 0 2.5px var(--ok)}.opts .no{box-shadow:inset 0 0 0 2.5px var(--bad)}.why{min-height:3em}.big{font:700 34px "Barlow Condensed",sans-serif}
+.read{list-style:none;padding:0}.read li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule)}.split ul:not(.read){padding-left:1.2em}.split li{margin-bottom:.5em}
+.rows>div{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 70px;gap:14px;align-items:center;padding:7px 0}.rows>div>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.page h2{margin-top:34px}.exnav{margin-top:26px}.miss{border-top:1px solid var(--rule);padding:12px 0}
+#toast{position:fixed;right:16px;bottom:16px;left:16px;max-width:520px;margin-left:auto;z-index:9;background:light-dark(#0b5f3b,#0f5638);color:#fff;padding:14px 16px;border-radius:6px;box-shadow:0 8px 30px #0005}#toast[hidden]{display:none}#toast p{margin-bottom:8px}#toast button{background:#fff;color:#0b5f3b}
+footer{border-top:1px solid var(--rule)}footer .in{padding:20px}
+@media(max-width:900px){.two,.lab-grid,.split{grid-template-columns:minmax(0,1fr)}.lessons{columns:1}.in{padding:32px 16px}h2{font-size:27px}}
+@media(max-width:700px){.top .in{padding-top:20px}.idea{font-size:17px}}
+</style>
+<div id="toast" role="status" hidden></div>
+<footer><div class="in"><small><span id="sync">Progress is saved in this browser.</span> Based on J. F. Gieras, <i>Electrical Machines: Fundamentals of Electromechanical Energy Conversion</i>. Lessons, questions and simulators are original; page numbers refer to the printed book. The simulators are teaching models, so don't size real equipment from them.</small></div></footer>
+<script src="model.js"></script><script src="kit.js"></script><script src="bench.js"></script><script src="content.js"></script><script src="app.js"></script>
+</body></html>
