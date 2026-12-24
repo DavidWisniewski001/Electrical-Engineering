@@ -1,10 +1,10 @@
 A wave wiggles 9 times a second. Measure it 10 times a second and you'll see a wave that wiggles once. Every measurement was right, and the picture is still wrong.
 
-I've been studying signals and systems, so I put together a free lesson for complete beginners. There's no calculus. You turn a crank and it draws a wave. You shake a spring bench and watch what gets through. You stack smooth waves until they turn into a square one, and you can hear it change.
+I've been studying signals and systems, so I put together a free lesson for complete beginners. Each idea starts as a picture you can move, and then the calculus behind it: derivatives, differential equations, the convolution integral, Fourier and Laplace. You turn a crank and it draws a wave. You shake a spring bench and watch what gets through. You stack smooth waves until they turn into a square one, and you can hear it change.
 
 ⚙️ Two drawn machines you can run
 🔊 Sound you can switch on, so you hear a filter work
-🧪 11 practice problems with hints and full working
+🧪 16 practice problems with hints and full working
 🌎 English, Español, Português and Tagalog
 📴 Works offline once you download it
 

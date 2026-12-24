@@ -38,7 +38,7 @@ Full videos: [time a twist in a wire, 28 seconds](linear-position-sensors/promo/
 
 ## Signals and systems
 
-Turn a crank and draw a wave, then see what a machine does to it. This beginner's lesson needs no calculus. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](signals-and-systems) to download it.
+Turn a crank and draw a wave, then see what a machine does to it. Each idea starts as a picture you can move, followed by the calculus a course will ask for. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](signals-and-systems) to download it.
 
 <p>
 <a href="signals-and-systems/promo/facebook-reel-signals-from-zero.mp4"><img src="signals-and-systems/promo/preview-reel-signals-from-zero.gif" width="38%" alt="Moving preview: a crank draws a wave, a spring bench smooths one, and smooth waves stack into a square"></a>

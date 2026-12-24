@@ -1,6 +1,6 @@
 # Signals and Systems
 
-An interactive lesson for complete beginners, with no calculus. It opens with a crank that draws a wave and a spring-and-damper bench that smooths it, then works through sampling, convolution, harmonics, filters and stability. Red ink is always the input and blue ink is always the output. It reads in English, Spanish, Portuguese and Tagalog.
+An interactive lesson for complete beginners. Each idea starts as a picture you can move, and the calculus behind it comes next. It opens with a crank that draws a wave and a spring-and-damper bench that smooths it, then works through sampling, convolution, harmonics, filters and stability. Red ink is always the input and blue ink is always the output. It reads in English, Spanish, Portuguese and Tagalog.
 
 ## See it
 
@@ -30,16 +30,17 @@ Download [signals-and-systems.html](signals-and-systems.html) and open it in a b
 | Signals | Amplitude, frequency and phase |
 | Simple shapes | Impulse, step and ramp, and sliding or flipping a signal |
 | Sampling | How fast to sample, and what goes wrong below that |
-| Systems | Input, output and time constant, as a machine, an RC circuit and one line of code |
+| Slope and area | The derivative and the integral, and how step, ramp and impulse are linked |
+| Systems | Input, output and time constant, as a machine, an RC circuit and one line of code, then as a differential equation |
 | Two rules | Linear and time-invariant |
-| Convolution | Predicting any output from one tap |
-| Harmonics | Building a wave from sinusoids, drawing your own, and hearing the result |
-| Filters | Frequency response and cutoff |
-| Stability | Poles inside, on and outside the circle |
+| Convolution | Predicting any output from one tap, first as a sum and then as an integral |
+| Harmonics | Building a wave from sinusoids, drawing your own, hearing the result, and the integral behind each bar |
+| Filters | Frequency response and cutoff, worked out from the differential equation, and the Fourier transform |
+| Stability | Poles on the round map and on the s-plane, and the Laplace transform |
 | Build one | Set five numbers to make a digital system and watch it run |
 | What next | Which Fourier tool to use, a reading order and the symbols |
 
-There are nine quick checks and eleven practice problems with hints and full working.
+There are ten quick checks and sixteen practice problems with hints and full working.
 
 ## Change it
 
@@ -71,6 +72,6 @@ This is a teaching model. The workplace examples are there to show where an idea
 
 ## Sources and third-party parts
 
-The lesson follows D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008). The practice problems are adapted from A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011), and each one names the problem it comes from. The explanations and drawings here are new, and neither book is included.
+The lesson follows D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008). Eleven of the practice problems are adapted from A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011), and each one names the problem it comes from. The five calculus problems, the explanations and the drawings are new, and neither book is included.
 
 The drawing kit in `project/kit` and the browser tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.

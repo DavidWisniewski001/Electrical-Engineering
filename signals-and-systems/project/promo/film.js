@@ -52,7 +52,7 @@ function seekFeed(t) { hide(); const F = feed;
   else { const o = ramp(t, F.end, F.end + .35); show($("#end"), o, (1 - o) * 30); } }
 window.seek = (t) => (MODE === "reel" ? seekReel(t) : seekFeed(t));
 window.picture = (n) => { hide(); document.body.className = "pic p" + n;
-  if (n === 1) { title("A turning crank<br>draws a wave."); show(figA, 1); poseA(record(3, () => .4, TB), .3, .4); put("#foot", "A free lesson on signals and systems. No calculus."); show($("#foot"), 1); }
+  if (n === 1) { title("A turning crank<br>draws a wave."); show(figA, 1); poseA(record(3, () => .4, TB), .3, .4); put("#foot", "A free lesson. Pictures first, then the calculus."); show($("#foot"), 1); }
   if (n === 2) { title("Red goes in.<br>Blue comes out."); show(figB, 1); poseB(record(3, () => .42, TB), .62); put("#foot", "Drag the machine and watch it smooth your signal."); show($("#foot"), 1); }
   if (n === 3) { title("Measure too slowly and you see a wave that isn't there."); put("#card", sampled(520, 1, 1, 1, .45) + `<div class="key"><span class="i">Real wave: 9 Hz</span><span class="o">What 10 measurements a second show: 1 Hz</span></div>`); show($("#card"), 1); }
   if (n === 4) { title("A square wave is made of smooth ones."); put("#card", [1, 2, 4, 8].map((m) => { const w = ODD.map((_, i) => +(i < m)); return `<div class="row"><b>${m}</b><small>${m === 1 ? "wave" : "waves"}</small>${svg(200, axis(200) + line(sumOf(w, 1e6), 200, { c: "var(--in)", w: 9, k: .36 }))}</div>`; }).join("")); show($("#card"), 1); }
