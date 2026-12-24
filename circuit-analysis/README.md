@@ -9,7 +9,7 @@ An interactive circuit analysis lesson. Every circuit is solved as you change it
 <a href="promo/facebook-video-ghost-voltage.mp4"><img src="promo/preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
 </p>
 
-Full videos: [circuits you can move, 30 seconds](promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](promo/facebook-video-ghost-voltage.mp4).
+Full videos: [circuits you can move, 30 seconds](promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](promo/facebook-video-ghost-voltage.mp4). Both have sound.
 
 <p>
 <img src="promo/facebook-1-slide-a-resistor.png" width="48%" alt="A drawn bench with a supply, two sliding resistors and three meters">
@@ -59,7 +59,7 @@ python tests/languages.py
 | `lang/` | Spanish, Portuguese and Tagalog, keyed by the English text |
 | `extract.mjs` | Lists any text that is missing a translation |
 | `figs.mjs` | The two drawn bench machines. Run `node figs.mjs` after changing them |
-| `promo/` | Makes the videos and pictures in `../promo`. Needs ffmpeg, Chrome and the packages named at the top of `make.mjs` |
+| `promo/` | Makes the videos and pictures in `../promo`. Needs ffmpeg, Chrome and the packages named at the top of `make.mjs`. `sound.mjs` adds the sound |
 | `tests/` | `test.js` checks every problem against its reference answer. The Python files check the page in a browser |
 
 ## Limits

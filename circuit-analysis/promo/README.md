@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Neither video has sound.
+For Facebook. Both videos have sound, and both still make sense on mute. The tones follow the voltages on screen: twice the volts is one octave up.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-circuits-you-can-move.mp4` | Reel, 30 seconds, 1080 × 1920 |
-| `facebook-video-ghost-voltage.mp4` | Feed video, 22 seconds, 1080 × 1350 |
+| `facebook-reel-circuits-you-can-move.mp4` | Reel with sound, 30 seconds, 1080 × 1920 |
+| `facebook-video-ghost-voltage.mp4` | Feed video with sound, 22 seconds, 1080 × 1350 |
 | `facebook-1-slide-a-resistor.png` | Picture: the bench with two sliding resistors |
 | `facebook-2-lost-neutral.png` | Picture: what each load gets when the neutral opens |
 | `facebook-3-coil-kicks-back.png` | Picture: the voltage spike from a relay coil |
@@ -25,7 +25,7 @@ Click a preview to open the full video.
 <a href="facebook-video-ghost-voltage.mp4"><img src="preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
 </p>
 
-Full videos: [circuits you can move, 30 seconds](facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](facebook-video-ghost-voltage.mp4).
+Full videos: [circuits you can move, 30 seconds](facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](facebook-video-ghost-voltage.mp4). Both have sound.
 
 ## Pictures
 

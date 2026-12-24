@@ -17,7 +17,7 @@ Slide a resistor, open a neutral, or draw your own circuit, and watch it get sol
 <a href="circuit-analysis/promo/facebook-video-ghost-voltage.mp4"><img src="circuit-analysis/promo/preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
 </p>
 
-Full videos: [circuits you can move, 30 seconds](circuit-analysis/promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](circuit-analysis/promo/facebook-video-ghost-voltage.mp4).
+Full videos: [circuits you can move, 30 seconds](circuit-analysis/promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](circuit-analysis/promo/facebook-video-ghost-voltage.mp4). Both have sound.
 
 <p>
 <img src="circuit-analysis/promo/facebook-1-slide-a-resistor.png" width="48%" alt="A drawn bench with a supply, two sliding resistors and three meters">
