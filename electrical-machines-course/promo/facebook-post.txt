@@ -1,0 +1,19 @@
+What happens inside a motor when you load it until it stalls? You can try it without burning one out.
+
+I've been studying electrical machines, so I put together a free course where you run them instead of only reading about them. Add load and watch the speed drop. Mistime a brushless motor and see what it costs you. Then build your own motor from a block of steel: cut the slots, wind the coils, slide in the rotor and find out if it meets its spec.
+
+⚙️ 8 working test benches, from transformers to brushless motors
+🧪 24 experiments, plus practice problems with new numbers every time
+🌎 English, Español, Português and Tagalog
+📴 Works offline once you download it
+
+It follows the chapters of J. F. Gieras's textbook, Electrical Machines. It's an independent study aid, so keep the book beside you.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the electrical-machines-course folder
+3. Download electrical-machines-course.html and open it in your browser
+
+Know a student, technician or engineer who'd enjoy this? Tag them. If you speak Spanish, Portuguese or Tagalog, tell me where the wording could be better.
+
+#ElectricalEngineering #ElectricMotors #EngineeringStudents
