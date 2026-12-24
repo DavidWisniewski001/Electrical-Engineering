@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Electrical machines</title>
-<meta name="claude:search" content="An interactive course in electrical machines following Gieras's textbook, chapter by chapter. Learners run an isometric cutaway test bench: transformer, switched reluctance, DC, induction, synchronous and brushless motors, with live curves, guided experiments, randomised calculations, spaced-repetition quizzes and an exam. White page with motor-enamel blue and copper.">
+<meta name="claude:search" content="An interactive course in electrical machines following Gieras's textbook, chapter by chapter. Learners run an isometric cutaway test bench: transformer, switched reluctance, DC, induction, synchronous and brushless motors, with live curves, guided experiments, randomised calculations, spaced-repetition quizzes and an exam. A motor builder lets them design a stator and rotor from a steel blank, assemble and test it. White page with motor-enamel blue and copper.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="design.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#13151c);--ink:light-dark(#171a26,#e9ebf3);--soft:light-dark(#50566a,#aab0c4);--blue:light-dark(#2c3f9e,#8ea2ff);--fill:light-dark(#2c3f9e,#3b51bd);--band:light-dark(#edeef2,#1a1d27);--rule:light-dark(#cfd2dc,#363b4b);--cu:light-dark(#b4551f,#f0a070);--ok:light-dark(#0b7a4b,#53d79b);--bad:light-dark(#b8281c,#ff8b7d);--card:light-dark(#fff,#20232e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,5 +51,5 @@ footer{border-top:1px solid var(--rule)}footer .in{padding:20px}
 </style>
 <div id="toast" role="status" hidden></div>
 <footer><div class="in"><small><span id="sync">Progress is saved in this browser.</span> Based on J. F. Gieras, <i>Electrical Machines: Fundamentals of Electromechanical Energy Conversion</i>. Lessons, questions and simulators are original; page numbers refer to the printed book. The simulators are teaching models, so don't size real equipment from them.</small></div></footer>
-<script src="model.js"></script><script src="kit.js"></script><script src="bench.js"></script><script src="content.js"></script><script src="app.js"></script>
+<script src="model.js"></script><script src="kit.js"></script><script src="bench.js"></script><script src="content.js"></script><script src="design-model.js"></script><script src="design-bench.js"></script><script src="design-app.js"></script><script src="app.js"></script>
 </body></html>
