@@ -45,7 +45,7 @@ node test.mjs
 | `stations.js` | The six sensors: drawings and models |
 | `engine.js` | The shared test bench |
 | `test.mjs` | Checks the models and every problem against separate arithmetic |
-| `film/` | Makes the videos and pictures in `promo/`. Needs ffmpeg, Chrome and the `playwright` package |
+| `film/` | Makes the videos and pictures in `promo/`. `film.mjs` needs ffmpeg, Chrome and the `playwright` package. Run `sound.py` after it to add the music and effects; it needs Python with numpy and scipy |
 
 ## Limits
 
