@@ -6,15 +6,19 @@ An interactive course that follows the eight chapters of J. F. Gieras, *Electric
 
 ## See it
 
-| Inside a running motor | Build a motor from a block of steel |
-|:---:|:---:|
-| <a href="promo/facebook-reel-inside-a-motor.mp4"><img src="promo/preview-reel-inside-a-motor.gif" width="260" alt="Moving preview: a motor slows under load and stalls, then other machines run"></a> | <a href="promo/facebook-video-build-a-motor.mp4"><img src="promo/preview-video-build-a-motor.gif" width="370" alt="Moving preview: a motor is built step by step from a block of steel"></a> |
-| [Full video, 26 seconds](promo/facebook-reel-inside-a-motor.mp4) | [Full video, 21 seconds](promo/facebook-video-build-a-motor.mp4) |
+<p>
+<a href="promo/facebook-reel-inside-a-motor.mp4"><img src="promo/preview-reel-inside-a-motor.gif" width="38%" alt="Moving preview: a motor slows under load and stalls, then other machines run"></a>
+<a href="promo/facebook-video-build-a-motor.mp4"><img src="promo/preview-video-build-a-motor.gif" width="55%" alt="Moving preview: a motor is built step by step from a block of steel"></a>
+</p>
 
-| | |
-|:---:|:---:|
-| <img src="promo/facebook-1-inside-a-motor.png" width="380" alt="Cutaway of a running induction motor beside a cabinet with speed and torque gauges"> | <img src="promo/facebook-2-eight-benches.png" width="380" alt="The eight test benches, from energy conversion to the brushless motor"> |
-| <img src="promo/facebook-3-build-a-motor.png" width="380" alt="Building a motor in four steps: size the core, cut the slots, wind the coils, assemble and run"> | <img src="promo/facebook-4-four-languages.png" width="380" alt="The same lesson page in English, Spanish, Portuguese and Tagalog"> |
+Full videos: [inside a running motor, 26 seconds](promo/facebook-reel-inside-a-motor.mp4) and [build a motor, 21 seconds](promo/facebook-video-build-a-motor.mp4).
+
+<p>
+<img src="promo/facebook-1-inside-a-motor.png" width="48%" alt="Cutaway of a running induction motor beside a cabinet with speed and torque gauges">
+<img src="promo/facebook-2-eight-benches.png" width="48%" alt="The eight test benches, from energy conversion to the brushless motor">
+<img src="promo/facebook-3-build-a-motor.png" width="48%" alt="Building a motor in four steps: size the core, cut the slots, wind the coils, assemble and run">
+<img src="promo/facebook-4-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
 
 ## Use it
 
