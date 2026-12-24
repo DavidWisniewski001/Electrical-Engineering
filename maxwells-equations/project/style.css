@@ -1,0 +1,18 @@
+/* Red is the electric field, blue the magnetic field, ochre whatever makes them. Nothing else on the page is coloured. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141416);--bench:light-dark(#dfe0df,#222326);--ink:light-dark(#17181a,#ededee);--soft:light-dark(#55585c,#a6a8ad);--line:light-dark(#c9cbcc,#3b3d42);
+  --E:light-dark(#c8281e,#ff7566);--B:light-dark(#1f4fc4,#86a8ff);--S:light-dark(#8f5a00,#e9ae3d);--K:var(--ink);
+  --math:"STIX Two Math","STIX Two Text",Cambria,serif;--text:"STIX Two Text","STIX Two Math",Georgia,serif;--ui:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--text);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:26px}h3{font-size:19px;line-height:1.25}p{margin:0;text-wrap:pretty}
+math{font-family:var(--math)}.mE,.tE{color:var(--E)}.mB,.tB{color:var(--B)}.mS,.tS{color:var(--S)}
+:focus-visible{outline:3px solid var(--B);outline-offset:3px;border-radius:2px}h1:focus{outline:none}
+::selection{background:color-mix(in srgb,var(--S) 35%,transparent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

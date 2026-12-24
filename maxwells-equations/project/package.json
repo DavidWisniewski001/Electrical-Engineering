@@ -1,0 +1,13 @@
+{
+  "name": "maxwells-equations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/physics.mjs && node texts.mjs",
+    "test:browser": "node tests/languages.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}

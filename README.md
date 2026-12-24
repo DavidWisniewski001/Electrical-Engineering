@@ -5,6 +5,7 @@
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 153 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on six position sensors, cut open on one test bench, with problems you can change |
+| [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with seven drawn machines built from textbook problems, in four languages |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with two drawn machines, sound and practice problems, in four languages |
 
@@ -55,6 +56,15 @@ Drag a carriage and see how six different sensors measure it, then work out what
 </p>
 
 Full videos: [time a twist in a wire, 28 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 22 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).
+
+## Maxwell's equations
+
+Crank a generator, pull two coils apart, or push a busbar off center inside a Rogowski coil, and watch every reading follow. The lesson is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](maxwells-equations) to download it.
+
+<p>
+<img src="maxwells-equations/preview-generator.png" width="48%" alt="A hand-cranked generator between two magnet poles, with sliders for field, area, speed and resistance">
+<img src="maxwells-equations/preview-rogowski-coil.png" width="48%" alt="A Rogowski coil around a copper busbar that sits off center">
+</p>
 
 ## Signals and systems
 
