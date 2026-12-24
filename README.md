@@ -34,7 +34,7 @@ Drag a carriage and see how six different sensors measure it, then work out what
 <a href="linear-position-sensors/promo/facebook-video-plc-reading.mp4"><img src="linear-position-sensors/promo/preview-video-plc-reading.gif" width="55%" alt="Moving preview: a potentiometer reading drops when a PLC input is connected"></a>
 </p>
 
-Full videos: [time a twist in a wire, 26 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 21 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).
+Full videos: [time a twist in a wire, 28 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 22 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).
 
 ## Signals and systems
 

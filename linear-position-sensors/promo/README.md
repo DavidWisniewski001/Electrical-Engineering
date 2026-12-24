@@ -4,8 +4,8 @@ For Facebook. The videos have no sound.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-time-a-twist.mp4` | Reel, 26 seconds, 1080 × 1920 |
-| `facebook-video-plc-reading.mp4` | Feed video, 21 seconds, 1080 × 1350 |
+| `facebook-reel-time-a-twist.mp4` | Reel, 28 seconds, 1080 × 1920 |
+| `facebook-video-plc-reading.mp4` | Feed video, 22 seconds, 1080 × 1350 |
 | `facebook-1-time-a-twist.png` | Picture: a magnetostrictive sensor at work |
 | `facebook-2-six-sensors.png` | Picture: the six sensors |
 | `facebook-3-plc-reading.png` | Picture: a PLC input pulling a reading down |

@@ -9,10 +9,12 @@ I put together a free interactive lesson on linear position sensors, the parts t
 
 It follows David S. Nyce's book, Linear Position Sensors: Theory and Application. It's an independent study aid, so keep the book beside you.
 
+👉 Find it here: https://github.com/DavidWisniewski001/Electrical-Engineering/tree/main/linear-position-sensors
+
 To open it on a computer:
-1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
-2. Open the linear-position-sensors folder
-3. Download linear-position-sensors.html and open it in your browser
+1. Go to the link and click linear-position-sensors.html
+2. Click the download button (Download raw file)
+3. Open the downloaded file in your browser
 
 Know a technician, controls engineer or student who'd enjoy this? Tag them.
 
