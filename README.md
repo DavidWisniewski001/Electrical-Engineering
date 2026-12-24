@@ -3,6 +3,7 @@
 | Folder | What it is |
 |---|---|
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
+| [linear-position-sensors](linear-position-sensors) | An interactive lesson on six position sensors, cut open on one test bench, with problems you can change |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with two drawn machines, sound and practice problems |
 
@@ -23,3 +24,14 @@ Full videos: [inside a running motor, 26 seconds](electrical-machines-course/pro
 <img src="electrical-machines-course/promo/facebook-3-build-a-motor.png" width="48%" alt="Building a motor in four steps: size the core, cut the slots, wind the coils, assemble and run">
 <img src="electrical-machines-course/promo/facebook-4-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
 </p>
+
+## Linear position sensors
+
+Drag a carriage and see how six different sensors measure it, then work out what your PLC really reads. The lesson is free and works offline. [Open the lesson folder](linear-position-sensors) to download it.
+
+<p>
+<a href="linear-position-sensors/promo/facebook-reel-time-a-twist.mp4"><img src="linear-position-sensors/promo/preview-reel-time-a-twist.gif" width="38%" alt="Moving preview: a twist travels along a wire to a pickup coil, then other sensors run on the same bench"></a>
+<a href="linear-position-sensors/promo/facebook-video-plc-reading.mp4"><img src="linear-position-sensors/promo/preview-video-plc-reading.gif" width="55%" alt="Moving preview: a potentiometer reading drops when a PLC input is connected"></a>
+</p>
+
+Full videos: [time a twist in a wire, 26 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 21 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).

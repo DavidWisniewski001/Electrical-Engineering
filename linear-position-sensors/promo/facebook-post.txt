@@ -1,0 +1,19 @@
+Your potentiometer should read 6 V. Your PLC says 5.66 V. Nothing is broken, so where did the rest go?
+
+I put together a free interactive lesson on linear position sensors, the parts that tell a machine how far something has moved. You drag the carriage on a test bench and watch the signal change. Then you get problems where you move the numbers yourself and see what each one does to the answer.
+
+📏 Six sensors cut open: potentiometer, capacitive, LVDT, Hall, magnetostrictive and encoder
+🧮 9 problems with sliders, graphs and full working
+🔍 A picker that tells you which sensor fits the job, and why the others don't
+📴 Works offline once you download it
+
+It follows David S. Nyce's book, Linear Position Sensors: Theory and Application. It's an independent study aid, so keep the book beside you.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the linear-position-sensors folder
+3. Download linear-position-sensors.html and open it in your browser
+
+Know a technician, controls engineer or student who'd enjoy this? Tag them.
+
+#ElectricalEngineering #Automation #Sensors

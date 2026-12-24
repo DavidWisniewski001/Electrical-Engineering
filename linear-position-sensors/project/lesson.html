@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear position sensors</title>
+<meta name="claude:search" content="Interactive engineering lesson on linear position sensors, following David S. Nyce's textbook. One isometric test bench carries six cutaway sensors: potentiometer, capacitive, LVDT, Hall and magnetoresistive, magnetostrictive and encoder. The reader drags the carriage, watches a live oscilloscope and transfer curve, tests quiz answers on the bench, solves problems with adjustable numbers, sees how each variable moves the result, and uses a sensor picker. Blue and white drafting look.">
+<style>
+/*FONTS*/
+/*ISO*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1218);--ink:light-dark(#14171d,#e8ebf2);--soft:light-dark(#525a68,#a4adbd);--line:light-dark(#d5d9e2,#2b313d);--field:light-dark(#1d3fc4,#17308f);--blue:light-dark(#1d3fc4,#8aa4ff);--cop:light-dark(#b4501a,#f0965c);--tint:light-dark(#eef1fb,#171c28);--good:light-dark(#1a7a4c,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+body.iso[data-theme=dark]{--anatomy-face:#222938;--anatomy-top:#262e3e;--anatomy-shade-0:#121722;--anatomy-shade-1:#171d2a;--anatomy-shade-2:#1c2331;--anatomy-shade-3:#212938;--anatomy-lit-top:#3a465e;--anatomy-lit-shade:#28324a;--anatomy-hi:#e4e9f4;--anatomy-mid:#8b97ad;--anatomy-lo:#59647a;--anatomy-faint:#39425a;--crt:#0b1120}
+body.iso{--sig:var(--blue);--sig2:var(--cop);--anatomy-paper:light-dark(#fff,#141821);--anatomy-card:var(--anatomy-paper);--anatomy-mono:Barlow,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>/* figure tokens follow the page theme */
+const setTheme=()=>{const r=document.documentElement.dataset.theme,d=r?r==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.body&&(document.body.dataset.theme=d?'dark':'light')};
+new MutationObserver(setTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setTheme);</script></head>
+<body class="iso" data-theme="light"><script>setTheme()</script>
+
+<style>
+.hero{background:var(--field);color:#fff;padding-block:clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;gap:20px 40px;align-items:center}
+.hero p{color:#e3e9ff;font-size:18px}
+.hero .stage{--anatomy-paper:light-dark(#1d3fc4,#17308f);--anatomy-face:light-dark(#3355d4,#2443ae);--anatomy-top:light-dark(#2b4dd0,#1f3da6);--anatomy-shade-0:light-dark(#142f9c,#0f2270);--anatomy-shade-1:light-dark(#1735a8,#11267c);--anatomy-shade-2:light-dark(#1a3ab6,#142b86);--anatomy-shade-3:light-dark(#2243c6,#183397);--anatomy-lit-top:light-dark(#4a6ae0,#3553c0);--anatomy-lit-shade:light-dark(#2d4fce,#2140ab);--anatomy-hi:#fff;--anatomy-mid:#b3c2ff;--anatomy-lo:#7f97f2;--anatomy-faint:#5a76e4;--anatomy-lit:#fff;--anatomy-halo:#0a1c66;--anatomy-dot:#dfe6ff;--anatomy-halo-opacity:.5;--sig:#ffd84d;--sig2:#ffb08a;--crt:light-dark(#10277f,#0b1b5c)}
+@media(min-width:1000px){.hero .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}}
+.stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+.iso-svg{overflow:hidden}
+.crt{fill:var(--crt,var(--tint))}.tr{fill:none;stroke:var(--sig);stroke-width:1.7px;stroke-linejoin:round;stroke-linecap:round}.tr.tb{stroke:var(--sig2)}.tr.ghost{stroke:var(--anatomy-lo);stroke-width:1px}
+.st{font-family:Barlow,sans-serif;font-weight:600;fill:var(--anatomy-hi);font-variant-numeric:tabular-nums}.st.big{fill:var(--sig)}.st.ca{fill:var(--sig)}.st.cb{fill:var(--sig2)}.bar{fill:var(--sig)}
+.iso-face-text{font-family:Barlow,sans-serif;font-weight:600;fill:var(--anatomy-mid)}.iso-face-text[data-tone=hi]{fill:var(--anatomy-hi)}
+.iso-dots circle,.wires circle{fill:var(--anatomy-dot)}.sigfill{fill:var(--sig)}.sigtint{fill:var(--sig);fill-opacity:.55;pointer-events:none}.finger{fill:var(--anatomy-top);stroke:var(--anatomy-hi);stroke-width:.7px}
+.coilA .wires circle{fill:var(--sig);opacity:calc(.12 + var(--va,1)*.88)}.coilB .wires circle{fill:var(--sig2);opacity:calc(.12 + var(--vb,1)*.88)}
+.glass>.iso-fill,.glass>.iso-shade,.glass>.iso-top{fill-opacity:.72}.opaque{fill:var(--anatomy-hi);fill-opacity:.78}
+.bit{fill:var(--anatomy-paper);stroke:var(--sig);stroke-width:1.4px}.bit.on{fill:var(--sig)}.inc1{stroke:var(--sig2)}.inc1.on{fill:var(--sig2)}
+.npole>.iso-fill{fill:var(--sig2)}.npole>.iso-shade,.npole>.iso-top{fill:var(--sig2);fill-opacity:.35}
+.wire{fill:none;stroke:var(--anatomy-hi);stroke-width:1.6px}.wire2{fill:none;stroke:var(--anatomy-paper);stroke-width:4px}.cur{fill:none;stroke:var(--sig2);stroke-width:4px;stroke-linecap:round}.twist{stroke:var(--sig);stroke-width:2.6px;stroke-linecap:round}.mdot{fill:var(--sig2);stroke:var(--anatomy-hi);stroke-width:.6px}.cable0{fill:none;stroke:var(--anatomy-mid);stroke-width:4.4px;stroke-linejoin:round}.cable{fill:none;stroke:var(--anatomy-top);stroke-width:3px;stroke-linejoin:round}.led{fill:var(--sig)}
+.pick.on .iso-line{stroke:var(--sig);stroke-width:1.6px}
+.slide{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-top:8px}.slide label{font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);background:none}.hero input[type=range]{accent-color:#ffd84d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:18px 0 14px}.two div{border-top:2px solid #fff;padding:8px 0}.two b{display:block;font:700 34px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}.two span{color:#e3e9ff;font-size:15px;display:block;padding-right:10px}
+.btn{min-height:44px;padding:8px 18px;border-radius:6px;border:1.5px solid currentColor;background:none;font-weight:600;cursor:pointer}.hero .btn{background:#fff;color:#1d3fc4;border-color:#fff}
+</style>
+<header class="hero"><div class="wrap"><div>
+<h1>Six linear position sensors on one test bench</h1>
+<p style="margin-top:16px">An interactive lesson following David S. Nyce's <i>Linear Position Sensors: Theory and Application</i> (Wiley, 2004). Drag the carriage to start.</p>
+<div class="two"><div><b id="hp">50.0 mm</b><span><strong>Position</strong>, measured from the fixed zero on the ruler</span></div><div><b id="hd">+0.0 mm</b><span><strong>Displacement</strong>, measured from where you last pressed the button</span></div></div>
+<button class="btn" id="hz">Mark this spot</button>
+</div><div><div class="stage" id="hero"></div><div class="slide"><label for="hs">Carriage</label><input id="hs" type="range" step="0.1"></div></div></div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5;position:sticky;top:0;display:flex;align-items:center}nav button{flex:none;min-height:44px;border:0;border-inline-start:1px solid var(--line);background:none;padding:0 14px;font-size:15px;font-weight:600;cursor:pointer}nav .wrap{position:relative;flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 12px;border-bottom:3px solid transparent}nav a:hover,nav a.now{border-color:var(--blue);color:var(--blue)}
+section{padding-block:clamp(40px,6vw,76px)}section.alt{background:var(--tint)}
+.intro{display:grid;gap:14px 48px;margin-bottom:24px}@media(min-width:900px){.intro{grid-template-columns:.8fr 1fr}}
+.words{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.words p{margin:0;color:var(--soft);font-size:16px}
+.src{font-size:14px;color:var(--soft)}
+</style>
+<nav aria-label="Sections"><div class="wrap"><a href="#words">Vocabulary</a><a href="#accuracy">Accuracy</a><a href="#potentiometer">Potentiometer</a><a href="#capacitive">Capacitive</a><a href="#lvdt">LVDT</a><a href="#hall">Hall and MR</a><a href="#magnetostrictive">Magnetostrictive</a><a href="#encoder">Encoder</a><a href="#choose">Choose one</a></div><button type="button" id="still" aria-label="Pause motion">Pause</button></nav>
+
+<main>
+<section id="words"><div class="wrap"><div class="intro"><h2>Three questions sort every sensor</h2><p>Before you compare datasheets, ask these. Suppliers mix the terms up, so check what the product does and not only what it is called. <span class="src">Chapter 1</span></p></div>
+<div class="words"><div><h3>Position or displacement?</h3><p>Position is the distance to a fixed reference. Displacement is the distance from wherever the target was last recorded. Mark a spot on the bench above, then move: only one of the two numbers restarts.</p></div>
+<div><h3>Absolute or incremental?</h3><p>An absolute sensor knows where it is as soon as it powers up. An incremental one adds up changes, so a power cut or a noise burst can leave it wrong until it is zeroed again. You will break one on purpose in the encoder section.</p></div>
+<div><h3>Contact or contactless?</h3><p>If parts rub inside the sensor, it has a wear life. At 10 Hz of machine dither, a single spot sees about 26 million cycles in a 30-day month. Coupling through a field or through light removes that limit, though a spring-loaded plunger can bring rubbing back.</p></div></div>
+<div class="quiz" data-q="0"></div><div class="prob" data-p="0"></div></div></section>
+
+<style>
+.lab2{display:grid;gap:28px 48px;align-items:start}@media(min-width:900px){.lab2{grid-template-columns:1.25fr 1fr}}
+svg.chart{display:block;width:100%;overflow:visible}.chart text{font:500 13px Barlow,sans-serif;fill:var(--soft)}.chart .ax{stroke:var(--line);fill:none}.chart .c{fill:none;stroke:var(--blue);stroke-width:2.5}.chart .i{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}.chart .band{fill:var(--cop);fill-opacity:.16}.chart .err{stroke:var(--cop);stroke-width:3}.chart .dot{fill:var(--cop);stroke:var(--bg);stroke-width:2}.chart .r{fill:none;stroke:var(--cop);stroke-width:2}
+.seg{border:0;padding:0;margin:0 0 14px}.seg legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}.seg div{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500}.seg button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.figure{font:700 40px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.rows{margin:0;font-size:16px}.rows div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:7px 0;border-top:1px solid var(--line)}.rows dt{color:var(--soft)}.rows dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.note{border:1.5px solid var(--cop);border-radius:8px;padding:12px 16px;font-size:16px;margin-top:18px}.note p{margin:0}
+</style>
+<section id="accuracy" class="alt"><div class="wrap"><div class="intro"><h2>“0.5% linear” depends on whose straight line</h2><p>Nonlinearity is the largest gap between the sensor's curve and a straight line, as a share of full range. Nyce describes four ways to draw that line, and the same sensor gets a different number from each. <span class="src">Section 2.5</span></p></div>
+<div class="lab2"><div><svg class="chart" id="nl" height="300" role="img" aria-label="Sensor output curve against the chosen reference line"></svg></div>
+<div><fieldset class="seg" id="nlm"><legend>Reference line</legend><div></div></fieldset>
+<div class="slide"><label for="bow">Curve of the sensor</label><input id="bow" type="range" min="0" max="1" step="0.01" value="0.6"></div>
+<p style="margin-top:14px"><span class="figure" id="nlv"></span><br><span id="nlt"></span></p></div></div>
+<div class="lab2" style="margin-top:48px"><div><h3 style="font-size:28px">Adding errors: not a straight sum</h3><p>Independent errors rarely all peak together in the same direction. Nyce recommends combining them as a root sum of squares (RSS): square each, add, take the root. Move the sliders, which start at the book's worked example. <span class="src">Section 2.9</span></p>
+<div id="rs"></div></div>
+<div><dl class="rows" id="rso"></dl><div class="note"><p><strong>Check the book here.</strong> Its “3σ” result for this example is 0.44%, because equation 2.5 puts the 3 inside the square root. If the three inputs are 1σ values, three sigma is 3 × 0.25 = 0.76%. Use 3 × RSS in your own error budgets.</p></div></div></div>
+<div class="quiz" data-q="1"></div><div class="prob" data-p="1"></div></div></section>
+
+<style>
+.lab{display:grid;gap:24px 36px;align-items:start}@media(min-width:1000px){.lab{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+.lab{scroll-margin-top:60px}
+.lab .rows{margin-bottom:16px}.lab h4{margin:0 0 4px;font-size:15px;font-weight:600}
+.facts{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:32px}.facts p{color:var(--soft);font-size:16px;margin:0}
+.eq{font-size:19px;font-weight:600;color:var(--ink)!important;margin-bottom:6px!important}
+.task{margin-top:20px;border-block:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}.task p{margin:0;max-width:72ch}.task output{font-weight:600;color:var(--good)}
+.quiz{margin-top:36px;border-top:2px solid var(--ink);padding-top:16px}.quiz h3{margin-bottom:12px;max-width:60ch;line-height:1.25}.quiz .ops{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.quiz button{text-align:start;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;line-height:1.35}.quiz button:hover{border-color:var(--blue)}.quiz button.ok{border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}.quiz button.no{border-color:var(--cop);box-shadow:inset 0 0 0 1.5px var(--cop)}.quiz em{font-style:normal;font-weight:600;font-size:14px;margin-inline-start:6px}.quiz .ok em{color:var(--good)}.quiz .no em{color:var(--cop)}.quiz p{margin:12px 0 0;min-height:1.5em}
+</style>
+
+<style>
+.quiz .tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}.quiz .tools p{margin:0;flex:1 1 300px}.quiz .tools .btn{border-color:currentColor;color:var(--blue);text-align:center}
+.prob{margin-top:36px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);padding:clamp(16px,2.4vw,28px)}
+.prob h3{font-size:26px;margin-bottom:8px}.prob .g{display:grid;gap:24px 44px;align-items:start}@media(min-width:900px){.prob .g{grid-template-columns:1fr 1fr}}
+.prob .q{font-size:17px}.prob .q b{color:var(--blue);font-variant-numeric:tabular-nums}
+.var{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}.var label{font-size:15px}.var output{font-weight:600;font-variant-numeric:tabular-nums}.var input{grid-column:1/-1;height:40px}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ans label{font-weight:600;flex-basis:100%}.ans input{width:8.5em;min-height:46px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);font-size:18px}.ans .btn.go{background:var(--field);border-color:var(--field);color:#fff}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.more button{min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-size:15px;font-weight:500}
+.prob .say{min-height:1.6em;margin:12px 0 0}.prob ol{margin:10px 0 0;padding-inline-start:1.3em;font-size:16px}.prob ol li{margin-bottom:4px;font-variant-numeric:tabular-nums}
+.prob .lock{color:var(--soft);font-size:16px;margin:0}.open{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.prob .res2{font:700 38px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}.prob .was{margin:4px 0 12px;font-size:16px;min-height:3.1em}
+.sens{margin-top:12px}.sens p{font-size:15px;color:var(--soft);margin-bottom:4px}.sens button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 4.2em;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;padding:4px 6px;cursor:pointer;text-align:start;font-size:15px}.sens button[aria-pressed=true]{background:var(--tint);font-weight:600}.sens i{display:block;height:12px;position:relative;background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat}.sens i u{position:absolute;top:0;height:100%;background:var(--blue)}.sens i u.neg{background:var(--cop)}.sens b{text-align:end;font-variant-numeric:tabular-nums}
+.goal{margin-top:16px;border-top:2px solid var(--ink);padding-top:10px;font-size:16px}.goal p{margin:0}.goal output{display:block;font-weight:600;color:var(--soft)}.goal output.hit{color:var(--good)}
+.tip{position:fixed;z-index:9;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.tip[hidden],.prob [hidden]{display:none}.tip p{margin:0;flex:1 1 260px;font-size:16px;line-height:1.4}
+.chart .was0{fill:none;stroke:var(--soft);stroke-width:2}
+</style>
+<section id="potentiometer"><div class="wrap"><div class="intro"><h2>Potentiometer: a sliding voltage divider</h2><p>Spring fingers touch a resistive strip and carry its voltage across to a plain conductor alongside. The blue part of the strip is the share of the supply that reaches the output. It is cheap, easy to understand and usually needs no electronics. It also wears. <span class="src">Chapter 3</span></p></div>
+<div class="lab" data-s="pot"></div>
+<div class="task" data-t="pot"><p><strong>Bench task.</strong> Set the load equal to the strip resistance, then find the position where the error is largest.</p><output></output></div>
+<div class="facts"><div><h3>The rule</h3><p class="eq">V out = V supply × position ÷ stroke</p><p>The bench supply is 5 V. The rule holds only while almost no current leaves through the wiper. A load resistor sits in parallel with the lower part of the strip and drags the reading down.</p></div>
+<div><h3>What limits it</h3><p>Friction, and debris that turns into noise and then dead spots. A wirewound strip also moves in steps of one turn: 500 turns gives 0.2% at best. The bench strip has only 50 turns so you can see the steps.</p></div>
+<div><h3>On a datasheet</h3><p>One industrial series in the book: 150 to 1200 mm travel, 0.1% nonlinearity, 5 kΩ element, wiper current under 1 mA. Aim for a load at least 50 times the element resistance.</p></div></div>
+<div class="quiz" data-q="2"></div><div class="prob" data-p="2"></div></div></section>
+
+<section id="capacitive" class="alt"><div class="wrap"><div class="intro"><h2>Capacitive: measure the overlap of two plates</h2><p>Two conductors separated by an insulator form a capacitor. Its value changes if you move the gap, the shared area or the insulator, and each of the three makes a working sensor. This bench varies the area. The gap is 1 mm in the model and drawn larger here. <span class="src">Chapter 4</span></p></div>
+<div class="lab" data-s="cap"></div>
+<div class="task" data-t="cap"><p><strong>Bench task.</strong> Push the moving plate at least 2 mm sideways and note the error. Then change the plate design so the same shift causes none.</p><output></output></div>
+<div class="facts"><div><h3>The rule</h3><p class="eq">C = ε₀ εᵣ × area ÷ gap</p><p>With a fixed gap, capacitance rises in step with overlap. A one-shot circuit turns it into a pulse whose width you can time. The scope assumes a 1 MΩ timing resistor.</p></div>
+<div><h3>What limits it</h3><p>The signal is only picofarads, so stray metal nearby, a shifting gap and sideways motion all look like movement. Shields and guard electrodes deal with the first. The bench task above deals with the last.</p></div>
+<div><h3>On a datasheet</h3><p>The most common industrial type faces a metal target you supply and varies the gap instead. The book's example covers 0 to 8 mm, with repeatability and hysteresis each under 0.1% of range.</p></div></div>
+<div class="quiz" data-q="3"></div><div class="prob" data-p="3"></div></div></section>
+
+<section id="lvdt"><div class="wrap"><div class="intro"><h2>LVDT: a transformer with a moving core</h2><p>The center coil is driven with AC. The nickel-iron core couples it to a secondary on each side, <b style="color:var(--blue)">A</b> and <b style="color:var(--cop)">B</b>. Center the core and both give the same voltage. Move it and one gains what the other loses. The core never touches the bore. <span class="src">Chapters 5 and 6</span></p></div>
+<div class="lab" data-s="lvdt"></div>
+<div class="task" data-t="lvdt"><p><strong>Bench task.</strong> Find the null: bring the raw difference to 0.02 V or less. Then switch to the demodulated output and cross zero to see the sign change.</p><output></output></div>
+<div class="facts"><div><h3>The rule</h3><p class="eq">Output = V(A) − V(B)</p><p>The secondaries are wired to oppose each other. At the null they cancel. The raw AC difference grows the same way on both sides, so a phase-aware demodulator is needed to say which side you are on.</p></div>
+<div><h3>Its simpler cousin</h3><p>Chapter 5 covers the inductive sensor: one coil and a core that slides in to raise its inductance. It suits strokes of about 10 to 600 mm at 0.25% nonlinearity, but copper resistance drifts with temperature and must be compensated.</p></div>
+<div><h3>On a datasheet</h3><p>Driven at 1 kHz and 5 V rms, with 0.2 to 0.5% nonlinearity over ranges from about 1 to 200 mm. Resolution is limited by noise and electronics, not by the sensor. Sealed units serve in aircraft actuators and gauge heads.</p></div></div>
+<div class="quiz" data-q="4"></div><div class="prob" data-p="4"></div></div></section>
+
+<section id="hall" class="alt"><div class="wrap"><div class="intro"><h2>Hall and magnetoresistive: chips that sense a magnet</h2><p>A magnetic field pushes current to one side of a conductor. A Hall chip reports the voltage that appears across it. A magnetoresistor reports the change in its resistance. Either one sees a magnet clearly only over about 25 mm, so long sensors use a row of them. <span class="src">Chapters 7 and 8</span></p></div>
+<div class="lab" data-s="hall"></div>
+<div class="task" data-t="hall"><p><strong>Bench task.</strong> Park the magnet exactly midway between two chips, where both read the same and neither is the strongest.</p><output></output></div>
+<div class="facts"><div><h3>The rule</h3><p class="eq">V(Hall) = K × field × current</p><p>The Hall voltage follows the sign of the field. Magnetoresistance follows its strength only. Flip the magnet in both modes and compare the scope.</p></div>
+<div><h3>Reading a row</h3><p>The strongest chip gives the coarse position. How it compares with its neighbor gives the fine position. Combine the two and a row of short-range chips reads several meters.</p></div>
+<div><h3>On a datasheet</h3><p>A single-element Hall example: 20 mm range, ±2% nonlinearity, ±0.09 mm hysteresis. Magnetoresistive arrays reach over 2 m at better than 0.05%. The chips are semiconductors, which caps their temperature.</p></div></div>
+<div class="quiz" data-q="5"></div><div class="prob" data-p="5"></div></div></section>
+
+<section id="magnetostrictive"><div class="wrap"><div class="intro"><h2>Magnetostrictive: time a twist travelling down a wire</h2><p>A <b style="color:var(--cop)">current pulse</b> runs along a nickel-iron wire. Where its field meets the ring magnet's field, the wire twists. That <b style="color:var(--blue)">twist</b> travels at about 3000 m/s to a pickup coil by the head. Time the trip and you have the distance. <span class="src">Chapter 9</span></p></div>
+<div class="lab" data-s="mag"></div>
+<div class="task" data-t="mag"><p><strong>Bench task.</strong> Work out where the magnet must sit for a flight time of 25.0 µs, then put it there.</p><output></output></div>
+<div class="facts"><div><h3>The rule</h3><p class="eq">Distance = 3000 m/s × time</p><p>One millimeter is a third of a microsecond. The bench clock runs about 70,000 times slower than real time. The pickup sits 20 mm before the ruler's zero.</p></div>
+<div><h3>Why each part is there</h3><p>The damper at the far end absorbs the twist that goes the wrong way, or its echo would confuse the pickup. The zero stands off from the head because the pickup rings for a few microseconds after each pulse. A blanking timer ignores that.</p></div>
+<div><h3>On a datasheet</h3><p>Ranges from under 10 mm to over 20 m, 0.01% nonlinearity and 0.001% repeatability in the book's example. It is absolute and contactless, and one wire can serve several magnets. Often fitted inside hydraulic cylinder rods.</p></div></div>
+<div class="quiz" data-q="6"></div><div class="prob" data-p="6"></div></div></section>
+
+<section id="encoder" class="alt"><div class="wrap"><div class="intro"><h2>Encoder: count lines, or read the address</h2><p>The scale carries both kinds. The fine track at the bottom repeats every 4 mm. Detectors <b style="color:var(--blue)">A</b> and <b style="color:var(--cop)">B</b> read it a quarter cycle apart, which gives four counts per cycle and the direction. The five tracks above spell out a different code every 3 mm. <span class="src">Chapter 10</span></p></div>
+<div class="lab" data-s="enc"></div>
+<div class="task" data-t="enc"><p><strong>Bench task.</strong> Cut the power, move the carriage at least 10 mm, and restore it. Which reading still matches the true position?</p><output></output></div>
+<div class="facts"><div><h3>The rule</h3><p class="eq">A leads B: count up. B leads A: count down.</p><p>If A rises while B is low, the head is moving up the scale. If B is already high, it is moving down.</p></div>
+<div><h3>Why Gray code</h3><p>In plain binary, going from 7 to 8 flips all four low bits. If one detector is slightly early, the reading jumps. Gray code changes one bit per step, so the worst error is one step. The top detector on this bench sits 0.6 mm ahead, so watch the binary reading just before 48 mm, where 15 becomes 16.</p></div>
+<div><h3>On a datasheet</h3><p>Optical scales: 100 mm to 3 m long, resolution from 0.1 to 10 µm, up to 1 m/s. Magnetic tape runs to 40 m and tolerates dirt better than glass. The finest resolutions tend to be incremental.</p></div></div>
+<div class="quiz" data-q="7"></div><div class="prob" data-p="7"></div></div></section>
+
+<style>
+.pick2{display:grid;gap:24px 48px;align-items:start}@media(min-width:900px){.pick2{grid-template-columns:.8fr 1.4fr}}
+.res li{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:11px 0;border-top:1px solid var(--line)}.res{list-style:none;margin:0;padding:0}.res b{font-size:18px}.res span{color:var(--soft);font-size:15px;grid-column:2}.res li.out b{color:var(--soft);font-weight:500}.res i{font-style:normal;font-weight:700;color:var(--blue);font-size:18px}.res .out i{color:var(--cop)}
+.score{background:var(--field);color:#fff}.score .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}.score p{margin:8px 0 0}footer{padding-block:28px;font-size:15px;color:var(--soft)}
+</style>
+<section id="choose"><div class="wrap"><div class="intro"><h2>Choose a sensor for the job</h2><p>Set what the machine needs. The limits come from the book, so they date from 2004. The nonlinearity of capacitive sensors and encoders is our estimate, because the book gives none. Check a current datasheet before you specify one.</p></div>
+<div class="pick2"><div><div class="slide" style="grid-template-columns:1fr auto"><label for="st">Stroke</label><b id="stv"></b></div><input id="st" type="range" min="0" max="100" value="58">
+<fieldset class="seg" id="pa" style="margin-top:14px"><legend>Nonlinearity needed</legend><div></div></fieldset>
+<fieldset class="seg" id="pw"><legend>Constant vibration or millions of cycles?</legend><div></div></fieldset>
+<fieldset class="seg" id="pp"><legend>Must know its position right after a power cut?</legend><div></div></fieldset></div>
+<ul class="res" id="res" aria-live="polite"></ul></div>
+<div class="quiz" data-q="8"></div><div class="prob" data-p="8"></div></div></section>
+<section class="score"><div class="wrap"><div><h2 id="sc"></h2><p id="sct"></p></div><button class="btn" id="again">Clear answers</button></div></section>
+</main>
+<footer><div class="wrap">Written from David S. Nyce, <i>Linear Position Sensors: Theory and Application</i>, John Wiley & Sons, 2004. The explanations are original. The bench models are simplified: component values, coil voltages and field shapes are chosen to show the behavior, not to match one product.</div></footer>
+<script type="module">/*JS*/</script>
+</body></html>
