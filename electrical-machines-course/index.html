@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Electrical machines</title>
-<meta name="claude:search" content="An interactive course in electrical machines following Gieras's textbook, chapter by chapter. Learners run an isometric cutaway test bench: transformer, switched reluctance, DC, induction, synchronous and brushless motors, with live curves, guided experiments, randomised calculations, spaced-repetition quizzes and an exam. A motor builder lets them design a stator and rotor from a steel blank, assemble and test it, then build a quote pack for a stator manufacturer. White page with motor-enamel blue and copper.">
+<meta name="claude:search" content="An interactive course in electrical machines following Gieras's textbook, chapter by chapter. Learners run an isometric cutaway test bench: transformer, switched reluctance, DC, induction, synchronous and brushless motors, with live curves, guided experiments, randomised calculations, spaced-repetition quizzes and an exam. A motor builder lets them design a stator and rotor from a steel blank, assemble and test it, then practise the questions a stator vendor would ask. In English, Spanish, Portuguese and Tagalog. White page with motor-enamel blue and copper.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="bench.css">
@@ -17,11 +17,11 @@ button,.btn{font:600 16px/1.2 Barlow,sans-serif;min-height:44px;padding:10px 16p
 button.sec,.tools button,.tabs button,.seg button{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),.btn:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--cu);outline-offset:2px}[aria-pressed=true]{background:var(--fill)!important;color:#fff!important}
 sub,sup{font-size:.72em;line-height:0}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.fr>span+span{padding:1px .25em 0}
-header{position:sticky;top:0;z-index:5;background:#24347f;color:#fff}#nav{display:flex;overflow-x:auto;max-width:1240px;margin:auto;padding:0 12px;scrollbar-width:none}
+header{position:sticky;top:0;z-index:5;background:#24347f;color:#fff}.hd{display:flex;align-items:center;gap:8px;max-width:1240px;margin:auto;padding:0 12px 0 0}#nav{display:flex;flex:1;overflow-x:auto;padding:0 0 0 12px;scrollbar-width:none}#lang{flex:none;font:600 15px Barlow,sans-serif;min-height:40px;max-width:122px;padding:6px 8px;border:1px solid #ffffff80;border-radius:4px;background:#24347f;color:#fff}#lang option{background:#fff;color:#171a26}
 #nav a{flex:none;color:#fff;text-decoration:none;font:600 16px/1 "Barlow Condensed",sans-serif;padding:19px 11px 15px;position:relative;opacity:.86}#nav a[aria-current]{opacity:1;background:#fff;color:#24347f}#nav i{position:absolute;left:11px;right:11px;bottom:8px;height:3px;background:linear-gradient(90deg,#f0a070 var(--p),#ffffff40 var(--p))}#nav a[aria-current] i{background:linear-gradient(90deg,#d0672b var(--p),#24347f33 var(--p))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><nav id="nav" aria-label="Chapters"></nav></header>
+<header><div class="hd"><nav id="nav" aria-label="Chapters"></nav><select id="lang" aria-label="Language"></select></div></header>
 <style>
 .hero{background:var(--band)}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}figure{margin:0}figcaption{font-size:14.5px;color:var(--soft);margin-top:6px}
 .path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}.path a{display:flex;flex-direction:column;gap:5px;height:100%;padding:16px;background:var(--band);border-radius:4px;color:var(--ink);text-decoration:none}.path a:hover{background:light-dark(#dfe3f3,#262b3d)}.path b{font:700 21px/1.1 "Barlow Condensed",sans-serif}.path .bar{margin-top:auto}
@@ -50,6 +50,6 @@ footer{border-top:1px solid var(--rule)}footer .in{padding:20px}
 @media(max-width:700px){.top .in{padding-top:20px}.idea{font-size:17px}}
 </style>
 <div id="toast" role="status" hidden></div>
-<footer><div class="in"><small><span id="sync">Progress is saved in this browser.</span> Based on J. F. Gieras, <i>Electrical Machines: Fundamentals of Electromechanical Energy Conversion</i>. Lessons, questions and simulators are original; page numbers refer to the printed book. The simulators are teaching models, so don't size real equipment from them.</small></div></footer>
-<script src="model.js"></script><script src="kit.js"></script><script src="bench.js"></script><script src="content.js"></script><script src="design-model.js"></script><script src="design-bench.js"></script><script src="design-buy.js"></script><script src="design-app.js"></script><script src="app.js"></script>
+<footer><div class="in"><small><span id="sync">Progress is saved in this browser.</span> <span id="about"></span></small></div></footer>
+<script src="i18n.js"></script><script src="model.js"></script><script src="kit.js"></script><script src="bench.js"></script><script src="content.js"></script><script src="design-model.js"></script><script src="design-bench.js"></script><script src="design-buy.js"></script><script src="design-app.js"></script><script src="app.js"></script>
 </body></html>

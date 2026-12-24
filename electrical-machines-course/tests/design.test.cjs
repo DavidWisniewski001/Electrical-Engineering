@@ -1,7 +1,7 @@
 // Checks the motor builder. Run: node tests/design.test.cjs
 process.chdir(__dirname + "/.."); const fs = require("fs");
 global.matchMedia = () => ({ matches: false }); global.localStorage = { getItem: () => null, setItem() {} }; global.window = {};
-const { M, DM, A } = new Function("module", "document", ["model.js", "design-model.js", "design-app.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n") + ";return{M,DM,A:DesignApp._}")({ exports: {} }, {});
+const { M, DM, A } = new Function("module", "document", ["i18n.js","model.js", "design-model.js", "design-buy.js","design-app.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n") + ";return{M,DM,A:DesignApp._}")({ exports: {} }, {});
 let bad = 0; const ok = (n, v, w, t = 0.01) => { const g = Math.abs(v - w) <= Math.abs(w) * t; if (!g) bad++; console.log(g ? "ok  " : "FAIL", n, +v.toPrecision(5), "book", w); }, yes = (n, v) => { if (!v) bad++; console.log(v ? "ok  " : "FAIL", n); };
 const emf = (f, N, kw, phi) => Math.PI * Math.SQRT2 * f * N * kw * phi;
 const base = { kind: "cage", V: 400, conn: "Y", f: 60, P: 3000, n: 860, L: 150, D: 130, Do: 200, p: 4, q: 3, y: 7, zc: 40, bt: 3, hs: 15, dw: 0.6, str: 1, g: 0.4, Nr: 58, bb: 3, hb: 10, mat: "al" };

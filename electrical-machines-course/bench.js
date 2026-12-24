@@ -63,7 +63,7 @@ const Bench = (() => {
     for (const [i, v] of [[0, 86], [1, 50]]) {
       o.push(ext(circ(16.5, 40, c, v), f, f + 3, { mat: "dark", tone: "mid" }), `<path class="dial" d="${face(f + 3, circ(14.6, 40, c, v))}"/>`);
       let mi = "", ma = ""; for (let k = 0; k <= 20; k++) { const a = (210 - k * 12) * D2R, m = k % 5 === 0, q = m ? 10.4 : 12; const s = path([[14.6, a], [q, a]].map(([r, b]) => at(f + 3, c + r * Math.cos(b), v + r * Math.sin(b))), false); m ? ma += s : mi += s; }
-      o.push(line(face(f + 3, circ(14.6, 40, c, v)), "mid"), line(mi, "lo"), line(ma, "hi"), label(f + 3, c, v - 8.6, names[i], 4.6));
+      o.push(line(face(f + 3, circ(14.6, 40, c, v)), "mid"), line(mi, "lo"), line(ma, "hi"), label(f + 3, c, v - 8.6, tx(names[i]), 4.6));
     }
     o.push(ext(circ(5, 24, u0 + 14, 22), f, f + 6, { tone: "mid" }), line(face(f + 6, [[u0 + 13.4, 22], [u0 + 14.6, 22], [u0 + 14.6, 26.4], [u0 + 13.4, 26.4]]), "hi"));
     for (let k = 0; k < 3; k++) { const y = -(u0 + 14 + 14 * k); o.push(S(K.cylinder(-14, y, 3.4, h, 3, P, 18), { tone: "mid" }), S(K.cylinder(-14, y, 2.2, h + 3, 4, P, 16), { tone: "lo" })); }
