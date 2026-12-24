@@ -1,0 +1,20 @@
+A wave wiggles 9 times a second. Measure it 10 times a second and you'll see a wave that wiggles once. Every measurement was right, and the picture is still wrong.
+
+I've been studying signals and systems, so I put together a free lesson for complete beginners. There's no calculus. You turn a crank and it draws a wave. You shake a spring bench and watch what gets through. You stack smooth waves until they turn into a square one, and you can hear it change.
+
+⚙️ Two drawn machines you can run
+🔊 Sound you can switch on, so you hear a filter work
+🧪 11 practice problems with hints and full working
+🌎 English, Español, Português and Tagalog
+📴 Works offline once you download it
+
+It follows D. Sundararajan's textbook, A Practical Approach to Signals and Systems, with practice problems adapted from Palamides and Veloni's lab book. It's an independent study aid.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the signals-and-systems folder
+3. Download signals-and-systems.html and open it in your browser
+
+Know someone about to take this class? Tag them. If you speak Spanish, Portuguese or Tagalog, tell me where the wording could be better.
+
+#ElectricalEngineering #SignalsAndSystems #EngineeringStudents

@@ -5,7 +5,7 @@
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on six position sensors, cut open on one test bench, with problems you can change |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
-| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with two drawn machines, sound and practice problems |
+| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with two drawn machines, sound and practice problems, in four languages |
 
 ## Electrical machines course
 
@@ -35,3 +35,22 @@ Drag a carriage and see how six different sensors measure it, then work out what
 </p>
 
 Full videos: [time a twist in a wire, 26 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 21 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).
+
+## Signals and systems
+
+Turn a crank and draw a wave, then see what a machine does to it. This beginner's lesson needs no calculus. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](signals-and-systems) to download it.
+
+<p>
+<a href="signals-and-systems/promo/facebook-reel-signals-from-zero.mp4"><img src="signals-and-systems/promo/preview-reel-signals-from-zero.gif" width="38%" alt="Moving preview: a crank draws a wave, a spring bench smooths one, and smooth waves stack into a square"></a>
+<a href="signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4"><img src="signals-and-systems/promo/preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
+</p>
+
+Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds, with sound](signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4).
+
+<p>
+<img src="signals-and-systems/promo/facebook-1-a-crank-draws-a-wave.png" width="48%" alt="A drawn machine whose turning crank moves a red pen and draws a wave">
+<img src="signals-and-systems/promo/facebook-2-red-in-blue-out.png" width="48%" alt="A spring-and-damper bench: a red pen draws the input and a blue pen draws the smaller output">
+<img src="signals-and-systems/promo/facebook-3-a-wave-that-isnt-there.png" width="48%" alt="A 9 Hz wave measured 10 times a second looks like a 1 Hz wave">
+<img src="signals-and-systems/promo/facebook-4-square-from-smooth.png" width="48%" alt="One, two, four and eight smooth waves added together, getting closer to a square wave">
+<img src="signals-and-systems/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>

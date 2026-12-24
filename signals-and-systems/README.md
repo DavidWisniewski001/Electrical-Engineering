@@ -1,6 +1,23 @@
 # Signals and Systems
 
-An interactive lesson for complete beginners, with no calculus. It opens with a crank that draws a wave and a spring-and-damper bench that smooths it, then works through sampling, convolution, harmonics, filters and stability. Red ink is always the input and blue ink is always the output.
+An interactive lesson for complete beginners, with no calculus. It opens with a crank that draws a wave and a spring-and-damper bench that smooths it, then works through sampling, convolution, harmonics, filters and stability. Red ink is always the input and blue ink is always the output. It reads in English, Spanish, Portuguese and Tagalog.
+
+## See it
+
+<p>
+<a href="promo/facebook-reel-signals-from-zero.mp4"><img src="promo/preview-reel-signals-from-zero.gif" width="38%" alt="Moving preview: a crank draws a wave, a spring bench smooths one, and smooth waves stack into a square"></a>
+<a href="promo/facebook-video-hear-a-square-wave.mp4"><img src="promo/preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
+</p>
+
+Full videos: [signals from zero, 29 seconds](promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds, with sound](promo/facebook-video-hear-a-square-wave.mp4).
+
+<p>
+<img src="promo/facebook-1-a-crank-draws-a-wave.png" width="48%" alt="A drawn machine whose turning crank moves a red pen and draws a wave">
+<img src="promo/facebook-2-red-in-blue-out.png" width="48%" alt="A spring-and-damper bench: a red pen draws the input and a blue pen draws the smaller output">
+<img src="promo/facebook-3-a-wave-that-isnt-there.png" width="48%" alt="A 9 Hz wave measured 10 times a second looks like a 1 Hz wave">
+<img src="promo/facebook-4-square-from-smooth.png" width="48%" alt="One, two, four and eight smooth waves added together, getting closer to a square wave">
+<img src="promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
 
 ## Use it
 
@@ -39,7 +56,14 @@ node test.mjs
 | `build.mjs` | The words, layout and styles, and the script that builds the page |
 | `lesson.js` | Everything that moves or responds, the quick checks and the practice problems |
 | `bench.mjs` | The two drawn machines |
-| `test.mjs` | Solves every problem in a browser and checks key numbers against the books |
+| `i18n.js`, `lang-es.js`, `lang-pt.js`, `lang-tl.js` | Languages: English, Spanish, Portuguese and Tagalog |
+| `texts.mjs` | Lists the English texts in the code, for the test |
+| `test.mjs` | Solves every problem in a browser, in every language, and checks key numbers against the books |
+| `promo/` | The scripts that make the pictures and videos in `../promo`; `make.mjs` says how to run them |
+
+## Languages
+
+Pick a language at the top of the page, or add `?lang=es`, `?lang=pt` or `?lang=tl` to the address. Otherwise the page follows your last choice, then your browser. English is the text in the code. Each `lang-*.js` file maps it to a translation, and a missing entry falls back to English. When you change an English sentence, change its key in the three files too; the test lists any you miss. Numbers keep a decimal point in every language, and the answer boxes accept a comma as well. The translations haven't been reviewed by a native-speaking engineer yet.
 
 ## Limits
 
