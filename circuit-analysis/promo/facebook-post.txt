@@ -1,0 +1,22 @@
+A wire is cut at both ends. Touch a meter to it and it can still read 60 volts.
+
+It isn't magic. The live wire running beside it leaks a tiny current across the gap, and a digital meter needs almost none to show a number. Add a real load and the reading drops to about 1 volt. That's why a low-impedance tester is worth carrying, and why you test before you touch.
+
+I've been going back through circuit analysis, so I put together a free lesson you can play with. Every circuit is solved as you change it. Drag a resistor and the voltages, currents, graph and method all follow.
+
+🔧 153 problems, including 14 from control panel work: lost neutrals, coil spikes, voltage drop, 4–20 mA loops
+✏️ A circuit builder, so you can draw your own and solve it
+🧪 A test mode that hides the answers and checks yours
+🌎 English, Español, Português and Tagalog
+📴 Works offline once you download it
+
+The problems follow Karris's Circuit Analysis I and Alexander and Sadiku's Fundamentals of Electric Circuits. It's an independent study aid, not design data.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the circuit-analysis folder
+3. Download circuit-analysis.html and open it in your browser
+
+Know someone taking circuits, or someone who builds panels? Tag them. If you speak Spanish, Portuguese or Tagalog, tell me where the wording could be better.
+
+#ElectricalEngineering #CircuitAnalysis #ControlPanels

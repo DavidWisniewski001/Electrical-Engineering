@@ -8,6 +8,25 @@
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with two drawn machines, sound and practice problems, in four languages |
 
+## Circuit analysis
+
+Slide a resistor, open a neutral, or draw your own circuit, and watch it get solved. The lesson is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](circuit-analysis) to download it.
+
+<p>
+<a href="circuit-analysis/promo/facebook-reel-circuits-you-can-move.mp4"><img src="circuit-analysis/promo/preview-reel-circuits-you-can-move.gif" width="38%" alt="Moving preview: a resistor slides on a bench, a neutral opens, a relay coil kicks back and two arms spin"></a>
+<a href="circuit-analysis/promo/facebook-video-ghost-voltage.mp4"><img src="circuit-analysis/promo/preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
+</p>
+
+Full videos: [circuits you can move, 30 seconds](circuit-analysis/promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](circuit-analysis/promo/facebook-video-ghost-voltage.mp4).
+
+<p>
+<img src="circuit-analysis/promo/facebook-1-slide-a-resistor.png" width="48%" alt="A drawn bench with a supply, two sliding resistors and three meters">
+<img src="circuit-analysis/promo/facebook-2-lost-neutral.png" width="48%" alt="With the neutral open, one load gets 48 volts and the other gets 192">
+<img src="circuit-analysis/promo/facebook-3-coil-kicks-back.png" width="48%" alt="The voltage on a 24 volt relay coil drops to minus 50 volts at switch-off, then dies away">
+<img src="circuit-analysis/promo/facebook-4-ghost-voltage.png" width="48%" alt="A meter reads 60 volts on a wire that is cut at both ends, beside a live wire">
+<img src="circuit-analysis/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
+
 ## Electrical machines course
 
 Run a motor, load it until it stalls, then build your own. The course is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the course folder](electrical-machines-course) to download it.

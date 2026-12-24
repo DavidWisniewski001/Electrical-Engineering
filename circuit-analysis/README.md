@@ -2,6 +2,23 @@
 
 An interactive circuit analysis lesson. Every circuit is solved as you change it: move a slider and the voltages, currents, graph and method all follow. It has 153 interactive problems in 17 chapters, and comes in English, Spanish, Portuguese and Tagalog.
 
+## See it
+
+<p>
+<a href="promo/facebook-reel-circuits-you-can-move.mp4"><img src="promo/preview-reel-circuits-you-can-move.gif" width="38%" alt="Moving preview: a resistor slides on a bench, a neutral opens, a relay coil kicks back and two arms spin"></a>
+<a href="promo/facebook-video-ghost-voltage.mp4"><img src="promo/preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
+</p>
+
+Full videos: [circuits you can move, 30 seconds](promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](promo/facebook-video-ghost-voltage.mp4).
+
+<p>
+<img src="promo/facebook-1-slide-a-resistor.png" width="48%" alt="A drawn bench with a supply, two sliding resistors and three meters">
+<img src="promo/facebook-2-lost-neutral.png" width="48%" alt="With the neutral open, one load gets 48 volts and the other gets 192">
+<img src="promo/facebook-3-coil-kicks-back.png" width="48%" alt="The voltage on a 24 volt relay coil drops to minus 50 volts at switch-off, then dies away">
+<img src="promo/facebook-4-ghost-voltage.png" width="48%" alt="A meter reads 60 volts on a wire that is cut at both ends, beside a live wire">
+<img src="promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
+
 ## Use it
 
 Download [circuit-analysis.html](circuit-analysis.html) and open it in a browser. It is one file and works offline, apart from the Barlow and STIX Two Text fonts, which fall back to system fonts. The language menu is at the top right. Your score, language and circuit builder drawing are saved in that browser only.
@@ -42,6 +59,7 @@ python tests/languages.py
 | `lang/` | Spanish, Portuguese and Tagalog, keyed by the English text |
 | `extract.mjs` | Lists any text that is missing a translation |
 | `figs.mjs` | The two drawn bench machines. Run `node figs.mjs` after changing them |
+| `promo/` | Makes the videos and pictures in `../promo`. Needs ffmpeg, Chrome and the packages named at the top of `make.mjs` |
 | `tests/` | `test.js` checks every problem against its reference answer. The Python files check the page in a browser |
 
 ## Limits
