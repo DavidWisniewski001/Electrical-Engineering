@@ -2,6 +2,7 @@
 
 | Folder | What it is |
 |---|---|
+| [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 153 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on six position sensors, cut open on one test bench, with problems you can change |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |

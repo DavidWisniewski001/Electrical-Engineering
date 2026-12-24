@@ -1,0 +1,12 @@
+{
+  "name": "circuit-analysis",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/test.js && node extract.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.0.0",
+    "acorn-walk": "^8.0.0"
+  }
+}
