@@ -52,7 +52,7 @@
 .alm{--anatomy-top:light-dark(#d4d8e0,#8b91a3);--anatomy-shade-0:light-dark(#8d93a2,#3d4250);--anatomy-shade-1:light-dark(#a6abb8,#4d5363);--anatomy-shade-2:light-dark(#bfc4ce,#666c7d);--anatomy-shade-3:light-dark(#e2e5ea,#969cae)}
 .bcu .alu{fill:#d98149}.inwall{fill:light-dark(#8f96a6,#2f3440)}.gapdark{fill:light-dark(#3a3f4d,#101218)}.stub{fill:none;stroke-width:4;stroke-linecap:round}
 .detail text{font:500 15px Barlow,sans-serif;fill:var(--soft,#555)}.detail .b{font-weight:600;fill:var(--ink,#111)}.dslot{fill:light-dark(#2c303d,#0c0d12)}.liner{fill:light-dark(#f3ead2,#6d6650)}.enam{fill:#8a3d14}.wire{fill:#e08a50}.magn{fill:var(--fn)}
-.rail{list-style:none;display:flex;gap:4px;margin:0 0 18px;padding:0;overflow-x:auto}.rail li{flex:1 0 auto}.rail button{width:100%;background:var(--card);color:var(--ink);border-radius:0;box-shadow:inset 0 -4px 0 var(--rule);justify-content:flex-start;gap:8px;font-weight:600}.rail li.ok button{box-shadow:inset 0 -4px 0 var(--ok)}.rail [aria-current]{background:var(--fill);color:#fff}
+.rail{list-style:none;display:flex;gap:4px;margin:0 0 18px;padding:0;overflow-x:auto}.rail li{flex:1 0 auto}.rail button{width:100%;background:var(--card);color:var(--ink);border-radius:0;box-shadow:inset 0 -4px 0 var(--rule);justify-content:flex-start;gap:8px;font-weight:600}.rail button:focus-visible{outline-offset:-4px}.rail [aria-current]:focus-visible{outline-color:#f0a070}.rail li.ok button{box-shadow:inset 0 -4px 0 var(--ok)}.rail [aria-current]{background:var(--fill);color:#fff}
 .rail i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none}.rail li.ok i{background:var(--ok);border-color:var(--ok)}
 .jobs{margin-bottom:12px}.side h2{font-size:26px;margin-bottom:.25em}.side>p{font-size:16px}.detail{display:block;width:100%;max-width:560px;height:auto}section:not(.top)>.eq{background:var(--band)}.sub{margin-top:30px;font-size:26px}.side h3{margin-top:18px}.nx{margin-top:14px}
 .ck{padding:7px 0}.ck>div:first-child{display:flex;gap:6px;font-weight:500;font-size:16px}.ck b{width:14px}.ck.ok b{color:var(--ok)}.ck.no b{color:var(--bad)}.ck span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.ck p{margin:3px 0 0;font-size:15px;color:var(--bad)}
@@ -68,7 +68,7 @@
 @media(max-width:900px){.bld.vend>div:first-child{display:block}}
 </style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#13151c);--ink:light-dark(#171a26,#e9ebf3);--soft:light-dark(#50566a,#aab0c4);--blue:light-dark(#2c3f9e,#8ea2ff);--fill:light-dark(#2c3f9e,#3b51bd);--band:light-dark(#edeef2,#1a1d27);--rule:light-dark(#cfd2dc,#363b4b);--cu:light-dark(#b4551f,#f0a070);--ok:light-dark(#0b7a4b,#53d79b);--bad:light-dark(#b8281c,#ff8b7d);--card:light-dark(#fff,#20232e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13151c);--ink:light-dark(#171a26,#e9ebf3);--soft:light-dark(#50566a,#aab0c4);--blue:light-dark(#2c3f9e,#8ea2ff);--fill:light-dark(#2c3f9e,#3b51bd);--band:light-dark(#edeef2,#1a1d27);--rule:light-dark(#cfd2dc,#363b4b);--cu:light-dark(#a84e1b,#f0a070);--ok:light-dark(#0b7a4b,#53d79b);--bad:light-dark(#b8281c,#ff8b7d);--card:light-dark(#fff,#20232e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
@@ -79,8 +79,8 @@ button,.btn{font:600 16px/1.2 Barlow,sans-serif;min-height:44px;padding:10px 16p
 button.sec,.tools button,.tabs button,.seg button{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),.btn:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--cu);outline-offset:2px}[aria-pressed=true]{background:var(--fill)!important;color:#fff!important}
 sub,sup{font-size:.72em;line-height:0}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.fr>span+span{padding:1px .25em 0}
-header{position:sticky;top:0;z-index:5;background:#24347f;color:#fff}.hd{display:flex;align-items:center;gap:8px;max-width:1240px;margin:auto;padding:0 12px 0 0}#nav{display:flex;flex:1;overflow-x:auto;padding:0 0 0 12px;scrollbar-width:none}#lang{flex:none;font:600 15px Barlow,sans-serif;min-height:40px;max-width:122px;padding:6px 8px;border:1px solid #ffffff80;border-radius:4px;background:#24347f;color:#fff}#lang option{background:#fff;color:#171a26}
-#nav a{flex:none;color:#fff;text-decoration:none;font:600 16px/1 "Barlow Condensed",sans-serif;padding:19px 11px 15px;position:relative;opacity:.86}#nav a[aria-current]{opacity:1;background:#fff;color:#24347f}#nav i{position:absolute;left:11px;right:11px;bottom:8px;height:3px;background:linear-gradient(90deg,#f0a070 var(--p),#ffffff40 var(--p))}#nav a[aria-current] i{background:linear-gradient(90deg,#d0672b var(--p),#24347f33 var(--p))}
+header{position:sticky;top:0;z-index:5;background:#24347f;color:#fff}.hd{display:flex;align-items:center;gap:8px;max-width:1560px;margin:auto;padding:0 12px 0 0}#nav{display:flex;flex:1;overflow-x:auto;padding:0 0 0 12px;scrollbar-width:none}#nav.more-r{mask-image:linear-gradient(90deg,#000 calc(100% - 56px),#0000)}#nav.more-l{mask-image:linear-gradient(90deg,#0000,#000 56px)}#nav.more-l.more-r{mask-image:linear-gradient(90deg,#0000,#000 56px,#000 calc(100% - 56px),#0000)}#nav a:focus-visible{outline-color:#f0a070;outline-offset:-4px}#nav a[aria-current]:focus-visible{outline-color:var(--cu)}#lang{flex:none;font:600 15px Barlow,sans-serif;min-height:40px;max-width:122px;padding:6px 8px;border:1px solid #ffffff80;border-radius:4px;background:#24347f;color:#fff}#lang option{background:#fff;color:#171a26}
+#nav a{flex:none;color:#fff;text-decoration:none;font:600 16px/1 "Barlow Condensed",sans-serif;padding:19px 10px 15px;position:relative;opacity:.86}#nav a[aria-current]{opacity:1;background:#fff;color:#24347f}#nav i{position:absolute;left:10px;right:10px;bottom:8px;height:3px;background:linear-gradient(90deg,#f0a070 var(--p),#ffffff40 var(--p))}#nav a[aria-current] i{background:linear-gradient(90deg,#d0672b var(--p),#24347f33 var(--p))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="hd"><nav id="nav" aria-label="Chapters"></nav><select id="lang" aria-label="Language"></select></div></header>
@@ -91,7 +91,7 @@ header{position:sticky;top:0;z-index:5;background:#24347f;color:#fff}.hd{display
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-bottom:12px}
 .top{background:var(--band)}.top .in{padding-top:30px;padding-bottom:30px}.top h1{margin-bottom:.2em}.idea{max-width:80ch;font-size:18px}
 .lab-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:28px;align-items:start}.stage{position:relative}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.ct{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;margin-bottom:8px;font-weight:500}.ct output{font-weight:600;color:var(--cu);font-variant-numeric:tabular-nums}.ct input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--fill)}.ct .seg{grid-column:1/-1;display:flex}.seg button{flex:1;border-radius:0;justify-content:center;margin-left:-1px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}.hand{grid-template-columns:1fr 1fr}.hand button{justify-content:center}
+.ct{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;margin-bottom:8px;font-weight:500}.ct output{font-weight:600;color:var(--cu);font-variant-numeric:tabular-nums}.ct input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--blue)}.ct .seg{grid-column:1/-1;display:flex}.seg button{flex:1;border-radius:0;justify-content:center;margin-left:-1px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}.hand{grid-template-columns:1fr 1fr}.hand button{justify-content:center}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:14px 0 0;background:var(--rule);border:1px solid var(--rule)}dl>div{background:var(--card);padding:8px 12px}dt{font-size:14px;color:var(--soft)}dd{margin:0;font:700 24px/1.15 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}dd small{font-size:15px;font-weight:600}
 </style>
 <main id="view"></main>
@@ -570,7 +570,7 @@ I18N.add("es", {
 "A generator on an infinite bus has its field current raised at constant turbine power. What changes most?": "En un generador conectado a una barra infinita se sube la corriente de campo con potencia constante en la turbina. ¿Qué cambia más?",
 "Reactive power sent out": "La potencia reactiva enviada",
 "Real power sent out": "La potencia activa enviada",
-"Speed": "La velocidad",
+"Speed": "Velocidad",
 "Bus voltage": "La tensión de la barra",
 "Power is set by the turbine, and speed and voltage by the grid. The load angle falls a little so that E_f sin δ stays constant.": "La potencia la fija la turbina, y la velocidad y la tensión las fija la red. El ángulo de carga baja un poco para que E_f sin δ siga constante.",
 "Armature current falls when you increase the field of a synchronous motor. What was its state?": "La corriente del inducido baja cuando subes el campo de un motor síncrono. ¿En qué estado estaba?",
@@ -1248,7 +1248,8 @@ I18N.add("es", {
 "EFF %": "EFIC. %",
 "RPM": "RPM",
 "POWER": "POTENCIA",
-"% of V/f": "% de V/f"
+"% of V/f": "% de V/f",
+"Done": "Listo"
 });
 </script>
 <script>
@@ -1678,7 +1679,7 @@ I18N.add("pt", {
 "A generator on an infinite bus has its field current raised at constant turbine power. What changes most?": "Num gerador ligado a um barramento infinito, aumenta-se a corrente de campo com potência constante na turbina. O que muda mais?",
 "Reactive power sent out": "A potência reativa enviada",
 "Real power sent out": "A potência ativa enviada",
-"Speed": "A velocidade",
+"Speed": "Velocidade",
 "Bus voltage": "A tensão do barramento",
 "Power is set by the turbine, and speed and voltage by the grid. The load angle falls a little so that E_f sin δ stays constant.": "A potência é definida pela turbina, e a velocidade e a tensão pela rede. O ângulo de carga cai um pouco para que E_f sin δ fique constante.",
 "Armature current falls when you increase the field of a synchronous motor. What was its state?": "A corrente da armadura cai quando você aumenta o campo de um motor síncrono. Em que estado ele estava?",
@@ -2356,7 +2357,8 @@ I18N.add("pt", {
 "EFF %": "EFIC. %",
 "RPM": "RPM",
 "POWER": "POTÊNCIA",
-"% of V/f": "% de V/f"
+"% of V/f": "% de V/f",
+"Done": "Concluído"
 });
 </script>
 <script>
@@ -3464,7 +3466,8 @@ I18N.add("tl", {
 "EFF %": "EFF %",
 "RPM": "RPM",
 "POWER": "POWER",
-"% of V/f": "% ng V/f"
+"% of V/f": "% ng V/f",
+"Done": "Tapos na"
 });
 </script>
 <script>
@@ -5216,9 +5219,9 @@ const DesignApp = (() => {
     <ol class="rail">${STEPS.map((n, i) => `<li><button data-s="${i + 1}"${s === i + 1 ? ' aria-current="step"' : ""}><i></i><span>${i + 1}. ${n}</span></button></li>`).join("")}</ol>`;
     if (s === 6) return buy(head);
     root.innerHTML = head + `<div class="lab-grid bld"><div><figure class="stage"><svg class="bench" id="db" viewBox="0 0 860 560" role="img"></svg><div class="tools"><button id="dz" aria-pressed="false">${tx`Close-up`}</button>${s < 5 ? "" : `<button id="dr">${tx`Slide the rotor in again`}</button>`}<button id="d0">${tx`Start over`}</button></div></figure><div class="extra">${s === 1 ? why1 : s < 5 ? `<h2 class="sub">${tx`One slot, enlarged`}</h2><svg class="detail" id="dd" role="img" aria-label="${tx`Enlarged cross-section of one stator slot, the air gap and the rotor, coloured by flux density`}"></svg>` : `<h2 class="sub">${tx`Performance`}</h2><div id="chart" class="chart"><svg role="img" aria-label="${tx`Performance curve`}"></svg><div class="keys"></div></div>`}</div></div>
-    <div class="side"><h2>${T[0]}</h2><p>${T[1]}</p>${locked() ? `<p class="live">${tx`Fixed for this job. Look, then move on.`}</p>` : ""}${j.stock && s === 2 ? `<p class="fine">${tx`JYStator's list gives only the diameters and slot count. These slot sizes are estimates.`}</p>` : ""}<div id="dc"></div>${s < 5 && !locked() && !(j.stock && s < 3) ? `<p><button class="sec" id="ds">${tx`Use textbook values`}</button></p>` : ""}<div id="dk"></div>${s < 5 ? `<p class="nx"><button id="dn">${s === 4 ? tx("Assemble and test") : tx("Next: ") + STEPS[s].toLowerCase()}</button></p>` : `<p class="nx"><button id="dn">${tx`Next: vendor questions`}</button></p>`}</div></div></div></section>
-    ${s === 1 ? "" : s < 5 ? `<section class="in">${why1}</section>` : `<section class="in split"><div><h2>${tx`Nameplate`}</h2><div id="dp"></div></div><div><h2>${tx`Where the losses go`}</h2><div id="dl" class="rows"></div><p>${T[3]}</p></div></section>`}
-    <section class="band"><div class="in"><h2>${tx`What this model leaves out`}</h2><p>${tx`It uses the book's magnetic-circuit, EMF and winding equations with standard textbook leakage terms. Current, power factor and efficiency come out near what motors of this size usually achieve. Pull-out torque comes out higher than you'd see in a catalogue. The temperature rise is only an estimate. It is for learning the trade-offs, not for ordering laminations.`}</p></div></section>`;
+    <div class="side"><h2>${T[0]}</h2><p>${T[1]}</p>${locked() ? `<p class="live">${tx`Fixed for this job. Look, then move on.`}</p>` : ""}${j.stock && s === 2 ? `<p class="fine">${tx`JYStator's list gives only the diameters and slot count. These slot sizes are estimates.`}</p>` : ""}<div id="dc"></div>${s < 5 && !locked() && !(j.stock && s < 3) ? `<p><button class="sec" id="ds">${tx`Use textbook values`}</button></p>` : ""}<div id="dk"></div>${s < 5 ? `<p class="nx"><button id="dn">${s === 4 ? tx("Assemble and test") : tx("Next: ") + STEPS[s].toLowerCase()}</button></p>` : `<p>${T[3]}</p>`+`<p class="nx"><button id="dn">${tx`Next: vendor questions`}</button></p>`}</div></div></div></section>
+    ${s === 1 ? "" : s < 5 ? `<section class="in">${why1}</section>` : `<section class="in split"><div><h2>${tx`Nameplate`}</h2><div id="dp"></div></div><div id="lw"><h2>${tx`Where the losses go`}</h2><div id="dl" class="rows"></div></div></section>`}
+    ${s < 5 ? "" : `<section class="band"><div class="in"><h2>${tx`What this model leaves out`}</h2><p>${tx`It uses the book's magnetic-circuit, EMF and winding equations with standard textbook leakage terms. Current, power factor and efficiency come out near what motors of this size usually achieve. Pull-out torque comes out higher than you'd see in a catalogue. The temperature rise is only an estimate. It is for learning the trade-offs, not for ordering laminations.`}</p></div></section>`}`;
     bench = DesignBench.mount($("#db", root)); $("#db", root).setAttribute("aria-label", tx("Assembly bench: ") + [tx("solid stator core and rotor blank"), tx("slotted stator core"), tx("wound stator"), tx("finished rotor beside the wound stator"), tx("assembled motor running")][s - 1]);
     wire();
     const zoom = () => { $("#db", root).setAttribute("viewBox", close ? (s === 5 ? "170 60 420 330" : "150 40 480 400") : "0 0 860 560"); const b = $("#dz", root); b.textContent = close ? tx("Whole bench") : tx("Close-up"); b.setAttribute("aria-pressed", close); }; zoom();
@@ -5250,7 +5253,7 @@ const DesignApp = (() => {
   }
   const bar = (c) => { const [l, v, lo, hi, [a, b], u, dg, tl, tu] = c, ok = pass(c), x = (z) => Math.max(0, Math.min(100, (z - a) / (b - a) * 100)); if (c.length > 9) return `<div class="ck ${ok ? "ok" : "no"}"><div><b>${ok ? "✓" : "!"}</b> ${l}<span>${ok ? tx("fine") : tx("risky")}</span></div>${ok ? "" : `<p>${tl}</p>`}</div>`; return `<div class="ck ${ok ? "ok" : "no"}"><div><b>${ok ? "✓" : "!"}</b> ${l}<span>${f(v, dg)} ${u}</span></div><div class="zone2"><i style="left:${x(lo)}%;width:${x(hi) - x(lo)}%"></i>${isFinite(v) ? `<em style="left:${x(v)}%"></em>` : ""}</div>${ok ? "" : `<p>${!isFinite(v) ? tx("Can't be worked out yet: see the message above.") : v < lo ? tl : tu}</p>`}</div>`; };
   function stepOk(s) { if (!o) return false; if (s === 6) return DesignBuy.complete(D(), o, st.order[st.job]); if (s === 5) { const r = results(st.job, D(), o); return r.length > 0 && r.every((q) => q.ok) && !why(D(), o); } return checks(s, D(), o).every(pass); }
-  const rails = () => $$(".rail li", root).forEach((li, i) => (li.className = o && stepOk(i + 1) ? "ok" : ""));
+  const rails = () => $$(".rail li", root).forEach((li, i) => { const ok = o && stepOk(i + 1); li.className = ok ? "ok" : ""; $("i", li).innerHTML = ok ? `<span role="img" aria-label="${tx("Done")}"></span>` : ""; });
   function refresh() {
     const s = step(), d = D(); rails();
     if (!o) { $("#dk", root).innerHTML = `<p class="wrong">${tx`These dimensions can\'t be built.`}</p>`; return; }
@@ -5279,7 +5282,7 @@ const DesignApp = (() => {
   function meters(d, q, Tl) {
     $("#v-load", root).textContent = `${load5}% · ${f(Tl, 1)} N·m`;
     $("#dv", root).innerHTML = (q ? [[tx("Speed"), f(q.n), "rpm"], [tx("Line current"), f(q.Iline, 1), "A"], [tx("Efficiency"), q.Pout > 1 ? f(q.eta * 100, 1) : "—", "%"], [tx("Power factor"), f(q.pf, 2), ""], [tx("Shaft power"), f(q.Pout / 1000, 2), "kW"], [tx("Temperature rise"), f(q.dT), "K"]] : [[tx("Speed"), slide < 1 ? tx("Assembling") : tx("Stalled"), ""], [tx("Rated torque"), f(o.T, 1), "N·m"]]).map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b} <small>${c}</small></dd></div>`).join("");
-    const L = q || o.rated; if (L && isFinite(L.loss)) $("#dl", root).innerHTML = [[tx("Stator copper"), L.P1w], [tx("Rotor cage"), L.P2w], [tx("Core"), L.Pfe], [tx("Friction and fan"), L.Pfw], [tx("Stray"), L.str]].filter(([n]) => !(o.pm && n === "Rotor cage")).map(([n, v]) => `<div><span>${n}</span><span class="bar"><i style="width:${v / L.loss * 100}%"></i></span><span>${f(v)} W</span></div>`).join("");
+    const L = q || o.rated; $("#lw", root).hidden = !(L && isFinite(L.loss)); if (L && isFinite(L.loss)) $("#dl", root).innerHTML = [[tx("Stator copper"), L.P1w], [tx("Rotor cage"), L.P2w], [tx("Core"), L.Pfe], [tx("Friction and fan"), L.Pfw], [tx("Stray"), L.str]].filter(([n]) => !(o.pm && n === "Rotor cage")).map(([n, v]) => `<div><span>${n}</span><span class="bar"><i style="width:${v / L.loss * 100}%"></i></span><span>${f(v)} W</span></div>`).join("");
     if (!o.pm) { const pts = []; for (let i = 0; i <= 160; i++) { const s = 1 - i / 160 * .9995; pts.push([o.ns * (1 - s), o.at(s).T]); } const mx = Math.max(o.peak.T, Tl, o.T) * 1.12; api.chart($("#chart", root), { x: [0, o.ns * 1.06], y: [0, mx], xl: tx("speed (rpm)"), yl: tx("torque (N·m)"), series: [{ c: "c0", n: tx("Your motor"), pts }], hlines: [o.T, Tl], pt: q ? [q.n, q.T] : null }); }
     else { const pts = [], tm = o.T * 2.5, nm = d.n * 2; for (let i = 0; i <= 40; i++) { const T = tm * i / 40; pts.push([T, Math.min(o.nmax(T), nm)]); } api.chart($("#chart", root), { x: [0, tm], y: [0, nm], xl: tx("torque (N·m)"), yl: tx("speed (rpm)"), series: [{ c: "c0", n: tx("Highest speed the supply voltage allows"), pts }], vlines: [o.T], hlines: [d.n], pt: q ? [Tl, d.n] : null }); }
   }
@@ -5325,7 +5328,7 @@ function mark(id, right) { const q = prog.quiz[id] || { box: 0 }, box = right ? 
 
 /* ---------- charts ---------- */
 function chart(el, c) {
-  const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(330, Math.max(230, W * .5))), m = { l: 46, r: 14, t: 16, b: 40 };
+  const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(330, Math.max(230, W * .5))), m = { l: 46, r: 14, t: 28, b: 40 };
   const [x0, x1] = c.x, [y0, y1] = c.y, X = (v) => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = (v) => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b), cl = (v) => Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), v));
   const ticks = (a, b, n = 5) => { const raw = (b - a) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= raw); const o = []; for (let v = Math.ceil(a / s - 1e-9) * s; v <= b + 1e-9; v += s) o.push(+v.toPrecision(10)); return o; };
   let o = `<defs><clipPath id="cc"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>`;
@@ -5336,7 +5339,7 @@ function chart(el, c) {
   for (const s of c.series) { let d = ""; s.pts.forEach(([x, y], i) => { d += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(cl(y)).toFixed(1); }); o += `<path class="ln ${s.c}" d="${d}"/>`; }
   for (const v of c.vlines || []) o += `<path class="vl" d="M${X(v)} ${m.t}V${H - m.b}"/>`; for (const v of c.hlines || []) o += `<path class="vl" d="M${m.l} ${Y(v)}H${W - m.r}"/>`;
   o += "</g>"; if (c.pt && isFinite(c.pt[1])) o += `<circle class="pt" cx="${X(Math.max(x0, Math.min(x1, c.pt[0])))}" cy="${Y(Math.max(y0, Math.min(y1, c.pt[1])))}" r="6"/>`;
-  o += `<text class="lab" x="${W - m.r}" y="${H - 5}" text-anchor="end">${c.xl}</text><text class="lab" x="${m.l + 6}" y="${m.t + 3}">${c.yl}</text>`;
+  o += `<text class="lab" x="${W - m.r}" y="${H - 5}" text-anchor="end">${c.xl}</text><text class="lab" x="2" y="14">${c.yl}</text>`;
   el.firstElementChild.innerHTML = o; el.firstElementChild.setAttribute("viewBox", `0 0 ${W} ${H}`); el.firstElementChild.setAttribute("height", H);
   const keys = c.series.filter((s) => s.n).map((s) => `<span class="k ${s.c}">${s.n}</span>`).join(""), box = el.lastElementChild; if (box.innerHTML !== keys) box.innerHTML = keys;
 }
@@ -5435,13 +5438,15 @@ I18N.data([sims, legends]);
 /* ---------- views ---------- */
 let S = {}, cur = null, bench = null, raf = 0, last = 0, active = null, lastChart = 0, close = false, paused = false, calcState = {}, exam = null;
 const route = () => { const h = location.hash.slice(1); return by[h] || ["review", "exam", "build"].includes(h) ? h : "start"; };
+// fade the menu's edge where more of it is out of sight
+const edges = () => { const n = $("#nav"), x = n.scrollLeft; n.classList.toggle("more-l", x > 4); n.classList.toggle("more-r", x + n.clientWidth < n.scrollWidth - 4); };
 function nav() { $("#nav").innerHTML = [["start", tx("Start")], ...COURSE.map((c, i) => [c.id, i + 1 + " " + c.name, score(c).pct]), ["build", tx("Build a motor"), DesignApp.pct()], ["review", tx("Review") + (due().length ? ` (${due().length})` : "")], ["exam", tx("Exam")]].map(([h, t, p]) => `<a href="#${h}"${h === route() ? ' aria-current="page"' : ""}>${t}${p !== undefined ? `<i style="--p:${p}%"></i>` : ""}</a>`).join(""); }
 const benchSvg = (id) => `<svg class="bench" id="${id}" viewBox="0 0 760 520" role="img"></svg>`;
 
 function start() {
   const next = COURSE.find((c) => score(c).pct < 100) || COURSE[7], tot = Math.round(COURSE.reduce((a, c) => a + score(c).pct, 0) / 8);
   $("#view").innerHTML = `<section class="hero"><div class="in two"><div><h1>${tx`Electrical machines, on the bench`}</h1><p>${tx`Eight chapters of Gieras's textbook as machines you can run. Load them, stall them, mis-time them, and learn why they respond as they do.`}</p><p><a class="btn" href="#${next.id}">${tot ? tx("Continue with ") + low(next.name) : tx("Start with energy conversion")}</a></p></div><figure>${benchSvg("b")}<figcaption>${tx`The 7.5 kW induction motor of chapter 6, slowed down about 100 times.`}</figcaption></figure></div></section>
-  <section class="in"><h2>${tx`Your path`}</h2><ol class="path">${COURSE.map((c, i) => { const q = score(c); return `<li><a href="#${c.id}"><b>${i + 1}. ${c.name}</b><span>${c.title}</span><span class="bar"><i style="width:${q.pct}%"></i></span><small>${tx`${q.g} of 3 experiments, ${q.k} of 3 calculations, ${q.q} of 6 questions`}</small></a></li>`; }).join("")}</ol><a class="builder-link" href="#build"><b>${tx`Build a motor from the ground up`}</b><span>${tx`Design the stator and rotor, assemble them and test the result.`}</span></a></section>
+  <section class="in"><h2>${tx`Your path`}</h2><ol class="path">${COURSE.map((c, i) => { const q = score(c); return `<li><a href="#${c.id}"><b>${i + 1}. ${c.name}</b><span>${c.title}</span>${q.pct ? `<span class="bar"><i style="width:${q.pct}%"></i></span><small>${tx`${q.g} of 3 experiments, ${q.k} of 3 calculations, ${q.q} of 6 questions`}</small>` : ""}</a></li>`; }).join("")}</ol><a class="builder-link" href="#build"><b>${tx`Build a motor from the ground up`}</b><span>${tx`Design the stator and rotor, assemble them and test the result.`}</span></a></section>
   <section class="band"><div class="in"><h2>${tx`How this makes you an expert`}</h2><div class="how"><div><h3>${tx`Predict, then run`}</h3><p>${tx`In each experiment, say what you expect before you move a control. Being wrong and seeing why is what builds judgement.`}</p></div><div><h3>${tx`Calculate until it's routine`}</h3><p>${tx`Practice problems follow the book's own, with new numbers every time. Work them on paper first, then compare steps.`}</p></div><div><h3>${tx`Come back on schedule`}</h3><p>${tx`Questions return after 1, 3, 7, 21 and 60 days. A miss returns in ten minutes. Clear the Review page before you start new material.`}</p></div><div><h3>${tx`Prove it`}</h3><p>${tx`The exam mixes all eight chapters with no hints. Score 85% twice, a week apart, then work the book's unsolved design problems.`}</p></div></div><p class="fine">${tx`This course teaches the book's core and doesn't replace it. Each lesson names the page to read. A steady pace is one chapter every one to two weeks.`}</p></div></section>`;
   cur = { kind: "im", home: true }; S.im = S.im || { ...sims.im.init }; bench = Bench.mount($("#b")); $("#b").setAttribute("aria-label", tx("Cutaway induction motor on a test bench, field and rotor turning"));
 }
@@ -5476,7 +5481,7 @@ function controls() {
 }
 function paint() { const sim = sims[cur.kind], s = S[cur.kind]; for (const q of sim.ctl) if (q.bool) $$(`[data-k="${q.k}"]`).forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v === "1") === !!s[q.k]))); else { const e = $("#c-" + q.k); if (!e) continue; if (document.activeElement !== e || +e.value !== s[q.k]) e.value = s[q.k]; if (cur.kind === "wind" && q.k === "y") { e.max = 3 * s.q; e.min = Math.ceil(1.5 * s.q); e.value = s.y; } $("#o-" + q.k).innerHTML = `${typeof q.f(s[q.k]) === "number" ? String(Math.round(s[q.k] * 100) / 100).replace("-", "−") : q.f(s[q.k])} ${mx(q.u)}`; } }
 function goals() {
-  $("#goals").innerHTML = cur.goals.map((g, i) => { const done = prog.goals[cur.id + "." + i], on = active === i; return `<article class="goal${on ? " on" : ""}"><h3>${done ? '<span class="tick" aria-label="Done">✓</span> ' : ""}${g.t}</h3><p>${mx(g.ask)}</p>${on ? `<p class="live" role="status">${tx("Running. Use the controls beside the bench.")}</p>` : `<button data-g="${i}">${done ? tx("Run it again") : tx("Set up the bench")}</button>`}${done && !on ? `<details${done === "new" ? " open" : ""}><summary>${tx`What it shows`}</summary><p>${mx(g.why)}</p></details>` : ""}</article>`; }).join("");
+  $("#goals").innerHTML = cur.goals.map((g, i) => { const done = prog.goals[cur.id + "." + i], on = active === i; return `<article class="goal${on ? " on" : ""}"><h3>${done ? `<span class="tick" role="img" aria-label="${tx("Done")}">✓</span> ` : ""}<span id="g-${i}">${g.t}</span></h3><p>${mx(g.ask)}</p>${on ? `<p class="live" role="status">${tx("Running. Use the controls beside the bench.")}</p>` : `<button data-g="${i}" aria-describedby="g-${i}">${done ? tx("Run it again") : tx("Set up the bench")}</button>`}${done && !on ? `<details${done === "new" ? " open" : ""}><summary>${tx`What it shows`}</summary><p>${mx(g.why)}</p></details>` : ""}</article>`; }).join("");
   $$("[data-g]").forEach((b) => (b.onclick = () => { active = +b.dataset.g; load(cur.goals[active].init); goals(); if (paused) $("#pause").click(); $(".top").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); }));
 }
 let held = 0;
@@ -5491,7 +5496,7 @@ const make = (c, k, old) => { const r = [], p = by[c].calcs[k].gen((a, b, s) => 
 function calc(c, k) {
   const id = c.id + "." + k, st = (calcState[id] = calcState[id] || { p: make(c.id, k), v: "", state: "" }), p = st.p;
   let el = $("#q-" + c.id + "-" + k); if (!el) { el = document.createElement("article"); el.className = "calc"; el.id = "q-" + c.id + "-" + k; $("#calcs").append(el); }
-  el.innerHTML = `<h3>${prog.calcs[id] ? '<span class="tick" aria-label="Done">✓</span> ' : ""}${c.calcs[k].t}</h3><p>${mx(p.q)}</p><form><label for="a-${c.id}-${k}">${tx`Your answer`}</label><input id="a-${c.id}-${k}" inputmode="decimal" autocomplete="off"><span>${mx(p.u)}</span><button>${tx`Check`}</button><button type="button" class="sec" data-s>${tx`Show steps`}</button><button type="button" class="sec" data-n>${tx`New numbers`}</button></form><div role="status" class="res ${st.state}">${st.msg || ""}</div>${st.open ? `<ol class="steps">${p.s.map((x) => `<li>${mx(x)}</li>`).join("")}</ol><small>${tx`After ${mx(p.ref)}`}</small>` : ""}`;
+  el.innerHTML = `<h3>${prog.calcs[id] ? `<span class="tick" role="img" aria-label="${tx("Done")}">✓</span> ` : ""}<span id="t-${c.id}-${k}">${c.calcs[k].t}</span></h3><p>${mx(p.q)}</p><form><label for="a-${c.id}-${k}">${tx`Your answer`}</label><input id="a-${c.id}-${k}" inputmode="decimal" autocomplete="off"><span>${mx(p.u)}</span><button aria-describedby="t-${c.id}-${k}">${tx`Check`}</button><button type="button" class="sec" data-s aria-describedby="t-${c.id}-${k}">${tx`Show steps`}</button><button type="button" class="sec" data-n aria-describedby="t-${c.id}-${k}">${tx`New numbers`}</button></form><div role="status" class="res ${st.state}">${st.msg || ""}</div>${st.open ? `<ol class="steps">${p.s.map((x) => `<li>${mx(x)}</li>`).join("")}</ol><small>${tx`After ${mx(p.ref)}`}</small>` : ""}`;
   const inp = $("input", el); inp.value = st.v; inp.oninput = () => (st.v = inp.value);
   $("form", el).onsubmit = (e) => { e.preventDefault(); const v = parse(inp.value); if (isNaN(v)) { st.state = ""; st.msg = tx("Enter a number."); } else if (close2(v, p)) { st.state = "right"; st.msg = st.open ? tx("Right. Now try new numbers without the steps to earn the tick.") : tx("Right."); if (!st.open) { prog.calcs[id] = (prog.calcs[id] || 0) + 1; save(); } st.open = true; } else { st.state = "wrong"; const r = v / p.a; st.msg = r < 0 ? tx("Check the sign.") : [1e3, 1e-3, 1e6, 1e-6].some((z) => Math.abs(r / z - 1) < .03) ? tx("The digits are right. Check the unit prefix.") : Math.abs(r / 60 - 1) < .03 || Math.abs(r * 60 - 1) < .03 ? tx("You are off by 60: check rpm against rev/s.") : Math.abs(r / Math.sqrt(3) - 1) < .02 || Math.abs(r * Math.sqrt(3) - 1) < .02 ? tx("You are off by √3: check line against phase values.") : tx("Not yet. Check your method, or show the steps."); } calc(c, k); $("input", el).focus(); };
   $("[data-s]", el).onclick = () => { st.open = true; calc(c, k); }; $("[data-n]", el).onclick = () => { calcState[id] = null; calc(c, k); $("input", el).focus(); };
@@ -5540,7 +5545,7 @@ function frame(now) {
   if (now - lastChart > 110) { lastChart = now; const r = sim.read(s, o), h = r.map(([l, v, u]) => `<div><dt>${mx(l)}</dt><dd>${v} <small>${u}</small></dd></div>`).join(""), el = $("#read"); if (el.innerHTML !== h) el.innerHTML = h; const c = sim.chart(s, o, $("#chart")); if (c) chart($("#chart"), c); }
   check(o, dt || .03);
 }
-function show() { cur = null; const h = route(); held = 0; io?.disconnect(); visible = true; $("#toast").hidden = true; if (by[h]) chapter(by[h], COURSE.indexOf(by[h])); else ({ start, review, exam: examView, build: () => DesignApp.view($("#view"), { mx, chart, toast, nav }) })[h](); nav(); document.title = (by[h]?.name || { start: tx("Electrical machines"), review: tx("Review"), exam: tx("Exam"), build: tx("Build a motor") }[h]) + (h === "start" ? "" : tx(" · Electrical machines")); $('#nav [aria-current]')?.scrollIntoView({ block: "nearest", inline: "center" });
+function show() { cur = null; const h = route(); held = 0; io?.disconnect(); visible = true; $("#toast").hidden = true; if (by[h]) chapter(by[h], COURSE.indexOf(by[h])); else ({ start, review, exam: examView, build: () => DesignApp.view($("#view"), { mx, chart, toast, nav }) })[h](); nav(); document.title = (by[h]?.name || { start: tx("Electrical machines"), review: tx("Review"), exam: tx("Exam"), build: tx("Build a motor") }[h]) + (h === "start" ? "" : tx(" · Electrical machines")); $('#nav [aria-current]')?.scrollIntoView({ block: "nearest", inline: "center" }); edges();
   if ($("#b")) { const v = new Set(); io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? v.add(e.target) : v.delete(e.target))); visible = v.size > 0; if (visible) last = 0; }); io.observe($("#b")); if ($("#chart")) io.observe($("#chart")); } }
 // language: everything on the page is drawn again; numbers, answers and progress stay
 function shell() {
@@ -5549,6 +5554,7 @@ function shell() {
   e.onchange = () => I18N.use(e.value).catch(() => { e.value = I18N.lang(); toast(tx("That language couldn't be loaded. Check your connection and try again.")); });
 }
 I18N.on(() => { for (const st of Object.values(calcState)) if (st?.p.from) { st.p = make(...st.p.from); st.msg = st.state = ""; } exam?.items.forEach((it) => { if (it.p?.from) it.p = make(...it.p.from); }); const y = scrollY; shell(); show(); scrollTo(0, y); });
+addEventListener("resize", edges); $("#nav").addEventListener("scroll", edges, { passive: true });
 addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
 const boot = (d) => { if (d?.S) { S = d.S; calcState = d.calcState || {}; exam = d.exam || null; } if (innerWidth < 640) close = true; I18N.start(() => { shell(); show(); raf = requestAnimationFrame(frame); }); };
 const hot = window.claude?.hot; hot?.snapshot?.(() => JSON.parse(JSON.stringify({ S, calcState, exam }))); hot?.ready ? hot.ready(boot) : boot(hot?.data);

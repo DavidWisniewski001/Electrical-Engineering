@@ -424,7 +424,7 @@ I18N.add("pt", {
 "A generator on an infinite bus has its field current raised at constant turbine power. What changes most?": "Num gerador ligado a um barramento infinito, aumenta-se a corrente de campo com potência constante na turbina. O que muda mais?",
 "Reactive power sent out": "A potência reativa enviada",
 "Real power sent out": "A potência ativa enviada",
-"Speed": "A velocidade",
+"Speed": "Velocidade",
 "Bus voltage": "A tensão do barramento",
 "Power is set by the turbine, and speed and voltage by the grid. The load angle falls a little so that E_f sin δ stays constant.": "A potência é definida pela turbina, e a velocidade e a tensão pela rede. O ângulo de carga cai um pouco para que E_f sin δ fique constante.",
 "Armature current falls when you increase the field of a synchronous motor. What was its state?": "A corrente da armadura cai quando você aumenta o campo de um motor síncrono. Em que estado ele estava?",
@@ -1102,5 +1102,6 @@ I18N.add("pt", {
 "EFF %": "EFIC. %",
 "RPM": "RPM",
 "POWER": "POTÊNCIA",
-"% of V/f": "% de V/f"
+"% of V/f": "% de V/f",
+"Done": "Concluído"
 });

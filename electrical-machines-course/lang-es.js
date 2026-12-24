@@ -424,7 +424,7 @@ I18N.add("es", {
 "A generator on an infinite bus has its field current raised at constant turbine power. What changes most?": "En un generador conectado a una barra infinita se sube la corriente de campo con potencia constante en la turbina. ¿Qué cambia más?",
 "Reactive power sent out": "La potencia reactiva enviada",
 "Real power sent out": "La potencia activa enviada",
-"Speed": "La velocidad",
+"Speed": "Velocidad",
 "Bus voltage": "La tensión de la barra",
 "Power is set by the turbine, and speed and voltage by the grid. The load angle falls a little so that E_f sin δ stays constant.": "La potencia la fija la turbina, y la velocidad y la tensión las fija la red. El ángulo de carga baja un poco para que E_f sin δ siga constante.",
 "Armature current falls when you increase the field of a synchronous motor. What was its state?": "La corriente del inducido baja cuando subes el campo de un motor síncrono. ¿En qué estado estaba?",
@@ -1102,5 +1102,6 @@ I18N.add("es", {
 "EFF %": "EFIC. %",
 "RPM": "RPM",
 "POWER": "POTENCIA",
-"% of V/f": "% de V/f"
+"% of V/f": "% de V/f",
+"Done": "Listo"
 });

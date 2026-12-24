@@ -1102,5 +1102,6 @@ I18N.add("tl", {
 "EFF %": "EFF %",
 "RPM": "RPM",
 "POWER": "POWER",
-"% of V/f": "% ng V/f"
+"% of V/f": "% ng V/f",
+"Done": "Tapos na"
 });
