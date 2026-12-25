@@ -190,6 +190,17 @@ export function boardKit(k, PLANS = {}) {
     o.push(box(x - w / 2, y - d / 2, w, d, 0.8, 4, 11 * s, { tone: "mid", crease: "lo", className: "cement", inner: L(k.sideSeam({ x: x - w / 2, y: y - d / 2, w, d, r: 0.8 }, 4 + 8.5 * s, P, 2), { tone: "faint" }) }, 2, 0.7));
     return `<g class="glow" style="--h:${Math.round(100 * Math.min(1, heat))}%">${o.join("")}</g>`;
   }
+  // A fluorescent tube lying on two holders, along x or y. Only the facets that face the reader are drawn.
+  function lampTube(x, y, s, { len = 80, along = "y", on = true } = {}) {
+    const r = 6.2 * s, zc = 5 + r, ax = along === "x", p3 = (u, th, q = r) => { const c = q * Math.cos(th), z = zc + q * Math.sin(th); return ax ? [x + u, y + c, z] : [x + c, y + u, z]; }, pt = (u, th, q) => at(p3(u, th, q)).map((v) => v.toFixed(1)).join(" "), N = 28, h = len / 2, o = [];
+    const turn = (a, b) => { const [A, B, C] = [at(p3(-h, a)), at(p3(h, a)), at(p3(-h, b))]; return (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]); }, up = Math.sign(turn(1.5, 1.6));
+    for (const q of [-1, 1]) { const [cx, cy] = ax ? [x + q * (h - 4), y] : [x, y + q * (h - 4)]; o.push(box(cx - (ax ? 3 : 5), cy - (ax ? 5 : 3), ax ? 6 : 10, ax ? 10 : 6, 0.6, 0, 6, { tone: "mid", crease: "lo" }, 2, 0.4)); }
+    const bands = [[-h, -h + 7, "cap"], [-h + 7, h - 7, "glass"], [h - 7, h, "cap"]], face = [];
+    for (const [a, b, c] of bands) for (let i = 0; i < N; i++) { const t0 = (2 * Math.PI * i) / N, t1 = (2 * Math.PI * (i + 1)) / N; if (Math.sign(turn(t0, t1)) !== up) continue; const lum = Math.max(0, Math.min(3, Math.round(1.5 + 1.6 * Math.sin((t0 + t1) / 2 + 0.35)))); face.push(`<path class="tube ${c} t${lum}" d="M${pt(a, t0)}L${pt(b, t0)}L${pt(b, t1)}L${pt(a, t1)}Z"/>`); }
+    const ring = Array.from({ length: N + 1 }, (_, i) => pt(h, (2 * Math.PI * i) / N)).join("L"), pin = [0.4, 0.4 + Math.PI].map((t) => { const [px, py] = at(p3(h, t, r * 0.42)); return `<circle class="hole" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.1"/>`; }).join("");
+    const edge = []; for (let i = 0; i < N * 4; i++) { const w = (2 * Math.PI) / (N * 4), t = w * i; if (Math.sign(turn(t - w, t)) !== Math.sign(turn(t, t + w))) edge.push(`M${pt(-h, t)}L${pt(h, t)}`); }
+    return `<g class="lamp${on ? " on" : ""}">${o.join("")}${face.join("")}<path class="tube cap t1" d="M${ring}Z"/>${pin}${L(edge.join("") + `M${ring}Z`, { tone: "mid" })}</g>`;
+  }
   const drum = (x, y, s) => S(k.cylinder(x, y, 9.5 * s, 0, 2, P, 40), { tone: "mid", className: "ferrite" }) + S(k.cylinder(x, y, 7.4 * s, 2, 9 * s, P, 40), { tone: "mid", className: "winding", inner: `<path class="turns" d="${[1, 2, 3, 4, 5].map((i) => k.sideArc(x, y, 7.4 * s, 2 + (9 * s * i) / 6, P, 28)).join("")}"/>` }) + S(k.cylinder(x, y, 9.5 * s, 2 + 9 * s, 2, P, 40), { tone: "hi", className: "ferrite" });
   const pads = (list) => L(list.map(([x, y, w, d]) => k.planOutline({ x: x - w / 2, y: y - d / 2, w, d, r: 1.5 }, 0, P, 3)).join(""), { tone: "mid" });
   function snubScene(cfg, z) {
@@ -351,6 +362,7 @@ export function boardKit(k, PLANS = {}) {
     small: { s: 1, d: (x, y, s, o) => smallDiode(x, y, !!o.along), tip: (x, y) => [x, y, 5.5] }, hot: { s: 0.8, d: (x, y, s, o) => hotResistor(x, y, s, o.heat || 0), tip: (x, y, s) => [x, y, 4 + 11 * s] }, chip: { s: 1, d: (x, y) => chip(x, y), tip: (x, y) => [x, y, 5] }, chipR: { s: 1, d: (x, y) => chipR(x, y), tip: (x, y) => [x, y, 3] }, chipC: { s: 1, d: (x, y, s) => chipC(x, y, s), tip: (x, y, s) => [x, y, 6 * s] },
     ring: { s: 0.55, d: (x, y, s, o) => toroid(x, y, o.n || 24, { ...o, k: s }), tip: (x, y, s) => [x, y, 2.4 + 15 * s] },
     load: { s: 1, d: (x, y) => load(x, y), tip: (x, y) => [x, y, 17.4] }, term: { s: 1, d: (x, y) => terminal(y, x), tip: (x, y) => [x - 2.5, y, 15.4] }, bar: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1, o.z, o.h, { tone: "mid", className: "ferrite" }, 3, 0.6), tip: (x, y) => [x, y, 0] },
+    lamp: { s: 1, d: (x, y, s, o) => lampTube(x, y, s, o), tip: (x, y, s) => [x, y, 5 + 12.4 * s] },
     block: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1.2, 0, o.h, { tone: "mid", crease: "lo", className: o.cls || "epoxy", inner: L(k.sideSeam({ x: x - o.w / 2, y: y - o.d / 2, w: o.w, d: o.d, r: 1.2 }, o.h * 0.82, P, 3), { tone: "faint" }) }, 3, 0.7), tip: (x, y, s, o) => [x, y, o.h] },
   };
   function planScene(cfg, z) {

@@ -4,7 +4,7 @@ import { ISO_CSS } from "./kit/iso-kit.mjs";
 import { addChapter } from "./src/lib.mjs"; import { STEPS } from "./src/steps.en.mjs";
 import { STR } from "./src/strings.en.mjs"; import { PROBLEMS } from "./src/problems.mjs";
 // Chapters 6 onwards keep everything in their own files: chN.mjs (models, boards, problems), chN.en.mjs (text), chN.ui.js (page wiring).
-const NEW = [6, 8, 9, 10], own = {}; for (const n of NEW) { const [m, t] = await Promise.all([import(`./src/ch${n}.mjs`), import(`./src/ch${n}.en.mjs`)]); own[n] = m; PROBLEMS.push(...m.PROBLEMS); addChapter(STR, STEPS, n, t.TEXT); }
+const NEW = [6, 8, 9, 10, 13, 14, 15, 16, 17], own = {}; for (const n of NEW) { const [m, t] = await Promise.all([import(`./src/ch${n}.mjs`), import(`./src/ch${n}.en.mjs`)]); own[n] = m; PROBLEMS.push(...m.PROBLEMS); addChapter(STR, STEPS, n, t.TEXT); }
 const CH = [1, 2, 3, 4, 5, 7, 11, 12, ...NEW].sort((a, b) => a - b);
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const rd = (f) => readFileSync(f, "utf8"), strip = (f) => rd("src/" + f).replace(/^import .*$/gm, "").replace(/^export /gm, "");
@@ -30,7 +30,7 @@ const recap = (c) => { const x = c === 1 ? "" : String(c), H = STR["recapHead" +
 <ol>${PROBLEMS.filter((p) => (p.ch || 1) === c).map((p) => `<li>${P[p.id].recap}</li>`).join("")}</ol><h2 class="nx">${STR["nextTitle" + x]}</h2><p>${STR["nextText" + x]}</p>${NEXT[c] ? `<button type="button" class="try" data-goto="${NEXT[c]}">${STR.openNext[NEXT[c]]}</button>` : ""}</section>`; };
 const html = `<!DOCTYPE html>
 <html lang="${STR.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${STR.title}</title>
-<meta name="claude:search" content="Interactive lesson on switching power supplies for engineers: linear, buck, boost, polarity-inverting, push-pull, forward, half-bridge, full-bridge and flyback converters, plus transformer cores, foil windings, chokes, snubbers and feedback loop stability. Change sliders on an isometric circuit board and watch heat sinks, choke, capacitor, current paths and waveforms respond, with oscilloscope-style voltage and current waveforms at every component, a cycle scrubber, design challenges, a plot explorer, worked steps and quiz questions. Also called an SMPS or DC-DC converter tutorial.">
+<meta name="claude:search" content="Interactive lesson on switching power supplies for engineers: linear, buck, boost, polarity-inverting, push-pull, forward, half-bridge, full-bridge and flyback converters, plus transformer cores, foil windings, chokes, snubbers, feedback loop stability, resonant converters, power factor correction, lamp ballasts and small integrated regulators. Change sliders on an isometric circuit board and watch heat sinks, choke, capacitor, current paths and waveforms respond, with oscilloscope-style voltage and current waveforms at every component, a cycle scrubber, design challenges, a plot explorer, worked steps and quiz questions. Also called an SMPS or DC-DC converter tutorial.">
 <!-- Figures drawn with the anatomy isometric kit (see its LICENSE). Barlow typeface: SIL Open Font License 1.1. -->
 <style>${font}
 ${used(ISO_CSS)}

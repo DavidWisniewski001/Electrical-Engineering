@@ -43,7 +43,7 @@ function single({ Vdc, Io, N, C, L }) {
   // The loop sets the trigger rate that carries the load. Below a certain rate the diode never conducts, so search upward from there.
   let q = null, T = 0; const f0 = Io / (4 * N * C * Vdc + Io * tr), T0 = 1 / f0, ok = (t) => { const a = run(t); return !a.fail && a.Iout >= Io * 0.999; };
   let lo = T0; if (!ok(lo)) { lo = null; for (const m of [0.98, 0.95, 0.9, 0.85]) if (T0 * m > tr * 1.05 && ok(T0 * m)) { lo = T0 * m; break; } }
-  if (lo) { let hi = lo; for (let i = 0; i < 40 && ok(hi); i++) hi *= 1.05; T = lo; for (let i = 0; i < 50; i++) { const m = (T + hi) / 2; if (ok(m)) T = m; else hi = m; } q = run(T); if (q.fail || Math.abs(q.Iout / Io - 1) > 0.02 || Math.abs((q.I * N * Vdc) / (E * Io) - 1) > 0.02) q = null; }
+  if (lo) { let hi = lo; for (let i = 0; i < 40 && ok(hi); i++) hi *= 1.05; T = lo; for (let i = 0; i < 50; i++) { const m = (T + hi) / 2; if (ok(m)) T = m; else hi = m; } q = run(T); if (q.fail || Math.abs(q.Iout / Io - 1) > 0.005 || Math.abs((q.I * N * Vdc) / (E * Io) - 1) > 0.02) q = null; }
   if (!q) { const X = Vdc * (1 + (Io * tr) / (4 * N * C * Vdc)); return { T: T0, Ton: tr / 2, f: f0, tr, E, Z, w, Vmax: X + 2 * E, Ipk: X / Z, Id: 0, off: 0, spare: -O6.tq, I3: (E * Io) / (N * Vdc), bad: true, latch: true, share: tr / T0, waves: singleWaves }; }
   return { T, Ton: q.a + Math.PI / w, f: 1 / T, tr, E, Z, w, ...q, Vmax: q.v0 + E, Ipk: (q.va - E) / Z + q.I, Id: q.Rc / Z - q.I, off: q.free, spare: q.free - O6.tq, I3: q.I, share: tr / T, latch: false, bad: q.free < O6.tq, waves: singleWaves };
 }

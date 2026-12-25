@@ -21,7 +21,7 @@ In each problem you can:
 
 - change the inputs and compare the results with the book's values
 - read the voltage and current waveforms at every part, and drag through the switching cycle
-- take on three design challenges, 162 in all
+- take on three design challenges, 234 in all
 - plot any result against any input, and save up to three designs to compare
 - follow the solution worked with your own numbers
 
@@ -87,6 +87,30 @@ The core saturation problem has no waveforms, because the book gives only its pe
 | 12 | A Type 3 error amplifier | Sections 12.10 to 12.14, pp. 585–593 | Yes, except one printed value |
 | 12 | A loop that is stable only at full gain | Section 12.15, pp. 593–595. Uses the Type 3 design. The gain drop was chosen for the lesson | The book gives no numbers |
 | 12 | Closing the loop on a flyback | Sections 12.16 to 12.18, pp. 595–602 | Crossover and margin at full load |
+| 13 | A resonant forward converter | Sections 13.3 and 13.3.1, pp. 609–614 | Yes, 1.54 A and 3.3 V against 1.5 A and 3.56 V measured |
+| 13 | A series-loaded resonant half bridge | Sections 13.5.1 to 13.5.3, pp. 616–621. Part values were chosen for the lesson | Two of three points on the gain curve |
+| 13 | Parallel and series-parallel (LCC) tanks at light load | Sections 13.5.4 and 13.5.5, pp. 621–623. Part values were chosen for the lesson | The book gives no numbers |
+| 13 | A control loop on the wrong side of resonance | Sections 13.4.1, 13.5.3 and 13.5.5, pp. 614–623. The values were chosen for the lesson | The book gives no numbers |
+| 13 | Zero-voltage switching | Section 13.5.6, pp. 623–626. The values were chosen for the lesson | The book gives no numbers |
+| 14 | The ledge in a push-pull's waveforms | Sections 14.3.2 and 14.3.8 to 14.3.15, pp. 644–659 | Yes, the three measured outputs |
+| 14 | Ringing at a rectifier | Section 14.3.6, p. 650. Leakage and diode values were chosen for the lesson | The book gives no numbers |
+| 14 | A flyback's second output | Sections 14.4.1 to 14.4.4, pp. 660–666. The leakages are fitted | Yes, within 0.3 V |
+| 15 | Line current of a rectifier and capacitor | Sections 15.1 and 15.2, pp. 669–672. The values were chosen for the lesson | The book gives no numbers |
+| 15 | A boost stage that follows the sine | Sections 15.3, 15.4.4 and 15.4.6, pp. 673–688 | Yes |
+| 15 | Riding through a power cut | Section 15.4.7, pp. 688–690 | Yes |
+| 15 | A voltage loop that has to be slow | Sections 15.3.3 and 15.4.9, pp. 680 and 690–691. The loop was chosen for the lesson | The book gives no numbers |
+| 15 | A corrector that sets its own frequency | Section 15.5, pp. 691–697 | Yes, except two frequencies |
+| 16 | A fluorescent lamp and its ballast | Sections 16.1, 16.3.3 and 16.6.6, pp. 699–700, 711–713 and 733 | The ballast capacitor does not agree |
+| 16 | A current-fed push-pull that lamps tune | Sections 16.6.1, 16.6.2 and 16.6.6, pp. 718–721 and 731–733 | Yes |
+| 16 | The feed choke | Sections 16.6.3 and 16.6.4, pp. 721–729 | Yes, within 8% |
+| 16 | The ballast transformer | Section 16.6.6, pp. 729–736 | Yes |
+| 16 | Striking a lamp with a series tank | Section 16.7, pp. 737–740. The values were chosen for the lesson | The book gives no numbers |
+| 17 | A boost regulator with the switch inside | Sections 17.3 to 17.3.2 and 17.3.6.1, pp. 749–756 and 764–765 | Yes, input current within 4% |
+| 17 | How hot a regulator chip gets | Section 17.3.3, pp. 756–758 | Yes, except one product |
+| 17 | Output ripple from a capacitor's ESR | Section 17.3.6.2, pp. 765–766 | The ESR agrees. The ripple does not |
+| 17 | The switch drop of a buck regulator | Sections 17.3.7.1, 17.3.8.3, 17.3.9.1 and 17.3.9.2, pp. 767–778. The MOSFETs were chosen for the lesson | Yes, except one product |
+| 17 | Fixed off-time and burst mode | Sections 17.3.9.2 to 17.3.9.6, pp. 775–781 | Yes, except one printed value |
+| 17 | Tuning a loop with a load step | Section 17.3.12, pp. 783–787. The gains were chosen for the lesson | The shapes of the book's scope pictures |
 
 The two added problems have no printed answer. They were checked against the book's equations and with an energy balance.
 
@@ -133,6 +157,22 @@ The two added problems have no printed answer. They were checked against the boo
 - **pp. 584 and 591:** both worked designs would oscillate if they lost some 21 to 23 dB of gain. The book explains this effect on p. 593 but does not say that its own designs have it.
 - **p. 594:** the book says such an oscillation carries on once it has started. In the lesson's model it dies out when the gain returns.
 - **pp. 595–597:** in the flyback, the filter pole should sit at twice the printed frequency, because the stage delivers fixed power and not fixed current. The book also leaves out the 2 to 1 divider at the error amplifier. Near the crossover the two cancel.
+- **p. 612:** the resonant frequency prints once as 2.5 Hz where it means 2.5 MHz.
+- **p. 621:** the book reads a frequency ratio of 1.15 from its chart for Q = 5. The formula gives 1.11.
+- **pp. 622–623:** the book says that an LCC tank keeps more of its efficiency at light load. With equal capacitors it keeps about 79% of its current at a tenth of the load, just like the parallel tank. What it gains is a narrower frequency range. The printed LCC gain formula also mixes 8/π² with a load of 8R/π², which belong to different output filters.
+- **p. 650:** the book says the output choke sets the ringing at the rectifier. The leakage inductance does. With typical values that is 36 MHz, not 6 MHz.
+- **pp. 655–659:** the book blames the ledge for the drop of the 23 V output. The ledge appears on every winding in proportion to its turns. Diode and wiring drops explain all three measured values within 0.05 V.
+- **pp. 687–688:** the choke is sized at the peak of the lowest line voltage. Its ripple is largest where the line passes half of the output voltage: 1.04 A at 250 V, against 0.92 A in the design case.
+- **p. 689:** 378 µF comes from rounded steps. It is 376 µF.
+- **p. 696:** at 10° the frequency is 91 kHz, not 99 kHz, once the off-time is added. The 20 kHz at 138 V belongs to 181 W. At the 80 W of the example it is 46 kHz.
+- **p. 720:** the center tap peak prints as (2/π)V<sub>dc</sub>. It should be (π/2)V<sub>dc</sub>, which the book's 322 V uses. The 205 V in it is printed as 195 + 20.
+- **pp. 722–727:** the choke's area is estimated by eye as 800 µV·s. It is 863 µV·s, so a ripple of ±20% needs 5 mH, not 4 mH. The core loss chart is then read with the whole flux swing where it expects half.
+- **p. 730:** one line prints 0.412 × 0.5 = 0.291. It should be 0.412 × √0.5.
+- **p. 733:** the ballast capacitor is found by subtracting the lamp voltage from the source voltage. Across a capacitor the two are a quarter cycle apart. The right value is 6.2 nF, not 7.7 nF. With 7.7 nF the lamp gets about 540 mA instead of 430 mA.
+- **p. 757:** 5 V times 0.096 A prints as 0.70 W. It is 0.48 W, so the chip makes 3.15 W, not 3.4 W.
+- **p. 766:** the ripple of the boost's output capacitor is counted as four load currents times the ESR, 0.96 V. The capacitor current swings by three, which gives 0.72 V, or 0.77 V with the ripple of the coil. The book also says that this ripple has twice the switching frequency. It has the same.
+- **p. 774:** the control loss prints as 1.7 W. Its own figures give 1.55 W. The thermal resistance of the package prints as 25 °C/W where 2.5 is used.
+- **p. 780:** the timing capacitor formula prints a factor of 0.0025. The discharge current of 0.25 mA makes it 0.00025.
 
 ## Change it
 
@@ -151,7 +191,7 @@ npm run test:browser
 | `src/ch3.mjs` | The half-bridge and full-bridge models of Chapter 3 and the line rectifier, with their waveforms |
 | `src/ch5.mjs` | The current-mode and current-fed models of Chapter 5, with their waveforms |
 | `src/ch6.mjs`, `src/ch6.en.mjs`, `src/ch6.ui.js` | Chapter 6 in three files: models, boards and challenges, then the text, then the page wiring. New chapters follow this pattern: add the number to `NEW` in `build.mjs` |
-| `src/ch8.*`, `src/ch9.*`, `src/ch10.*` | Chapters 8 to 10, the same way |
+| `src/ch8.*` to `src/ch10.*`, `src/ch13.*` to `src/ch17.*` | Chapters 8 to 10 and 13 to 17, the same way |
 | `src/lib.mjs` | Helpers for the newer chapters |
 | `src/loop.mjs` | The feedback loop models of Chapter 12 |
 | `src/model.mjs` | The other circuit models and the waveforms, with no drawing or text |
@@ -163,9 +203,9 @@ npm run test:browser
 
 ## Limits
 
-The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem, the push-pull loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 3 the line rectifier has 0.5 Ω in series and 1 V per diode, the clamp diodes and magnetizing current are not drawn, and the shoot-through current is limited only by the wiring. In Chapter 5 the slope-compensation problem freezes the error amplifier and holds the output voltage, and the clamp in the current-fed bridge is set 30 V above the highest input. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. In Chapter 12 the signals are averages over each switching cycle, so the switching ripple is not drawn and results near half the switching frequency are not reliable. The load-step waveforms assume a 14 V pulse and a 4.2 V ramp, which keep the book's gain and leave the on-time room to grow. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
+The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem, the push-pull loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 3 the line rectifier has 0.5 Ω in series and 1 V per diode, the clamp diodes and magnetizing current are not drawn, and the shoot-through current is limited only by the wiring. In Chapter 5 the slope-compensation problem freezes the error amplifier and holds the output voltage, and the clamp in the current-fed bridge is set 30 V above the highest input. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. In Chapter 12 the signals are averages over each switching cycle, so the switching ripple is not drawn and results near half the switching frequency are not reliable. The load-step waveforms assume a 14 V pulse and a 4.2 V ramp, which keep the book's gain and leave the on-time room to grow. In Chapter 13 the gain curves use the first harmonic only, as in the book. In Chapter 15 the switching ripple is worked out at one point of the line cycle at a time. In Chapter 16 the lamp is a resistance that falls with current, and a lamp that has not struck is only a large resistance. In Chapter 17 the loop is a small-signal model without current limits, and burst mode sends one pulse at a time. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
 
-Chapters 13 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 2.2.7, 2.2.14, 2.3.10, 2.3.11, 3.2.5, 4.9, 4.10, 5.6.6.8, 6.4.4, 8.3.4, 8.3.6, 9.2.11, 9.2.13 and 12.19 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
+All 17 chapters are covered, but not every section. Sections 1.3.8, 2.2.7, 2.2.14, 2.3.10, 2.3.11, 3.2.5, 4.9, 4.10, 5.6.6.8, 6.4.4, 8.3.4, 8.3.6, 9.2.11, 9.2.13, 12.19, 14.2, 16.6.7, 16.8, 16.10, 17.3.4, 17.3.11 and 17.4 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
 
 ## Sources and third-party parts
 
