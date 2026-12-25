@@ -254,4 +254,3 @@ const COURSE = [
   read: [["8.4 Phasor diagram", 378], ["8.7.3 Commutation", 389], ["8.7.9 Cogging torque", 402], ["8.7.12 Electric vehicles", 405], ["Problems", 415]] },
 ];
 if (typeof module !== "undefined") module.exports = { COURSE, r3 };
-I18N.data(COURSE);

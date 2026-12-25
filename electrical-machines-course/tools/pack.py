@@ -17,7 +17,7 @@ h=h.replace(b,'<style>\n'+rd('design.css')+'</style>')
 lic=open('kit-LICENSE.txt').read()
 # every language goes in, so the offline file can switch without a connection
 t='<script src="i18n.js"></script>'; assert t in h; h=h.replace(t,t+''.join(f'<script src="lang-{l}.js"></script>' for l in ('es','pt','tl')))
-for f in ['i18n.js','lang-es.js','lang-pt.js','lang-tl.js','model.js','kit.js','bench.js','content.js','design-model.js','design-bench.js','design-buy.js','design-app.js','app.js']:
+for f in ['i18n.js','lang-es.js','lang-pt.js','lang-tl.js','model.js','kit.js','bench.js','content.js','content-more.js','design-model.js','design-bench.js','design-buy.js','design-app.js','app.js']:
     s=re.sub(r'</script',r'<\\/script',rd(f),flags=re.I); assert '</script' not in s.lower()
     if f=='kit.js': s='/*\n'+lic+'*/\n'+s
     t=f'<script src="{f}"></script>'; assert t in h; h=h.replace(t,'<script>\n'+s+'</script>\n')
