@@ -15,7 +15,7 @@ const fonts = [face("IBM Plex Sans", "ibm-plex-sans-latin-400-normal.woff2", 400
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maxwell’s equations at the bench</title>
-<meta name="claude:search" content="An interactive physics lesson on Maxwell's equations in English, Spanish, Portuguese and Tagalog. Seven detailed isometric machines, each built from a textbook problem: a charged ball, Helmholtz coils, a hand generator, a current-carrying wire, a coaxial line, a wave bench and a Rogowski coil. Sliders change charge, current, size, speed and frequency, and a table shows how every reading responds. Includes worked solutions, graphs, tasks and a quiz.">
+<meta name="claude:search" content="An interactive physics lesson on Maxwell's equations in English, Spanish, Portuguese and Tagalog. Twenty-six detailed isometric machines, each built from a textbook problem and grouped by chapter: vector fields, steady and changing fields, conductors, dielectric and magnetic materials, circuits and cables, energy, radiation, and relativity. Sliders change the settings, and a table shows how every reading responds. Includes worked solutions, graphs, tasks and a quiz.">
 <style>
 ${read("style.css")}
 /* Anatomy drawing kit */
@@ -26,11 +26,14 @@ ${wrap("K", "iso-kit.mjs", "export const ISO_CSS")}
 ${wrap("G", "lathe.mjs")}
 ${wrap("T_KIT", "tube.mjs")}
 ${read("physics.js")}
+${read("physics2.js")}
 const DICT = {};
 ${["es", "pt", "tl"].map((l) => read(`lang/${l}.js`)).join("\n")}
 ${read("i18n.js")}
 ${read("rigs.js")}
+${read("rigs2.js")}
 ${read("labs.js")}
+${read("labs2.js")}
 ${read("app.js")}
 </script>
 <style>

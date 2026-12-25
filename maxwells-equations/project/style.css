@@ -16,3 +16,14 @@ math{font-family:var(--math)}.mE,.tE{color:var(--E)}.mB,.tB{color:var(--B)}.mS,.
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tile{fill:color-mix(in srgb,light-dark(#fff,#6b6d74) var(--l),light-dark(#a9adae,#16171a));stroke:light-dark(#7d8184,#0d0e10);stroke-width:.25}
+.water{fill:light-dark(#eef0ef,#26272b)}.soft{opacity:.55}.see{opacity:.42}
+.src{--anatomy-paper:light-dark(#e0a83e,#a87a20);--anatomy-top:light-dark(#f0c673,#c79638);--anatomy-shade-0:light-dark(#a8740f,#6a4a10);--anatomy-shade-1:light-dark(#bd8720,#7f5a16);--anatomy-shade-2:light-dark(#d39a30,#956a1b);--anatomy-shade-3:light-dark(#e6b352,#b28228);--anatomy-hi:light-dark(#5e3b00,#ffe0a3)}
+.ghost{opacity:.6}.track{fill:none;stroke:var(--S);stroke-width:2}.heat{fill:light-dark(#d9480f,#ff7a3c);stroke:none}
+.live{fill:light-dark(#efb040,#a97818);stroke:none}.iso-svg .iron{fill:light-dark(#b9bdc0,#54565c)}.bowl{fill:light-dark(#d3d6d6,#17181b);stroke:var(--anatomy-hi);stroke-width:.8}
+.plastic{--k:20%;--anatomy-paper:color-mix(in srgb,light-dark(#5b6b78,#aebccb) var(--k),var(--bench));--anatomy-top:var(--anatomy-paper);--anatomy-shade-0:color-mix(in srgb,light-dark(#3f4c57,#8fa0b2) var(--k),light-dark(#b9bdbf,#1b1c1f));--anatomy-shade-1:var(--anatomy-shade-0);--anatomy-shade-2:color-mix(in srgb,light-dark(#4c5a66,#9fb0c1) var(--k),light-dark(#cdd0d1,#232428));--anatomy-shade-3:var(--anatomy-paper);opacity:.86}
+.turns{fill:none;stroke:light-dark(#b0703c,#c98a58);stroke-width:2.6;stroke-linecap:round}.blade{fill:none;stroke:light-dark(#b0703c,#d39a6c);stroke-width:4;stroke-linecap:round}
+.jacket{--anatomy-shade-2:light-dark(#6a6e72,#3c3e43);--anatomy-shade-3:light-dark(#7d8185,#4a4c52);--anatomy-top:light-dark(#8b8f93,#54565c);--anatomy-shade-0:light-dark(#4a4d51,#222327);--anatomy-shade-1:light-dark(#585b5f,#2d2e33)}
+.hump{fill:color-mix(in srgb,var(--S) 38%,transparent);stroke:none}.crest{fill:none;stroke:var(--S);stroke-width:2.4}
+.metal{--anatomy-top:light-dark(#e9c3a2,#7d5436);--anatomy-shade-0:light-dark(#c08c64,#4a2f1d);--anatomy-shade-2:light-dark(#d8a985,#633f28)}
+.rule3{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}.lobe{fill:color-mix(in srgb,var(--E) 5%,transparent);stroke:none}

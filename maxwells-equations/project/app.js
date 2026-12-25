@@ -1,5 +1,5 @@
 // ---------- Formulas: a small TeX subset to MathML, so equations are real text and need no library. ----------
-const TEX = { cdot: "\u22c5", oint: "\u222e", int: "\u222b", nabla: "\u2207", partial: "\u2202", epsilon: "\u03b5", mu: "\u03bc", pi: "\u03c0", phi: "\u03c6", Phi: "\u03a6", rho: "\u03c1", omega: "\u03c9", tau: "\u03c4", lambda: "\u03bb", theta: "\u03b8", times: "\u00d7", Rightarrow: "\u21d2" };
+const TEX = { cdot: "\u22c5", oint: "\u222e", int: "\u222b", nabla: "\u2207", partial: "\u2202", epsilon: "\u03b5", mu: "\u03bc", pi: "\u03c0", phi: "\u03c6", Phi: "\u03a6", rho: "\u03c1", omega: "\u03c9", tau: "\u03c4", lambda: "\u03bb", theta: "\u03b8", times: "\u00d7", Rightarrow: "\u21d2", approx: "\u2248", beta: "\u03b2", gamma: "\u03b3", delta: "\u03b4", eta: "\u03b7", sigma: "\u03c3", alpha: "\u03b1", nu: "\u03bd" };
 const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const boldOf = (c) => { const n = c.codePointAt(0); return n >= 97 ? String.fromCodePoint(0x1d41a + n - 97) : String.fromCodePoint(0x1d400 + n - 65); };
 function mathml(src, block) {
@@ -21,7 +21,7 @@ function mathml(src, block) {
       if (n === ";") return '<mspace width="0.3em"/>';
       if (n === "quad") return '<mspace width="1.2em"/>';
       if (n === "oint" || n === "int") return `<mo largeop="true" movablelimits="false">${TEX[n]}</mo>`;
-      if (/cdot|times|nabla|Rightarrow/.test(n)) return `<mo>${TEX[n]}</mo>`;
+      if (/cdot|times|nabla|Rightarrow|approx/.test(n)) return `<mo>${TEX[n]}</mo>`;
       return `<mi${n === "partial" ? ' mathvariant="normal"' : ""}>${TEX[n] || n}</mi>`;
     }
     const num = /^[0-9.]+/.exec(src.slice(i));
@@ -48,7 +48,7 @@ function mathml(src, block) {
 }
 
 // Set variable names in italics inside running text.
-const vars = (text) => LANG !== "en" ? esc(t(text)).replace(/\*([^*]+)\*/g, "<i>$1</i>") : esc(text).replace(/(radius|equals|over|spacing|change|than|=) a\b(?! )/gi, "$1 <i>a</i>").replace(/(radius|equals|over|change|d =) a (carr|carries|bend|and|goes|as)/g, "$1 <i>a</i> $2").replace(/(area|times|cross-section|B times) A\b/g, "$1 <i>A</i>").replace(/current I\b/g, "current <i>I</i>").replace(/(^|[ (])(Q|B|R|N|E|r|d|\u03c9t|\u03c9|\u03c6|\u03b5\u2080|\u03bc\u2080|\u03b5|\u03b8|z)(?=[ .,)]|$)/g, "$1<i>$2</i>").replace(/2\u03c0a/g, "2\u03c0<i>a</i>");
+const vars = (text) => LANG !== "en" || text.includes("*") ? esc(t(text)).replace(/\*([^*]+)\*/g, "<i>$1</i>") : esc(text).replace(/(radius|equals|over|spacing|change|than|=) a\b(?! )/gi, "$1 <i>a</i>").replace(/(radius|equals|over|change|d =) a (carr|carries|bend|and|goes|as)/g, "$1 <i>a</i> $2").replace(/(area|times|cross-section|B times) A\b/g, "$1 <i>A</i>").replace(/current I\b/g, "current <i>I</i>").replace(/(^|[ (])(Q|B|R|N|E|r|d|\u03c9t|\u03c9|\u03c6|\u03b5\u2080|\u03bc\u2080|\u03b5|\u03b8|z)(?=[ .,)]|$)/g, "$1<i>$2</i>").replace(/2\u03c0a/g, "2\u03c0<i>a</i>");
 
 // ---------- State ----------
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -72,15 +72,19 @@ const showOut = (o, x) => (o.fmt ? o.fmt(x) : o.plain ? sig(x) + (o.unit === "%"
 // How an output responds to a slider: recomputed with that slider's value doubled. `local` asks only about a small nudge.
 function response(lab, s, v, o, local) {
   const x = s[v.id], y = o.f(s);
+  if (!isFinite(y)) return ["none", "\u2013"];
   if (v.lin) {
     const h = (v.max - v.min) * 0.002, a = o.f({ ...s, [v.id]: Math.max(v.min, x - h) }), b = o.f({ ...s, [v.id]: Math.min(v.max, x + h) }), scale = Math.max(Math.abs(y), Math.abs(a), Math.abs(b), 1e-300);
+    if (!isFinite(a) || !isFinite(b)) return ["none", "\u2013"];
     if (Math.abs(a - y) / scale < 1e-6 && Math.abs(b - y) / scale < 1e-6) return ["none", t("no effect")];
     const d = (b - a) / scale;
     return Math.abs(d) < 1e-6 ? ["some", t("turning point")] : d > 0 ? ["some", t("rises")] : ["some", t("falls")];
   }
-  if (!x || Math.abs(y) < 1e-300) return ["none", y ? "\u2013" : t("stays 0")];
+  if (!x) return ["none", "\u2013"];
+  if (Math.abs(y) < 1e-300) return Math.abs(o.f({ ...s, [v.id]: x * 2 })) > 1e-300 ? ["strong", t("rises from 0")] : ["none", t("stays 0")];
   const at = (k) => o.f({ ...s, [v.id]: x * k }), slope = Math.log(Math.abs(at(1.0005) / at(0.9995))) / Math.log(1.0005 / 0.9995), m = at(2) / y;
   if (local ? Math.abs(slope) < 0.004 : Math.abs(m - 1) < 0.003) return ["none", t("no effect")];
+  if (!isFinite(m)) return ["strong", "\u2192 \u221e"];
   if (Math.abs(m) < 1e-4) return ["strong", "\u2192 0"];
   return [Math.abs(m) >= 2.9 || Math.abs(m) <= 0.34 || m < 0 ? "strong" : "some", (m < 0 ? t("flips, ") : "") + "\u00d7" + sig(Math.abs(m), 2)];
 }
@@ -88,13 +92,15 @@ function response(lab, s, v, o, local) {
 // ---------- Plots ----------
 const stepFor = (lo, hi, n) => { const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)); return ([1, 2, 2.5, 5].find((m) => m * p >= raw * 0.9999) || 10) * p; };
 const ticksFor = (lo, hi, n = 4) => { const st = stepFor(lo, hi, n), out = []; for (let t = Math.ceil(lo / st - 1e-9) * st; t <= hi + st * 1e-6; t += st) out.push(Math.abs(t) < st * 1e-9 ? 0 : t); return out; };
+const decades = (lo, hi, most) => { const a = Math.ceil(Math.log10(lo) - 1e-9), b = Math.floor(Math.log10(hi) + 1e-9), st = Math.ceil((b - a + 1) / most), out = []; for (let e = b; e >= a; e -= st) out.unshift(10 ** e); return out; };
 function drawPlot(svg, plot, s, u) {
   const w = svg.clientWidth || 420, h = 216; svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   if (plot.bars) return drawBars(svg, plot, s, w, h);
   if (plot.ellipse) return drawEllipse(svg, s, u, w, h);
+  if (plot.polar) return drawPolar(svg, plot, s, w, h);
   const L0 = 62, R0 = w - 14, T0 = plot.key ? 26 : 28, B0 = h - 42, X = plot.x, n = 160;
   const xs = Array.from({ length: n + 1 }, (_, i) => (X.log ? X.min * (X.max / X.min) ** (i / n) : X.min + ((X.max - X.min) * i) / n));
-  if (plot.band) { const a = s.a; if (a > X.min && a < X.max) { xs.push(a); xs.sort((p, q) => p - q); } }
+  if (plot.band) { const a = plot.band(s)[1]; if (a > X.min && a < X.max) { xs.push(a); xs.sort((p, q) => p - q); } }
   const rows = plot.curves.map((c) => xs.map((x) => c.f(s, x, u)));
   let lo, hi;
   if (plot.logY) [lo, hi] = plot.logY; else {
@@ -107,18 +113,18 @@ function drawPlot(svg, plot, s, u) {
   const py = (y) => { const t = plot.logY ? Math.log(Math.max(y, lo) / lo) / Math.log(hi / lo) : (y - lo) / (hi - lo); return B0 - (B0 - T0) * Math.min(1, Math.max(0, t)); };
   const out = [];
   if (plot.band) { const [a, b, text] = plot.band(s), wide = px(b) - px(a); out.push(`<rect class="band" x="${px(a)}" y="${T0}" width="${wide}" height="${B0 - T0}"/>`); if (wide > 92) out.push(`<text class="lab" x="${px(b) - 6}" y="${B0 - 8}" text-anchor="end">${t(text)}</text>`); }
-  const yt = plot.logY ? [1e-4, 1e-2, 1, 100] : ticksFor(lo, hi, 3), big = Math.max(Math.abs(lo), Math.abs(hi));
-  const unit = PRE.find(([k]) => big >= k * 0.99999) || PRE[PRE.length - 1], scaled = plot.unit && !["%", "\u00d7"].includes(plot.unit);
-  for (const y of yt) out.push(`<path class="${y === 0 ? "axis" : "grid"}" d="M${L0} ${py(y)}H${R0}"/><text x="${L0 - 7}" y="${py(y) + 4}" text-anchor="end">${plot.logY ? (y >= 0.01 ? y : "0.0001") + "%" : sig(scaled ? y / unit[0] : y) + (plot.unit === "\u00d7" ? "\u00d7" : "")}</text>`);
-  const xt = X.log ? [1e8, 1e9, 1e10] : ticksFor(X.min * X.k, X.max * X.k, w < 360 ? 3 : X.max === 360 ? 4 : 5).map((t) => t / X.k);
+  const yt = plot.logY ? decades(lo, hi, 5) : ticksFor(lo, hi, 3), big = Math.max(Math.abs(lo), Math.abs(hi));
+  const unit = PRE.find(([k]) => big >= k * 0.99999) || PRE[PRE.length - 1], scaled = plot.unit && !plot.bare && !["%", "\u00d7", "\u00b0"].includes(plot.unit);
+  for (const y of yt) out.push(`<path class="${y === 0 ? "axis" : "grid"}" d="M${L0} ${py(y)}H${R0}"/><text x="${L0 - 7}" y="${py(y) + 4}" text-anchor="end">${plot.logY ? plot.unit === "%" ? (y >= 0.01 ? y : "0.0001") + "%" : si(y).replace(/\s/g, "") : sig(scaled ? y / unit[0] : y) + (["\u00d7", "\u00b0", "%"].includes(plot.unit) ? plot.unit : "")}</text>`);
+  const xt = X.log ? decades(X.min, X.max, w < 360 ? 4 : 6) : ticksFor(X.min * X.k, X.max * X.k, w < 360 ? 3 : X.max === 360 ? 4 : 5).map((t) => t / X.k);
   if (X.max === 360) xt.splice(0, 9, 0, 90, 180, 270, 360);
-  for (const x of xt) out.push(`<path class="axis" d="M${px(x)} ${B0}v4"/><text x="${px(x)}" y="${B0 + 20}" text-anchor="middle">${sig(x * X.k)}</text>`);
+  for (const x of xt) out.push(`<path class="axis" d="M${px(x)} ${B0}v4"/><text x="${px(x)}" y="${B0 + 20}" text-anchor="${R0 - px(x) < 4 && sig(x * X.k).length > 4 ? "end" : "middle"}">${sig(x * X.k)}</text>`);
   out.push(`<text x="${(L0 + R0) / 2}" y="${h - 5}" text-anchor="middle">${t(X.label)}</text>`);
-  if (scaled) out.push(`<text x="4" y="11">${unit[1] + plot.unit}</text>`);
-  if (plot.rule) out.push(`<path class="rule" d="M${L0} ${py(plot.rule[0])}H${R0}"/><text class="lab" x="${R0 - 2}" y="${py(plot.rule[0]) - 5}" text-anchor="end">${t(plot.rule[1])}</text>`);
+  if (scaled || plot.bare) out.push(`<text x="4" y="11">${plot.bare || plot.logY ? plot.unit : unit[1] + plot.unit}</text>`);
+  if (plot.rule) out.push(`<path class="rule" d="M${L0} ${py(plot.rule[0])}H${R0}"/><text class="lab" x="${plot.rule[2] ? L0 + 4 : R0 - 2}" y="${py(plot.rule[0]) - 5}" text-anchor="${plot.rule[2] ? "start" : "end"}">${t(plot.rule[1])}</text>`);
   if (plot.marks) for (const [x, text] of plot.marks(s)) out.push(`<path class="rule" d="M${px(x)} ${T0}V${B0}"/><text class="lab" x="${px(x) + 4}" y="${T0 + 10}">${t(text)}</text>`);
   rows.forEach((row, i) => out.push(`<path class="curve t${plot.curves[i].tone}${plot.curves[i].thin ? " thin" : ""}" d="${row.map((y, j) => (j ? "L" : "M") + px(xs[j]).toFixed(1) + " " + py(y).toFixed(1)).join("")}"/>`));
-  if (plot.key) out.push(plot.key.map(([tone, text], i) => `<path class="curve t${tone}" d="M${R0 - 150 + i * 82} 10h16"/><text x="${R0 - 130 + i * 82}" y="14">${t(text)}</text>`).join(""));
+  if (plot.key) { let x = R0; for (const [tone, text] of [...plot.key].reverse()) { const name = t(text), wide = name.length * 6.9 + 24; x -= wide; out.push(`<path class="curve t${tone}" d="M${x} 10h16"/><text x="${x + 20}" y="14">${name}</text>`); x -= 12; } }
   const cx = plot.cursor ? plot.cursor(s, u) : X.id !== undefined ? s[X.id] : null;
   if (cx !== null && cx >= X.min && cx <= X.max) {
     const c = plot.curves[plot.curves.length > 2 ? 2 : 0]; out.push(`<path class="cursor" d="M${px(cx)} ${T0}V${B0}"/>`);
@@ -144,6 +150,15 @@ function drawEllipse(svg, s, u, w, h) {
   svg.innerHTML = `<path class="axis" d="M${cx - 100 * k} ${cy}H${cx + 100 * k}M${cx} ${cy - 100 * k}V${cy + 100 * k}"/><path class="rule" d="M${cx - d} ${cy + d}L${cx + d} ${cy - d}M${cx - d} ${cy - d}L${cx + d} ${cy + d}"/>` +
     `<path class="curve tE" d="M${pts.map(p).join("L")}Z"/><path class="curve tE" d="M${cx} ${cy}L${p([ex, ey])}"/><circle class="dot tE" cx="${(cx + ex * k).toFixed(1)}" cy="${(cy - ey * k).toFixed(1)}" r="5"/>` +
     `<text x="${cx + 100 * k + 8}" y="${cy + 4}">${t("x part")}</text><text x="${cx + 7}" y="${cy - 100 * k + 6}">${t("y part")}</text><text class="lab" x="${cx + d + 6}" y="${cy - d + 4}">+45\u00b0</text>`;
+}
+
+// Strength in every direction round a line: the lobes of an antenna or the squashed field of a fast charge.
+function drawPolar(svg, plot, s, w, h) {
+  const cx = w / 2, cy = h / 2, R = h / 2 - 22, n = 360, v = Array.from({ length: n + 1 }, (_, i) => Math.abs(plot.f(s, (TAU * i) / n))), top = Math.max(...v, plot.ghost ? 1 : 0) || 1;
+  const p = (o, r) => { const a = plot.up ? Math.PI / 2 - o : o; return `${(cx + R * r * Math.cos(a)).toFixed(1)} ${(cy - R * r * Math.sin(a)).toFixed(1)}`; }, o = plot.at(s), now = Math.abs(plot.f(s, o)) / top;
+  svg.innerHTML = `<path class="axis" d="M${p(0, 1.12)}L${p(Math.PI, 1.12)}"/><circle class="grid" cx="${cx}" cy="${cy}" r="${R}"/>${plot.ghost ? `<circle class="rule" cx="${cx}" cy="${cy}" r="${(R / top).toFixed(1)}"/>` : ""}` +
+    `<path class="curve t${plot.tone}" d="M${v.map((r, i) => p((TAU * i) / n, r / top)).join("L")}Z"/><path class="cursor" d="M${cx} ${cy}L${p(o, 1)}"/><circle class="dot t${plot.tone}" cx="${p(o, now).split(" ")[0]}" cy="${p(o, now).split(" ")[1]}" r="5"/>` +
+    `<text x="0" y="14">${t(plot.axis)}</text>${plot.also ? `<text x="0" y="${h - 6}">${t(plot.also)}</text>` : ""}`;
 }
 
 // ---------- A lesson page ----------
@@ -173,7 +188,7 @@ function openLab(lab) {
     </section>
     <section class="effects">
       <h2>${t("What each slider does to each reading")}</h2>
-      <p>${t("Each cell shows what happens to the reading if that setting is doubled from where it is now.")}${lab.vars.some((v) => v.lin) ? " " + t("For a position or an angle it shows which way the reading moves as the slider goes up.") : ""}</p>
+      <p>${t("Each cell shows what happens to the reading if that setting is doubled from where it is now.")}${lab.vars.some((v) => v.lin) ? " " + t("Where doubling would make no sense, as with a position or an angle, it shows which way the reading moves as the slider goes up.") : ""}</p>
       <div class="scroll"><table><thead><tr><th scope="col">${t("Reading")}</th><th scope="col">${t("Now")}</th>${lab.vars.map((v) => `<th scope="col" data-col="${v.id}"><i>${v.sym}</i></th>`).join("")}</tr></thead>
       <tbody>${lab.outs.map((o, i) => `<tr${o.strong ? ' class="strong"' : ""}><th scope="row" class="name">${t(o.name)}</th><td class="now t${o.tone}" data-out="${i}"></td>${lab.vars.map((v) => `<td data-col="${v.id}" data-cell="${i}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>
     </section>
@@ -181,7 +196,7 @@ function openLab(lab) {
     <section class="work">
       <h2>${t("Working the problem")}</h2>
       <ol>${lab.steps.map((st, i) => `<li><div><h3>${t(st.h)}</h3><p>${vars(st.p)}</p></div><div class="eq" data-step="${i}"></div></li>`).join("")}</ol>
-      <p class="dif">${t(lab.id === "waves" ? "The speed that comes out" : "The same law at a single point")} <span>${mathml(lab.dif)}</span></p>
+      ${lab.dif && lab.id !== "rogowski" ? `<p class="dif">${t(lab.id === "waves" ? "The speed that comes out" : "The same law at a single point")} <span>${mathml(lab.dif)}</span></p>` : ""}
     </section>
     <section class="tasks">
       <h2>${t("Try it on the machine")}</h2>
@@ -189,7 +204,6 @@ function openLab(lab) {
     </section>
     <p class="next"><a href="#${next ? next.id : "check"}">${next ? T("Next: {0}", t(next.title)) : t("Next: check what stuck")}</a></p>
   </article>`;
-  if (lab.id === "rogowski") $(".dif", main).remove();
   const layers = [...$(".stage svg", main).children], keys = layers.map(() => null), note = $(".note", main);
   const inputs = [...main.querySelectorAll("[data-var]")], outs = [...main.querySelectorAll("[data-out]")], plots = [...main.querySelectorAll("[data-plot]")], reads = [...main.querySelectorAll("[data-read]")];
   const me = { lab, stop: false, paused: calm.matches };
@@ -256,8 +270,8 @@ function openLab(lab) {
   function tick(now) {
     frame = 0; if (live !== me || me.paused || !seen) { last = 0; return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
-    const rate = lab.id === "faraday" ? (s.n / 25) * 0.28 : rig.slow;
-    if (rate && dt) { u.angle = (u.angle + TAU * rate * dt) % TAU; drawRig(); drawPlots(true); }
+    const rate = rig.rate ? rig.rate(s) : rig.slow;
+    if (rate && dt) { u.angle = (((u.angle + TAU * rate * dt) % TAU) + TAU) % TAU; drawRig(); drawPlots(true); }
     frame = requestAnimationFrame(tick);
   }
   const run = () => { if (rig.animated && !frame && !me.paused && seen) frame = requestAnimationFrame(tick); };
@@ -290,11 +304,15 @@ function openCheck() {
   paint();
 }
 
-// ---------- Navigation ----------
+// ---------- Navigation: a row of chapters, then the lessons of the open chapter ----------
+const chapterRow = $("#chapters");
 function drawNav() {
-  const here = location.hash.slice(1) || LABS[0].id;
-  nav.innerHTML = [...LABS.map((l) => [l.id, t(l.nav), done[l.id].filter(Boolean).length, l.tasks.length]), ["check", t("Check"), Object.keys(answers).length, QUIZ.length]]
-    .map(([id, text, n, of]) => `<li><a href="#${id}"${id === here ? ' aria-current="page"' : ""}>${text}<small>${n}<span class="sr"> ${t("done")}</span>/${of}</small></a></li>`).join("");
+  const id = location.hash.slice(1), here = id === "check" ? null : LABS.find((l) => l.id === id) || LABS[0], count = (n, of) => `<small>${n}<span class="sr"> ${t("done")}</span>/${of}</small>`;
+  const got = (l) => done[l.id].filter(Boolean).length;
+  chapterRow.innerHTML = CHAPTERS.map(([n, name]) => { const list = LABS.filter((l) => l.ch === n); return `<li><a href="#${list[0].id}"${here?.ch === n ? ' aria-current="true"' : ""}><b>${n}</b> ${t(name)}${list.every((l) => got(l) === l.tasks.length) ? `<small>\u2713<span class="sr"> ${t("done")}</span></small>` : ""}</a></li>`; }).join("") +
+    `<li><a href="#check"${here ? "" : ' aria-current="page"'}>${t("Check")}${count(Object.keys(answers).length, QUIZ.length)}</a></li>`;
+  nav.hidden = !here;
+  nav.innerHTML = here ? LABS.filter((l) => l.ch === here.ch).map((l) => `<li><a href="#${l.id}"${l === here ? ' aria-current="page"' : ""}>${t(l.nav)}${count(got(l), l.tasks.length)}</a></li>`).join("") : "";
 }
 function route(first) {
   const id = location.hash.slice(1) || LABS[0].id;
@@ -302,7 +320,7 @@ function route(first) {
   const lab = LABS.find((l) => l.id === id);
   if (id === "check") openCheck(); else openLab(lab || LABS[0]);
   drawNav();
-  const cur = $('[aria-current="page"]', nav); if (cur) nav.scrollLeft = Math.max(0, cur.parentElement.offsetLeft - 24);
+  for (const row of [chapterRow, nav]) { const cur = $("[aria-current]", row); if (cur) row.scrollLeft = Math.max(0, cur.parentElement.offsetLeft - 24); }
   if (first !== true) { scrollTo(0, 0); $("h1", main).tabIndex = -1; $("h1", main).focus({ preventScroll: true }); }
 }
 addEventListener("hashchange", route);

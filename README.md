@@ -5,7 +5,7 @@
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 153 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
-| [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with seven drawn machines built from textbook problems, in four languages |
+| [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with 26 drawn machines built from textbook problems, chapter by chapter, in four languages |
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with a drawn bench for each and 46 problems you can change |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
@@ -60,7 +60,7 @@ Full videos: [time a twist in a wire, 28 seconds](linear-position-sensors/promo/
 
 ## Maxwell's equations
 
-Crank a generator, pull two coils apart, or push a busbar off center inside a Rogowski coil, and watch every reading follow. The lesson is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](maxwells-equations) to download it.
+Crank a generator, hide from a magnetic field inside an iron shell, or try to outrun light, and watch every reading follow. There are 26 lessons, from vector fields to relativity. The lesson is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](maxwells-equations) to download it.
 
 <p>
 <img src="maxwells-equations/preview-generator.png" width="48%" alt="A hand-cranked generator between two magnet poles, with sliders for field, area, speed and resistance">

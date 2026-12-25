@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/physics.mjs && node texts.mjs",
+    "test": "node tests/physics.mjs && node tests/physics2.mjs && node texts.mjs",
     "test:browser": "node tests/languages.mjs"
   },
   "devDependencies": {

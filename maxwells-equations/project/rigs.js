@@ -79,6 +79,39 @@ const dialLayers = (P, x, y, R, letter, cls, value, full) => [
 const across = (P) => [Math.sin((P.azimuth * Math.PI) / 180), -Math.cos((P.azimuth * Math.PI) / 180)];   // floor direction that runs level across the screen
 const squash = (v, half, most) => (most * v) / (Math.abs(v) + half);   // compress an arrow length, keep its sign
 
+// Round shell standing upright with a window facing the reader
+function shell(P, cx, cy, az, R, Z0, HT) {
+  const side = [Math.sin(az), -Math.cos(az)];
+  const t = 4, half = 2.1, mid = az + Math.PI, arc = (r, a, b) => Array.from({ length: 49 }, (_, i) => { const q = a + ((b - a) * i) / 48; return [cx + r * Math.cos(q), cy + r * Math.sin(q)]; });
+  const outer = arc(R + t, mid - half, mid + half), inner = arc(R, mid - half, mid + half), at = (p, z) => [p[0], p[1], z], z1 = Z0 + HT;
+  const out = [];
+  // inside wall, seen through the window, shaded in strips
+  for (let i = 0; i < 48; i += 3) {
+    const q = mid - half + (2 * half * (i + 1.5)) / 48, nrm = [-Math.cos(q), -Math.sin(q), 0], tone = Math.max(0, Math.min(3, G.toneOf(nrm, P)));
+    if (G.dot3(nrm, G.viewOf(P)) <= 0) continue;
+    const j = Math.min(48, i + 3);
+    out.push(`<path class="iso-shade seamed" data-shade="${tone}" d="${poly([...inner.slice(i, j + 1).map((p) => at(p, Z0)), ...inner.slice(i, j + 1).reverse().map((p) => at(p, z1))], P, true)}"/>`);
+  }
+  const face = (a, b) => `<path class="iso-top edge" d="${poly([at(a, Z0), at(b, Z0), at(b, z1), at(a, z1)], P, true)}"/>`;
+  const skin = [...outer, ...[...inner].reverse()];
+  out.push(L(poly(inner.map((p) => at(p, Z0)), P), { tone: "mid" }));
+  out.push(L([0.25, 0.5, 0.75].map((k) => poly(inner.map((p) => at(p, Z0 + HT * k)), P)).join(""), { tone: "faint" }));
+  // outside of the shell where it still faces us past the cut
+  for (let i = 0; i < 48; i++) {
+    const q = mid - half + (2 * half * (i + 0.5)) / 48, nrm = [Math.cos(q), Math.sin(q), 0];
+    if (G.dot3(nrm, G.viewOf(P)) <= 0) continue;
+    out.push(`<path class="iso-shade seamed" data-shade="${Math.max(0, Math.min(3, G.toneOf(nrm, P)))}" d="${poly([at(outer[i], Z0), at(outer[i + 1], Z0), at(outer[i + 1], z1), at(outer[i], z1)], P, true)}"/>`);
+  }
+  out.push(face(outer[0], inner[0]), face(outer[48], inner[48]));
+  out.push(`<path class="iso-top edge" d="${poly(skin.map((p) => at(p, z1)), P, true)}"/>`);
+  const limb = [az + Math.PI / 2, az - Math.PI / 2].map((q) => [cx + (R + t) * Math.cos(q), cy + (R + t) * Math.sin(q)]);
+  out.push(L(limb.map((p) => K.rise(p, Z0, z1, P)).join(""), { tone: "hi" }));
+  const low = outer.filter((_, i) => { const q = mid - half + (2 * half * i) / 48; return Math.cos(q - az) > -0.02; });
+  const cutA = low.filter((p) => (p[0] - cx) * side[0] + (p[1] - cy) * side[1] > 0), cutB = low.filter((p) => (p[0] - cx) * side[0] + (p[1] - cy) * side[1] < 0);
+  out.push(L([cutA, cutB].map((c) => poly(c.map((p) => at(p, Z0)), P)).join(""), { tone: "hi" }));
+  return out.join("");
+}
+
 const RIGS = {};
 
 // 1. Charged ball, cut in half, inside a Gaussian dome with a tape probe.
@@ -287,7 +320,7 @@ RIGS.generator = () => {
   };
   const near = (u) => (Math.cos(u.angle) * V[1] - Math.sin(u.angle) * V[0] >= 0 ? 1 : -1);
   return {
-    P, animated: true, slow: 0.16, drag: null,
+    P, animated: true, rate: (s) => (s.n / 25) * 0.28, slow: 0.16, drag: null,
     label: "A rectangular wire loop turns on a vertical shaft between a north and a south pole shoe. Blue arrows cross the gap from north to south. Slip rings carry the induced current to a lamp on the base.",
     layers: [
       { key: () => 0, draw: () => base(P, W, H) },
@@ -426,36 +459,7 @@ RIGS.coax = () => {
         out.push(T_KIT.tubePieces(G.fillet([[108, -60, 8], [92, -60, 8], [76, -50, 8]], 6, 5), 3, P, { maxLength: 60, rings: { pitch: 3 } }).map((p) => T_KIT.tubeSvg(p)).join(""));
         return out.join("");
       } },
-      { key: (s) => s.R, draw: (s) => {
-        const R = s.R * U, t = 4, half = 2.1, mid = az + Math.PI, arc = (r, a, b) => Array.from({ length: 49 }, (_, i) => { const q = a + ((b - a) * i) / 48; return [cx + r * Math.cos(q), cy + r * Math.sin(q)]; });
-        const outer = arc(R + t, mid - half, mid + half), inner = arc(R, mid - half, mid + half), at = (p, z) => [p[0], p[1], z], z1 = Z0 + HT;
-        const out = [];
-        // inside wall, seen through the window, shaded in strips
-        for (let i = 0; i < 48; i += 3) {
-          const q = mid - half + (2 * half * (i + 1.5)) / 48, nrm = [-Math.cos(q), -Math.sin(q), 0], tone = Math.max(0, Math.min(3, G.toneOf(nrm, P)));
-          if (G.dot3(nrm, G.viewOf(P)) <= 0) continue;
-          const j = Math.min(48, i + 3);
-          out.push(`<path class="iso-shade seamed" data-shade="${tone}" d="${poly([...inner.slice(i, j + 1).map((p) => at(p, Z0)), ...inner.slice(i, j + 1).reverse().map((p) => at(p, z1))], P, true)}"/>`);
-        }
-        const face = (a, b) => `<path class="iso-top edge" d="${poly([at(a, Z0), at(b, Z0), at(b, z1), at(a, z1)], P, true)}"/>`;
-        const skin = [...outer, ...[...inner].reverse()];
-        out.push(L(poly(inner.map((p) => at(p, Z0)), P), { tone: "mid" }));
-        out.push(L([0.25, 0.5, 0.75].map((k) => poly(inner.map((p) => at(p, Z0 + HT * k)), P)).join(""), { tone: "faint" }));
-        // outside of the shell where it still faces us past the cut
-        for (let i = 0; i < 48; i++) {
-          const q = mid - half + (2 * half * (i + 0.5)) / 48, nrm = [Math.cos(q), Math.sin(q), 0];
-          if (G.dot3(nrm, G.viewOf(P)) <= 0) continue;
-          out.push(`<path class="iso-shade seamed" data-shade="${Math.max(0, Math.min(3, G.toneOf(nrm, P)))}" d="${poly([at(outer[i], Z0), at(outer[i + 1], Z0), at(outer[i + 1], z1), at(outer[i], z1)], P, true)}"/>`);
-        }
-        out.push(face(outer[0], inner[0]), face(outer[48], inner[48]));
-        out.push(`<path class="iso-top edge" d="${poly(skin.map((p) => at(p, z1)), P, true)}"/>`);
-        const limb = [az + Math.PI / 2, az - Math.PI / 2].map((q) => [cx + (R + t) * Math.cos(q), cy + (R + t) * Math.sin(q)]);
-        out.push(L(limb.map((p) => K.rise(p, Z0, z1, P)).join(""), { tone: "hi" }));
-        const low = outer.filter((_, i) => { const q = mid - half + (2 * half * i) / 48; return Math.cos(q - az) > -0.02; });
-        const cutA = low.filter((p) => (p[0] - cx) * side[0] + (p[1] - cy) * side[1] > 0), cutB = low.filter((p) => (p[0] - cx) * side[0] + (p[1] - cy) * side[1] < 0);
-        out.push(L([cutA, cutB].map((c) => poly(c.map((p) => at(p, Z0)), P)).join(""), { tone: "hi" }));
-        return out.join("");
-      } },
+      { key: (s) => s.R, draw: (s) => shell(P, cx, cy, az, s.R * U, Z0, HT) },
       ...knobLayers(P, list),
       { key: () => 0, draw: () => tint("copper", S(K.cylinder(cx, cy, 5.5, Z0, 3, P, 24), { tone: "mid" }) + S(K.cylinder(cx, cy, 2.4, Z0 + 3, HT + 8, P, 18), { tone: "hi", crease: "none" })) },
       { key: (s, u) => [s.f, s.R, s.I0, s.q, u.angle.toFixed(3)], draw: (s, u) => {

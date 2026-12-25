@@ -1,8 +1,8 @@
 <style>
 .top{position:sticky;top:0;z-index:5;background:light-dark(#17181a,#000);color:#fff;padding:0 max(20px,calc((100vw - 1240px)/2))}
-.top{display:flex;align-items:center;gap:14px}.top select{flex:none;height:36px;padding:0 6px;font:16px var(--ui);color:#fff;background:transparent;border:1px solid #8b8d92;border-radius:3px}.top option{color:#17181a;background:#fff}
-.top ul{flex:1;display:flex;gap:2px;margin:0 0 0 -12px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none;position:relative}
-.top li{flex:none}
+.top .row{display:flex;align-items:center;gap:14px}.top select{flex:none;height:36px;padding:0 6px;font:16px var(--ui);color:#fff;background:transparent;border:1px solid #8b8d92;border-radius:3px}.top option{color:#17181a;background:#fff}
+.top ul{flex:1;min-width:0;display:flex;gap:2px;margin:0 0 0 -12px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none;position:relative}
+.top li{flex:none}.top b{font:600 1.05em var(--text)}#nav{border-top:1px solid #45474c}#nav a{min-height:44px}#nav[hidden]{display:none}
 .top a{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 12px;font-size:15px;text-decoration:none;opacity:.78;border-block:3px solid transparent}
 .top a:hover{opacity:1}.top a[aria-current]{opacity:1;font-weight:600;border-bottom-color:currentColor}
 .top small{font-size:13px;font-weight:400;opacity:.75;font-variant-numeric:tabular-nums}
@@ -10,7 +10,7 @@
 .foot{padding:28px max(20px,calc((100vw - 1240px)/2)) 40px;font-size:14px;color:var(--soft)}
 .foot p{max-width:78ch}
 </style>
-<nav class="top" aria-label="Lessons"><ul id="nav"></ul><select id="lang"></select></nav>
+<nav class="top" aria-label="Lessons"><div class="row"><ul id="chapters"></ul><select id="lang"></select></div><ul id="nav"></ul></nav>
 <style>
 .lab{display:grid;grid-template-columns:minmax(0,1fr) 392px;column-gap:0;grid-template-areas:"head panel" "stage panel" "fx fx" "plots plots" "work work" "tasks tasks" "next next"}
 .head{grid-area:head;background:var(--bench);padding:30px 32px 6px max(20px,calc((100vw - 1240px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:center}
@@ -27,7 +27,7 @@
 .knobs{margin-top:20px;border-top:1px solid var(--line)}
 .knob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0 1px;font-size:15px}
 .knob i,th i{font:italic 600 1.12em var(--text)}p i,legend i{font-family:var(--text);line-height:0}
-.knob output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.knob label i{margin-inline-end:.2em}.knob output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .knob input{grid-column:1/-1;width:100%;height:32px;margin:0;appearance:none;background:none;cursor:pointer}
 .knob input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--ink) var(--p),var(--line) var(--p))}
 .knob input::-moz-range-track{height:4px;background:var(--line)}.knob input::-moz-range-progress{height:4px;background:var(--ink)}
@@ -108,10 +108,10 @@ figure{margin:0}figcaption{font-weight:600;margin-bottom:8px}
   .stage svg{max-height:52vh}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 }
 @media(max-width:720px){
-  .head{grid-template-columns:minmax(0,1fr);padding:22px 20px 4px}.law{justify-self:start;font-size:19px;max-width:100%;overflow-x:auto;overflow-y:hidden}
-  .stage-wrap{display:contents}.stage{position:sticky;top:48px;z-index:3;background:var(--bench);padding:0 0 4px;border-bottom:1px solid var(--line)}
+  .head{grid-template-columns:minmax(0,1fr);padding:22px 20px 4px}.law{justify-self:start;font-size:min(19px,4.35vw);max-width:100%;overflow-x:auto;overflow-y:hidden}
+  .stage-wrap{display:contents}.stage{position:sticky;top:93px;z-index:3;background:var(--bench);padding:0 0 4px;border-bottom:1px solid var(--line)}
   .lab{display:block}.note{background:var(--bench);margin:0;padding:12px 20px 18px;min-height:5.6em}
-  .panel{display:flex;flex-direction:column;gap:14px}.knobs{order:-1}.stage svg{max-height:38vh}
+  .panel{display:flex;flex-direction:column;gap:14px}.knobs{order:-1}.stage svg{max-height:34vh}
   .plots,.tasks ul,.quiz ol,.four{grid-template-columns:minmax(0,1fr)}.work li{grid-template-columns:minmax(0,1fr)}.eq{font-size:18px}
   .effects,.plots,.work,.tasks,.next{position:relative;z-index:4;background:var(--bg)}.work{background:var(--bench)}
   table{font-size:14px}th,td{padding:9px 8px}.name{position:sticky;inset-inline-start:0;width:34vw;min-width:34vw;background:var(--bg)}

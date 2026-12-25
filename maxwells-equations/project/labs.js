@@ -1,8 +1,9 @@
 // ---------- Lessons. Words, sliders, outputs, plots and tasks for each machine. ----------
-const PRE = [[1e12, "T"], [1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "\u00b5"], [1e-9, "n"], [1e-12, "p"], [1e-15, "f"]];
+const PRE = [[1e12, "T"], [1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "\u00b5"], [1e-9, "n"], [1e-12, "p"], [1e-15, "f"], [1e-18, "a"]];
 const sig = (v, n = 3) => { if (!isFinite(v)) return "\u221e"; const s = Number(v.toPrecision(n)); return (Math.abs(s) >= 1e5 || (s && Math.abs(s) < 1e-4) ? s.toExponential(n - 1) : String(s)).replace("-", "\u2212"); };
 const si = (v, unit = "", n = 3) => {
-  if (Math.abs(v) < 1e-18) return "0 " + unit;
+  if (!isFinite(v)) return "\u221e";
+  if (Math.abs(v) < 1e-21) return "0 " + unit;
   const m = Math.abs(Number(v.toPrecision(n))), p = PRE.find(([k]) => m >= k * 0.99999) || PRE[PRE.length - 1];
   return (sig(v / p[0], n) + "\u202f" + p[1] + unit).trim();
 };
