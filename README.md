@@ -87,6 +87,8 @@ Take the controller's seat and pick the switch positions yourself, then see how 
 <p>
 <img src="predictive-control/preview-switching-weight.png" width="48%" alt="A strip chart recorder draws an inverter's current beside sliders for weight, sampling time, inductance and voltage">
 <img src="predictive-control/preview-matrix-converter.png" width="48%" alt="A matrix converter drawn as three copper bars crossing three others, with orange posts at the closed switches">
+</p>
+
 ## Resonant converters
 
 Drag a coil, lighten a load, or shift two bridges in time, and watch the current, heat and voltage follow. The lesson covers every chapter with a circuit in a standard textbook, from the first LC tank to closed-loop control. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](resonant-converters) to download it.
