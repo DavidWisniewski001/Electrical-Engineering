@@ -6,7 +6,7 @@ export const sym = { Vo, Io, Vdc, Vr, Ts, Ton, Tr, Tdt, Lo, Co, Ro, Ip, Rl, fr }
 export const STR = {
   lang: "en",
   title: "Switching power supplies",
-  lede: "Eleven problems on Chapters 1 and 4 of Pressman, Billings and Morey. Nine use the book's own numbers and two were added. Move a value, probe the voltage and current at every part, step through the switching cycle, or take on a design challenge.",
+  lede: "Seventeen problems on Chapters 1, 4 and 7 of Pressman, Billings and Morey. All but two come from the book. Move a value, probe the voltage and current at every part, step through the switching cycle, or take on a design challenge.",
   source: "Book: <cite>Switching Power Supply Design</cite>, 3rd edition, McGraw-Hill, 2009. Page numbers are the printed ones.",
   safety: "<strong>For learning, not for sign-off.</strong> These are the book's first-order formulas with ideal or near-ideal parts. A real supply can hold a lethal charge after it is unplugged, and a choke that saturates can destroy its transistor. Check any design against datasheets and measurements on a working unit.",
   navLabel: "Problems", problem: "Problem", predict: "Predict first", lab: "Change it", theory: "What you just saw", work: "Worked with your numbers", check: "Check yourself",
@@ -27,7 +27,7 @@ export const STR = {
   scopeIdeal: "Switching is drawn as instant, with ideal parts. On a bench you would also see ringing, diode recovery spikes and noise at each edge.", scopeLoss: "Q1's edges are drawn at their real length, so you can see voltage and current overlap. The red channel is the two multiplied together.",
   volts: "voltage", amps: "current", watts: "power", ramp: "ramp and error level", drive: "Q1 drive", ripple: "ripple", onBoard: "Show waveforms on the board", ctlName: "PWM", onW: "on", offW: "off",
   polarity: "A diode reads negative while it blocks. A capacitor's current is positive while it charges. A choke's voltage is positive while it stores energy.",
-  axisFly: "primary, A, and secondary, A ÷", openFly: "Open Chapter 4",
+  axisFly: "primary, A, and secondary, A ÷", openNext: { 4: "Open Chapter 4", 7: "Open Chapter 7" }, pause: "Pause", skinBar: "One skin depth", faces: "current, both faces", layersPlot: "The line moves with the cycle. Net current in every layer is the same.", dragSet: { B: "Drag along the curve to change the flux density.", Io: "Drag along the curve to change the load current.", N: "Drag along the curve to change the turns." }, flux: "flux density", vpt: "voltage per turn", faceA: "face toward the core", faceB: "far face", layer: "Layer", timesAvg: "×", scopeCore: "The primary sees a square wave. Flux is the running total of voltage over time, so it ramps up and down between plus and minus the peak.", scopeLayers: "Current density at the two faces of each layer, in multiples of its average. The thick line is the far face, the one read at the right. The dashed line is the face toward the core. The two faces of a layer pull in opposite directions, and more so in each layer further out.", scopeFlux: "The black channel is the flux density in the choke's core.",
   priT: "T1 pri", secT: "T1 sec", priS: "primary", secS: "secondary",
   pri: "in the primary", sec: "in the secondary", flyName: "T1, the flyback choke", flyShort: "T1",
   is: { cont: { true: "Continuous mode", false: "Discontinuous mode" } }, atLeast: "at least", atMost: "at most",
@@ -128,7 +128,7 @@ export const STR = {
       outs: { Ton: "Q1 on-time", Tr: "Choke emptying time", Tdead: "Dead time", Ipk: "Peak current in Q1", Pstored: "Power stored in the choke first", Pdirect: "Power straight from the input" },
       bar: { label: "How the output power gets there", items: ["Stored in the choke first", "Straight from the input"] },
       plot: "Choke current over 40 µs", modeC: "Continuous: no dead time left. A control loop tuned for discontinuous mode may now oscillate.", modeD: "Discontinuous: the choke empties and waits for the next cycle.",
-      cap: "The choke's core volume follows ½LI², up to the size the board can show.",
+      cap: "The choke stays the same size throughout. Only its permeability changes.",
       theory: `<p>With Q1 on, the choke charges and the output capacitor feeds the load alone. With Q1 off, the choke's voltage adds to the input and current flows to the output. Some of the power comes from the energy stored in the choke, and the rest flows straight through from the input at the same time.</p>
       <div class="eq">${Ip} = ${fr(`${Vdc} · ${Ton}`, "L1")}</div>
       <div class="eq">P = ${fr(`½ · L1 · ${Ip}²`, "T")} + ${Vdc} · ${fr(Ip, "2")} · ${fr(Tr, "T")}</div>
@@ -146,7 +146,7 @@ export const STR = {
       controls: { Io: "Load current", Vdc: "Input voltage", Vo: "Output voltage, below ground", L: "Choke inductance", f: "Switching frequency" }, more: { dead: "Dead time, share of the cycle", Po: "Output power" },
       outs: { Ton: "Q1 on-time", Tr: "Choke emptying time", Tdead: "Dead time", Ipk: "Peak current in Q1", Vq: "Voltage across Q1 when off", Pstored: "Power stored in the choke first" },
       plot: "Choke current over 40 µs", modeC: "Continuous: no dead time left. The loop has to be slowed, as with the boost.", modeD: "Discontinuous: the choke empties and waits for the next cycle.",
-      cap: "The choke's core volume follows ½LI², up to the size the board can show.",
+      cap: "The choke stays the same size throughout. Only its permeability changes.",
       theory: `<p>With Q1 on, the choke charges from the input. With Q1 off, the choke keeps its current going in the same direction, down to ground, and that pulls the output below zero through D1. The input and the output are never connected together.</p>
       <div class="eq">P = ${fr(`½ · ${Lo} · ${Ip}²`, "T")}</div>
       <div class="eq">${Vo} = ${Vdc} · ${Ton} · √${fr(Rl, `2 · T · ${Lo}`)}</div>
@@ -251,13 +251,134 @@ export const STR = {
       goals: [{"t": "Get 100 µH at a 10 A peak", "why": "At 10 A only 85 turns are allowed on the 14-permeability core. Around 78 turns gives the inductance and stays inside."}, {"t": "Make the permeability 26 core work", "why": "It can give 139 µH only if the peak current drops to about 6.8 A. At 7.33 A the book had to let this core fall off further than 10%."}, {"t": "Use 40 turns or fewer at 2 A", "why": "At low current the limit is far away, so high permeability pays off. The right core depends on the current."}],
       recap: "High permeability gives inductance cheaply, low permeability gives room for current. A flyback usually needs the room.",
     },
+    xcore: {
+      nav: "Core power", title: "The same core can pass a kilowatt or cook itself", ref: "Sections 7.3.5.1 and 7.4, pp. 314–320, Tables 7.1, 7.2 and 7.4, Eq. 7.18",
+      problem: `<p>A transformer core can pass more power if you push its flux harder or switch it faster. The table for a half bridge says an E55 core at 200 kHz and 1600 gauss could pass 8856 W. A small 813E343 core at the same settings could pass 133 W. Both use the same ferrite, 3C85. How hot does each one get?</p>`,
+      predict: { q: "Both cores lose the same power in every cubic centimeter. Which runs hotter?", options: ["The small one, because it has less surface to cool", "The big one", "They reach the same temperature"], a: 1, why: "The E55 has 27 times the volume but only about 9 times the surface. It has far more heat to push through each square inch. Its core alone would rise by some 200 °C, against 57 °C for the small one.", apply: { core: "813E343" } },
+      controls: { B: "Peak flux density", f: "Switching frequency", Dc: "Copper per ampere" }, toggle: { label: "Core", name: "Core", options: ["813E343, 1.6 cm³", "EC35, 6.5 cm³", "EC41, 10.8 cm³", "EC52, 18.8 cm³", "E55, 43.5 cm³", "EC70, 40.1 cm³"] },
+      outs: { Po: "Power it can pass", Pv: "Loss per cm³", Pc: "Core loss", rise: "Temperature rise from core loss" },
+      plot: "Temperature rise against flux density at this frequency", plotX: "peak flux density, G", plotY: "rise, °C", plotLabels: { lim: "75 °C rise" },
+      okMode: "In a 25 °C room this core stays under 100 °C, the temperature the loss table was measured at.", badMode: "In a 25 °C room this core passes 100 °C, where the loss table was measured. The numbers stop being reliable, and hot ferrite saturates sooner.",
+      cap: "The core is drawn to scale with the others by volume. The dial shows the rise and turns red above 75 °C.",
+      theory: `<p>Power goes up in step with flux density and with frequency. Core loss climbs much faster: roughly with frequency to the power 1.6 and flux density to the power 2.7.</p>
+      <div class="eq">${s("P", "o")} = ${fr(`0.0014 · ${s("B", "max")} · f · ${s("A", "e")} · ${s("A", "b")}`, s("D", "cma"))}</div>
+      <p>${s("A", "e")} is the core's cross-section and ${s("A", "b")} the bobbin's winding area, both in cm². ${s("B", "max")} is in gauss. ${s("D", "cma")} is how much copper each ampere gets, in circular mils. 500 is the book's usual choice, and it says never to go below 300.</p>
+      <div class="eq">Rise = 80 · A<sup>−0.7</sup> · P<sup>0.85</sup></div>
+      <p>A is the outside surface in square inches and P the watts lost. Heat is made in the volume but leaves through the surface, and volume grows faster than surface. So large cores have to run at lower flux above about 50 kHz. This leaves out the copper loss, which the book expects to be about as large again. The estimate is good to about 10 °C.</p>`,
+      note: "For the E55 the book reads 185 °C from its chart. The formula printed with that chart gives 205 °C. Either way the core is far too hot to use. The loss values between the table's points are interpolated.",
+      check: { q: "A forward converter swings its flux from zero to a peak, not from minus to plus. How much power can it pass through the same core, against a push-pull at the same peak and frequency?", options: ["Half as much", "The same", "Twice as much"], a: 0, why: ["It uses half the flux swing, so it needs twice the primary turns, and each turn gets half the copper.", "The push-pull swings through twice the flux, so it needs fewer turns and has room for more copper.", "It is the other way around. The push-pull uses both directions of flux."] },
+      goals: [{"t": "Cool the E55 at 200 kHz and keep 3 kW", "why": "Dropping the flux to about 650 G costs 60% of the power but cuts the loss by a factor of seven. Loss falls much faster than power."}, {"t": "Get 500 W from an EC35", "why": "High frequency with low flux gets there, helped by a little less copper per ampere. The copper then runs hotter, which this page does not count."}, {"t": "Run the small core at full flux below 30 °C", "why": "About 115 kHz is the limit at 1600 G. It still passes 76 W from 1.6 cubic centimeters."}],
+      recap: "Power rises in step with flux and frequency. Core loss rises much faster, and large cores shed it worst.",
+    },
+    layers: {
+      nav: "Proximity effect", title: "Thicker copper can carry current worse", ref: "Sections 7.5.2 and 7.5.6, pp. 321–336, Eq. 7.19 and Figs. 7.8 to 7.10",
+      problem: `<p>A winding has two layers of foil, one on top of the other, and carries alternating current. The foil is four skin depths thick. At high frequency the current no longer spreads evenly through the copper, and each layer disturbs the next. How much does the resistance rise above its DC value?</p><p class="small">The book works with the ratio of 4. This lesson uses 36 mil foil at 100 kHz to give the same ratio.</p>`,
+      predict: { q: "You make the foil thinner, from 36 mil down to 9 mil, a quarter of the copper. What happens to the resistance at 100 kHz?", options: ["It goes up about four times", "It stays about the same", "It drops to less than half"], a: 2, why: "Most of the thick foil carried current the wrong way or none at all. The 9 mil foil has four times the DC resistance, but its AC resistance is under half that of the thick one.", apply: { h: 9 } },
+      controls: { p: "Layers in each portion", h: "Foil thickness", f: "Frequency" },
+      outs: { d: "Skin depth", X: "Thickness ÷ skin depth", Fr: "AC ÷ DC resistance", Rdc: "DC resistance per square", Rac: "AC resistance per square", best: "Best foil thickness" }, more: { over: "AC resistance ÷ best possible" },
+      plot: "Current density through the winding, from the core outward", plotX: "layer", plotY: "times average", plotLabels: { now: "now", env: "largest over the cycle" },
+      cap: "A winding cut open, with the core on both sides. Orange copper carries current one way and blue the other. Stronger color means more current. The layers and the skin depth are drawn to one scale.",
+      theory: `<p>Alternating current makes a changing magnetic field, and that field drives eddy currents in the copper. They crowd the current into a thin skin:</p>
+      <div class="eq">Skin depth = ${fr("2837", "√f")} mil, with f in hertz</div>
+      <p>In a stack it gets worse. Every layer sits in the field of the layers before it. The first layer carries its 1 A on its outer face. The second must carry −1 A on its inner face to cancel that field, so it needs +2 A on its outer face. The third carries −2 A and +3 A. The net current in each layer is still 1 A, but the heat comes from all of it.</p>
+      <div class="eq">${fr(s("R", "ac"), s("R", "dc"))} ≈ ${fr("2p² + 1", "3")} · ${fr("h", "skin depth")} for thick foil</div>
+      <p>p is the number of layers in a portion: the layers between a place where the field is zero and the place where it peaks. h is the foil thickness. Interleaving puts secondary layers between primary layers, so the field never builds up as far and p drops. Two layers interleaved become p = 1, and the ratio falls from about 12 to 4.</p>
+      <p>Interleaving does not help a flyback, because its primary and secondary never conduct together. There the only cure is fewer layers and thinner copper.</p>`,
+      note: "The book reads about 13 off Dowell's curves for two layers at a ratio of 4. Dowell's formula gives 12.4. The book also calls the growth with layers exponential. Its own formula says it grows with the square of the layers. This page assumes a sine wave. Square waves carry harmonics, which make it worse.",
+      check: { q: "A transformer has a four-layer primary and a four-layer secondary, and the copper runs hot at 150 kHz. What helps most without a bigger core?", options: ["Thicker foil in every layer", "Interleave primary and secondary so each portion has fewer layers", "Add a fifth layer in parallel"], a: 1, why: ["Past a certain thickness more copper raises the AC resistance.", "The loss grows with the square of the layers in a portion, so halving p cuts the extra loss to about a quarter.", "Another layer lets the field build up further, so the eddy currents grow."] },
+      goals: [{"t": "Find the best foil for two layers", "why": "About 9 mil, close to one skin depth. The curve is flat near the best point, so 7 to 10 mil would all do."}, {"t": "Make six layers behave", "why": "Six layers need foil of about 5 mil, little more than half a skin depth. This is why many thin strands, or Litz wire, are used in deep windings."}, {"t": "Rescue the thick foil", "why": "One layer per portion is what interleaving gives you. The thick foil still wastes copper, but the ratio falls from 12 to 4."}],
+      recap: "Keep layers few and copper thin. Past about a skin depth, extra copper adds heat.",
+    },
+    gap: {
+      nav: "Gapped choke", title: "The air gap is where a choke keeps its energy", ref: "Section 7.9, design example on pp. 375–386",
+      problem: `<p>Design the output choke for a buck regulator: 25 V in, 5 V out at 10 A, 25 kHz, with no more than 20% ripple. The core is an EC41 in gapped ferrite, which must stay below 250 mT. How much inductance, how many turns and how large a gap?</p>`,
+      predict: { q: "You double the turns and keep the inductance the same by opening the gap. What happens to the peak flux?", options: ["It doubles", "It halves", "It stays the same"], a: 1, why: "The same inductance times current is shared over twice the turns, so the flux halves. The gap has to grow four times, and the winding needs four times the resistance to fit, so the copper loss goes from 2.6 W to about 10 W.", apply: { N: 74 } },
+      controls: { N: "Turns", Io: "Load current", rip: "Ripple, peak to peak", f: "Switching frequency", Vdc: "Input voltage" }, more: { Bac: "Flux swing" },
+      outs: { L: "Inductance needed", Bpk: "Peak flux density", gap: "Total air gap", R: "Winding resistance, hot", P: "Copper loss", rise: "Temperature rise" },
+      plot: "Flux density against choke current", plotX: "choke current, A", plotY: "flux density, mT", plotLabels: { lim: "250 mT limit", sw: "ripple" },
+      okMode: "Inside the 250 mT design limit.", badMode: "Past the 250 mT design limit. Push ferrite into saturation and the choke stops holding the current back, which destroys the transistor.",
+      cap: "The slots in the core's outer legs show the gap, enlarged, up to what the drawing can fit. The core is always an EC41.",
+      theory: `<p>Ripple sets the inductance. While Q1 is off, the choke sees the output plus a diode drop, 5.6 V, and its current falls by the ripple:</p>
+      <div class="eq">L = ${fr(`5.6 V · ${s("t", "off")}`, "ripple")}</div>
+      <p>Flux sets the fewest turns you may use:</p>
+      <div class="eq">N ≥ ${fr(`L · ${s("I", "max")}`, `${s("B", "max")} · ${s("A", "e")}`)}</div>
+      <p>${s("I", "max")} is the peak current and ${s("A", "e")} the area of the center leg. Ferrite conducts flux thousands of times better than air, so nearly all the magnetic push is spent across the gap:</p>
+      <div class="eq">gap = ${fr(`μ<sub>0</sub> · N² · ${s("A", "e")}`, "L")}</div>
+      <p>μ<sub>0</sub> is the permeability of air. The gap does not raise the flux at which ferrite saturates. It raises the current needed to get there. The result is the total: split across the center and outer legs, a spacer needs only half of it. Fill the window with the thickest wire that fits, since in a choke the DC copper loss usually rules.</p>`,
+      note: "The book uses three different areas for this core. Its table lists 121 mm² for an EC41, the turns and gap use 106 mm², and the core-loss check uses 71 mm², which is an EC35's. This page uses 106 mm² throughout, so the flux swing comes out at 45 mT where the book has 68 mT. The core loss is small either way.",
+      check: { q: "The choke saturates at start-up, when the current overshoots to 16 A. The inductance must stay the same. What fixes it?", options: ["Fewer turns and a smaller gap", "More turns and a larger gap", "A ferrite with higher permeability"], a: 1, why: ["Fewer turns raise the flux for the same inductance and current.", "Flux is L times I over turns times area, so more turns lower it, and a larger gap brings the inductance back down. The price is copper loss.", "The gap dominates, so the ferrite's own permeability hardly matters."] },
+      goals: [{"t": "Cut the gap in half", "why": "The gap has to hold the energy, so less energy means less gap. Allowing 60% ripple needs a third of the inductance. The price is more ripple for the output capacitor to absorb."}, {"t": "Bring the rise below 30 °C", "why": "At 35 kHz the choke needs less inductance, so fewer turns do, and thicker wire fits. Switching losses go up in exchange."}, {"t": "Take the same core to 20 A with 2 A of ripple", "why": "It takes about 70 turns and a gap of some 7 mm. The flux is back within bounds, but the wire is now so long and thin that it loses over 30 W. The winding would burn, so this job needs a larger core."}],
+      recap: "Ripple sets inductance, flux sets the fewest turns, and the gap makes the two agree.",
+    },
+    kool: {
+      nav: "Powder toroid", title: "Check the turns: 70 or 220?", ref: "Section 7.11.3, design example on pp. 397–402, Table 7.11",
+      problem: `<p>The same buck regulator now needs a much larger choke, 1.2 mH at 10 A, on a Kool Mµ powder toroid, core 77868. The maker lists 30 nH for each turn squared. Powder cores lose permeability as the current pushes them. The book first finds 200 turns, corrects for the lost permeability, and ends at 70. Does 70 turns work?</p>`,
+      predict: { q: "The correction accounts for permeability falling to 85%. Which way should the turns go from 200?", options: ["Down, to about 70", "Up, to about 220", "They stay at 200"], a: 1, why: "Less inductance per turn needs more turns. With 70 the choke has about 0.14 mH, roughly a ninth of what the design calls for. It takes about 220.", apply: { N: 220 } },
+      controls: { N: "Turns", Io: "Load current", f: "Switching frequency" },
+      outs: { L: "Inductance at this current", H: "Magnetizing force", pct: "Permeability left", dI: "Ripple current", P: "Copper loss", rise: "Temperature rise" },
+      plot: "Inductance against load current, with these turns", plotX: "load current, A", plotY: "inductance, mH", plotLabels: { need: "1.2 mH needed" },
+      okMode: "Meets the 1.2 mH the design asks for.", badMode: "Short of the 1.2 mH the design asks for.",
+      cap: "The number of wires drawn follows the turns, but not one for one.",
+      theory: `<p>A powder core has no single gap. Each grain is coated, so the gap is spread through the whole ring. As the current rises the permeability sags gradually, with no cliff like ferrite's.</p>
+      <div class="eq">H = ${fr("0.4π · N · I", "path length in cm")} oersteds</div>
+      <div class="eq">L = N² · ${s("A", "l")} · permeability left</div>
+      <p>${s("A", "l")} is the inductance of one turn at low current. The turns you need depend on the permeability, which depends on H, which depends on the turns. So you go round: guess the turns, find H, look up the permeability, correct the turns, and repeat until they settle.</p>
+      <p>Filling the window with copper makes the resistance grow with the square of the turns, because each extra turn also makes every turn thinner.</p>`,
+      note: "On p. 399 the book divides by 25.5 × 10<sup>−6</sup> where it should be 25.5 × 10<sup>−9</sup>, and prints 69 turns instead of 217. The wire size, copper loss and flux steps after it then use 70. The printed copper loss, 8 W, happens to be right for 220 turns: the wire resistance it uses belongs to a wire a tenth of the area that 70 turns would have room for.",
+      check: { q: "After winding a powder choke you measure its inductance with no current, and it matches the design exactly. Is it good?", options: ["Yes, inductance is inductance", "No, it will fall short at full load", "No, it will be too high at full load"], a: 1, why: ["The permeability drops as DC current rises, so a no-load reading flatters the choke.", "The design value is needed at full current. The no-load reading should be higher, by about 20% in this design.", "Current lowers the permeability of a powder core. It never raises it here."] },
+      goals: [{"t": "Hit 1.2 mH at 10 A", "why": "About 218 turns is the least that works. The permeability has dropped to 84% there, so it takes 9% more turns than the first guess of 200."}, {"t": "Get 0.8 mH at 20 A", "why": "The core copes, but the copper loss at 20 A is enormous. A choke like this needs a larger core, because its size goes with ½LI²."}, {"t": "Keep 90% of the permeability at 10 A", "why": "It takes about 105 turns or fewer, which gives only 0.3 mH. A core that hardly sags is a core that is hardly used."}],
+      recap: "Powder cores sag gently, so find the turns by going round: turns, force, permeability, turns.",
+    },
+    powder: {
+      nav: "Core materials", title: "One choke, three powders", ref: "Section 7.12, three design examples on pp. 403–417",
+      problem: `<p>A boost regulator lifts 100 V to 200 V at 50 kHz, with 10 A in its choke. This choke works hard: every half cycle puts 100 V across it for 10 µs. The first design uses #40 iron powder, the cheapest mix, with 53 turns. The core loses about 14 W and the copper 2.5 W. What would you change?</p>`,
+      predict: { q: "You keep the #40 mix and add turns. What happens to the total loss?", options: ["It keeps falling as you add turns", "It falls, reaches a lowest point, then rises", "It rises from the start"], a: 1, why: "More turns share the volt-seconds, so the flux swing and the core loss fall. But the wire gets longer and thinner, so the copper loss climbs. The total is lowest where the two are about equal, near 80 turns.", apply: { N: 84 } },
+      controls: { N: "Turns", Idc: "Choke current" }, toggle: { label: "Core material", name: "Material", options: ["#40 iron powder, cheapest", "#8 iron powder, lower loss", "#60 Kool Mµ, smaller core"] }, more: { ratio: "Core loss ÷ copper loss" },
+      outs: { G: "Flux swing", Pc: "Core loss", Pw: "Copper loss", total: "Total loss", rise: "Temperature rise", L: "Inductance", dI: "Ripple current" },
+      bar: { label: "Where the heat comes from", items: ["Copper", "Core"] },
+      plot: "Loss against turns for this material. Each step is a change of wire gauge", plotX: "turns", plotY: "loss, W", plotLabels: { c: "core", w: "copper", t: "total" },
+      okMode: "At or below the 40 °C rise the design allows.", badMode: "Hotter than the 40 °C rise the design allows.",
+      cap: "The choke is drawn a little smaller for Kool Mµ, whose core is smaller.",
+      theory: `<p>Volt-seconds and turns set the flux swing. The core material has no say in it:</p>
+      <div class="eq">Swing = ${fr("V · t", `N · ${s("A", "e")}`)}</div>
+      <p>What the material decides is how much heat that swing makes, and how many turns the inductance needs. At 50 kHz the book's figures are 600 mW/cm³ for #40 at 524 gauss, 190 for #8 at 400 gauss and 60 for Kool Mµ at 433 gauss. It halves them, because the makers measure with flux swinging both ways.</p>
+      <p>At a fixed core size, the total loss is lowest where core and copper loss are about equal. #40 reaches that point too hot. #8 reaches it at 69 turns and about 40 °C. Kool Mµ is better still on a smaller core, limited by its copper.</p>
+      <p>Loss at other swings is taken as going with the square of the swing. That is this lesson's assumption, not the book's.</p>`,
+      note: "The book prints the #40 core loss as 13.4 W. Its own numbers, 47.7 cm³ at 300 mW/cm³, give 14.3 W. It also skips the permeability correction for the iron powders, so their inductance at 10 A would be lower than shown here. Kool Mµ includes it.",
+      check: { q: "A buck choke carries 10 A DC with only 2% ripple. Which core material makes sense?", options: ["The lowest-loss material, whatever it costs", "The cheap iron powder", "Ungapped ferrite"], a: 1, why: ["With so little flux swing the core loss is tiny in any material, so low loss buys nothing.", "Small ripple means small flux swing and little core loss. Then price and saturation decide, and iron powder does well on both.", "Without a gap, 10 A of DC would saturate it at once."] },
+      goals: [{"t": "Balance #40 without changing the core", "why": "Near 84 turns the two losses are about equal, but the total is still 12 W and the rise about 50 °C. This material cannot meet the limit on this core."}, {"t": "Get below 6 W and keep 0.6 mH", "why": "Kool Mµ at 66 turns loses about 5 W on a slightly smaller core. The book ends at the same place."}, {"t": "Make cheap #40 work at 3 A", "why": "At light current the copper has little to do, so add turns until the core cools down. The total falls from 14 W to about 4 W."}],
+      recap: "Turns trade core loss against copper loss. Material decides how good the best point can be.",
+    },
+    swing: {
+      nav: "Swinging choke", title: "A choke that grows when the load shrinks", ref: "Section 7.13, design example on pp. 417–421",
+      problem: `<p>A choke only needs a lot of inductance at light load, where the current is close to running dry. A swinging choke is pushed deep into its curve at full load on purpose, so its inductance rises as the load falls. This one has 98 turns on a Kool Mµ E core, in the same 25 V to 5 V buck regulator. How far does it swing?</p>`,
+      predict: { q: "The load drops from 10 A to 1 A. What does the inductance do?", options: ["It stays at 1.3 mH", "It falls with the current", "It nearly doubles"], a: 2, why: "At 10 A only 52% of the permeability is left. At 1 A almost all of it is back, so the inductance climbs from 1.3 mH to 2.4 mH and the ripple nearly halves.", apply: { Io: 1 } },
+      controls: { Io: "Load current", N: "Turns", f: "Switching frequency" }, more: { ratio: "Swing, 2 A against 20 A" },
+      outs: { H: "Magnetizing force", pct: "Permeability left", L: "Inductance at this load", dI: "Ripple current", dry: "Load where it runs dry", P: "Copper loss" },
+      plot: "Inductance against load current", plotX: "load current, A", plotY: "inductance, mH", plotLabels: { fix: "a fixed choke" },
+      modeC: "Continuous: the choke always carries current.", modeD: "Discontinuous: the choke empties every cycle.",
+      cap: "The choke stays the same size throughout. Only its permeability changes.",
+      theory: `<p>In Chapter 1 the choke ran dry when the load fell to half the ripple. A fixed choke has the same ripple at every load. This one has less ripple at light load, so it stays continuous further down.</p>
+      <div class="eq">N = ${fr("H · path length", "0.4π · I")}</div>
+      <p>The design works backwards. Choose the force H that puts full load on the steep part of the curve, 100 oersteds here, and the turns follow. The price is plain in the numbers: more turns, more copper loss, and less room before saturation when the load overshoots.</p>
+      <p>It also changes the control loop. The inductance is part of the output filter, so the loop has to stay stable over the whole swing.</p>`,
+      note: "The book says the inductance is back to 100% at 2 A, which it calls 2 oersteds. With 98 turns, 2 A gives 20 oersteds, where the curve is nearer 90%. The swing from 2 A to 20 A is then about 3.6 to 1. The book prints 5 to 1. The permeability curve here passes through the book's readings at 55, 100 and 200 oersteds, and is an estimate elsewhere.",
+      check: { q: "Your regulator's load never drops below half of full load. Is a swinging choke worth it?", options: ["Yes, more inductance is always better", "No, it adds turns and copper loss for a benefit you never use", "No, because it only works in flybacks"], a: 1, why: ["The extra inductance appears only at light load, which this regulator never sees.", "The advantage is at light load. Here you would pay for it in copper loss at full load and get nothing back.", "It is made for chokes in continuous conduction, such as a buck's output choke."] },
+      goals: [{"t": "Hold 1 mH at 15 A", "why": "It takes about 116 turns, and the copper loss climbs to some 27 W. Deep in the curve, extra turns push the core further down almost as fast as they add inductance."}, {"t": "Swing by at least 4.5 to 1", "why": "More turns push full load further down the curve. The core has less left at 20 A, so an overload would find a much smaller choke."}, {"t": "Keep the copper under 5 W", "why": "75 turns stays below 5 W and gives nearly 0.9 mH at 10 A. It swings less, about 2.7 to 1."}],
+      recap: "Working on the curve trades copper loss at full load for smooth current at light load.",
+    },
   },
-  chapters: { 1: "Chapter 1: basics", 4: "Chapter 4: flyback" }, chapLabel: "Chapter", recapNav: "Recap",
+  chapters: { 1: "Chapter 1: basics", 4: "Chapter 4: flyback", 7: "Chapter 7: magnetics" }, chapLabel: "Chapter", recapNav: "Recap",
   recapTitle4: "Two modes, side by side", recapIntro4: "The same 50 W supply from 38 V, designed both ways with a turns ratio of 9. These are true peak currents.",
   recapHead4: ["Mode", "Primary inductance", "Primary peak", "Secondary peak", "Control loop"],
   recapRows4: [["Discontinuous", "52 µH", "6.9 A", "62 A", "Fast. No right-half-plane zero"], ["Continuous", "791 µH", "3.05 A", "27.1 A", "Must be slowed to stay stable"]],
   nextTitle4: "Next: Chapter 7, transformers and chokes",
-  nextText4: "Every problem here came back to the core: how much energy it holds, how much current it survives and how its windings heat up. Chapter 7 designs that part properly. Chapters 2 and 3 cover the push-pull, forward and bridge converters, which move power while Q1 is on.",
+  nextText4: "Every problem here came back to the core: how much energy it holds, how much current it survives and how its windings heat up. Chapter 7 designs that part properly. The book covers push-pull, forward and bridge converters in Chapters 2 and 3, which move power while Q1 is on. They are not in this lesson yet.",
+  recapTitle7: "Three ways to spread the gap", recapIntro7: "A choke has to hold energy without saturating, so its core needs a gap somewhere. Where the gap is decides how the choke behaves.",
+  recapHead7: ["Core", "Where the gap is", "When current rises", "Best for"],
+  recapRows7: [["Gapped ferrite", "One cut in the core", "Holds, then drops off a cliff", "High ripple, high frequency"], ["Kool Mµ powder", "Between coated grains", "Sags gently", "Moderate ripple, and swinging chokes"], ["Iron powder", "Between coated grains", "Sags gently", "Low ripple, lowest price"]],
+  nextTitle7: "Next: Chapter 11, snubbers",
+  nextText7: "You can now size the parts that store energy. The waveforms still switch instantly in this lesson, which real ones do not. Chapter 11 covers what happens in those moments: voltage spikes, ringing and the snubber circuits that tame them.",
   recapTitle: "Four circuits, side by side",
   recapIntro: "All four use the same few parts. Where each part sits decides what the circuit can do.",
   recapHead: ["Circuit", "Output", "Where the choke sits", "What limits it"],

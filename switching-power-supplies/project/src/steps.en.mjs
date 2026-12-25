@@ -71,6 +71,47 @@ export const STEPS = {
     ["Inductance at zero current", `${u.n(r.L0 / (s.N / 1000) ** 2 * 1e3)} mH · ${fr(`${u.n(s.N)}²`, "1000²")} = <b>${u.uH(r.L0)}</b>`],
     ["Inductance at the peak", r.use <= 1 ? `down ${u.pc(r.fall)}, to <b>${u.uH(r.Lnow)}</b> (estimate)` : `past the limit, so it cannot be read from the table`],
   ],
+  xcore: (s, r, u) => [
+    ["Power the core can pass, half bridge", `${fr(`0.0014 · ${u.n(s.B)} · ${u.n(s.f)} · Ae · Ab`, u.n(s.Dc))} = <b>${u.W(r.Po)}</b>`],
+    ["Loss in each cubic centimeter", `material 3C85 at ${u.n(s.B)} G and ${u.n(s.f / 1e3)} kHz: <b>${u.n(r.Pv)} mW/cm³</b>`],
+    ["Core loss", `${u.n(r.Pv)} · ${u.n(r.vol)} cm³ = <b>${u.W(r.Pc)}</b>`],
+    ["Temperature rise", `80 · A<sup>−0.7</sup> · ${u.n(r.Pc)}<sup>0.85</sup> = <b>${u.n(r.rise)} °C</b>, from the core alone`],
+  ],
+  layers: (s, r, u) => [
+    ["Skin depth", `${fr("2837", `√${u.n(s.f)}`)} = <b>${u.n(r.d)} mil</b>`],
+    ["Foil thickness in skin depths", `${fr(u.n(s.h), u.n(r.d))} = <b>${u.n(r.X)}</b>`],
+    ["AC over DC resistance, Dowell", `for ${s.p} layer${s.p > 1 ? "s" : ""} per portion: <b>${u.n(r.Fr)}</b>`],
+    ["AC resistance of one square of the winding", `${u.n(r.Rdc * 1e6)} µΩ · ${u.n(r.Fr)} = <b>${u.n(r.Rac * 1e6)} µΩ</b>`],
+    ["Best foil for this frequency and layer count", `about <b>${u.n(r.best)} mil</b>, where the AC resistance is ${u.n(1 / r.over)} of yours`],
+  ],
+  gap: (s, r, u) => [
+    ["Off-time, with a 0.6 V diode", `<b>${u.us(r.Tfall)}</b>`],
+    ["Inductance for the ripple", `${fr(`5.6 · ${u.n(r.Tfall * 1e6)}`, u.n(r.dI))} = <b>${u.uH(r.L)}</b>`],
+    ["Peak flux density", `${fr(`${u.n(r.L * 1e6)} µH · ${u.n(r.Ipk)} A`, `${s.N} · 106 mm²`)} = <b>${u.n(r.Bpk * 1e3)} mT</b>`],
+    ["Total air gap", `${fr(`μ<sub>0</sub> · ${s.N}² · 106 mm²`, `${u.n(r.L * 1e6)} µH`)} = <b>${u.n(r.gap * 1e3)} mm</b>`],
+    ["Wire and copper loss", `${r.awg} AWG, ${u.mR(r.R)} hot. ${u.n(s.Io)}² · ${u.mR(r.R)} = <b>${u.W(r.P)}</b>, about ${u.n(r.rise)} °C of rise`],
+  ],
+  kool: (s, r, u) => [
+    ["Magnetizing force", `${fr(`0.4π · ${s.N} · ${u.n(s.Io)}`, "20 cm")} = <b>${u.n(r.H)} Oe</b>`],
+    ["Permeability left", `<b>${u.pc(r.pct)}</b> of its starting value`],
+    ["Inductance", `${s.N}² · 30 nH · ${u.n(r.pct)} = <b>${u.n(r.L * 1e3)} mH</b>. The design needs 1.2 mH`],
+    ["Copper", `7.2 cm² ÷ ${s.N} = ${u.n(r.area * 100)} mm² each turn, <b>${u.mR(r.R)}</b> in all`],
+    ["Copper loss", `${u.n(s.Io)}² · ${u.mR(r.R)} = <b>${u.W(r.P)}</b>, about ${u.n(r.rise)} °C of rise`],
+  ],
+  powder: (s, r, u) => [
+    ["Flux swing", `${fr("100 V · 10 µs", `${s.N} · core area`)} = <b>${u.n(r.G)} G</b>`],
+    ["Core loss", `half the chart value at that swing, times the volume = <b>${u.W(r.Pc)}</b>`],
+    ["Copper loss", `${r.awg} AWG. ${u.n(s.Idc)}² · R = <b>${u.W(r.Pw)}</b>`],
+    ["Total and temperature rise", `${u.n(r.Pc)} + ${u.n(r.Pw)} = <b>${u.W(r.total)}</b>, about ${u.n(r.rise)} °C`],
+    ["Inductance and ripple", `<b>${u.n(r.L * 1e3)} mH</b>, so ${u.A(r.dI)} peak to peak`],
+  ],
+  swing: (s, r, u) => [
+    ["Magnetizing force", `${fr(`0.4π · ${s.N} · ${u.n(s.Io)}`, "12.3 cm")} = <b>${u.n(r.H)} Oe</b>`],
+    ["Permeability left", `<b>${u.pc(r.pct)}</b>`],
+    ["Inductance here", `${s.N}² · 261 nH · ${u.n(r.pct)} = <b>${u.n(r.L * 1e3)} mH</b>`],
+    ["Load where it runs dry", `<b>${u.mA(r.dry)}</b>. A choke fixed at its 10 A inductance would run dry at ${u.mA(r.dryFixed)}`],
+    ["Copper loss", `${r.awg} AWG: <b>${u.W(r.P)}</b>, about ${u.n(r.rise)} °C of rise`],
+  ],
 };
 const flySteps = (s, r, u) => [
   r.cont ? ["On-time in continuous mode", `T · ${fr(`${u.n(s.n)} · ${u.n(s.Vo + 1)}`, `${u.n(s.Vdc - 1)} + ${u.n(s.n)} · ${u.n(s.Vo + 1)}`)} = <b>${u.us(r.Ton)}</b>`]

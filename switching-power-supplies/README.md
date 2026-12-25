@@ -5,6 +5,7 @@ An interactive lesson for engineers on how switching power supplies work, built 
 <p>
 <img src="preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside sliders for load, voltage, inductance and frequency">
 <img src="preview-flyback-scope.png" width="48%" alt="Voltage and current waveforms at every part of a flyback converter on one time axis">
+<img src="preview-foil.png" width="97%" alt="Two layers of thick copper foil cut open, colored by which way the current flows inside them, beside sliders for layers, thickness and frequency">
 </p>
 
 ## Use it
@@ -15,7 +16,7 @@ In each problem you can:
 
 - change the inputs and compare the results with the book's values
 - read the voltage and current waveforms at every part, and drag through the switching cycle
-- take on three design challenges, 33 in all
+- take on three design challenges, 51 in all
 - plot any result against any input, and save up to three designs to compare
 - follow the solution worked with your own numbers
 
@@ -38,6 +39,12 @@ The core saturation problem has no waveforms, because the book gives only its pe
 | 4 | The flyback's output capacitor | Sections 4.6 and 4.6.4, pp. 134–135 and 145–146 | Yes |
 | 4 | Continuous against discontinuous mode | Section 4.8.4, pp. 153–154 | Yes |
 | 4 | Core saturation in four powder cores | Section 4.6.3, pp. 142 and 148–149 | Yes |
+| 7 | How much power a core can pass, and how hot it gets | Sections 7.3.5.1 and 7.4, pp. 314–320 | Yes |
+| 7 | Foil layers and the proximity effect | Sections 7.5.2 and 7.5.6, pp. 321–336. Foil thickness and frequency were chosen for the lesson | Yes, the resistance ratios |
+| 7 | A gapped ferrite choke | Section 7.9, pp. 375–386 | Yes |
+| 7 | A Kool Mµ powder toroid | Section 7.11.3, pp. 397–402 | The force and permeability agree. The turns do not |
+| 7 | One boost choke in three powder materials | Section 7.12, pp. 403–417 | Yes |
+| 7 | A swinging choke | Section 7.13, pp. 417–421 | Yes, except the swing |
 
 The two added problems have no printed answer. They were checked against the book's equations and with an energy balance.
 
@@ -48,6 +55,12 @@ The two added problems have no printed answer. They were checked against the boo
 - **p. 29:** the capacitive ripple is counted twice, as 10 mV. Peak to peak it is 5 mV.
 - **p. 146, Eq. 4.15:** the formula gives 8.9 A RMS of capacitor ripple current for the 50 W design. The whole waveform gives about 18 A.
 - **p. 154:** the continuous-mode "peak" currents, 2.77 A and 24.6 A, are mid-ramp values. The peaks are about 3.05 A and 27.1 A.
+- **p. 319:** the book reads a rise of 185 °C for the E55 core from its chart. The formula printed with the chart gives 205 °C.
+- **p. 330–333:** the book says proximity loss grows exponentially with layers. Its own formula grows with the square of the layers.
+- **pp. 377–383:** the EC41 core area is given as 106, 71 and 121 mm² in different places. The lesson uses 106 mm², so the flux swing is 45 mT, not 68 mT.
+- **p. 399:** the Kool Mµ toroid needs about 220 turns, not 70. The book divides by 25.5 × 10⁻⁶ where it should be 25.5 × 10⁻⁹. With 70 turns the inductance is about 0.14 mH, not 1.2 mH.
+- **p. 410:** the iron powder core loss prints as 13.4 W. Its own figures, 47.7 cm³ at 300 mW/cm³, give 14.3 W.
+- **p. 420:** 2 A through 98 turns gives 20 oersteds, not 2. The choke then swings about 3.6 to 1 from 2 A to 20 A, not 5 to 1.
 
 ## Change it
 
@@ -71,9 +84,9 @@ npm run test:browser
 
 ## Limits
 
-The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem draws switching edges at their real length. Ringing and diode recovery are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
+The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem draws switching edges at their real length. Ringing and diode recovery are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
 
-Chapters 2, 3 and 5 to 17 are not covered yet, and neither are Sections 1.3.8, 4.9 and 4.10.
+Chapters 2, 3, 5, 6 and 8 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 4.9 and 4.10 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
 
 ## Sources and third-party parts
 

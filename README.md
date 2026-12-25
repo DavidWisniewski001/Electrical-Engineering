@@ -11,7 +11,7 @@
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change |
-| [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies, with voltage and current waveforms at every part and 11 problems you can change |
+| [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies and on transformer and choke design, with waveforms at every part and 17 problems you can change |
 
 ## Circuit analysis
 
@@ -118,7 +118,7 @@ Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees
 
 ## Switching power supplies
 
-Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Then take on 33 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
+Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Then design the chokes and see why thicker copper can run hotter. There are 51 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
 
 <p>
 <img src="switching-power-supplies/preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside its sliders">

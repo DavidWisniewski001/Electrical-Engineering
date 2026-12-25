@@ -56,8 +56,8 @@ export function boardKit(k) {
     return o.join("");
   }
   // Gapped E-core choke. s scales every edge, so volume goes as s cubed.
-  function choke(x, y, s, { lit = false, split = 0 } = {}) {
-    const o = [], w = 38 * s, d = 19 * s, t = 6.5 * s, leg = 6.5 * s, win = 19 * s, g = 1.1, r = 9.4 * s;
+  function choke(x, y, s, { lit = false, split = 0, gap = 1.1 } = {}) {
+    const o = [], w = 38 * s, d = 19 * s, t = 6.5 * s, leg = 6.5 * s, win = 19 * s, g = gap, r = 9.4 * s;
     const X = x - w / 2, Y = y - d / 2, z0 = 2;
     o.push(L(k.planOutline({ x: X - 2, y: Y - 2, w: w + 4, d: d + 4, r: 2 }, 0, P, 3), { tone: "lo" }));
     for (const dx of [-0.36, 0.36]) for (const dy of [-0.36, 0.36]) o.push(S(k.cylinder(x + w * dx, y + d * dy, 1.2, 0, z0, P, 12), { tone: "mid", crease: "none" }));
@@ -136,6 +136,38 @@ export function boardKit(k) {
     return L(k.lineOnTop([-108, y], [-28, y], 0, P), { tone: "mid" }) + L(t.minor, { tone: "lo" }) + L(t.major, { tone: "mid" });
   }
 
+  // Chapter 7 benches that are not power stages.
+  function dial(x, y, share, hot) {
+    const o = [], R = 21, z = 5, top = z + 9, a = (-0.75 + 1.5 * Math.min(1, share)) * Math.PI, pt = (r, q) => [x + Math.sin(a + q) * r, y - Math.cos(a + q) * r];
+    o.push(S(k.cylinder(x, y, 13, 0, z, P, 32), { tone: "mid" })); o.push(S(k.cylinder(x, y, R, z, 9, P, 56, 0.7), { tone: "hi", crease: "lo", inner: L(k.sideArc(x, y, R, top - 3, P, 40), { tone: "faint" }) }));
+    o.push(L(k.ring(x, y, R - 2.2, top, P, 56), { tone: "lo" })); const t = k.radialTicks(x, y, R - 3, 31, 5, top, [1.6, 3.4], P, -0.75 * Math.PI, 1.5 * Math.PI * 31 / 30); o.push(L(t.minor, { tone: "lo" }), L(t.major, { tone: "mid" }));
+    o.push(`<path class="needle${hot ? " hot" : ""}" d="${k.lineOnTop(pt(4, Math.PI), pt(R - 5, 0), top, P)}"/>`, D([at([x, y, top])], { size: 1.6, tone: "hi" }));
+    return o.join("");
+  }
+  function coreScene(size) {
+    const s = size.L, X = -8, Y = -12, r = 9.4 * s, dx = 74, dy = 12;
+    const lead = (y) => cu(TERM - 6, y - 6.5, X - 19 * s - TERM + 10, 13), out = (y) => cu(X + 19 * s - 4, y - 6.5, RL + 11 - X - 19 * s, 13);
+    return { under: base() + lead(TOP) + lead(GND) + out(TOP) + out(GND) + cu(RL - 4.5, TOP + 6.5, 9, 23) + cu(RL - 4.5, 18, 9, GND - 24.5) + ruler(), over: [silk(TERM + 7, 65, "In", 10), silk(X, 65, "T1", 11), silk(dx, 65, "Rise", 10), silk(RL - 3, 65, "Load", 10), terminal(TOP), L(k.onTop([[X, Y + 6], [X, dy - 2], [dx - 13, dy - 2]], 0, P), { tone: "mid" }) + L(k.onTop([[X + 3, Y + 6], [X + 3, dy + 1], [dx - 13, dy + 1]], 0, P), { tone: "mid" }), `<g class="part" data-p="L">${choke(X, Y, s, { lit: true, split: 3 })}</g>`, dial(dx, dy, size.rise / 250, size.rise > 75), load(RL, 5), terminal(GND)].join("") };
+  }
+  // A winding cut open: the far half of the core, then each foil layer standing on edge with its cut face toward you.
+  const STRIPS = 14;
+  function layerScene({ p, h, d }) {
+    const o = [], ins = Math.max(4, 0.35 * h), room = 196, sc = Math.min(room / (p * h + (p + 1) * ins), 5), z0 = 11, z1 = 56, y0 = -46, y1 = 26, X0 = -100;
+    const quad = (pts, cls, extra = "") => `<path class="${cls}" ${extra} d="M${pts.map((q) => at(q).map((v) => v.toFixed(1)).join(" ")).join("L")}Z"/>`;
+    o.push(box(-134, y0 - 6, 268, y1 - y0 + 12, 1.5, 0, z0, { tone: "mid", className: "ferrite" }, 3, 0.6)); o.push(box(-134, y0 - 6, 30, y1 - y0 + 12, 1.5, z0, z1 - z0 + 4, { tone: "mid", className: "ferrite" }, 3, 0.6));
+    let x = X0 + ins * sc;
+    for (let m = 1; m <= p; m++) {
+      const w = h * sc; o.push(box(x, y0, w, y1 - y0, 0.2, z0, z1 - z0, { tone: "mid", className: "foil" }, 1));
+      for (let q = 0; q < STRIPS; q++) { const a = x + (w * q) / STRIPS, b = x + (w * (q + 1)) / STRIPS; o.push(quad([[a, y1, z0], [b, y1, z0], [b, y1, z1], [a, y1, z1]], "jq"), quad([[a, y0, z1], [b, y0, z1], [b, y1, z1], [a, y1, z1]], "jq")); }
+      o.push(quad([[x + w, y0, z0], [x + w, y1, z0], [x + w, y1, z1], [x + w, y0, z1]], "jf"));
+      o.push(`<path class="foiledge" d="M${[[x, y1, z0], [x + w, y1, z0], [x + w, y1, z1], [x, y1, z1], [x, y1, z0]].map((q) => at(q).map((v) => v.toFixed(1)).join(" ")).join("L")}"/>`);
+      x += w + ins * sc;
+    }
+    o.push(box(104, y0 - 6, 30, y1 - y0 + 12, 1.5, z0, z1 - z0 + 4, { tone: "mid", className: "ferrite" }, 3, 0.6));
+    const dl = Math.min(d * sc, 190); o.push(`<path class="skinbar" d="${k.lineOnTop([X0, 46], [X0 + dl, 46], 0, P)}${k.lineOnTop([X0, 41], [X0, 51], 0, P)}${k.lineOnTop([X0 + dl, 41], [X0 + dl, 51], 0, P)}"/>`, silk(X0 + 4, 64, size_txt, 10, "start"));
+    return { under: base(), over: o.join("") };
+  }
+  let size_txt = "One skin depth";
   // Current loops. Each is a list of floor points walked in the direction the current flows.
   const T0 = TERM + 4, path = {
     "in-s1-s2-load": [[T0, TOP], [RL, TOP], [RL, GND], [T0, GND]],
@@ -174,10 +206,13 @@ export function boardKit(k) {
   const part = (name, svg) => (svg ? `<g class="part" data-p="${name}">${svg}</g>` : "");
   const ampWidth = (a) => Math.min(7, 1.6 + 0.62 * a);
   function scene(cfg, size, changed = {}) {
+    if (cfg.bench === "core") return coreScene(size);
+    if (cfg.bench === "layers") { size_txt = cfg.txt || size_txt; return layerScene(size); }
     const slot = (name, x, y, where) => {
       const lit = cfg.lit === where;
-      if (name === "L" && cfg.toroid) return toroid(x + 2, y + 4, size.N, { lit });
+      if (name === "L" && cfg.toroid) return toroid(x + 2, cfg.fly ? y + 4 : y + 2, size.N, { lit });
       if (name === "L" && cfg.fly) return choke(FT, -24, size.L, { lit, split: size.split });
+      if (name === "L" && size.gap) return choke(x, y, size.L, { lit, gap: size.gap });
       if (name === "L") return choke(x, where === "mid" ? y - 4 : y, size.L, { lit });
       if (name === "Q1" || name === "D1") return sinkPart(cfg.fly && name === "Q1" ? FQ : x, cfg.fly && name === "Q1" ? 14 : where === "mid" ? y - 1 : y - 3, size[name], { leads: name === "Q1" ? 3 : 2, lit });
       return "";
@@ -202,13 +237,14 @@ export function boardKit(k) {
   // Where a small scope sits (left, top) and the point on its part that it probes.
   const top3 = (x, y, z) => at([x, y, z]);
   function probes(cfg, size) {
+    if (cfg.bench) return cfg.bench === "core" ? { L: { at: [310, 0], tip: top3(-8, -12, 2 + 32 * size.L) } } : {};
     const c3 = Math.cbrt(size.C || 1), coH = cfg.fly ? Math.min(44, 30 * c3) : 30 * c3, o = {}, up = [14, 162, 310, 458, 606], dn = [14, 172];
-    const sink = (n, x, y) => top3(x - 14, y, size[n]), chk = (x, y) => top3(x, y, 2 + 32 * size.L);
+    const sink = (n, x, y) => top3(x - 14, y, size[n]), chk = (x, y) => (cfg.toroid && !cfg.fly ? top3(x - 14, y, 17.4) : top3(x, y, 2 + 32 * size.L));
     o.Cin = { at: [up[0], 0], tip: top3(IN, 4, 28) }; o.Ctl = { at: [dn[0], 1], tip: top3(-57, 16, 5) };
     if (cfg.fly) { o.Q1 = { at: [dn[1], 1], tip: top3(FQ, 18, 10) }; o.L = { at: [up[1], 0], tip: chk(FT - 8, -30) }; o.D1 = { at: [up[2], 0], tip: sink("D1", S2 + 8, TOP - 8) }; }
     else { const put = (n, key, tip) => { if (n) o[n] = { at: key, tip }; }; put(cfg.s1, [up[1], 0], cfg.s1 === "L" ? chk(S1, TOP) : sink(cfg.s1, S1 + 4, TOP - 8)); put(cfg.s2, [up[2], 0], cfg.s2 === "L" ? chk(S2, TOP - 4) : sink(cfg.s2, S2 + 4, TOP - 8)); put(cfg.mid, [dn[1], 1], cfg.mid === "L" ? top3(MID, 12, 10) : top3(MID, 12, 10)); }
     o.Co = { at: [up[3], 0], tip: top3(CO + 4, 0, coH) }; o.Load = { at: [up[4], 0], tip: top3(RL, 0, 17.4) };
     return o;
   }
-  return { W, H, scene, flow, ampWidth, probes };
+  return { W, H, STRIPS, scene, flow, ampWidth, probes };
 }

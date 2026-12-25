@@ -16,6 +16,13 @@ export const PROBLEMS = [
   { id: "fcap", ch: 4, controls: [c("C", "C<sub>o</sub>", "µF", 500, 10000, 100, 2800, 1e-6), c("RC", "R<sub>esr</sub>C<sub>o</sub>", "µΩF", 5, 80, 5, 65, 1e-6), c("Io", "I<sub>o</sub>", "A", 1, 12, 0.5, 10), c("L", "L<sub>p</sub>", "µH", 20, 900, 0.2, 56.6, 1e-6)], fixed: { Vo: 5, Vdc: 38, n: 10, f: 50e3 } },
   { id: "ccm", ch: 4, controls: [c("L", "L<sub>p</sub>", "µH", 20, 900, 1, 791, 1e-6), c("Io", "I<sub>o</sub>", "A", 0.5, 12, 0.5, 10), c("Vdc", "V<sub>dc</sub>", "V", 30, 75, 1, 38), c("n", "N<sub>p</sub>/N<sub>s</sub>", "", 4, 15, 0.5, 9), c("f", "f", "kHz", 25, 150, 5, 50, 1e3)], fixed: { Vo: 5 } },
   { id: "core", ch: 4, controls: [c("N", "N", "", 10, 200, 1, 90), c("Ip", "I<sub>p</sub>", "A", 1, 15, 0.01, 7.33)], toggle: { key: "mu", options: [125, 60, 26, 14], val: 14 } },
+  // Chapter 7
+  { id: "xcore", ch: 7, controls: [c("B", "B<sub>max</sub>", "G", 600, 1600, 50, 1600), c("f", "f", "kHz", 50, 200, 5, 200, 1e3), c("Dc", "D<sub>cma</sub>", "cmil/A", 300, 1000, 50, 500)], toggle: { key: "core", options: ["813E343", "EC35", "EC41", "EC52", "E55", "EC70"], val: "E55" } },
+  { id: "layers", ch: 7, controls: [c("p", "p", "", 1, 6, 1, 2), c("h", "h", "mil", 2, 40, 1, 36, 1, "added"), c("f", "f", "kHz", 25, 500, 5, 100, 1e3, "added")] },
+  { id: "gap", ch: 7, controls: [c("N", "N", "", 10, 80, 1, 37), c("Io", "I<sub>o</sub>", "A", 2, 20, 0.5, 10), c("rip", "ΔI", "%", 5, 60, 5, 20), c("f", "f", "kHz", 20, 150, 5, 25, 1e3), c("Vdc", "V<sub>dc</sub>", "V", 10, 40, 1, 25)] },
+  { id: "kool", ch: 7, controls: [c("N", "N", "", 30, 350, 1, 70), c("Io", "I<sub>o</sub>", "A", 1, 20, 0.5, 10), c("f", "f", "kHz", 20, 100, 5, 25, 1e3)], fixed: { Vdc: 25 } },
+  { id: "powder", ch: 7, controls: [c("N", "N", "", 30, 120, 1, 53), c("Idc", "I<sub>dc</sub>", "A", 1, 15, 0.5, 10)], toggle: { key: "mix", options: [40, 8, 60], val: 40 }, fixed: { Vdc: 100, Vo: 200, f: 50e3 } },
+  { id: "swing", ch: 7, controls: [c("Io", "I<sub>o</sub>", "A", 0.05, 25, 0.05, 10), c("N", "N", "", 40, 150, 1, 98), c("f", "f", "kHz", 20, 100, 5, 25, 1e3)], fixed: { Vdc: 25 } },
 ];
 export const initial = (p) => { const s = { ...(p.fixed || {}) }; for (const q of p.controls) s[q.key] = q.val * q.scale; if (p.toggle) s[p.toggle.key] = p.toggle.val; return s; };
 
@@ -66,5 +73,29 @@ export const CHALLENGES = {
     { keep: { Ip: 10 }, need: [["Lnow", ">=", 100e-6], ["use", "<=", 1]], sol: { N: 78 } },
     { keep: { mu: 26 }, need: [["Lnow", ">=", 139e-6], ["use", "<=", 1]], sol: { N: 70, Ip: 6.8 } },
     { keep: { Ip: 2 }, need: [["Lnow", ">=", 139e-6], ["use", "<=", 1], ["N", "<=", 40]], sol: { mu: 125, N: 31 } }],
+  xcore: [
+    { keep: { core: "E55", f: 200 }, need: [["rise", "<=", 40], ["Po", ">=", 3000]], sol: { B: 650 } },
+    { keep: { core: "EC35" }, need: [["Po", ">=", 500], ["rise", "<=", 40]], sol: { f: 200, B: 900, Dc: 400 } },
+    { keep: { core: "813E343", B: 1600, Dc: 500 }, need: [["rise", "<=", 30], ["Po", ">=", 70]], sol: { f: 115 } }],
+  layers: [
+    { keep: { p: 2, f: 100 }, need: [["over", "<=", 1.05]], sol: { h: 9 } },
+    { keep: { p: 6, f: 100 }, need: [["Fr", "<=", 1.5]], sol: { h: 5 } },
+    { keep: { h: 36, f: 100 }, need: [["Fr", "<=", 4.1]], sol: { p: 1 } }],
+  gap: [
+    { keep: { Io: 10, Vdc: 25, f: 25 }, need: [["gap", "<=", 1.05e-3], ["Bpk", "<=", 0.25]], sol: { rip: 60, N: 15 } },
+    { keep: { Io: 10, Vdc: 25, rip: 20 }, need: [["rise", "<=", 30], ["Bpk", "<=", 0.25]], sol: { f: 35, N: 27 } },
+    { keep: { Io: 20, Vdc: 25, rip: 10, f: 25 }, need: [["Bpk", "<=", 0.25]], sol: { N: 72 } }],
+  kool: [
+    { keep: { Io: 10, f: 25 }, need: [["L", ">=", 1.2e-3]], sol: { N: 222 } },
+    { keep: { Io: 20, f: 25 }, need: [["L", ">=", 0.8e-3]], sol: { N: 190 } },
+    { keep: { Io: 10, f: 25 }, need: [["pct", ">=", 0.9], ["L", ">=", 0.29e-3]], sol: { N: 105 } }],
+  powder: [
+    { keep: { mix: 40, Idc: 10 }, need: [["ratio", ">=", 0.85], ["ratio", "<=", 1.15]], sol: { N: 84 } },
+    { keep: { Idc: 10 }, need: [["total", "<=", 6], ["L", ">=", 0.6e-3]], sol: { mix: 60, N: 66 } },
+    { keep: { mix: 40, Idc: 3 }, need: [["total", "<=", 4.2]], sol: { N: 118 } }],
+  swing: [
+    { keep: { Io: 15, f: 25 }, need: [["L", ">=", 1e-3]], sol: { N: 116 } },
+    { keep: { Io: 10, f: 25 }, need: [["ratio", ">=", 4.5]], sol: { N: 125 } },
+    { keep: { Io: 10, f: 25 }, need: [["P", "<=", 5], ["L", ">=", 0.8e-3]], sol: { N: 75 } }],
 };
 export const meets = (s, r, [k, op, v]) => { const q = k in r ? r[k] : s[k]; return op === "is" ? q === v : op === ">=" ? q >= v * (1 - 1e-9) : q <= v * (1 + 1e-9); };
