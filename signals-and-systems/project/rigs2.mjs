@@ -1,0 +1,23 @@
+// Fig E: two water tanks joined by a pipe. Tap above the first, drain on the second. The page redraws the water.
+import * as k from "./kit/iso-kit.mjs";
+import * as G from "./kit/lathe.mjs";
+const S = k.solidSvg, L = k.lineSvg, D = k.dotsSvg;
+export const T = { W: 640, H: 430, z: 12, h: 100, t1: { x: -112, y: -30, w: 78, d: 60, r: 3 }, t2: { x: 26, y: -30, w: 78, d: 60, r: 3 } };
+{
+  const PLATE = { x: -140, y: -52, w: 290, d: 104, r: 8 }, P = T.P = k.fitProjection([...k.boxCorners(PLATE, -15, 0), ...k.boxCorners({ x: -130, y: -30, w: 250, d: 60 }, 0, 156)], T.W, T.H, { pad: 12, azimuth: 62, elevation: 24 }), at = (p) => k.iso(p, P), o = [`<path class="iso-halo" d="${k.haloOf(PLATE, -15, 10, P)}"/>`];
+  const depth = ([x, y]) => k.depthOf([x, y, 0], P), poly = (l) => "M" + l.map((p) => at(p).map((v) => v.toFixed(2)).join(" ")).join("L") + "Z";
+  for (const [x, y] of k.corners(PLATE, 16).sort((a, b) => depth(a) - depth(b))) o.push(S(k.cylinder(x, y, 7, -15, 1.6, P, 28), { tone: "lo" }), S(k.cylinder(x, y, 5.4, -13.4, 3.4, P, 28), { tone: "mid" }));
+  o.push(S(k.slabOf(PLATE, -10, 10, P, 8, 1.6), { tone: "mid" }), L(k.planOutline(k.insetPlan(PLATE, 4), 0, P), { tone: "lo" }), L(k.corners(PLATE, 9).map(([x, y]) => k.ring(x, y, 2.2, 0, P, 16)).join(""), { tone: "lo" }), D(k.corners(PLATE, 9).map(([x, y]) => at([x, y, 0]))));
+  const back = (t) => { const c = k.corners({ ...t, r: 0 }, 9).sort((a, b) => depth(a) - depth(b)), z = T.z, h = T.h;
+    return c.map(([x, y]) => S(k.cylinder(x, y, 5, 0, z - 4, P, 24, .4), { tone: "mid" })).join("") + S(k.slabOf({ x: t.x - 3, y: t.y - 3, w: t.w + 6, d: t.d + 6, r: 4 }, z - 4, 4, P, 4, .6), { tone: "hi" }) + `<path class="glassb" d="${poly([[t.x, t.y, z], [t.x + t.w, t.y, z], [t.x + t.w, t.y, z + h], [t.x, t.y, z + h]])}${poly([[t.x, t.y, z], [t.x, t.y + t.d, z], [t.x, t.y + t.d, z + h], [t.x, t.y, z + h]])}"/>`; };
+  const front = (t) => { const z = T.z, h = T.h, X = t.x + t.w, Y = t.y + t.d, tick = (n) => { const a = at([t.x + 1, Y, z + n]), b = at([t.x + (n % 50 ? 7 : 13), Y, z + n]); return `M${a}L${b}`; };
+    return `<path class="glassf" d="${poly([[t.x, Y, z], [X, Y, z], [X, Y, z + h], [t.x, Y, z + h]])}${poly([[X, t.y, z], [X, Y, z], [X, Y, z + h], [X, t.y, z + h]])}"/><path class="iso-line" data-tone="mid" data-free="both" d="${[10, 20, 30, 40, 50, 60, 70, 80, 90].map(tick).join("")}"/><path class="rim" d="${poly([[t.x, t.y, z + h], [X, t.y, z + h], [X, Y, z + h], [t.x, Y, z + h]])}"/>` + D([[t.x, Y], [X, Y], [X, t.y]].map(([x, y]) => at([x, y, z + h])), { size: .9 }); };
+  // the faucet: a post behind tank 1, an arm and a spout
+  const post = S(k.cylinder(-88, -42, 7, 0, 4, P, 28, .5), { tone: "mid" }) + S(k.cylinder(-88, -42, 3.6, 4, 138, P, 24), { tone: "hi" }) + L([20, 60, 100].map((z) => k.sideArc(-88, -42, 3.6, z, P, 12)).join(""), { tone: "faint" });
+  const arm = S(k.slabOf({ x: -91.6, y: -46, w: 7.2, d: 46, r: 2 }, 142, 7, P, 4, .6), { tone: "hi" }) + `<g class="ink-in">${S(k.cylinder(-88, -8, 3, 149, 3, P, 20), { tone: "hi" })}${S(k.cylinder(-88, -8, 8, 152, 3.4, P, 28, .5), { tone: "hi" })}</g>`, spout = S(k.cylinder(-88, -3, 4.4, 132, 10, P, 24, .4), { tone: "mid" });
+  const X1 = T.t1.x + T.t1.w, F = G.frameAlong([X1, 0, 24], [1, 0, 0]), F2 = G.frameAlong([T.t2.x + T.t2.w, 0, 24], [1, 0, 0]), len = T.t2.x - X1;
+  const pipe = S(G.disc(0, 4, 10, F, P), { tone: "mid" }) + S(G.disc(4, len - 4, 6, F, P), { tone: "hi" }) + S(G.disc(len / 2 - 6, len / 2 + 6, 9, F, P), { tone: "mid" }) + L(G.arcOf(F, len / 2 - 2, 9, P) + G.arcOf(F, len / 2 + 2, 9, P), { tone: "faint" }) + S(k.cylinder(X1 + len / 2, 0, 2.4, 32, 12, P, 18), { tone: "hi" }) + S(k.cylinder(X1 + len / 2, 0, 9, 44, 3.4, P, 30, .5), { tone: "hi" }) + S(G.disc(len - 4, len, 10, F, P), { tone: "mid" });
+  const drain = S(G.disc(0, 4, 10, F2, P), { tone: "mid" }) + S(G.disc(4, 18, 6, F2, P), { tone: "hi" }) + `<g class="ink-out">${S(k.cylinder(T.t2.x + T.t2.w + 11, 0, 2.4, 30, 9, P, 18), { tone: "hi" })}${S(k.cylinder(T.t2.x + T.t2.w + 11, 0, 7, 39, 3, P, 26, .5), { tone: "hi" })}</g>`;
+  const lb = { x: -30, y: 34, w: 46, d: 11, r: 1.4 }, label = S(k.slabOf(lb, 0, .8, P, 3), { tone: "mid", crease: "none" }) + k.faceTextSvg(k.topMatrix([lb.x + 4, lb.y + 7.4], .8, P, "x"), "TWO TANKS", { size: 4.6, tone: "hi" });
+  T.svg = k.figureSvg({ width: T.W, height: T.H, className: "figE", label: "Two glass water tanks on a plate. A red tap fills the first. A pipe joins them near the bottom, and a blue drain empties the second.", body: [...o, post, back(T.t1), `<g class="w1 ink-in"></g>`, `<path class="fall" d=""/>`, front(T.t1), spout, arm, pipe, back(T.t2), `<g class="w2 ink-out"></g>`, front(T.t2), drain, `<path class="drip" d=""/>`, label] });
+}

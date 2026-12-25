@@ -21,7 +21,8 @@ function frame(id, x, y, o = {}) { // plot area with axes; returns X, Y scales a
   queueMicrotask(() => fit(el)); return { el, X, Y, W, H, s, l };
 }
 function fit(el) { // two captions on the top line that would collide: the right-hand one drops to a line of its own
-  const top = [...el.querySelectorAll("text[y=\"13\"]")], end = top.find((t) => t.getAttribute("text-anchor") === "end"); if (!end) return; const x = end.getBBox().x;
+  const W = el.viewBox.baseVal.width, top = [...el.querySelectorAll("text[y=\"13\"]")]; for (const t of top) { const b = t.getBBox(); if (b.width && b.x + b.width > W - 2) t.style.fontSize = Math.max(10.5, 13 * (W - 4 - b.x) / b.width) + "px"; } // a caption too long for a phone gets smaller
+  const end = top.find((t) => t.getAttribute("text-anchor") === "end"); if (!end) return; const x = end.getBBox().x;
   if (top.some((t) => t !== end && t.getBBox().x + t.getBBox().width > x - 8)) { end.setAttribute("y", 29); end.classList.add("low"); } }
 const curve = (g, fn, a, b, cls, n = 500) => { let d = ""; for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; d += (i ? "L" : "M") + g.X(v).toFixed(1) + " " + g.Y(fn(v)).toFixed(1); } return `<path class="ln ${cls}" d="${d}"/>`; };
 const stem = (g, n, v, c, r = 5.5) => `<path class="c${c}" stroke-width="2.5" d="M${g.X(n)} ${g.Y(0)}V${g.Y(v)}"/><circle class="f${c}" cx="${g.X(n)}" cy="${g.Y(v)}" r="${r}"/>`;

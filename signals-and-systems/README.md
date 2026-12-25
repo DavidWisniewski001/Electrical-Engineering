@@ -1,6 +1,6 @@
 # Signals and Systems
 
-An interactive lesson for complete beginners. Each idea starts as a picture you can move, and the calculus behind it comes next. It opens with a crank that draws a wave and a spring-and-damper bench that smooths it, then works through sampling, convolution, harmonics, filters and stability. Red ink is always the input and blue ink is always the output. It reads in English, Spanish, Portuguese and Tagalog.
+An interactive lesson for complete beginners. Each idea starts as a picture you can move, and the calculus behind it comes next. It opens with a crank that draws a wave and a spring-and-damper bench that smooths it, then works through sampling, convolution, harmonics, filters and stability. The second half goes on to Laplace and z-transforms, Bode plots, state space, digital filters, correlation, pictures and wavelets. Every chapter of the two main books has at least one step. Red ink is always the input and blue ink is always the output. It reads in English, Spanish, Portuguese and Tagalog.
 
 ## See it
 
@@ -37,17 +37,29 @@ Download [signals-and-systems.html](signals-and-systems.html) and open it in a b
 | Harmonics | Building a wave from sinusoids, drawing your own, hearing the result, and the integral behind each bar |
 | Filters | Frequency response and cutoff, worked out from the differential equation, and the Fourier transform |
 | Stability | Poles on the round map and on the s-plane, and the Laplace transform |
+| Laplace | Partial fractions, the transform rules, zeros on top of poles |
+| Feedback | Block diagrams, closed loops, circuits as impedances, op-amp amplifiers and integrators |
+| Bode plots | Decibels, straight-line plots, phase and phase margin |
+| One-time signals | The Fourier transform: width, delay, moving a spectrum, energy |
+| z-transform | Region of convergence, inverse transforms, difference equations with a past |
 | Build one | Set five numbers to make a digital system and watch it run |
 | Car ride | A quarter-car suspension rig on curbs, potholes and washboard roads: natural frequency and damping |
 | Balance | An inverted pendulum: hold it up by hand, then with proportional and integral feedback |
+| State space | Two water tanks: state, matrices, eigenvalues and paths in the state plane |
 | Filter design | Drag poles and zeros and watch the frequency response, then take a whistle out of a note by ear |
 | Radio | Amplitude modulation, sidebands and an envelope detector you can listen to |
 | Spectrum | The DFT, leakage, windows and telling two close frequencies apart |
-| What next | Which Fourier tool to use, a reading order and the symbols |
+| Arrows | The DTFT as arrows laid end to end, the FFT and circular convolution |
+| Echo and noise | Deconvolution, comb filters and cleaning a signal with a threshold |
+| Digital filters | FIR filters by windowing, IIR filters by sampling and by the bilinear transform |
+| Find a pulse | Correlation, spectrograms and changing the sampling rate |
+| Pictures | Kernels you can draw under, edges, blur, and restoring a blurred picture |
+| Wavelets | The Haar transform, compression and compressed sensing |
+| What next | Which Fourier tool to use, a table from book chapters to steps, and the symbols |
 
-There are 54 problems in all:
+There are 91 problems in all:
 
-- **38 live problems**, with numbers from Ulaby and Yagle. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, or press **Test me** for fresh numbers.
+- **75 live problems**, most with numbers from Ulaby and Yagle and a few from Sundararajan. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, or press **Test me** for fresh numbers.
 - **16 practice problems** with hints and full working.
 
 Each step also has goals to reach with the controls ("Find it yourself") and a quick check. Your progress is saved in your browser only.
@@ -72,8 +84,11 @@ node test-live.mjs
 | `texts.mjs` | Lists the English texts in the code, for the test |
 | `test.mjs` | Solves every problem in a browser, in every language, and checks key numbers against the books |
 | `rigs.mjs` | The car suspension rig and the balance cart |
-| `live.js` | The 38 live problems: one entry each, with the model, plot, working and the book's printed answer |
-| `labs.js` | The five workshop steps and the missions |
+| `chapters.mjs` | The words and layout of the 12 steps from Laplace to wavelets |
+| `labs2.js` | Everything that moves in those 12 steps, and their missions |
+| `rigs2.mjs` | The two water tanks |
+| `live.js`, `live2.js` | The 75 live problems: one entry each, with the model, plot, working and the book's printed answer |
+| `labs.js` | The car ride, balance, filter design, radio and spectrum steps, and the missions |
 | `finish.js` | Quick checks, score and start-up |
 | `test-live.mjs` | Checks every live problem against the book, every slider at both ends, and that every mission can be reached |
 | `promo/` | The scripts that make the pictures and videos in `../promo`; `make.mjs` says how to run them, and `sound.py` adds the music |
@@ -90,7 +105,7 @@ This is a teaching model. The workplace examples are there to show where an idea
 
 The lesson follows D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008). Eleven of the practice problems are adapted from A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011), and each one names the problem it comes from. The five calculus problems, the explanations and the drawings are new, and none of the books is included.
 
-The live problems and the five workshop steps, from the car ride to the spectrum, use the numbers and applications in F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications*, 2nd edition (Michigan Publishing, 2024). Each problem names its exercise and page. The colours follow that book too.
+The live problems, and the steps from Laplace to wavelets, follow F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications*, 2nd edition (Michigan Publishing, 2024). Each problem names its exercise and page, or says that its numbers are ours. The colours follow that book too.
 
 One printed result there doesn't hold up. In Examples 2-17(c) and 2-18(b), the underdamped car responses don't satisfy the book's own equation 2.158. The lesson uses the corrected response and says so on that problem.
 

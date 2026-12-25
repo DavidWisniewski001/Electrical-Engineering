@@ -1,6 +1,5 @@
 // ---------- five workshop steps: ride, control, design, radio, dft ----------
 for (const [id, d] of [["p-pzh", "pz"], ["p-hum", "hum"], ["p-am", "am"], ["p-amspec", "am"], ["p-dt", "dft"], ["p-df", "dft"]]) $(id).dataset.d = d;
-const mode = (id, v) => picked(id) === v, bold = (t, c = "o") => `<span class="${c}">${t}</span>`;
 function loop(root, step, draw, pauseId) { let raf = 0, last = 0, seen = false; const m = { paused: false }; // runs only while on screen
   const tick = (now) => { raf = 0; if (last) step(Math.min(.05, (now - last) / 1000)); last = now; draw(); run(); }, run = () => { if (!raf && seen && !m.paused && !still.matches) raf = requestAnimationFrame(tick); else if (!raf) last = 0; };
   m.kick = () => { if (still.matches || m.paused) draw(); else run(); };
@@ -103,7 +102,7 @@ const twoPeaks = () => { if (!mode("t-two", "1") || Math.abs(num("t-g") - num("t
 segs("t-w", "dft"); segs("t-two", "dft"); wire([["t-n", (v) => String(v)], ["t-f", (v) => f1(v) + "π"], ["t-g", (v) => f1(v) + "π"]], "dft");
 
 // ---------- missions: small goals, ticked off when the controls reach them ----------
-const near = (a, b, e = 1e-9) => Math.abs(a - b) <= e, gPoles = () => rootsOf(num("g-a1"), num("g-a2")).map((r) => X2(...r)), dcGain = () => (num("g-b0") + num("g-b1") + num("g-b2")) / (1 - num("g-a1") - num("g-a2"));
+const gPoles = () => rootsOf(num("g-a1"), num("g-a2")).map((r) => X2(...r)), dcGain = () => (num("g-b0") + num("g-b1") + num("g-b2")) / (1 - num("g-a1") - num("g-a2"));
 const MISS = {
   signal: [["Slide the wave so it starts at zero and climbs.", () => num("w-p") === -90], ["Fit exactly three waves into the window.", () => num("w-f") === 1.5]],
   shapes: [["Turn a step around so it is on in the past and switches off just after n = 2.", () => mode("s-kind", "step") && mode("s-flip", "1") && num("s-shift") === 2]],
@@ -120,6 +119,7 @@ const MISS = {
   design: [["Block ω = 3 completely.", () => pzPart(3) < .001 && PZ.p1[0] < 0], ["Make a sharp peak at ω = 4 that is at least ten times taller than at ω = 8.", () => PZ.p1[0] < 0 && pzPart(4) > .97 && pzPart(8) < .1], ["Pass everything up to ω = 1 and hold ω = 3 at 70.7%, with one pair of poles.", () => !PZ.on.z && !PZ.on.p2 && PZ.p1[0] < 0 && near(pzPart(3), Math.SQRT1_2, .03) && pzPart(1) > .97 && pzPart(0) > .97], ["Silence the whistle and keep at least 90% of every part of the note.", () => notchGain(HUM[0]) < .02 && Math.min(...NOTE.map(([f]) => notchGain(f))) >= .9]],
   radio: [["Find the smallest carrier level that keeps the envelope above zero.", () => mode("u-x", "tone") && near(num("u-a"), 1)], ["Get the receiver's copy within 25%.", () => AM.err < .25], ["Keep the carrier strong, but make the detector too slow to follow.", () => num("u-a") >= 1 && AM.err > .4]],
   dft: [["Keep the wave at 0.3π and get one clean bar.", () => near(num("t-f"), .3) && !mode("t-two", "1") && mode("t-w", "rect") && num("t-n") % 20 === 0], ["Separate two waves that are 0.1π apart or less.", twoPeaks], ["Leave the wave off the bars, and use the window to push far-away leakage under 2%.", () => { const t = num("t-f") * DF.N / 2; return mode("t-w", "ham") && Math.abs(t - Math.round(t)) > .2 && DF.bars.every((a, k) => Math.abs(k - t) < 4 || a < .02) && DF.N >= 20; }]],
+  ...MISS2,
 };
 const MIDS = Object.entries(MISS).flatMap(([s, l]) => l.map((_, i) => `m-${s}-${i}`));
 function missions(st) { if (!missions.ready) return; MISS[st]?.forEach(([, test], i) => { const id = `m-${st}-${i}`; if (done.has(id) || !test()) return; finish(id); $(id).toggleAttribute("data-ok", true); $(id).classList.add("new"); }); }
