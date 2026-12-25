@@ -8,6 +8,7 @@
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with 26 drawn machines built from textbook problems, chapter by chapter, in four languages |
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with 46 problems on drawn benches whose parts you can drag, and a converter that runs live |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
+| [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies, with voltage and current waveforms at every part and 11 problems you can change |
@@ -76,6 +77,15 @@ Drag a part to change it, damp a filter, or watch a neutral bar overheat on a ba
 <p>
 <img src="power-electronics/preview-buck-boost.png" width="48%" alt="A buck-boost converter on a circuit board with a scope and two meters, beside its sliders">
 <img src="power-electronics/preview-neutral.png" width="48%" alt="A three-phase panel feeding three computer power supplies, with a neutral bar that glows red">
+</p>
+
+## Predictive control
+
+Take the controller's seat and pick the switch positions yourself, then see how a machine that tries them all does better. Change any number in a problem and watch the inverter, rectifier or motor follow. The lesson covers all 13 chapters of a standard textbook. It is free and works offline, in English. [Open the lesson folder](predictive-control) to download it.
+
+<p>
+<img src="predictive-control/preview-switching-weight.png" width="48%" alt="A strip chart recorder draws an inverter's current beside sliders for weight, sampling time, inductance and voltage">
+<img src="predictive-control/preview-matrix-converter.png" width="48%" alt="A matrix converter drawn as three copper bars crossing three others, with orange posts at the closed switches">
 </p>
 
 ## Signals and systems
