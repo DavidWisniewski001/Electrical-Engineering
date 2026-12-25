@@ -1,4 +1,4 @@
-import * as m from "../src/model.mjs"; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
+import * as m0 from "../src/model.mjs"; import * as lp from "../src/loop.mjs"; const m={...m0,...lp}; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
 let bad=0; const near=(n,a,b,tol)=>{const ok=Math.abs(a-b)<=tol; if(!ok)bad++; console.log(ok?"ok  ":"FAIL",n,"model",+a.toPrecision(5),"book",b);};
 const row=(Vo,b)=>{const r=m.linear({Vo,Io:10,T:15,Vr:0,head:2.5}); near(`p7 ${Vo}V Vdcmax`,r.Vhigh,b[0],.06);near(" Pin",r.Pin,b[1],1);near(" PQ1",r.Pq,b[2],1);near(" eff",r.eff*100,b[3],1);};
 row(5,[10.1,101,51,50]);row(15,[23.7,237,87,63]);row(30,[44,440,140,68]);
@@ -20,7 +20,7 @@ for(const [i,fn] of [[0,m.linear],[1,m.buckLoss],[3,m.outCap]])for(let n=0;n<16;
 const bd=m.boostDesign({Vdc:5,Vo:12,Io:.5,f:50e3}),id=m.inverterDesign({Vdc:12,Vo:5,Io:1,f:50e3});console.log(bd,id);
 const b=m.boost(initial(PROBLEMS[4])),v=m.inverter(initial(PROBLEMS[5]));console.log(b,v);
 near("Eq1.16 boost Vo",5*Math.sqrt(.8*24*bd.Ton/(2*bd.L)),12,1e-9);near("Eq1.14 power",b.Pstored+b.Pdirect,6,1e-9);
-const FN={linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore,xcore:m.xcore,layers:m.layers,gap:m.gapChoke,kool:m.koolChoke,powder:m.powder,swing:m.swingChoke,off:m.hardOff,rcd:m.rcd,spike:m.spike,lossless:m.lossless,clamp:m.clamped};
+const FN={linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore,xcore:m.xcore,layers:m.layers,gap:m.gapChoke,kool:m.koolChoke,powder:m.powder,swing:m.swingChoke,off:m.hardOff,rcd:m.rcd,spike:m.spike,lossless:m.lossless,clamp:m.clamped,lcf:m.lcFilter,type2:m.loop2,type3:m.loop3,cond:m.condLoop,flyloop:m.flyLoop};
 for(const p of PROBLEMS)CHALLENGES[p.id].forEach((g,n)=>{const S=(x)=>{const s=initial(p);for(const k in x){const c=p.controls.find(c=>c.key===k);if(c){const st=(x[k]-c.min)/c.step;if(x[k]<c.min||x[k]>c.max||Math.abs(st-Math.round(st))>1e-6){bad++;console.log("off-slider",p.id,n,k)}s[k]=x[k]*c.scale}else s[k]=x[k]}return s};
  const a=S({...g.keep,...(g.from||{})}),b=S({...g.keep,...g.sol});const ra=FN[p.id](a),rb=FN[p.id](b);if(g.need.every(q=>meets(a,ra,q))){bad++;console.log("already solved",p.id,n)}if(!g.need.every(q=>meets(b,rb,q))){bad++;console.log("solution fails",p.id,n,g.need.map(q=>[q[0],rb[q[0]]??b[q[0]]]))}});
 // instant readings: volt-seconds of the choke and charge of the capacitors must balance over a cycle
@@ -54,9 +54,25 @@ if(r.Pret&&r.Pret>.5*s.L*r.Ip**2*1e5*1.03){bad++;console.log("returns more than 
 const w=m.waves(p.id,s,r);for(const c of w.list)for(const k of ["v","i","p"])if(c[k])for(let j=0;j<c[k].length;j++)if(!isFinite(c[k][j][1])||(j&&c[k][j][0]<c[k][j-1][0]-1e-9)||c[k][j][0]>1+1e-9){bad++;console.log("wave",p.id,c.part,k,s);break}
 const C=w.list.find(c=>c.part==="C1");if(C&&(p.id!=="lossless"||r.done)){const a=int(C.i),b=int(C.i.map(([x,y])=>[x,Math.abs(y)]));if(Math.abs(a)>((r.R??1e9)*s.C<1e-7?.17:.06)*b){bad++;console.log("C1 charge",p.id,a/b,JSON.stringify(s))}}
 const Q=w.list.find(c=>c.part==="Q1"),P=r.Pq??r.P;if(Math.abs(int(Q.p)-P)>.04*P+.05){bad++;console.log("Q1 heat",p.id,int(Q.p),P,JSON.stringify(s))}}}
+// Chapter 12
+{const B=(id,o={})=>FN[id]({...initial(PROBLEMS.find(p=>p.id===id)),...o}),f=B("lcf"),t=B("type2"),h=B("type3"),y=B("flyloop"),y1=B("flyloop",{Io:1});
+near("p582 Fo Hz",f.Fo,806,1);near("p583 Fesr Hz",f.Fe,2500,60);near("p584 loss at 20 kHz, lines, dB",f.gBook-1.58,-40,1);near("p585 filter lag",f.lagBook,97,.1);near("p585 amplifier lag, K 4",t.eaLag,208,.2);near("p585 margin",t.pmBook,55,.2);near("p585 margin, full formula",t.pm,55,2);near("p585 C1 pF, scaled to R2 100k",t.a.C1*1e12*t.a.R2/1e5,318,1);near("p585 C2 pF, scaled",t.a.C2*1e12*t.a.R2/1e5,20,.2);
+for(const [K,b] of [[2,233],[3,216],[4,208],[5,202],[6,198],[10,191]])near("Table 12.1 K "+K,B("type2",{K}).eaLag,b,1);for(const [K,b] of [[2,196],[3,164],[4,146],[5,136],[6,128]])near("Table 12.3 K "+K,B("type3",{K}).eaLag,b,1.3);
+for(const [q,b] of [[.25,166],[.5,153],[1,135],[2,116],[4,104],[8,97.1],[10,95.7]])near("Table 12.2 ratio "+q,180-Math.atan(q)*180/Math.PI,b,.7);
+near("p590 Fo Hz",h.Fo,570,1);near("p591 loss at 10 kHz, dB",h.need,50,1.5);near("p592 R2 k",h.a.R2/1e3,70.8,3.3);near("p592 C1 nF (the book prints ten times this)",h.a.C1*1e9,1.12,.06);near("p592 C2 pF",h.a.C2*1e12,45,2);near("p592 C3 uF",h.a.C3*1e6,.08,.001);near("p593 R3",h.a.R3,40,.1);near("p592 margin",h.pmBook,45,.5);
+near("p600 DC gain",y.Gdc,4.3,.06);near("p601 pole Hz",y.F1,63.7,.1);near("p601 loss at 10 kHz, book's lines, dB",20*Math.log10(y.book(1e4)),-19,.3);near("p601 crossover kHz",y.Fc/1e3,10,.5);near("p602 margin",y.pm,80,3);near("p601 DC gain at 1 A",y1.Gdc,13.8,.1);near("p601 pole at 1 A",y1.F1,6.4,.05);near("p601 crossover at 1 A, kHz",y1.Fc/1e3,3.2,.45);
+near("p602 C2 pF",1/(2*Math.PI*1e3*79e3)*1e12,2000,20);near("p602 C1 pF",1/(2*Math.PI*300*79e3)*1e12,6700,20);
+// Two independent routes: the sign of the phase margin, and whether a small disturbance grows or dies in the time-domain model.
+let n=0,miss=0;const rnd=(a,b)=>a+Math.random()*(b-a);for(let i=0;i<250;i++){const t3=i%2,K=rnd(1.5,8),F=t3?1e4:2e4,C=rnd(1e-3,5e-3),RC=t3?rnd(0,8e-6):rnd(3e-6,80e-6),r=(t3?m.loop3:m.loop2)({K,F,C,RC,Io:10});if(Math.abs(r.pm)<4)continue;
+const T=60/r.Fc,o=m.stepSim({L:t3?30e-6:15e-6,C,rc:RC/C},r.a,{IA:9.9995,IB:10,win:T}).out,pk=(a,b)=>{const v=o.filter(q=>q.t>=a*T&&q.t<b*T).map(q=>q.vo);return Math.max(...v)-Math.min(...v)},late=pk(.6,.88),grow=late>1e-3||late>pk(.15,.43);n++;if(grow!==(r.pm<0)){miss++;console.log("time and frequency disagree",{K,F,C,RC,pm:r.pm})}}
+near("margins that agree with the time domain, of "+n,n-miss,n,0);
+for(const Io of [1,10]){const q=B("cond",{Io});for(const d of [-1.5,1.5])near(`gain lost ${Io} A ${d}`,Math.sign(B("cond",{Io,drop:q.slack+d}).pm),-Math.sign(d),0)}
+for(const p of PROBLEMS.filter(p=>p.ch===12))for(let n=0;n<240;n++){const s=initial(p);for(const c of p.controls)s[c.key]=(n<32?((n>>p.controls.indexOf(c))&1?c.max:c.min):c.min+Math.round(Math.random()*(c.max-c.min)/c.step)*c.step)*c.scale;if(p.toggle)s[p.toggle.key]=p.toggle.options[n%2];const r=FN[p.id](s);
+for(const k in r)if(typeof r[k]==="number"&&(isNaN(r[k])||(!isFinite(r[k])&&!["Fe","settle"].includes(k)))){bad++;console.log("NaN",p.id,k,s)}
+for(const c of m.waves(p.id,s,r).list)for(const k of ["v","i","duty"])if(c[k]&&c[k].some((q,j)=>!isFinite(q[1])||q[0]<0||q[0]>1||(j&&q[0]<c[k][j-1][0]))){bad++;console.log("wave",p.id,c.part,k,s);break}}}
 // waveform checks: choke volt-seconds, capacitor charge and Q1 power, integrated from the drawn traces
 const area=(p)=>{let a=0;for(let j=1;j<p.length;j++)a+=(p[j][0]-p[j-1][0])*(p[j][1]+p[j-1][1])/2;return a};
-for(const p of PROBLEMS){if(["core","layers","xcore"].includes(p.id)||p.ch===11)continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
+for(const p of PROBLEMS){if(["core","layers","xcore"].includes(p.id)||p.ch>=11)continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
  let r=FN[p.id](s);if(p.id==="cap")r={...r,Ton:s.D/s.f,Tr:(1-s.D)/s.f};const w=m.waves(p.id,s,r),fail=(t,...x)=>{bad++;console.log("wave",p.id,t,...x,s)};let stop=false;
  for(const q of w.list)for(const k of ["v","i","p","saw","gate"])if(q[k]){if(q[k][0][0]!==0||q[k].at(-1)[0]!==1||q[k].some((z,j)=>!isFinite(z[1])||(j&&z[0]<q[k][j-1][0]-1e-12))){fail("shape "+q.part+k,JSON.stringify(q[k]).slice(0,200));stop=true}}
  const g=(P,win)=>w.list.find(q=>q.part===P&&(!win||q.win===win));const Io=r.Io??s.Io??5;

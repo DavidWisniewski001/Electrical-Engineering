@@ -7,6 +7,7 @@ An interactive lesson for engineers on how switching power supplies work, built 
 <img src="preview-flyback-scope.png" width="48%" alt="Voltage and current waveforms at every part of a flyback converter on one time axis">
 <img src="preview-foil.png" width="97%" alt="Two layers of thick copper foil cut open, colored by which way the current flows inside them, beside sliders for layers, thickness and frequency">
 <img src="preview-snubber.png" width="97%" alt="A forward converter with a snubber beside its transistor, zoomed in on the half microsecond of turn-off, with a small scope on every part">
+<img src="preview-loop.png" width="97%" alt="A forward converter with its control circuit, showing the output ringing after a load step while the loop has lost gain, beside sliders and the loop gain plot">
 </p>
 
 ## Use it
@@ -17,7 +18,7 @@ In each problem you can:
 
 - change the inputs and compare the results with the book's values
 - read the voltage and current waveforms at every part, and drag through the switching cycle
-- take on three design challenges, 66 in all
+- take on three design challenges, 81 in all
 - plot any result against any input, and save up to three designs to compare
 - follow the solution worked with your own numbers
 
@@ -51,6 +52,11 @@ The core saturation problem has no waveforms, because the book gives only its pe
 | 11 | The leakage spike and the safe area | Section 11.7, pp. 555–558 | Yes, within 2% |
 | 11 | A lossless snubber | Section 11.6, pp. 553–555. The inductor was chosen for the lesson | The book gives no numbers |
 | 11 | A clamp transformer | Section 11.8, pp. 558–559. Uses the converter from the earlier examples | The book gives no numbers |
+| 12 | What the output filter does to a signal | Sections 12.2.3, 12.2.5 and 12.8, pp. 567–584 | Yes |
+| 12 | A Type 2 error amplifier | Section 12.9, pp. 582–585 | Yes, within 10% |
+| 12 | A Type 3 error amplifier | Sections 12.10 to 12.14, pp. 585–593 | Yes, except one printed value |
+| 12 | A loop that is stable only at full gain | Section 12.15, pp. 593–595. Uses the Type 3 design. The gain drop was chosen for the lesson | The book gives no numbers |
+| 12 | Closing the loop on a flyback | Sections 12.16 to 12.18, pp. 595–602 | Crossover and margin at full load |
 
 The two added problems have no printed answer. They were checked against the book's equations and with an energy balance.
 
@@ -72,6 +78,12 @@ The two added problems have no printed answer. They were checked against the boo
 - **p. 552:** the 3.2 W in the transistor assumes an empty snubber capacitor. With the book's 714 Ω, some 10 V is left on it, and the loss is 3.7 W.
 - **p. 555:** the ring current in the lossless snubber peaks after a quarter period, not half, and the diode stops it at half. The capacitor needs half a ring period, not a full one.
 - **p. 557:** the book has 1.7 A still flowing in the transistor at the top of the spike. Section 11.4 sizes the capacitor so that the current has already reached zero.
+- **p. 584:** the filter loss is read from a chart as 40 dB. Calculated, it is 39.1 dB, so R2 is about 90 kΩ, not 100 kΩ.
+- **p. 591:** the 50 dB loss is 51.4 dB when calculated, so R2 is 74 kΩ, not 71 kΩ.
+- **p. 592:** C1 is printed as 0.011 µF. Its own line works out at 0.0011 µF.
+- **pp. 584 and 591:** both worked designs would oscillate if they lost some 21 to 23 dB of gain. The book explains this effect on p. 593 but does not say that its own designs have it.
+- **p. 594:** the book says such an oscillation carries on once it has started. In the lesson's model it dies out when the gain returns.
+- **pp. 595–597:** in the flyback, the filter pole should sit at twice the printed frequency, because the stage delivers fixed power and not fixed current. The book also leaves out the 2 to 1 divider at the error amplifier. Near the crossover the two cancel.
 
 ## Change it
 
@@ -86,18 +98,19 @@ npm run test:browser
 
 | File | What it holds |
 |---|---|
-| `src/model.mjs` | The circuit models and the waveforms, with no drawing or text |
+| `src/loop.mjs` | The feedback loop models of Chapter 12 |
+| `src/model.mjs` | The other circuit models and the waveforms, with no drawing or text |
 | `src/problems.mjs` | Controls, ranges, book values and challenges |
 | `src/strings.en.mjs`, `src/steps.en.mjs` | All the text. Another language is another pair of files |
 | `src/board.mjs` | The drawn circuit boards |
 | `src/app.js`, `src/page.css`, `src/board.css` | The page |
-| `tests/` | `math.mjs` checks the models against the book and balances every waveform over a cycle. `browser.py` moves every control and solves every challenge at two screen sizes |
+| `tests/` | `math.mjs` checks the models against the book and balances every waveform over a cycle. `browser.py` moves every control and solves every challenge at two screen sizes. Give it chapter numbers to test only those: `python3 tests/browser.py 12` |
 
 ## Limits
 
-The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
+The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. In Chapter 12 the signals are averages over each switching cycle, so the switching ripple is not drawn and results near half the switching frequency are not reliable. The load-step waveforms assume a 14 V pulse and a 4.2 V ramp, which keep the book's gain and leave the on-time room to grow. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
 
-Chapters 2, 3, 5, 6, 8 to 10 and 12 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 4.9 and 4.10 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
+Chapters 2, 3, 5, 6, 8 to 10 and 13 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 4.9, 4.10 and 12.19 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
 
 ## Sources and third-party parts
 

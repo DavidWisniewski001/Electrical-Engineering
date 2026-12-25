@@ -16,3 +16,4 @@
 .iso{--sec-0:#3d5f91;--sec-1:#4b70a6;--sec-2:#5d83ba;--sec-3:#7398cc;--sec-line:#243d63;--amp:#c2501a;--amp-lite:#ffe3cf;--cu-fill:#f0d9c6;--cu-line:#c99f7e;--pcb:#eef1ee;--wind-0:#a9602f;--wind-1:#bd7440;--wind-2:#cf8953;--wind-3:#dd9d69;--wind-line:#7f431c;--dk-0:#55595d;--dk-1:#64686d;--dk-2:#74797e;--dk-3:#868b90;--dk-top:#9da2a6}
 .iso[data-theme="dark"]{--sec-0:#2c466d;--sec-1:#36557f;--sec-2:#426494;--sec-3:#5077a9;--sec-line:#14243c;--amp:#ff8b4a;--amp-lite:#5a2205;--cu-fill:#46301f;--cu-line:#7d553a;--pcb:#1d2321;--wind-0:#7a4320;--wind-1:#8c5029;--wind-2:#9f5f34;--wind-3:#b27143;--wind-line:#4e2810;--dk-0:#24272a;--dk-1:#2d3034;--dk-2:#363a3e;--dk-3:#40454a;--dk-top:#4c5257}
 @media (prefers-reduced-motion:reduce){.iso-svg .amp-dash{animation:none}}
+.ceramic>.iso-top{fill:var(--wind-3)}

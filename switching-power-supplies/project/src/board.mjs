@@ -209,6 +209,36 @@ export function boardKit(k) {
     return { under: base() + cop.join("") + ruler(), over: over.join("") };
   }
   const STR_ = { none: "Snubber" };
+  // Chapter 12: a forward converter along the back, its control circuit along the front, and a phase meter.
+  const LX = { Q1: -122, T1: -74, D1: -27, L: 24, Co: 76, Load: 122 }, LY = -42, CY = 30;
+  const chip = (x, y, w = 16, d = 16) => { const o = []; for (const q of [-1, 1]) for (let i = 0; i < 4; i++) o.push(box(x + (q < 0 ? -w / 2 - 4 : w / 2 - 0.4), y - 6.6 + i * 3.8, 4.4, 1.7, 0.2, 0, 0.9, { tone: "mid", crease: "none" }, 1)); o.push(box(x - w / 2, y - d / 2, w, d, 0.6, 0.6, 4.6, { tone: "hi", className: "epoxy" }, 2, 0.5), L(k.ring(x - w / 2 + 3, y - d / 2 + 3, 1.2, 5.2, P, 14), { tone: "lo" })); return o.join(""); };
+  const chipR = (x, y, lit) => [box(x - 6, y - 3.5, 12, 7, 0.3, 0, 2.6, { tone: lit ? "hi" : "mid", lit, className: "epoxy" }, 1), ...[-1, 1].map((q) => box(x + (q < 0 ? -6 : 3.6), y - 3.5, 2.4, 7, 0.2, 0, 3, { tone: "hi", crease: "none" }, 1))].join("");
+  const chipC = (x, y, s) => [box(x - 5.5 * s, y - 4 * s, 11 * s, 8 * s, 0.4, 0, 6 * s, { tone: "mid", className: "winding ceramic" }, 1), ...[-1, 1].map((q) => box(x + (q < 0 ? -5.5 : 3.3) * s, y - 4 * s, 2.2 * s, 8 * s, 0.2, 0, 6.3 * s, { tone: "hi", crease: "none" }, 1))].join("");
+  const SX_ = -92, NET = { R2: [-35, 12], C1: [3, 12], C2: [-14, 38], R3: [31, 12], C3: [61, 12], R1: [46, 38] };
+  function loopScene(cfg, z) {
+    const b = 5.5, sine = cfg.loop === "sine", fly = cfg.loop === "fly", t3 = cfg.loop === "t3", o = [], cop = [cu(-139, LY - b, 274, b * 2), cu(-139, -8 - b, 274, b * 2), ...[sine ? SX_ : LX.Q1, ...(sine ? [] : [LX.D1]), LX.Co, LX.Load].map((x) => cu(x - 4.5, LY + b, 9, 24))];
+    const wire = (pts) => L(k.onTop(pts, 0, P), { tone: "mid" });
+    const lab = -17, over = [sine ? silk(SX_ + 34, lab, "Test signal", 9) : silk(LX.Q1 + 14, lab, "Q1", 9) + silk(LX.T1, lab, "T1", 9) + silk(LX.D1 + 15, lab, "D1", 9), silk(LX.L, lab, fly ? "" : "Lo", 9), silk(LX.Co - 14, lab, "Co", 9), silk(LX.Load - 20, lab, "Load", 9), sine ? ruler() : ""];
+    if (!sine) {
+      over.push(wire([[80, -8], [80, 38], [52, 38]]), wire([[40, 38], [18, 38], [18, 12], [9, 12]]), wire([[-29, 12], [-3, 12]]), wire([[-41, 12], [-45, 12], [-45, 38], [-19, 38]]), wire([[-9, 38], [18, 38]]), wire([[-45, 30], [-50, 30]]), wire([[-72, 30], [-95, 30]]), wire([[-117, 30], [-128, 30], [-128, -30]]));
+      if (t3) over.push(wire([[18, 12], [25, 12]]), wire([[37, 12], [55, 12]]), wire([[67, 12], [80, 12]]));
+      over.push(silk(-108, 58, "PWM", 9), silk(-61, 58, "~", 9).replace("~", `<tspan class="val">Error amp</tspan><tspan class="tiny">EA</tspan>`));
+      const v = z.txt || {}; for (const n of ["R2", "C1", "C2", "R1", ...(t3 ? ["R3", "C3"] : [])]) { const [x, y] = NET[n]; over.push(silk(x, y + 13.5, `${n}~`, 6.6).replace("~", `<tspan class="val"> ${v[n] || ""}</tspan>`)); }
+    }
+    over.push(silk(110, 69, sine ? "Phase lag" : "Phase margin", 9));
+    over.push(sine ? "" : part("Q1", sinkPart(LX.Q1, LY + 1, 26)), sine ? part("D1", dial0(SX_, LY)) : part(fly ? "L" : "T1", choke(LX.T1, LY, 0.66, { split: 3 })));
+    if (!sine) over.push(part("D1", sinkPart(LX.D1, LY + 1, 24, { leads: 2 })));
+    if (!fly) over.push(part("L", choke(LX.L, LY, z.L, {}))); else over.push(L(k.lineOnTop([LX.D1 + 20, LY], [LX.Co - 14, LY], 0, P), { tone: "lo" }));
+    over.push(part("Co", can(LX.Co, LY + 2, 9.6 * z.C, 27 * z.C, { lit: true })), part("Load", load(LX.Load, LY + 4)));
+    if (!sine) {
+      over.push(part("Ctl", chip(-106, CY)), part("EA", chip(-61, CY)));
+      const put = (n, f) => over.push(part(n, f)); put("R2", chipR(...NET.R2)); put("C1", chipC(...NET.C1, 1)); if (t3) { put("R3", chipR(...NET.R3)); put("C3", chipC(...NET.C3, 1.05)); } put("C2", chipC(...NET.C2, 0.8)); put("R1", chipR(...NET.R1));
+    }
+    over.push(dial(114, 38, z.dial, z.bad));
+    return { under: base() + cop.join(""), over: over.join("") };
+  }
+  // A signal source for the filter problem: a small case with a knob and a scale.
+  function dial0(x, y) { const o = [box(x - 22, y - 13, 44, 26, 1.5, 0, 17, { tone: "mid", inner: "" }, 3, 0.8)], t = k.radialTicks(x - 7, y, 9, 21, 5, 17, [1.2, 2.4], P, -0.75 * Math.PI, 1.5 * Math.PI * 21 / 20); o.push(L(t.minor, { tone: "lo" }), L(t.major, { tone: "mid" }), S(k.cylinder(x - 7, y, 6, 17, 4.5, P, 32, 0.6), { tone: "hi" }), L(k.lineOnTop([x - 7, y], [x - 3, y - 3.6], 21.5, P), { tone: "lit" })); for (const q of [-7, 7]) o.push(S(k.cylinder(x + 14, y + q, 3, 17, 2.4, P, 20), { tone: "hi" })); return o.join(""); }
   // Current loops. Each is a list of floor points walked in the direction the current flows.
   const T0 = TERM + 4, path = {
     "in-s1-s2-load": [[T0, TOP], [RL, TOP], [RL, GND], [T0, GND]],
@@ -220,6 +250,7 @@ export function boardKit(k) {
     "fly-sec": [[SEC - 0.5, GND], [SEC - 0.5, TOP], [RL, TOP], [RL, GND], [SEC - 0.5, GND]],
     "sn-src": [[T0, TOP], [SQ, TOP]], "sn-q": [[SQ, TOP], [SQ, GND], [T0, GND]], "sn-cap": [[SQ, TOP], [SC, TOP], [SC, GND], [SQ, GND]],
     "sn-dis": [[SR, GND], [SR, 4.5], [SC, 4.5], [SC, TOP], [SQ, TOP], [SQ, GND], [SR, GND]], "sn-back": [[SQ, TOP], [SC, TOP], [SC, 4.5], [119.5, 4.5], [119.5, VB], [-117.5, VB], [-117.5, TOP]], "sn-clamp": [[SQ, TOP], [113.5, TOP], [113.5, VB], [-117.5, VB], [-117.5, TOP]],
+    "lp-sine": [[SX_, LY], [LX.Load, LY], [LX.Load, -8], [SX_, -8], [SX_, LY]], "lp-pow": [[LX.D1, LY], [LX.Load, LY], [LX.Load, -8], [LX.D1, -8], [LX.D1, LY]], "lp-co": [[LX.Co, LY], [LX.Load, LY], [LX.Load, -8], [LX.Co, -8], [LX.Co, LY]],
     "inv-off": [[MID, TOP], [MID, GND], [RL, GND], [RL, TOP], [MID, TOP]],
   };
   function flow(names, amps, dim = 0) {
@@ -251,6 +282,7 @@ export function boardKit(k) {
   function scene(cfg, size, changed = {}) {
     if (cfg.bench === "core") return coreScene(size);
     if (cfg.snub) return snubScene(cfg, size);
+    if (cfg.loop) return loopScene(cfg, size);
     if (cfg.bench === "layers") { size_txt = cfg.txt || size_txt; return layerScene(size); }
     const slot = (name, x, y, where) => {
       const lit = cfg.lit === where;
@@ -282,6 +314,11 @@ export function boardKit(k) {
   const top3 = (x, y, z) => at([x, y, z]);
   function probes(cfg, size) {
     if (cfg.bench) return cfg.bench === "core" ? { L: { at: [310, 0], tip: top3(-8, -12, 2 + 32 * size.L) } } : {};
+    if (cfg.loop) {
+      const up = [162, 310, 458, 606], o = { D1: { at: [14, 0], tip: cfg.loop === "sine" ? top3(SX_ - 7, LY, 21) : top3(LX.D1 - 10, LY - 6, 24) }, Co: { at: [up[2], 0], tip: top3(LX.Co, LY + 2, 27 * size.C) }, Load: { at: [up[3], 0], tip: top3(LX.Load, LY + 4, 17.4) } };
+      if (cfg.loop === "fly") { delete o.D1; o.L = { at: [up[0], 0], tip: top3(LX.T1, LY, 23) }; } else o.L = { at: [up[1], 0], tip: top3(LX.L, LY, 2 + 32 * size.L) };
+      if (cfg.loop !== "sine") { o.Ctl = { at: [14, 1], tip: top3(-106, CY, 5) }; o.EA = { at: [172, 1], tip: top3(-61, CY, 5) }; } return o;
+    }
     if (cfg.snub) {
       const cc = Math.max(0.6, Math.min(1.5, Math.cbrt((size.C || 1.4e-9) / 1.4e-9))), o = { Cin: { at: [14, 0], tip: top3(IN, 4, 28) }, Ctl: { at: [14, 1], tip: top3(-57, 16, 5) }, L: { at: [162, 0], tip: top3(TX, TOP, 2 + 32 * 0.92) }, Q1: { at: [172, 1], tip: top3(SQ, 20, 10) } };
       if (cfg.snub === "none") return o; const ls = cfg.snub === "lossless"; o.C1 = { at: [ls ? 310 : 458, 0], tip: top3(SC, -16, 1.6 + 19 * cc) }; o.D1 = { at: [ls ? 606 : 310, 0], tip: ls ? top3(109, 4.5, 5.5) : top3(SC, 19, 5.5) };

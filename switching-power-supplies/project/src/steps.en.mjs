@@ -146,7 +146,45 @@ export const STEPS = {
     ["Leakage energy", `½ · ${u.n(s.L * 1e6)} µH · 3.45² = ${u.n(0.5 * s.L * 3.45 ** 2 * 1e6)} µJ each cycle`],
     ["Sent back to the supply", s.on === "yes" ? `<b>${u.W(r.Pret)}</b> of the ${u.W(0.5 * s.L * 3.45 ** 2 * 1e5)} that the leakage holds` : "none, because the clamp is not fitted"],
   ],
+  lcf: (s, r, u) => [
+    ["Corner of the filter", `${fr("1", `2π · √(${u.n(s.L * 1e6)} µH · ${u.n(s.C * 1e6)} µF)`)} = <b>${hz(r.Fo, u)}</b>`],
+    ["ESR zero", r.rc ? `${fr("1", `2π · ${u.n(s.RC * 1e6)} Ω·µF`)} = <b>${hz(r.Fe, u)}</b>` : "none, because the ESR is taken as zero"],
+    ["Filter gain, straight lines", `<b>${u.n(r.gBook)} dB</b>. The full formula gives ${u.n(r.g)} dB`],
+    ["Add PWM and divider", `${u.n(r.g)} + 4.4 − 6 = <b>${u.n(r.gt)} dB</b>`],
+    ["Phase lag by Eq. 12.8", r.rc ? `180° − tan⁻¹(${u.n(s.f / 1e3)} ÷ ${u.n(r.Fe / 1e3)}) = <b>${u.n(r.lagBook)}°</b>. The full formula gives ${u.n(r.lag)}°` : `<b>180°</b>. The full formula gives ${u.n(r.lag)}°`],
+  ],
+  type2: (s, r, u) => [
+    ["Loss to make up at the crossover", `<b>${u.n(r.need)} dB</b>, a factor of ${u.n(r.a.R2 / r.a.R1)}, for the book's filter`],
+    ["R2, with R1 = 1 kΩ", `${u.n(r.a.R2 / r.a.R1)} · 1 kΩ = <b>${u.n(r.a.R2 / 1e3)} kΩ</b>`],
+    ["C1 for the zero", `${u.n(s.F / 1e3)} ÷ ${u.n(s.K)} = ${u.n(r.Fz / 1e3)} kHz, so C1 = <b>${u.n(r.a.C1 * 1e12)} pF</b>`],
+    ["C2 for the pole", `${u.n(s.F / 1e3)} · ${u.n(s.K)} = ${u.n(r.Fp / 1e3)} kHz, so C2 = <b>${u.n(r.a.C2 * 1e12)} pF</b>`],
+    ["Margin by the book's tables", `360° − ${u.n(r.eaLag)}° (amplifier) − ${u.n(360 - r.eaLag - r.pmBook)}° (filter) = <b>${u.n(r.pmBook)}°</b>`],
+    ["Margin with the parts as they are", `<b>${u.n(r.pm)}°</b> at ${hz(r.Fc, u)}`],
+  ],
+  type3: (s, r, u) => [
+    ["Loss to make up at the crossover", `<b>${u.n(r.need)} dB</b>, for the book's filter`],
+    ["R2, with R1 = 1 kΩ", `The gain at the zeros is lower by K, so R2 = ${u.n((r.a.R2 / 1e3) * s.K)} ÷ ${u.n(s.K)} = <b>${u.n(r.a.R2 / 1e3)} kΩ</b>`],
+    ["C1 and C3 for the zeros", `${u.n(r.Fz / 1e3)} kHz, so C1 = <b>${u.n(r.a.C1 * 1e9)} nF</b> and C3 = <b>${u.n(r.a.C3 * 1e9)} nF</b>`],
+    ["C2 and R3 for the poles", `${u.n(r.Fp / 1e3)} kHz, so C2 = <b>${u.n(r.a.C2 * 1e12)} pF</b> and R3 = <b>${u.n(r.a.R3)} Ω</b>`],
+    ["Margin by the book's table", `360° − ${u.n(r.eaLag)}° − 180° = <b>${u.n(r.pmBook)}°</b>`],
+    ["Margin with the parts as they are", `<b>${u.n(r.pm)}°</b> at ${hz(r.Fc, u)}`],
+  ],
+  cond: (s, r, u) => [
+    ["Zeros of the amplifier", `10 kHz ÷ ${u.n(s.K)} = <b>${hz(r.Fz, u)}</b>, and the filter's corner is at ${hz(r.Fo, u)}`],
+    ["Margin at full gain", `<b>${u.n(r.pmFull)}°</b> at ${hz(r.FcFull, u)}`],
+    ["Where the phase passes 360° below that", r.cond ? `<b>${hz(r.Fw, u)}</b>, with ${u.n(r.slack)} dB of gain left there` : "nowhere, so no loss of gain can start an oscillation"],
+    ["After losing " + u.n(s.drop) + " dB", `the crossover is at ${hz(r.Fc, u)}, with <b>${u.n(r.pm)}°</b> of margin`],
+    ["Output swing just before the gain returns", `<b>${u.V(r.swing)}</b> peak to peak`],
+  ],
+  flyloop: (s, r, u) => [
+    ["Load resistance", `5 V ÷ ${u.n(s.Io)} A = <b>${u.n(r.Ro)} Ω</b>`],
+    ["Low-frequency gain, Eq. 12.19", `${fr(u.n(s.Vdc), "3")} · √${fr(`0.4 · ${u.n(r.Ro)} · 20 µs`, "56.6 µH")} = <b>${u.n(r.Gdc)}</b>, or ${u.n(20 * Math.log10(r.Gdc))} dB`],
+    ["Output pole, Eq. 12.20", `${fr("1", `2π · ${u.n(r.Ro)} · ${u.n(s.C * 1e6)} µF`)} = <b>${hz(r.F1, u)}</b>. Counting fixed power it is ${hz(r.F1true, u)}`],
+    ["Amplifier", `R1 = 1 kΩ, R2 = <b>${u.n(r.a.R2 / 1e3)} kΩ</b>, C1 = <b>${u.n(r.a.C1 * 1e9)} nF</b>, C2 = <b>${u.n(r.a.C2 * 1e9)} nF</b>`],
+    ["Crossover and margin", `<b>${hz(r.Fc, u)}</b>, with <b>${u.n(r.pm)}°</b> to spare`],
+  ],
 };
+const hz = (f, u) => (f >= 1000 ? `${u.n(f / 1e3)} kHz` : `${u.n(f)} Hz`);
 const flySteps = (s, r, u) => [
   r.cont ? ["On-time in continuous mode", `T · ${fr(`${u.n(s.n)} · ${u.n(s.Vo + 1)}`, `${u.n(s.Vdc - 1)} + ${u.n(s.n)} · ${u.n(s.Vo + 1)}`)} = <b>${u.us(r.Ton)}</b>`]
     : ["Peak primary current", `√${fr(`2.5 · ${u.n(r.Po)} W · ${u.n(r.T * 1e6)} µs`, `${u.n(s.L * 1e6)} µH`)} = <b>${u.A(r.Ipk)}</b>`],

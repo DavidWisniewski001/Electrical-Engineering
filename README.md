@@ -12,7 +12,7 @@
 | [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 131 problems, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change, in four languages |
-| [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies and on transformers, chokes and snubbers, with waveforms at every part and 22 problems you can change |
+| [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies and on transformers, chokes, snubbers and feedback loops, with waveforms at every part and 27 problems you can change |
 
 ## Circuit analysis
 
@@ -128,7 +128,7 @@ Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees
 
 ## Switching power supplies
 
-Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Then design the chokes and see why thicker copper can run hotter, and tame the voltage spike when the transistor lets go. There are 66 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
+Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Then design the chokes and see why thicker copper can run hotter, and tame the voltage spike when the transistor lets go. Close the feedback loop, take some gain away, and see it start to oscillate. There are 81 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
 
 <p>
 <img src="switching-power-supplies/preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside its sliders">

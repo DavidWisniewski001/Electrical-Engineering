@@ -29,6 +29,12 @@ export const PROBLEMS = [
   { id: "spike", ch: 11, controls: [c("C", "C1", "nF", 0.3, 4, 0.1, 1.4, 1e-9), c("L", "L<sub>l</sub>", "µH", 2, 40, 1, 15, 1e-6), c("Ip", "I<sub>p</sub>", "A", 1, 10, 0.05, 3.45)], toggle: { key: "bias", options: ["rev", "none"], val: "rev" }, fixed: { Vdc: 184 } },
   { id: "lossless", ch: 11, controls: [c("L1", "L1", "µH", 20, 1500, 10, 150, 1e-6, "added"), c("C", "C1", "nF", 0.3, 6, 0.1, 1.4, 1e-9), c("Vdc", "V<sub>dc</sub>", "V", 136, 184, 2, 184)], fixed: { Ip: 3.45 } },
   { id: "clamp", ch: 11, controls: [c("C", "C1", "nF", 0.3, 4, 0.1, 1.4, 1e-9), c("L", "L<sub>l</sub>", "µH", 2, 40, 1, 15, 1e-6), c("Lt", "L<sub>c</sub>", "µH", 0, 10, 0.5, 0, 1e-6, "added")], toggle: { key: "on", options: ["no", "yes"], val: "no" }, fixed: { Vdc: 184 } },
+  // Chapter 12
+  { id: "lcf", ch: 12, controls: [c("f", "f", "kHz", 0.2, 50, 0.1, 20, 1e3), c("C", "C<sub>o</sub>", "µF", 200, 6000, 100, 2600, 1e-6), c("RC", "R<sub>esr</sub>C<sub>o</sub>", "µΩF", 5, 200, 5, 65, 1e-6), c("L", "L<sub>o</sub>", "µH", 5, 60, 1, 15, 1e-6), c("Io", "I<sub>o</sub>", "A", 0.5, 10, 0.5, 10)], toggle: { key: "esr", options: ["yes", "no"], val: "yes" } },
+  { id: "type2", ch: 12, controls: [c("K", "K", "", 1.5, 10, 0.5, 4), c("F", "F<sub>co</sub>", "kHz", 5, 40, 1, 20, 1e3), c("RC", "R<sub>esr</sub>C<sub>o</sub>", "µΩF", 5, 200, 5, 65, 1e-6), c("C", "C<sub>o</sub>", "µF", 500, 6000, 100, 2600, 1e-6), c("Io", "I<sub>o</sub>", "A", 1, 10, 0.5, 10)] },
+  { id: "type3", ch: 12, controls: [c("K", "K", "", 2, 10, 0.5, 5), c("F", "F<sub>co</sub>", "kHz", 2, 20, 0.5, 10, 1e3), c("RC", "R<sub>esr</sub>C<sub>o</sub>", "µΩF", 0, 65, 1, 0, 1e-6), c("C", "C<sub>o</sub>", "µF", 500, 6000, 100, 2600, 1e-6), c("Io", "I<sub>o</sub>", "A", 1, 10, 0.5, 10)] },
+  { id: "cond", ch: 12, controls: [c("drop", "Drop", "dB", 0, 40, 1, 0, 1, "added"), c("K", "K", "", 3, 20, 0.5, 5), c("Io", "I<sub>o</sub>", "A", 1, 10, 0.5, 10)] },
+  { id: "flyloop", ch: 12, controls: [c("Io", "I<sub>o</sub>", "A", 0.5, 10, 0.5, 10), c("Vdc", "V<sub>dc</sub>", "V", 38, 60, 1, 49), c("Fp", "F<sub>p</sub>", "kHz", 0.3, 5, 0.1, 1, 1e3), c("Fz", "F<sub>z</sub>", "Hz", 50, 1000, 10, 300), c("C", "C<sub>o</sub>", "µF", 1000, 8000, 100, 5000, 1e-6)] },
 ];
 export const initial = (p) => { const s = { ...(p.fixed || {}) }; for (const q of p.controls) s[q.key] = q.val * q.scale; if (p.toggle) s[p.toggle.key] = p.toggle.val; return s; };
 
@@ -123,5 +129,25 @@ export const CHALLENGES = {
     { keep: { on: "no", L: 15 }, need: [["peak", "<=", 450]], sol: { C: 2.6 } },
     { keep: { L: 15 }, need: [["Pr", "<=", 4], ["peak", "<=", 400]], sol: { on: "yes", C: 0.5 } },
     { keep: { on: "yes", L: 15, Lt: 5 }, need: [["peak", "<=", 430]], sol: { C: 3 } }],
+  lcf: [
+    { keep: { esr: "yes", f: 20, L: 15, C: 2600 }, need: [["g", "<=", -45]], sol: { RC: 25 } },
+    { keep: { esr: "yes", L: 15 }, need: [["lag", "<=", 120], ["f", "<=", 5e3]], sol: { RC: 65, f: 4.8 } },
+    { keep: { L: 15, C: 2600 }, need: [["g", ">=", 20]], sol: { f: 0.8, Io: 0.5, esr: "no" } }],
+  type2: [
+    { keep: { RC: 65, C: 2600, Io: 10 }, need: [["rip", "<=", 0.45], ["pm", ">=", 45]], sol: { F: 10 } },
+    { keep: { RC: 30, C: 2600, Io: 10 }, need: [["pm", ">=", 45]], sol: { F: 34, K: 7 } },
+    { keep: { K: 4, RC: 65, C: 6000, Io: 10 }, need: [["pm", ">=", 47]], sol: { F: 38 } }],
+  type3: [
+    { keep: { RC: 0, C: 2600, Io: 10 }, need: [["pm", ">=", 60], ["g120", ">=", 54]], sol: { K: 7.5, F: 12 } },
+    { keep: { RC: 0, C: 1300, Io: 10, F: 10 }, need: [["pm", ">=", 50]], sol: { K: 8 } },
+    { keep: { RC: 0, K: 5, F: 10, Io: 10 }, need: [["dip", "<=", 0.05], ["pm", ">=", 40]], sol: { C: 4000 } }],
+  cond: [
+    { keep: { drop: 25, Io: 10 }, need: [["safe", "is", true], ["K", "<=", 8]], sol: { K: 7 } },
+    { keep: { Io: 10 }, need: [["cond", "is", false], ["g120", ">=", 49]], sol: { K: 9.5 } },
+    { keep: { Io: 1 }, need: [["cond", "is", false]], sol: { K: 15 } }],
+  flyloop: [
+    { keep: { Io: 1, Vdc: 49 }, need: [["Fc", ">=", 5e3], ["pm", ">=", 60]], sol: { C: 2800 } },
+    { keep: { Io: 10, Vdc: 38, C: 5000 }, need: [["settle", "<=", 60e-6]], sol: { Fp: 0.3 } },
+    { keep: { Io: 10, Vdc: 49, C: 5000 }, need: [["g120", ">=", 55], ["pm", ">=", 75]], sol: { Fz: 1000 } }],
 };
 export const meets = (s, r, [k, op, v]) => { const q = k in r ? r[k] : s[k]; return op === "is" ? q === v : op === ">=" ? q >= v * (1 - 1e-9) : q <= v * (1 + 1e-9); };
