@@ -1,0 +1,22 @@
+const fs=require('fs');const {M_,HB,PI,W}=new Function(fs.readFileSync(__dirname+'/../src/model.js','utf8')+';return {M_,HB,PI,W}')();
+let bad=0;const t=(n,g,b,tol=.006)=>{const e=Math.abs(g/b-1);const ok=e<=tol;if(!ok)bad++;console.log(ok?'ok  ':'DIFF',n.padEnd(26),g.toPrecision(5),'book',b,(e*100).toFixed(2)+'%')};
+let a=M_.tank({L:84e-6,C:300e-12,Ri:200,f:1/(W*Math.sqrt(84e-6*300e-12))});
+t('6.1 f0',a.f0,1e6);t('6.1 Z0',a.Z0,529.15);t('6.1 QL',a.QL,2.627);t('6.1 Q0',a.Q0,365);t('6.1 QLo',a.QLo,378);t('6.1 QCo',a.QCo,10584);t('6.2 Q',a.Qx,65.194);t('6.2 PR',a.P,24.8);t('6.3 Im',a.Im,.4964);t('6.3 VCm',a.VC,262.7);t('6.3 VLm',a.VL,262.7);t('6.4 eta',a.eta,.9928);
+let q={L:100e-6,C:4.7e-9,Ri:25,rL:0,rC:0},f0=1/(W*Math.sqrt(q.L*q.C));t('6.7 VCm at f0',M_.tank({...q,f:f0}).VC,583.5);let m=0;for(let i=.8;i<1.2;i+=1e-4)m=Math.max(m,M_.tank({...q,f:f0*i}).VC);t('6.7 VCm max',m,585.65);
+t('Ex6.2 R',HB.R,27.35);t('Ex6.2 Ri',HB.Ri,24.62);t('Ex6.2 r',HB.r,2.73);t('Ex6.2 Ii',HB.Ii,.556);t('Ex6.2 f/f0',HB.fr,1.054);t('Ex6.2 f0',HB.f0,104.4e3);t('Ex6.2 L',HB.L,229.3e-6);t('Ex6.2 C',HB.C,10e-9,.02);t('Ex6.2 Vmax',HB.Vmax,350);
+let h=M_.hb({Vi:100,f:110e3,Ri:HB.Ri});t('hb Po',h.Po,50);t('hb Im',h.Im,2.02);t('hb psi',h.psi,30);t('hb Ii',h.Ii,.556);let hp=M_.hb({Vi:100,f:110e3,Ri:HB.Ri,parts:1});t('Ex6.2 rL',hp.rL,.53);t('Ex6.2 rp',hp.rp,1.13,.02);t('Ex6.2 eta parts',hp.eta,.956);
+let s=M_.sw({Vi:350,f:1e5,C25:220e-12});t('Ex6.1 Cds',s.Cds,59e-12);t('Ex6.1 C0',s.C0,1474e-12);t('Ex6.1 Qj',s.Q,41.3e-9);t('Ex6.1 WI',s.WI,14.455e-6);t('Ex6.1 Wj',s.Wj,4.8e-6);t('Ex6.1 Pch',s.Pch,.96);t('Ex6.1 Pon',s.Pon,.48);t('Ex6.1 Psw',s.Psw,1.44);
+let r=M_.rect({Vo:5,Io:20,VF:.5,RF:.025});t('Ex2.1 PD',r.PD,34.67);t('Ex2.1 PrC',r.PC,11.74);t('Ex2.1 eta',r.eta,.53);t('Ex2.1 Ri',r.Ri,2.39);t('Ex2.1 MVR',r.MVR,.235,.01);
+let p={f:1e6,Io:.4,rC:.03};t('Ex2.2 VrESR',M_.ripple({...p,Cf:6.9e-6}).VE,.038,.01);t('Ex2.2 Cmin',M_.ripple.Cmin({...p,Vr:.07}),6.9e-6,.02);
+let rp=M_.ripple({...p,Cf:6.9e-6});console.log('   exact pp',rp.pp,'sum',rp.Vr,'ppC',rp.ppC,rp.VC);
+t('2.5 rC',(.3-.55*5/(200e3*100e-6))/(PI*5),10.34e-3);
+let d=M_.srcDesign();t('Ex15.2 Ri',d.Ri,41.2);t('Ex15.2 etaR',d.eR,.984);t('Ex15.2 MVR',d.MVR,2.184);t('Ex15.2 MVr',d.MVr,.563);t('Ex15.2 QL',d.QL,6.78,.01);t('Ex15.2 R',d.R,44.8);t('Ex15.2 L',d.L,483.4e-6,.01);t('Ex15.2 C',d.C,5.24e-9,.01);t('Ex15.2 eta',d.eta,.9,.01);
+let c=M_.src({Vi:180,f:110e3,RL:200});t('src Vo',c.Vo,100,.01);t('src Im',c.Im,1.57,.01);t('src eta',c.eta,.9,.01);t('src Pi',c.Pi,55.56,.015);t('src VCmax',2*180*6.78/PI,777);console.log(c);
+let n=5,Ri=8*n*n*5/(PI*PI*.9),QL=Math.sqrt(400e-6/1.5e-9)/(Ri/.94),MV=.12/(2*Math.SQRT2/PI*PI*.9/(2*Math.SQRT2*n)),k=Math.sqrt((.94/MV)**2-1)/QL;t('15.1 f',(k+Math.sqrt(k*k+4))/2/(W*Math.sqrt(400e-6*1.5e-9)),230.5e3);
+for(const RL of [100,200,500,1000,5000])console.log(RL,M_.src.regulate({Vi:180,RL},100),M_.src({Vi:180,f:110e3,RL}).Vo.toFixed(1),M_.src({Vi:180,f:110e3,RL}).QL.toFixed(2));
+// range ends
+const fin=(o)=>Object.values(o).every(v=>Array.isArray(v)?v.every(Number.isFinite):Number.isFinite(v));
+const ends=(fn,rg)=>{const ks=Object.keys(rg);for(let i=0;i<2**ks.length;i++){const o={};ks.forEach((k,j)=>o[k]=rg[k][(i>>j)&1]);if(!fin(fn(o))){bad++;console.log('NONFINITE',o)}}};
+ends(M_.tank,{L:[20e-6,300e-6],C:[100e-12,1e-9],Ri:[10,1000],f:[3e5,2e6]});ends(M_.hb,{Vi:[50,200],f:[70e3,180e3],Ri:[3,200],parts:[0,1]});ends(M_.sw,{Vi:[50,500],f:[2e4,1e6],C25:[50e-12,6e-10],below:[0,1]});ends(M_.rect,{Vo:[2,100],Io:[.5,30],VF:[0,1],RF:[0,.1]});ends(M_.ripple,{f:[1e5,2e6],Io:[.05,2],Cf:[1e-6,5e-5],rC:[0,.1]});ends(M_.src,{Vi:[120,240],f:[80e3,300e3],RL:[50,5000]});
+console.log(bad?bad+' PROBLEMS':'ALL PASS');
+process.exitCode = bad ? 1 : 0;

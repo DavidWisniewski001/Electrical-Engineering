@@ -1,0 +1,13 @@
+{
+  "name": "resonant-converters-lesson",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/problems-1-6.cjs && node tests/problems-7-26.cjs && node tests/goals.cjs",
+    "test:browser": "python3 tests/browser.py"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  }
+}

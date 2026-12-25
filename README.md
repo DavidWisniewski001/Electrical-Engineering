@@ -9,6 +9,7 @@
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with 46 problems on drawn benches whose parts you can drag, and a converter that runs live |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines |
+| [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies and on transformer and choke design, with waveforms at every part and 17 problems you can change |
@@ -86,6 +87,13 @@ Take the controller's seat and pick the switch positions yourself, then see how 
 <p>
 <img src="predictive-control/preview-switching-weight.png" width="48%" alt="A strip chart recorder draws an inverter's current beside sliders for weight, sampling time, inductance and voltage">
 <img src="predictive-control/preview-matrix-converter.png" width="48%" alt="A matrix converter drawn as three copper bars crossing three others, with orange posts at the closed switches">
+## Resonant converters
+
+Drag a coil, lighten a load, or shift two bridges in time, and watch the current, heat and voltage follow. The lesson covers every chapter with a circuit in a standard textbook, from the first LC tank to closed-loop control. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](resonant-converters) to download it.
+
+<p>
+<img src="resonant-converters/preview-converter.png" width="48%" alt="A CLL resonant converter on a circuit board beside sliders for frequency, load and supply">
+<img src="resonant-converters/preview-class-e.png" width="48%" alt="A Class E inverter on a circuit board beside sliders for load, capacitance, on-time and frequency">
 </p>
 
 ## Signals and systems

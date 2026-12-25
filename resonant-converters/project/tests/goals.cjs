@@ -1,0 +1,10 @@
+const fs=require('fs'),r=f=>fs.readFileSync(__dirname+'/../src/'+f,'utf8');const app=r('app.js');const pre=app.slice(0,app.indexOf('const T = WORDS'));
+const X=new Function("const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lg=(v,a,b)=>Math.log(v/a)/Math.log(b/a),heat=()=>0,T={ax:{},leg:{bk:'b'},none:'none',never:'never'};const c_=(k,sym,min,max,f,log=0,step=0)=>({k,sym,min,max,f,log,step}),o_=(k,sym,f)=>({k,sym,f});const nice=()=>[0,1],curve=()=>[];"+r('model.js')+r('model2.js')+pre+";F.S=si('s',[[1,''],[1e-3,'m'],[1e-6,'µ']]);"+r('more.js')+r('figs2.js')+r('benches2.js')+';return {B2,M_}')();
+let bad=0;const fin=(o)=>{for(const k in o){const v=o[k];if(typeof v=='number'&&!Number.isFinite(v)&&k!='ts')return k;if(Array.isArray(v)&&v.flat(2).some(q=>typeof q=='number'&&!Number.isFinite(q)))return k}return ''};
+for(const D of X.B2){const o=D.model(D.book),z=D.model(D.show(D.book));console.log(D.id,D.o.map(q=>`${q.k} ${q.f(o[q.k])}→${q.f(z[q.k])}`).join(' | '));
+ const cs=D.c;for(let i=0;i<2**cs.length;i++){const s={...D.book};cs.forEach((c,j)=>{const hi=(i>>j)&1;s[c.k]=c.sw?hi:hi?c.max:c.min});const e=fin(D.model(s));if(e){bad++;console.log('  NONFINITE',e,JSON.stringify(s))}}
+ D.goals.forEach((g,i)=>{const at=g(D.book,o);let hit=null;const N=D.id=='dyn'||D.id=='dece'||D.id=='erect'?6000:D.id.startsWith('ez')||D.id=='de'?8000:60000;const cons=(g.toString().match(/near\(s\.(\w+), ([\d.e]+), ([\d.e]+)\)/g)||[]).map(q=>q.match(/near\(s\.(\w+), ([\d.e]+), ([\d.e]+)\)/)).map(m=>[m[1],+m[2]]);const lp=/s\.loop/.test(g.toString());
+  for(let n=0;n<N&&!hit;n++){const s={...D.book};for(const c of cs)if(c.sw)s[c.k]=lp?1:+(Math.random()<.5);else if(Math.random()<.7){let u=Math.random();u=c.log?Math.round(u*2000)/2000:u;s[c.k]=c.log?c.min*(c.max/c.min)**u:Math.round((c.min+(c.max-c.min)*u)/c.step)*c.step}for(const [k,v] of cons)s[k]=v;const q=D.model(s);if(g(s,q))hit=s}
+  if(at||!hit){bad++;console.log('  GOAL',i,'at book',at,'reach',!!hit)}else console.log('  goal',i,cs.map(c=>c.k+'='+(c.sw?hit[c.k]:c.f(hit[c.k]))).join(' '))})}
+console.log('bad',bad);
+process.exitCode = bad ? 1 : 0;
