@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. The feed video has sound; the reel has none.
+For Facebook. Both videos have music and sound effects, all synthesized by `../project/promo/sound.py`, so there is nothing to license. In the feed video, the melody is played with the waves on screen, so it sharpens as they are added and dulls when the filter closes.
 
 | File | What it is |
 |---|---|
 | `facebook-reel-signals-from-zero.mp4` | Reel, 29 seconds, 1080 × 1920 |
-| `facebook-video-hear-a-square-wave.mp4` | Feed video with sound, 20 seconds, 1080 × 1350 |
+| `facebook-video-hear-a-square-wave.mp4` | Feed video, 20 seconds, 1080 × 1350 |
 | `facebook-1-a-crank-draws-a-wave.png` | Picture: a turning crank draws a wave |
 | `facebook-2-red-in-blue-out.png` | Picture: the spring-and-damper bench |
 | `facebook-3-a-wave-that-isnt-there.png` | Picture: what happens when you sample too slowly |
@@ -25,7 +25,7 @@ Click a preview to open the full video.
 <a href="facebook-video-hear-a-square-wave.mp4"><img src="preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
 </p>
 
-Full videos: [signals from zero, 29 seconds](facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds, with sound](facebook-video-hear-a-square-wave.mp4).
+Full videos: [signals from zero, 29 seconds](facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds](facebook-video-hear-a-square-wave.mp4). Both have music.
 
 ## Pictures
 

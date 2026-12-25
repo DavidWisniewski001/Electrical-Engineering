@@ -75,7 +75,7 @@ Turn a crank and draw a wave, then see what a machine does to it. Each idea star
 <a href="signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4"><img src="signals-and-systems/promo/preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
 </p>
 
-Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds, with sound](signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4).
+Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds](signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4). Both have music.
 
 <p>
 <img src="signals-and-systems/promo/facebook-1-a-crank-draws-a-wave.png" width="48%" alt="A drawn machine whose turning crank moves a red pen and draws a wave">
