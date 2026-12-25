@@ -2,6 +2,8 @@
 
 An interactive lesson on power electronics that follows all 23 chapters of a standard textbook. Every problem is drawn on a bench. Guess what will happen, then grab a part, drag it, and watch the currents, heat, meters and scope respond. The theory comes after, as the explanation.
 
+<p><img src="preview-start.png" width="98%" alt="The opening page: a running buck-boost converter on a drawn board, with sliders for duty cycle, input voltage and load"></p>
+
 <p>
 <img src="preview-buck-boost.png" width="48%" alt="A buck-boost converter on a circuit board with a scope and two meters, beside sliders for duty cycle, voltage, load and parts">
 <img src="preview-neutral.png" width="48%" alt="A three-phase panel feeding three computer power supplies, with a neutral bar that glows red">
@@ -105,4 +107,4 @@ The models are the book's: ideal waveforms, averaged behavior, constant device v
 
 Problem and page numbers follow Robert W. Erickson and Dragan Maksimović, *Fundamentals of Power Electronics*, third edition (Springer, 2020). The wording, drawings and solutions here are new, and the book is not included.
 
-The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder.
+The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder. The Barlow fonts in `project/fonts` are under the SIL Open Font License, in `OFL.txt` of that folder.
