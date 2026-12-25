@@ -9,6 +9,7 @@
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with a drawn bench for each and 46 problems you can change |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
+| [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies, with voltage and current waveforms at every part and 11 problems you can change |
 
 ## Circuit analysis
@@ -94,6 +95,15 @@ Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-
 <img src="signals-and-systems/promo/facebook-3-a-wave-that-isnt-there.png" width="48%" alt="A 9 Hz wave measured 10 times a second looks like a 1 Hz wave">
 <img src="signals-and-systems/promo/facebook-4-square-from-smooth.png" width="48%" alt="One, two, four and eight smooth waves added together, getting closer to a square wave">
 <img src="signals-and-systems/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
+
+## Substation automation
+
+Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of a standard textbook, from the switchyard to IEC 61850 files. It is free and works offline, in English. [Open the lesson folder](substation-automation) to download it.
+
+<p>
+<img src="substation-automation/preview-switchyard.png" width="48%" alt="A double busbar switchyard where one jammed breaker makes a line fault take out two circuits">
+<img src="substation-automation/preview-interlocking.png" width="48%" alt="A feeder bay with breaker, disconnector and earthing switch, and a bay controller that releases a command">
 </p>
 
 ## Switching power supplies
