@@ -10,6 +10,12 @@ export const PROBLEMS = [
   { id: "cap", controls: [c("C", "C<sub>o</sub>", "µF", 100, 3000, 50, 1000, 1e-6), c("dI", "dI", "A", 0.2, 3, 0.1, 1), c("RC", "R<sub>o</sub>C<sub>o</sub>", "µΩF", 5, 80, 5, 50, 1e-6), c("f", "f", "kHz", 20, 200, 5, 25, 1e3), c("D", "D", "", 0.1, 0.9, 0.05, 0.25)] },
   { id: "boost", controls: [c("Io", "I<sub>o</sub>", "A", 0.05, 1.2, 0.05, 0.5, 1, "added"), c("Vdc", "V<sub>dc</sub>", "V", 3, 10, 0.5, 5), c("L", "L1", "µH", 4, 60, 0.1, 15.6, 1e-6, "added"), c("f", "f", "kHz", 25, 150, 5, 50, 1e3, "added"), c("Vo", "V<sub>o</sub>", "V", 11, 30, 0.5, 12)] },
   { id: "invert", controls: [c("Io", "I<sub>o</sub>", "A", 0.1, 2.5, 0.1, 1, 1, "added"), c("Vdc", "V<sub>dc</sub>", "V", 6, 24, 1, 12, 1, "added"), c("Vo", "V<sub>o</sub>", "V", 3, 15, 0.5, 5, 1, "added"), c("L", "L<sub>o</sub>", "µH", 4, 60, 0.1, 15.9, 1e-6, "added"), c("f", "f", "kHz", 25, 150, 5, 50, 1e3, "added")] },
+  // Chapter 2
+  { id: "master", ch: 2, controls: [c("Im", "I<sub>m</sub>", "A", 0.5, 20, 0.5, 20, 1, "added"), c("Is", "I<sub>s</sub>", "A", 0.1, 2, 0.1, 2, 1, "added"), c("Vdc", "V<sub>dc</sub>", "V", 38, 60, 1, 48, 1, "added"), c("Ns", "N<sub>s</sub>", "", 5, 14, 1, 9, 1, "added"), c("Lm", "L<sub>m</sub>", "µH", 1, 15, 0.5, 2.5, 1e-6, "added")] },
+  { id: "walk", ch: 2, controls: [c("dt", "Δt", "ns", 0, 300, 10, 0, 1e-9, "added"), c("Rx", "R<sub>x</sub>", "mΩ", 0, 250, 10, 0, 1e-3, "added"), c("gap", "Gap", "mil", 0, 8, 1, 0, 2.54e-5, "added"), c("Po", "P<sub>o</sub>", "W", 50, 300, 10, 200, 1, "added")] },
+  { id: "pheat", ch: 2, controls: [c("Ts", "T<sub>s</sub>", "µs", 0.02, 0.6, 0.01, 0.3, 1e-6), c("f", "f", "kHz", 10, 200, 5, 50, 1e3), c("Po", "P<sub>o</sub>", "W", 50, 500, 10, 150), c("Vhi", "V<sub>dc,max</sub>", "V", 40, 100, 1, 60)] },
+  { id: "reset", ch: 2, controls: [c("n", "N<sub>r</sub>/N<sub>p</sub>", "", 0.6, 1.6, 0.05, 1), c("D", "T<sub>on</sub>/T", "", 0.2, 0.6, 0.01, 0.4), c("Po", "P<sub>o</sub>", "W", 50, 400, 10, 200), c("Vlo", "V<sub>dc,min</sub>", "V", 20, 60, 1, 38), c("Vhi", "V<sub>dc,max</sub>", "V", 60, 150, 5, 60)] },
+  { id: "ends", ch: 2, controls: [c("Vac", "V<sub>ac</sub>", "V", 100, 240, 5, 120), c("Po", "P<sub>o</sub>", "W", 50, 1000, 10, 400), c("trans", "Transient", "%", 0, 25, 5, 15, 0.01), c("Vo", "V<sub>o</sub>", "V", 5, 200, 1, 48, 1, "added")], toggle: { key: "kind", options: ["one", "double", "pair"], val: "one" } },
   // Chapter 4
   { id: "stress", ch: 4, controls: [c("n", "N<sub>p</sub>/N<sub>s</sub>", "", 1, 25, 0.5, 10), c("Vdc", "V<sub>dc</sub>", "V", 30, 400, 5, 60), c("spike", "Spike", "%", 0, 50, 5, 25), c("Vr", "Rating", "V", 100, 1000, 10, 200), c("Vo", "V<sub>o</sub>", "V", 3, 24, 0.5, 5)] },
   { id: "dcm", ch: 4, controls: [c("Io", "I<sub>o</sub>", "A", 1, 16, 0.5, 10), c("Vdc", "V<sub>dc</sub>", "V", 20, 75, 1, 38), c("n", "N<sub>p</sub>/N<sub>s</sub>", "", 4, 15, 0.5, 10), c("L", "L<sub>p</sub>", "µH", 15, 200, 0.2, 56.6, 1e-6), c("f", "f", "kHz", 25, 150, 5, 50, 1e3)], fixed: { Vo: 5 } },
@@ -41,6 +47,26 @@ export const initial = (p) => { const s = { ...(p.fixed || {}) }; for (const q o
 // Challenges. keep: inputs that must hold these values (display units). need: [output, test, limit in SI].
 // sol: display values, on top of keep and the start values, that meet every condition. test.mjs proves each one.
 export const CHALLENGES = {
+  master: [
+    { keep: { Im: 1, Is: 2, Vdc: 48, Ns: 9 }, need: [["Vs", ">=", 14.8]], sol: { Lm: 10 } },
+    { keep: { Im: 20, Is: 2, Vdc: 48, Lm: 2.5 }, need: [["Vs", ">=", 11.5], ["Vs", "<=", 12.5]], sol: { Ns: 7 } },
+    { keep: { Im: 20, Vdc: 48, Ns: 9, Lm: 2.5 }, need: [["Vs", ">=", 18]], sol: { Is: 0.2 } }],
+  walk: [
+    { keep: { dt: 50, gap: 0, Po: 200 }, need: [["uneven", "<=", 0.2]], sol: { Rx: 140 } },
+    { keep: { dt: 50, Rx: 0, Po: 200 }, need: [["Bpk", "<=", 0.25]], sol: { gap: 8 } },
+    { keep: { dt: 100, Po: 200 }, need: [["Bpk", "<=", 0.25], ["Pr", "<=", 6.5]], sol: { Rx: 100, gap: 4 } }],
+  pheat: [
+    { keep: { Po: 150, f: 50, Vhi: 60 }, need: [["P", "<=", 5]], sol: { Ts: 0.05 } },
+    { keep: { Po: 150, Ts: 0.3, Vhi: 60 }, need: [["ratio", "<=", 1]], sol: { f: 10 } },
+    { keep: { Po: 400, f: 50, Vhi: 60 }, need: [["P", "<=", 13.6]], sol: { Ts: 0.07 } }],
+  reset: [
+    { keep: { Po: 200, Vlo: 38, Vhi: 60 }, need: [["Ip", "<=", 14], ["rule", "is", true]], sol: { n: 0.6, D: 0.5 } },
+    { keep: { Po: 200, Vlo: 38, Vhi: 60 }, need: [["Vms", "<=", 130], ["rule", "is", true]], sol: { n: 1.5, D: 0.32 } },
+    { keep: { Po: 200, Vlo: 38, Vhi: 100 }, need: [["Vms", "<=", 250], ["Ip", "<=", 17.5], ["rule", "is", true]], sol: { n: 1.1, D: 0.38 } }],
+  ends: [
+    { keep: { Vac: 240, Po: 400, trans: 15 }, need: [["Vq", "<=", 450]], sol: { kind: "double" } },
+    { keep: { Vac: 120, trans: 15 }, need: [["Vq", "<=", 220], ["Ip", "<=", 5], ["Po", ">=", 200]], sol: { kind: "double", Po: 210 } },
+    { keep: { Vac: 120, Vo: 200, trans: 15 }, need: [["Vfw", "<=", 250]], sol: { kind: "pair" } }],
   linear: [
     { keep: { Vo: 5, head: 2.5 }, need: [["eff", ">=", 0.6]], sol: { T: 5 } },
     { keep: { Vo: 5, Io: 12, T: 15 }, need: [["Pq", "<=", 40]], sol: { head: 0.5 } },

@@ -8,6 +8,7 @@ const used = (css) => css.split("\n").filter((l) => !/iso-(plate|legend|key|swat
 const font = [400, 500, 600].map((w) => `@font-face{font-family:Barlow;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${readFileSync(`fonts/barlow-latin-${w}-normal.woff2`).toString("base64")}) format("woff2")}`).join("\n");
 // The kit's own names stay at module level; each lesson file is wrapped so names cannot clash.
 const js = [rd("kit/iso-kit.mjs").replace(/^export /gm, "").replace(/(?:const|let) (PAGE_CSS|ISO_CSS) = `[^`]*`;?/g, "const $1 = \"\";"),
+  `const { slaves, stair, walk, pushHeat, reset, ends, waves02 } = (() => {${strip("ch2.mjs")}\nreturn { slaves, stair, walk, pushHeat, reset, ends, waves02 }; })();`,
   `const { linear, buckLoss, buckChoke, outCap, boost, inverter, instant, flyback, flyStress, flyCap, mppCore, MPP, flyInstant, waves, at01, xcore, layers, layerJ, gapChoke, koolChoke, powder, swingChoke, hardOff, rcd, spike, lossless, clamped, soaV, lcFilter, loop2, loop3, condLoop, flyLoop, eaGain } = (() => {${strip("loop.mjs")}\n${strip("model.mjs")}\nreturn { linear, buckLoss, buckChoke, outCap, boost, inverter, instant, flyback, flyStress, flyCap, mppCore, MPP, flyInstant, waves, at01, xcore, layers, layerJ, gapChoke, koolChoke, powder, swingChoke, hardOff, rcd, spike, lossless, clamped, soaV, lcFilter, loop2, loop3, condLoop, flyLoop, eaGain }; })();`,
   `const { PROBLEMS, CHALLENGES, meets, initial } = (() => {${strip("problems.mjs")}\nreturn { PROBLEMS, CHALLENGES, meets, initial }; })();`,
   `const { sym, STR } = (() => {${strip("strings.en.mjs")}\nreturn { sym, STR }; })();`,
@@ -16,13 +17,13 @@ const js = [rd("kit/iso-kit.mjs").replace(/^export /gm, "").replace(/(?:const|le
   `(() => {${rd("src/app.js")}
 })();`].join("\n");
 const P = STR.problems;
-const CH = [1, 4, 7, 11, 12], RID = { 1: "recap", 4: "recap-flyback", 7: "recap-magnetics", 11: "recap-snubbers", 12: "recap-loop" }, NEXT = { 1: 4, 4: 7, 7: 11, 11: 12 };
+const CH = [1, 2, 4, 7, 11, 12], RID = { 1: "recap", 2: "recap-forward", 4: "recap-flyback", 7: "recap-magnetics", 11: "recap-snubbers", 12: "recap-loop" }, NEXT = { 1: 2, 2: 4, 4: 7, 7: 11, 11: 12 };
 const recap = (c) => { const x = c === 1 ? "" : String(c), H = STR["recapHead" + x]; return `<section class="recap" id="${RID[c]}" data-c="${c}"><h2>${STR["recapTitle" + x]}</h2><p>${STR["recapIntro" + x]}</p>
 <table><thead><tr>${H.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${STR["recapRows" + x].map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((q, i) => `<td data-l="${H[i + 1]}">${q}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <ol>${PROBLEMS.filter((p) => (p.ch || 1) === c).map((p) => `<li>${P[p.id].recap}</li>`).join("")}</ol><h2 class="nx">${STR["nextTitle" + x]}</h2><p>${STR["nextText" + x]}</p>${NEXT[c] ? `<button type="button" class="try" data-goto="${NEXT[c]}">${STR.openNext[NEXT[c]]}</button>` : ""}</section>`; };
 const html = `<!DOCTYPE html>
 <html lang="${STR.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${STR.title}</title>
-<meta name="claude:search" content="Interactive lesson on switching power supplies for engineers: linear, buck, boost, polarity-inverting and flyback converters, plus transformer cores, foil windings, chokes, snubbers and feedback loop stability. Change sliders on an isometric circuit board and watch heat sinks, choke, capacitor, current paths and waveforms respond, with oscilloscope-style voltage and current waveforms at every component, a cycle scrubber, design challenges, a plot explorer, worked steps and quiz questions. Also called an SMPS or DC-DC converter tutorial.">
+<meta name="claude:search" content="Interactive lesson on switching power supplies for engineers: linear, buck, boost, polarity-inverting, push-pull, forward and flyback converters, plus transformer cores, foil windings, chokes, snubbers and feedback loop stability. Change sliders on an isometric circuit board and watch heat sinks, choke, capacitor, current paths and waveforms respond, with oscilloscope-style voltage and current waveforms at every component, a cycle scrubber, design challenges, a plot explorer, worked steps and quiz questions. Also called an SMPS or DC-DC converter tutorial.">
 <!-- Figures drawn with the anatomy isometric kit (see its LICENSE). Barlow typeface: SIL Open Font License 1.1. -->
 <style>${font}
 ${used(ISO_CSS)}

@@ -6,6 +6,7 @@ An interactive lesson for engineers on how switching power supplies work, built 
 <img src="preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside sliders for load, voltage, inductance and frequency">
 <img src="preview-flyback-scope.png" width="48%" alt="Voltage and current waveforms at every part of a flyback converter on one time axis">
 <img src="preview-foil.png" width="97%" alt="Two layers of thick copper foil cut open, colored by which way the current flows inside them, beside sliders for layers, thickness and frequency">
+<img src="preview-push-pull.png" width="97%" alt="A push-pull converter whose core walks toward saturation, with the current in one transistor curving upward, beside sliders for mismatch, resistance and air gap">
 <img src="preview-snubber.png" width="97%" alt="A forward converter with a snubber beside its transistor, zoomed in on the half microsecond of turn-off, with a small scope on every part">
 <img src="preview-loop.png" width="97%" alt="A forward converter with its control circuit, showing the output ringing after a load step while the loop has lost gain, beside sliders and the loop gain plot">
 </p>
@@ -18,7 +19,7 @@ In each problem you can:
 
 - change the inputs and compare the results with the book's values
 - read the voltage and current waveforms at every part, and drag through the switching cycle
-- take on three design challenges, 81 in all
+- take on three design challenges, 96 in all
 - plot any result against any input, and save up to three designs to compare
 - follow the solution worked with your own numbers
 
@@ -36,6 +37,11 @@ The core saturation problem has no waveforms, because the book gives only its pe
 | 1 | Output capacitor and its ESR | Section 1.3.7, pp. 27–30 | Yes |
 | 1 | Boost, 5 V to 12 V | Problem added, using Section 1.4, pp. 31–40 | No |
 | 1 | Polarity inverter, 12 V to −5 V | Problem added, using Section 1.5, pp. 40–43 | No |
+| 2 | One loop, a master and a slave output | Sections 2.2.1 to 2.2.4, pp. 45–50. The values were chosen for the lesson | The book gives no numbers |
+| 2 | Flux walking in a push-pull | Sections 2.2.5 to 2.2.8, pp. 50–59. The values were chosen for the lesson | The book gives no numbers |
+| 2 | Heat and voltage stress in push-pull transistors | Sections 2.2.11 and 2.2.12, pp. 67–71 | Yes, except one printed value |
+| 2 | Resetting a forward converter's core | Sections 2.3.6 to 2.3.9, pp. 81–92 | Yes, every row of the table on p. 86 |
+| 2 | One transistor, double-ended or interleaved | Sections 2.3.7, 2.4 and 2.5, pp. 82–84 and 94–101 | Yes, except one printed value |
 | 4 | Turns ratio and the stress on the transistor | Sections 4.5.1 and 4.6, pp. 130–133 | Yes |
 | 4 | A 50 W flyback, step by step | Section 4.6, pp. 132–134 | Yes |
 | 4 | The flyback's output capacitor | Sections 4.6 and 4.6.4, pp. 134–135 and 145–146 | Yes |
@@ -65,6 +71,10 @@ The two added problems have no printed answer. They were checked against the boo
 - **p. 7:** the table prints 50% efficiency from rounded figures. Unrounded, it is 49.3%.
 - **p. 20:** one line prints 5/(5 + 1 + 2.44). It should be 5/(5 + 2.44). The final 67.2% is right.
 - **p. 29:** the capacitive ripple is counted twice, as 10 mV. Peak to peak it is 5 mV.
+- **p. 71:** the switching loss prints as 11.8 W. Its own figures give 11.1 W, which also fits the ratio of 4.5 given next to it.
+- **p. 83:** the 200 W offline example prints 22 where it means 200. The 4.17 A result is right.
+- **p. 97:** the 400 W double-ended example prints 9.6 A. Its formula gives 9.3 A with 134 V.
+- **pp. 51–53:** the book says that an imbalance soon saturates the core and destroys a transistor. With a diode across each transistor and a fixed mismatch, the lesson's model settles close to saturation, at about twice the normal peak current. It leaves out the heating that makes the mismatch grow.
 - **p. 146, Eq. 4.15:** the formula gives 8.9 A RMS of capacitor ripple current for the 50 W design. The whole waveform gives about 18 A.
 - **p. 154:** the continuous-mode "peak" currents, 2.77 A and 24.6 A, are mid-ramp values. The peaks are about 3.05 A and 27.1 A.
 - **p. 319:** the book reads a rise of 185 °C for the E55 core from its chart. The formula printed with the chart gives 205 °C.
@@ -98,6 +108,7 @@ npm run test:browser
 
 | File | What it holds |
 |---|---|
+| `src/ch2.mjs` | The push-pull and forward converter models of Chapter 2, with their waveforms |
 | `src/loop.mjs` | The feedback loop models of Chapter 12 |
 | `src/model.mjs` | The other circuit models and the waveforms, with no drawing or text |
 | `src/problems.mjs` | Controls, ranges, book values and challenges |
@@ -108,9 +119,9 @@ npm run test:browser
 
 ## Limits
 
-The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. In Chapter 12 the signals are averages over each switching cycle, so the switching ripple is not drawn and results near half the switching frequency are not reliable. The load-step waveforms assume a 14 V pulse and a 4.2 V ramp, which keep the book's gain and leave the on-time room to grow. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
+The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem, the push-pull loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. In Chapter 12 the signals are averages over each switching cycle, so the switching ripple is not drawn and results near half the switching frequency are not reliable. The load-step waveforms assume a 14 V pulse and a 4.2 V ramp, which keep the book's gain and leave the on-time room to grow. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
 
-Chapters 2, 3, 5, 6, 8 to 10 and 13 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 4.9, 4.10 and 12.19 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
+Chapters 3, 5, 6, 8 to 10 and 13 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 2.2.7, 2.2.14, 2.3.10, 2.3.11, 4.9, 4.10 and 12.19 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
 
 ## Sources and third-party parts
 

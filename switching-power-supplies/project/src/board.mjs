@@ -107,8 +107,8 @@ export function boardKit(k) {
     o.push(L(k.planOutline({ x: x - 4.2, y: y - 16.5, w: 8.4, d: 33, r: 1 }, 17.4, P, 3), { tone: "lo" }));
     return o.join("");
   }
-  function terminal(y) {
-    const o = [], x = TERM;
+  function terminal(y, x = TERM) {
+    const o = [];
     o.push(box(x - 9, y - 9, 18, 18, 0.8, 0, 11, { tone: "mid" }, 2, 0.4));
     o.push(box(x - 9, y - 6.5, 13, 13, 0.6, 11, 3.6, { tone: "mid" }, 2, 0.4));
     o.push(S(k.cylinder(x - 2.5, y, 4.2, 14.6, 0.8, P, 28), { tone: "hi" }));
@@ -237,6 +237,45 @@ export function boardKit(k) {
     over.push(dial(114, 38, z.dial, z.bad));
     return { under: base() + cop.join(""), over: over.join("") };
   }
+  // Chapter 2: primary side at the left, secondary at the right. Q1 and Q2 stand on either side of the transformer.
+  const PX = { In: -138, Q1: -104, T1: -62, Q2: -20, D1: 24, L: 64, Co: 104, Load: 134 }, BY = -40, VB2 = -69, RET = -4, OUT = 46, T2Y = 28;
+  const via = (pts) => L(k.onTop(pts, 0, P), { tone: "lo" }) + D([pts[0], pts.at(-1)].map((q) => at([...q, 0])), { size: 1.3, tone: "hi" });
+  function pwScene(cfg, z) {
+    const kind = cfg.pw, push = kind === "push" || kind === "slave", slave = kind === "slave", pair = kind === "pair", two = kind === "double", q2 = kind !== "one", b = 5.5, o = [], over = [];
+    // Primary copper: supply along the back, return in front of the transistors.
+    const cop = [cu(PX.In - 8, VB2 - b, (two ? PX.Q1 : PX.T1) - PX.In + 13, b * 2), cu(PX.In - 8, RET - b, (q2 ? PX.Q2 : PX.Q1) - PX.In + 17, b * 2), cu(PX.In - 4.5, VB2 + b, 9, 60)];
+    cop.push(cu(PX.Q1 + 1, BY + 1, PX.T1 - PX.Q1 - 8, 8)); if (!two) cop.push(cu(PX.Q1 - 7, BY + 3, 9, RET - BY - 8)); if (q2 && !pair) cop.push(cu(PX.T1 + 7, BY + 1, PX.Q2 - PX.T1 - 8, 8)); if (q2) cop.push(cu(PX.Q2 - 1, BY + 3, 9, RET - BY - 8));
+    // Secondary copper: rail along the back, return along the front.
+    const x0 = PX.D1 - 5; cop.push(cu(x0, BY - b, PX.Load + 12 - x0, b * 2), cu(x0, OUT - b, PX.Load + 12 - x0, b * 2), ...[PX.Co, PX.Load].flatMap((x) => [cu(x - 4.5, BY + b, 9, 30), cu(x - 4.5, 16, 9, OUT - b - 16)]));
+    if (!slave) cop.push(cu(PX.D1 - 4.5, BY + b, 9, 30)); if (!push && !pair) cop.push(cu(PX.D1 - 4.5, 16, 9, OUT - b - 16)); if (pair) cop.push(cu(PX.L - 4.5, BY + b, 9, 30), cu(PX.L - 4.5, 16, 9, OUT - b - 16));
+    o.push(via([[PX.T1 + 6, -54], [PX.T1 + 6, -64], [PX.D1 - 12, -64], [PX.D1 - 12, -46]]));                                 // secondary, on an inner layer behind Q2
+    if (push && !slave) o.push(via([[PX.T1 + 12, -30], [PX.T1 + 12, 16], [PX.D1 - 12, 16]]));
+    if (!slave) o.push(via([[-40, 58], [0, 58], [0, OUT], [x0, OUT]]));
+    if (two) o.push(via([[-84, -26], [-84, RET]]), via([[-41, -26], [-41, -62], [PX.T1 - 6, -62]]));
+    o.push(via([[-60, 26], [-86, 26], [PX.Q1 + 5, 8], [PX.Q1 + 5, -34]])); if (q2) o.push(via([[-46, 28], [-30, 28], [PX.Q2 - 6, 8], [PX.Q2 - 6, -34]]));
+    const sl = (x, y, t, n = 9) => over.push(silk(x, y, t, n));
+    sl(PX.In + 12, 13, "In", 9); sl(PX.Q1 + 6, 13, "Q1", 10); sl(PX.T1, -14, pair ? "" : "T1", 10); if (q2) sl(slave || pair ? PX.Q2 + 18 : PX.Q2 + 12, slave || pair ? 9 : 13, "Q2", slave || pair ? 8 : 10); sl(-64, 57, "PWM", 8); sl(PX.L + 28, -58, "Lo", 10); sl(PX.Co - 6, 64, "Co", 10); sl(PX.Load - 2, 64, "Load", 9);
+    sl(PX.D1 + 22, -20, slave || pair ? "" : "D1", 9); if (!slave) sl(PX.D1, 64, pair || push ? "D2" : "D2", 10); if (pair) { sl(PX.L, 64, "D3", 10); sl(-20, 66, "T2", 10); } if (slave) sl(PX.D1 + 20, -20, "D1, D2", 8);
+    over.push(terminal(VB2 + 1, PX.In));
+    over.push(part("Cin", can(PX.In, -36, 9, 26)));
+    over.push(part("Q1", sinkPart(PX.Q1, BY, z.Q1, { lit: cfg.lit === "Q1" })), part("T1", choke(PX.T1, BY - 2, z.T * (pair ? 0.8 : 1), { split: 3, lit: cfg.lit === "T1" })));
+    if (q2) over.push(part("Q2", sinkPart(PX.Q2, BY, z.Q2 ?? z.Q1, { lit: cfg.lit === "Q1" })));
+    over.push(slave ? part("D2", part("D1", sinkPart(PX.D1, BY, z.D1, { leads: 3, w: 32 }))) : part("D1", sinkPart(PX.D1, BY, z.D1, { leads: 2, w: 32 })), part("L", choke(PX.L, BY, z.L, { lit: cfg.lit === "L" })));
+    if (kind === "one") over.push(part("Da", smallDiode(-82, -14, false))), sl(-77, 13, "D3", 8);
+    if (two) over.push(part("Da", smallDiode(-84, -15, false)), part("Db", smallDiode(-41, -15, false))), sl(-77, 13, "D3", 8), sl(-39, 13, "D4", 8);
+    if (pair) over.push(part("Da", smallDiode(-82, -14, false)), part("Db", smallDiode(-41, -15, false))), sl(-77, 13, "D4", 8), sl(-50, 9, "D5", 8);
+    over.push(terminal(RET, PX.In), part("Ctl", chip(-64, 32) + chipR(-88, 40) + chipC(-88, 54, 0.8) + chipR(-108, 40)));
+    if (pair) over.push(part("T2", choke(-18, T2Y + 6, 0.8 * z.T, { split: 3 })));
+    if (!slave) over.push(part("D2", sinkPart(PX.D1, 12, z.D1, { leads: 2, w: 32 })));
+    if (pair) over.push(part("D3", sinkPart(PX.L, 12, z.D1, { leads: 2, w: 32 })));
+    if (slave) {
+      const Y = 22; cop.push(cu(-12, Y - 4, 92, 8), cu(-12, 52, 92, 8), ...[42, 72].map((x) => cu(x - 4, Y + 4, 8, 28))); o.push(via([[PX.T1 + 12, -30], [PX.T1 + 12, 46], [-14, 46], [-14, Y]]));
+      sl(-24, 47, "D3, D4", 7); sl(18, 47, "Ls", 8); sl(28, 71, "Cs", 8); sl(62, 71, "Load 2", 7);
+      over.push(part("Ds", smallDiode(-14, Y, true)), part("Ls", drum(14, Y, 1.15)), part("Cs", can(42, Y + 12, 7, 20)), part("Lb", box(67.5, Y + 2, 9, 22, 0.8, 1, 9, { tone: "mid", crease: "lo", className: "cement" }, 2, 0.6)));
+    }
+    over.push(part("Co", can(PX.Co, 2, 10, 29)), part("Load", load(PX.Load, 4)));
+    return { under: base() + cop.join("") + o.join(""), over: over.join("") };
+  }
   // A signal source for the filter problem: a small case with a knob and a scale.
   function dial0(x, y) { const o = [box(x - 22, y - 13, 44, 26, 1.5, 0, 17, { tone: "mid", inner: "" }, 3, 0.8)], t = k.radialTicks(x - 7, y, 9, 21, 5, 17, [1.2, 2.4], P, -0.75 * Math.PI, 1.5 * Math.PI * 21 / 20); o.push(L(t.minor, { tone: "lo" }), L(t.major, { tone: "mid" }), S(k.cylinder(x - 7, y, 6, 17, 4.5, P, 32, 0.6), { tone: "hi" }), L(k.lineOnTop([x - 7, y], [x - 3, y - 3.6], 21.5, P), { tone: "lit" })); for (const q of [-7, 7]) o.push(S(k.cylinder(x + 14, y + q, 3, 17, 2.4, P, 20), { tone: "hi" })); return o.join(""); }
   // Current loops. Each is a list of floor points walked in the direction the current flows.
@@ -251,6 +290,12 @@ export function boardKit(k) {
     "sn-src": [[T0, TOP], [SQ, TOP]], "sn-q": [[SQ, TOP], [SQ, GND], [T0, GND]], "sn-cap": [[SQ, TOP], [SC, TOP], [SC, GND], [SQ, GND]],
     "sn-dis": [[SR, GND], [SR, 4.5], [SC, 4.5], [SC, TOP], [SQ, TOP], [SQ, GND], [SR, GND]], "sn-back": [[SQ, TOP], [SC, TOP], [SC, 4.5], [119.5, 4.5], [119.5, VB], [-117.5, VB], [-117.5, TOP]], "sn-clamp": [[SQ, TOP], [113.5, TOP], [113.5, VB], [-117.5, VB], [-117.5, TOP]],
     "lp-sine": [[SX_, LY], [LX.Load, LY], [LX.Load, -8], [SX_, -8], [SX_, LY]], "lp-pow": [[LX.D1, LY], [LX.Load, LY], [LX.Load, -8], [LX.D1, -8], [LX.D1, LY]], "lp-co": [[LX.Co, LY], [LX.Load, LY], [LX.Load, -8], [LX.Co, -8], [LX.Co, LY]],
+    "pw-q1": [[PX.In, VB2], [PX.T1 - 5, VB2], [PX.T1 - 5, BY + 5], [PX.Q1, BY + 5], [PX.Q1 - 2.5, RET], [PX.In, RET]],
+    "pw-q2": [[PX.In, VB2], [PX.T1 + 5, VB2], [PX.T1 + 5, BY + 5], [PX.Q2, BY + 5], [PX.Q2 + 3.5, RET], [PX.In, RET]],
+    "pw-both": [[PX.In, VB2], [PX.Q1, VB2], [PX.Q1, BY + 5], [PX.Q2, BY + 5], [PX.Q2 + 3.5, RET], [PX.In, RET]],
+    "pw-pair": [[PX.In, VB2], [PX.T1 + 14, VB2], [PX.T1 + 14, 28], [PX.Q2, 28], [PX.Q2 + 3.5, RET], [PX.In, RET]],
+    "pw-d1": [[PX.D1, BY], [PX.Load, BY], [PX.Load, OUT], [PX.D1, OUT]], "pw-d2": [[PX.D1, OUT], [PX.D1, BY], [PX.Load, BY], [PX.Load, OUT], [PX.D1, OUT]], "pw-d3": [[PX.L, OUT], [PX.L, BY], [PX.Load, BY], [PX.Load, OUT], [PX.L, OUT]],
+    "pw-co": [[PX.Co, OUT], [PX.Co, BY], [PX.Load, BY], [PX.Load, OUT], [PX.Co, OUT]],
     "inv-off": [[MID, TOP], [MID, GND], [RL, GND], [RL, TOP], [MID, TOP]],
   };
   function flow(names, amps, dim = 0) {
@@ -262,7 +307,7 @@ export function boardKit(k) {
       let tips = "";
       for (let j = 0; j < pts.length - 1; j++) {
         const [a0, b0] = [pts[j], pts[j + 1]], len = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), u = [(b0[0] - a0[0]) / len, (b0[1] - a0[1]) / len];
-        const spots = a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
+        const spots = name.startsWith("pw-") ? (len > 22 ? [a0[1] === b0[1] ? (a0[0] + b0[0]) / 2 : (a0[1] + b0[1]) / 2] : []) : a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
         for (const s of spots) {
           const horiz = a0[1] === b0[1], c = horiz ? [s, a0[1]] : [a0[0], s];
           const lo = horiz ? Math.min(a0[0], b0[0]) : Math.min(a0[1], b0[1]), hi = horiz ? Math.max(a0[0], b0[0]) : Math.max(a0[1], b0[1]), v = horiz ? c[0] : c[1];
@@ -283,6 +328,7 @@ export function boardKit(k) {
     if (cfg.bench === "core") return coreScene(size);
     if (cfg.snub) return snubScene(cfg, size);
     if (cfg.loop) return loopScene(cfg, size);
+    if (cfg.pw) return pwScene(cfg, size);
     if (cfg.bench === "layers") { size_txt = cfg.txt || size_txt; return layerScene(size); }
     const slot = (name, x, y, where) => {
       const lit = cfg.lit === where;
@@ -318,6 +364,12 @@ export function boardKit(k) {
       const up = [162, 310, 458, 606], o = { D1: { at: [14, 0], tip: cfg.loop === "sine" ? top3(SX_ - 7, LY, 21) : top3(LX.D1 - 10, LY - 6, 24) }, Co: { at: [up[2], 0], tip: top3(LX.Co, LY + 2, 27 * size.C) }, Load: { at: [up[3], 0], tip: top3(LX.Load, LY + 4, 17.4) } };
       if (cfg.loop === "fly") { delete o.D1; o.L = { at: [up[0], 0], tip: top3(LX.T1, LY, 23) }; } else o.L = { at: [up[1], 0], tip: top3(LX.L, LY, 2 + 32 * size.L) };
       if (cfg.loop !== "sine") { o.Ctl = { at: [14, 1], tip: top3(-106, CY, 5) }; o.EA = { at: [172, 1], tip: top3(-61, CY, 5) }; } return o;
+    }
+    if (cfg.pw) {
+      const up = [14, 162, 310, 458, 606], pair = cfg.pw === "pair", sink = (x, y, h) => top3(x - 8, y - 6, h), o = { Q1: { at: [up[0], 0], tip: sink(PX.Q1, BY, size.Q1) }, T1: { at: [up[1], 0], tip: top3(PX.T1, BY - 2, 2 + 32 * size.T * (pair ? 0.8 : 1)) }, D1: { at: [up[3], 0], tip: sink(PX.D1, BY, size.D1) }, L: { at: [up[4], 0], tip: top3(PX.L, BY, 2 + 32 * size.L) }, Ctl: { at: [14, 1], tip: top3(-64, 38, 5) }, Co: { at: [606, 1], tip: top3(PX.Co + 4, 4, 29) } };
+      if (cfg.pw === "one") o.Da = { at: [up[2], 0], tip: top3(-82, -14, 5.5) }; else o.Q2 = { at: [up[2], 0], tip: sink(PX.Q2, BY, size.Q2 ?? size.Q1) };
+      if (cfg.pw === "slave") o.Ls = { at: [172, 1], tip: top3(14, 24, 12) }; else o.D2 = { at: [172, 1], tip: top3(PX.D1 - 6, 14, 12) }; if (pair) o.T2 = { at: [172, 1], tip: top3(-22, 38, 14) }, delete o.D2;
+      return o;
     }
     if (cfg.snub) {
       const cc = Math.max(0.6, Math.min(1.5, Math.cbrt((size.C || 1.4e-9) / 1.4e-9))), o = { Cin: { at: [14, 0], tip: top3(IN, 4, 28) }, Ctl: { at: [14, 1], tip: top3(-57, 16, 5) }, L: { at: [162, 0], tip: top3(TX, TOP, 2 + 32 * 0.92) }, Q1: { at: [172, 1], tip: top3(SQ, 20, 10) } };

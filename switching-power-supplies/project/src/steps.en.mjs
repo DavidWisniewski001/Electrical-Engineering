@@ -2,6 +2,40 @@
 import { sym } from "./strings.en.mjs";
 const { Vo, Io, Vdc, Vr, Ts, Ton, Tr, Lo, Co, Ro, Ip, Rl, fr } = sym;
 export const STEPS = {
+  master: (s, r, u) => [
+    ["Master pulse after the rectifier", `(${u.n(s.Vdc)} − 1) · 3/16 − 0.5 = <b>${u.V(r.V)}</b>`],
+    ["Master choke runs dry below", `<b>${u.A(r.dry)}</b>. The load draws ${u.n(s.Im)} A, so it ${r.isDry ? "<b>has run dry</b>" : "carries current all the time"}`],
+    ["On-time that holds 5 V", r.isDry ? `<b>${u.us(r.Ton)}</b>. With continuous current it would be ${u.us((5.0 + s.Im * 5e-3) / r.V * r.h)}` : `${fr(`5 + ${u.n(s.Im * 5e-3)}`, u.n(r.V))} · 10 µs = <b>${u.us(r.Ton)}</b>`],
+    ["Slave pulse after its rectifier", `(${u.n(s.Vdc)} − 1) · ${s.Ns}/16 − 1 = <b>${u.V(r.W)}</b>`],
+    ["Slave voltage", r.sdry ? `Its choke runs dry, so the capacitor charges higher: <b>${u.V(r.Vs)}</b>` : `${u.n(r.W)} · ${u.n(r.duty)} − ${u.n(s.Is)} A · 0.15 Ω = <b>${u.V(r.Vs)}</b>`],
+  ],
+  walk: (s, r, u) => [
+    ["Load current in the primary, Eq. 2.9", `1.56 · ${fr(u.n(s.Po), "38")} = <b>${u.A(r.If)}</b>`],
+    ["Magnetizing current when balanced", `37 V · 8 µs ÷ ${u.n(r.Lm * 1e6)} µH = ${u.n(2 * r.Ims)} A from peak to peak, so <b>±${u.A(r.Ims)}</b>`],
+    ["Flux gained in the first cycle", `${fr(`37 V · ${u.n(s.dt * 1e9)} ns`, "5 · 1.81 cm²")} = <b>${u.n(r.step * 1e4)} G</b>`],
+    ["Where it settles", `The flux peaks at <b>${u.n(r.Bpk * 1e4)} G</b>, from stepping through the cycles`],
+    ["Peak currents", `Q1 <b>${u.A(r.I1)}</b>, Q2 <b>${u.A(r.I2)}</b>. The book's limit is a difference of 20%`],
+  ],
+  pheat: (s, r, u) => [
+    ["Primary current, Eq. 2.9", `1.56 · ${fr(u.n(s.Po), "38")} = <b>${u.A(r.Ip)}</b>`],
+    ["Voltage to block, Eq. 2.15", `1.3 · 2 · ${u.n(s.Vhi)} = <b>${u.V(r.Vp)}</b>`],
+    ["Switching loss, Eq. 2.16", `2 · ${u.n(r.Ip)} · ${u.n(s.Vhi)} · ${fr(`${u.n(s.Ts * 1e6)} µs`, `${u.n(r.T * 1e6)} µs`)} = <b>${u.W(r.Pac)}</b>`],
+    ["Conduction loss, Eq. 2.17", `0.4 · ${u.n(r.Ip)} A · 1 V = <b>${u.W(r.Pdc)}</b>`],
+    ["Heat in each transistor", `${u.n(r.Pac)} + ${u.n(r.Pdc)} = <b>${u.W(r.P)}</b>`],
+  ],
+  reset: (s, r, u) => [
+    ["Longest on-time, Eq. 2.32", `${fr("0.8", `1 + ${u.n(s.n)}`)} = <b>${u.n(r.Dmax)}</b> of a cycle. You use ${u.n(s.D)}`],
+    ["Time to reset", `${u.n(s.n)} · ${u.n(r.Ton * 1e6)} µs = <b>${u.us(r.Tset)}</b>, and Q1 is off for ${u.us(r.T - r.Ton)}`],
+    ["Primary current", `${fr(u.n(s.Po), `0.8 · ${u.n(s.Vlo)} · ${u.n(s.D)}`)} = <b>${u.A(r.Ip)}</b>`],
+    ["Voltage on Q1, Eq. 2.34 with the spike", `1.3 · ${u.n(s.Vhi)} · (1 + ${fr("1", u.n(s.n))}) = <b>${u.V(r.Vms)}</b>`],
+  ],
+  ends: (s, r, u) => [
+    ["Highest input", `1.41 · ${u.n(s.Vac)} · 1.1 · ${u.n(1 + s.trans)} = <b>${u.V(r.Vhi)}</b>`],
+    ["Lowest input", `1.41 · ${u.n(s.Vac)} ÷ 1.1 ÷ ${u.n(1 + s.trans)} = <b>${u.V(r.Vlo)}</b>`],
+    ["Current per transistor, Eq. 2.28", `3.13 · ${fr(u.n(s.Po), s.kind === "pair" ? `2 · ${u.n(r.Vlo)}` : u.n(r.Vlo))} = <b>${u.A(r.Ip)}</b>`],
+    ["Voltage per transistor", s.kind === "double" ? `clamped at the input, <b>${u.V(r.Vq)}</b>` : `2.6 · ${u.n(r.Vhi)} = <b>${u.V(r.Vq)}</b>`],
+    ["Reverse voltage on the free-wheeling diode", `${fr(u.n(s.Vo), s.kind === "pair" ? "0.8" : "0.4")} = <b>${u.V(r.Vfw)}</b> at the lowest input, ${u.V(r.Vfwh)} at the highest`],
+  ],
   linear: (s, r, u) => [
     ["DC input when the line is low", `${Vo} + headroom + ${Vr}/2 = ${u.n(s.Vo)} + ${u.n(s.head)} + ${u.n(s.Vr / 2)} = <b>${u.V(r.Vlow)}</b>`],
     ["DC input when the line is high", `${fr(u.n(1 + s.T / 100), u.n(1 - s.T / 100))} · ${u.n(r.Vlow)} = <b>${u.V(r.Vhigh)}</b>`],
