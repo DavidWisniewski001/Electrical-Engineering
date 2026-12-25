@@ -1,9 +1,9 @@
 /* Checks the models and all twelve problems against independent arithmetic.  node test.mjs */
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-const src = ["models.js", "stations.js", "problems.js", "book.js"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
+const src = ["models.js", "stations.js", "problems.js", "book.js", "waves.js"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
 const helpers = "const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const SC={x:5,z:71,w:92,h:43,y:-42};";
-const M = new Function(`${helpers}${src}\nreturn {potV,capPF,lv,hallRead,HX,tof,tofR,bitsAt,decode,gray,PROB,MD,BOOK,indL,indV,indFalse};`)();
+const M = new Function(`${helpers}${src}\nreturn {potV,capPF,lv,hallRead,HX,tof,tofR,bitsAt,decode,gray,PROB,MD,BOOK,indL,indV,indFalse,WAVE,motionAt};`)();
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
 /* sensors */
 near(M.potV(50, { load: "none", element: "film" }), 2.5);
@@ -33,6 +33,14 @@ near(M.MD.capOf("area", 60), M.MD.capOf("gap", 1)); near(M.MD.capOf("die", 60) /
 near(M.MD.elem("plastic", "div", 80, 1e9, "no"), 60, 1e-3); near(M.MD.elem("plastic", "two", 70, 100, "no"), 61.2, 1e-9);
 near(M.MD.five([1, 2, 9, 3, 1], "slide")[4], 2);
 near(M.MD.shake(0, 180, 0.04), 1); near(M.MD.coreErr(0, 100), 0);
+/* oscilloscope: every channel agrees with the bench at the bench's own drive settings, and stays finite and on screen */
+{ const at = (key, o, i, t, p) => { const x = Object.fromEntries(M.WAVE[key].ctl.map((c) => [c[0], c[2][3]])); return M.WAVE[key].ch(o, x)[i].f(t, p, () => p); };
+  near(at("pot", { load: "2", element: "film" }, 0, 3, 40), M.potV(40, { load: "2", element: "film" }));
+  const co = { plate: "equal", sheet: "air", shift: 0 }; near(at("cap", co, 1, 0, 40), 5 * 0.693 * M.capPF(40, co) / 100);
+  near(at("lvdt", { demod: "dc" }, 2, 0, 9), (M.lv(9)[0] - M.lv(9)[1]) * 5); near(at("lvdt", { demod: "raw" }, 0, 0.25, 9), M.lv(9)[0] * Math.SQRT2);
+  for (const temp of ["20", "80"]) for (const coils of ["one", "two"]) { const o = { coils, wire: "copper", temp }; near(at("ind", o, coils === "one" ? 1 : 2, 0, 12), M.indV(12, o, temp === "80")); }
+  near(at("hall", { type: "hall", face: "N" }, 3, 0, 37), 37, 0.02); assert.equal(at("mag", { damper: "on" }, 1, 0.0249, 55), 5); assert.equal(at("mag", { damper: "on" }, 1, 0.0251, 55), 0);
+  near(M.motionAt("sine", 50, 20, 40, 50, 0, 100)(6.25), 70); near(M.motionAt("ramp", 50, 20, 40, 50, 0, 100)(50), 70); near(M.motionAt("sine", 90, 20, 40, 50, 0, 100)(6.25), 100); }
 /* every section of every chapter has a place on the page */
 assert.deepEqual(M.BOOK.map(([, l]) => l.length), [6, 17, 11, 9, 10, 10, 9, 9, 12, 11]);
 { const page = readFileSync(new URL("lesson.html", import.meta.url), "utf8"); for (const [, l] of M.BOOK) for (const [id] of l) assert.ok(page.includes(`id="${id}"`), id); }

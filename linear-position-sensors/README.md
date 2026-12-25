@@ -32,6 +32,8 @@ Download [linear-position-sensors.html](linear-position-sensors.html) and open i
 | Choose one | A picker that says which sensors fit a job, and why the others don't |
 | Chapters | Where each section of the book is covered |
 
+Under each of the seven benches is a full-size oscilloscope. Shake the carriage, make it jump or push it steadily, change the drive signal, and see what the sensor puts out.
+
 There are 13 questions you can test, 7 bench tasks, 20 smaller figures with live controls, and 12 problems with sliders. Solve one and a graph shows how each variable moves the answer.
 
 ## Change it
@@ -48,6 +50,7 @@ node test.mjs
 |---|---|
 | `lesson.html` | The words, layout and styles |
 | `lesson.js` | Controls, charts, questions, problems and the picker |
+| `waves.js` | The oscilloscopes: motion, drive signals and waveforms |
 | `demos.js` | The smaller figures with live controls |
 | `models.js` | The arithmetic behind those figures |
 | `book.js` | The list of chapters and where each section is taught |

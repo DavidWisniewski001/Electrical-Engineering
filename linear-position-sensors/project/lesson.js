@@ -68,7 +68,7 @@ function buildLab(host) {
     if (key === "mag" && Math.abs(tof(p) - 25) < 0.06 && Math.abs(p - f.to) < 0.05) done("mag", "Right. 25 µs is 75 mm from the pickup, so 55 mm on the ruler.");
   });
   s.addEventListener("input", () => f.set(+s.value));
-  new ResizeObserver(redraw).observe(chart); redraw();
+  new ResizeObserver(redraw).observe(chart); redraw(); buildWave(host, key, f);
 }
 
 /* accuracy lab */

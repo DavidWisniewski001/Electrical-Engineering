@@ -234,6 +234,8 @@ svg.chart{display:block;width:100%;overflow:visible}.chart text{font:500 13px Ba
 
 <style>
 .lab{display:grid;gap:24px 36px;align-items:start}@media(min-width:1000px){.lab{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+.scope{margin-top:28px;scroll-margin-top:64px}.scope>h3{font-size:28px;margin-bottom:6px}.scr2{background:#0c1430;border-radius:10px;padding:10px 6px 2px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}.scr2 svg{display:block;width:100%}.scr2 text{font:600 13px Barlow,sans-serif;font-variant-numeric:tabular-nums;stroke:none}.scr2 .g{stroke:#2c3a6b;stroke-width:1;fill:none}.scr2 .wv2{fill:none;stroke-width:1.7;stroke-linejoin:round}.scr2 path.w0{stroke:#fff}.scr2 path.w1{stroke:#ffd84d}.scr2 path.w2{stroke:#ff9f6b}.scr2 path.w3{stroke:#7fe0c0}.scr2 text.w0{fill:#fff}.scr2 text.w1{fill:#ffd84d}.scr2 text.w2{fill:#ff9f6b}.scr2 text.w3{fill:#7fe0c0}.scr2 .ax3{fill:#a9b7e6}.scr2 .cur2{stroke:#fff;stroke-width:1.5;stroke-dasharray:3 3}.scope .told{min-height:3.2em;max-width:80ch}
+.knobs{display:grid;gap:8px 40px;align-items:start;margin-top:6px}@media(min-width:800px){.knobs{grid-template-columns:repeat(3,1fr)}}.knobs .var{border:0;padding-top:2px}.knobs .seg{margin-bottom:8px}.knobs input:disabled{opacity:.35}
 .deep{margin-top:52px;scroll-margin-top:64px}.deep>h3{font-size:28px;margin-bottom:8px}.deep h4,.lab h4{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:32px 0 6px}.intro+.deep{margin-top:20px}.deep .facts h3{font-size:18px}
 .demo{display:grid;gap:20px 44px;align-items:start;margin-top:18px;scroll-margin-top:64px}@media(min-width:900px){.demo{grid-template-columns:1.25fr 1fr}.demo.solo>div{display:grid;grid-template-columns:1fr 1.25fr;gap:0 44px;grid-column:1/-1}.demo.solo .ctl{grid-row:span 2}}
 .demo .ctl{margin-bottom:12px}.demo .var{border:0;padding-top:2px}.demo .seg{margin-bottom:10px}.told{margin:12px 0 0;min-height:4.6em}.note{max-width:74ch}.src{white-space:nowrap}.rows dd{max-width:100%}
@@ -2646,6 +2648,83 @@ const BOOK = [
   ["Encoders", [["encoder", "Linear encoders"], ["enc-inside", "History"], ["enc-inside", "Construction"], ["encoder", "Absolute and incremental"], ["enc-inside", "Optical encoders"], ["enc-inside", "Magnetic encoders"], ["encoder", "Quadrature"], ["encoder", "Binary and Gray code"], ["enc-inside", "Electronics"], ["encoder", "Advantages"], ["encoder", "Typical figures and uses"]]],
 ];
 
+/* ---------- the full-size oscilloscope under each bench ----------
+   WAVE[key] = { ctl: sliders, ch(o, x) → channels, note(o, x, at) }
+   channel: { n: name, u: unit, r: [low, high], c: color class, d: decimals, slow: 1 if one sample per column is enough, f(t, p, pos) }
+   t is in milliseconds, p is the carriage position at t in mm, and pos(t) gives it at any other time. */
+const sq = (t, period, width) => (((t % period) + period) % period < width ? 5 : 0);
+const worn = (p) => Math.max(0, Math.sin(p * 2.9) * Math.sin(p * 7.3 + 1) - 0.35) * 1.5; /* where debris lifts the wiper */
+const capW = (p, o, x) => Math.min(1000 / x.rate, 0.693 * x.r * capPF(p, o)); /* µs */
+const magDecode = (t, x, pos) => { const T = 1000 / x.rate; return pos(Math.floor(t / T) * T); }; /* one reading per pulse, held until the next */
+const WAVE = {
+  pot: { ctl: [["vs", "Supply voltage", [1, 24, 0.5, 5], "V"], ["dirt", "Wear and debris on the strip", [0, 100, 5, 0], "%"]],
+    ch: (o, x) => [{ n: "Wiper output", u: "V", r: [0, 24], c: "w1", d: 2, f: (t, p) => (potV(p, o) * x.vs) / 5 * (1 - (x.dirt / 100) * Math.min(1, worn(p))) }],
+    note: (o, x) => (x.dirt ? "The dips come back at the same places on the strip, not at the same times. That is how you tell a worn track from electrical noise." : "The output copies the motion. Double the supply and the wave doubles, so the supply has to be steady.") },
+  cap: { ctl: [["r", "Timing resistor", [0.5, 10, 0.5, 1], "MΩ"], ["rate", "Pulses per second", [2, 20, 1, 10], "kHz"]],
+    ch: (o, x) => [{ n: "One-shot pulses", u: "V", fix: 1, r: [0, 5], c: "w1", d: 1, f: (t, p) => sq(t * 1000, 1000 / x.rate, capW(p, o, x)) }, { n: "After the filter", u: "V", r: [0, 5], c: "w2", d: 3, slow: 1, f: (t, p) => (5 * capW(p, o, x) * x.rate) / 1000 }],
+    note: (o, x, p) => (capW(p, o, x) >= 1000 / x.rate - 1e-6 && p > 0 ? "The pulse now lasts as long as the whole period, so it cannot get any wider. The reading is stuck. Lower the resistor or the pulse rate." : "More overlap makes each pulse wider. The filter averages the pulses into a voltage you can read. Zoom in to 0.2 ms to see single pulses.") },
+  ind: { ctl: [["f", "Drive frequency", [2, 20, 1, 10], "kHz"], ["i", "Drive current", [1, 15, 1, 10], "mA"]],
+    z: (o, x, l) => Math.hypot(60 * (1 + (o.wire === "manganin" ? MANG : COP) * (o.temp === "80" ? 60 : 0)), 2 * Math.PI * x.f * l),
+    ch: (o, x) => { const two = o.coils === "two", s = (l, t) => Math.SQRT2 * WAVE.ind.z(o, x, l) * x.i * 1e-3 * Math.sin(2 * Math.PI * x.f * t), v = (l) => WAVE.ind.z(o, x, l) * x.i * 1e-3; return two ? [{ n: "Coil 1", u: "V", r: [-22, 22], c: "w2", d: 2, f: (t, p) => s(8 - p / 5, t) }, { n: "Coil 2", u: "V", r: [-22, 22], c: "w1", d: 2, f: (t, p) => s(2 + p / 5, t) }, { n: "Output, coil 2 − coil 1", u: "V dc", r: [-12, 12], c: "w3", d: 2, slow: 1, f: (t, p) => v(2 + p / 5) - v(8 - p / 5) }] : [{ n: "Coil voltage", u: "V", r: [-22, 22], c: "w1", d: 2, f: (t, p) => s(indL(p), t) }, { n: "Output after the rectifier", u: "V rms", r: [0, 16], c: "w3", d: 2, slow: 1, f: (t, p) => v(indL(p)) }]; },
+    note: (o, x) => (x.f <= 4 ? "At a low frequency the coil's plain resistance is a bigger share of the voltage, so heat disturbs the reading more. Raise the frequency and compare." : "Drawing the core out shrinks the wave. Raise the frequency or the current and the same movement gives a taller one.") },
+  lvdt: { ctl: [["f", "Carrier frequency", [0.25, 10, 0.25, 1], "kHz"], ["v", "Drive voltage", [1, 10, 0.5, 5], "V rms"]],
+    ch: (o, x) => { const q = x.v / 5, w = (t) => Math.SQRT2 * Math.sin(2 * Math.PI * x.f * t); return [{ n: "Secondary A", u: "V", r: [-7, 7], c: "w1", d: 2, f: (t, p) => lv(p)[0] * q * w(t) }, { n: "Secondary B", u: "V", r: [-7, 7], c: "w2", d: 2, f: (t, p) => lv(p)[1] * q * w(t) }, o.demod === "raw" ? { n: "A − B, raw", u: "V", r: [-7, 7], c: "w3", d: 2, f: (t, p) => (lv(p)[0] - lv(p)[1]) * q * w(t) } : { n: "Output, demodulated", u: "V dc", r: [-20, 20], c: "w3", d: 2, slow: 1, f: (t, p) => (lv(p)[0] - lv(p)[1]) * 5 * q }]; },
+    note: (o, x) => (o.demod === "raw" ? "A and B grow and shrink in turn. Their raw difference vanishes at the null and flips over on the far side. Switch the bench to “Demodulated” to turn it into the motion itself." : "The demodulated output follows the core, sign included. Change the drive voltage and it scales too, although the core moved the same distance.") },
+  hall: { ctl: [["b", "Magnet strength", [20, 150, 5, 100], "%"]],
+    ch: (o, x) => { const g = o.type === "hall" ? x.b / 100 : (x.b / 100) ** 2, h = o.type === "hall", r = h ? [-120, 120] : [0, 135]; return [[1, "w2"], [2, "w1"], [3, "w3"]].map(([i, c]) => ({ n: "Chip " + (i + 1) + " at " + HX[i] + " mm", u: h ? "mV" : "units", r, c, d: 1, slow: 1, f: (t, p) => hallV(p, HX[i], o) * g })).concat({ n: "Position from all five", u: "mm", fix: 1, r: [0, 100], c: "w1", d: 1, slow: 1, f: (t, p) => hallRead(p, o).pos }); },
+    note: () => "Each chip peaks as the magnet passes over it. Change the magnet strength: the peaks change and the calculated position does not, because it uses the ratio between neighbors." },
+  mag: { ctl: [["rate", "Current pulses per second", [0.5, 5, 0.5, 5], "kHz"], ["a", "Pulse current", [1, 5, 0.5, 3], "A"]],
+    ch: (o, x) => { const T = 1000 / x.rate, k = x.a / 3; return [{ n: "Pickup coil", u: "mV", r: [-20, 20], c: "w1", d: 1, f: (t, p, pos) => { const u = (((t * 1000) % T) + T) % T, q = magDecode(t * 1000, x, (v) => pos(v / 1000)); return k * (ringing(u) * 0.9 + 9 * echo(u - tof(q)) + (o.damper === "off" ? 8 * echo(u - tofR(q)) : 0)); } }, { n: "Timer output", u: "V", fix: 1, r: [0, 5], c: "w2", d: 1, f: (t, p, pos) => sq(t * 1000, T, tof(magDecode(t * 1000, x, (v) => pos(v / 1000)))) }, { n: "Position, one value per pulse", u: "mm", fix: 1, r: [0, 100], c: "w3", d: 1, slow: 1, f: (t, p, pos) => magDecode(t * 1000, x, (v) => pos(v / 1000)) }]; },
+    note: (o, x) => (x.rate <= 1 ? "Few pulses, so the position moves in steps and lags a fast shake. Raise the rate." : o.damper === "off" ? "Without the damper a second echo follows the real one. The timer stops at the first, but a late echo can fool the next cycle." : "The timer switches on with the current pulse and off with the echo. Its width is the position. More current makes the echo taller and does not move it.") },
+  enc: { ctl: [["ph", "Detector B sits behind A by", [30, 150, 5, 90], "°"]],
+    ch: (o, x) => { const s = (p, off) => ((((p - off) % 4) + 4) % 4 < 2 ? 5 : 0); return [{ n: "Detector A", u: "V", fix: 1, r: [0, 5], c: "w1", d: 0, f: (t, p) => s(p, 0) }, { n: "Detector B", u: "V", fix: 1, r: [0, 5], c: "w2", d: 0, f: (t, p) => s(p, x.ph / 90) }, { n: "Absolute code", u: "mm", fix: 1, r: [0, 96], c: "w3", d: 0, slow: 1, f: (t, p) => decode(bitsAt(p, o), o) * PIT }]; },
+    note: (o, x) => (x.ph === 90 ? "Faster motion packs the edges closer together. Where the carriage turns around, A and B swap order: that is how the counter knows the direction." : "The four counts in each cycle are no longer equally wide, so equal movements give uneven steps. At 90° they are equal.") },
+};
+/* carriage motion during one sweep of the screen */
+const motionAt = (m, mid, amp, hz, win, lo, hi) => (t) => clamp(m === "sine" ? mid + amp * Math.sin((2 * Math.PI * hz * t) / 1000) : m === "step" ? mid + (t < win * 0.3 ? -amp : amp) : m === "ramp" ? mid - amp + (2 * amp * t) / win : mid, lo, hi);
+
+function buildWave(host, key, f) {
+  const W0 = WAVE[key], cfg = f.station.cfg, span = cfg.max - cfg.min, x = {}, s = { m: "hold", mid: f.p, amp: Math.round(span * 0.25), hz: 40, win: { pot: 50, cap: 0.2, ind: 0.2, lvdt: 10, hall: 50, mag: 0.2, enc: 50 }[key], cur: 0.4, run: true, gain: { pot: 4, cap: 4, ind: 2, lvdt: 2, hall: 1, mag: 2, enc: 1 }[key] };
+  const el = document.createElement("div"); el.className = "scope"; host.after(el);
+  const sl = (id, label, q, u) => `<div class="var"><label for="w-${key}-${id}">${label}</label><output></output><input type="range" id="w-${key}-${id}" data-k="${id}" min="${q[0]}" max="${q[1]}" step="${q[2]}" value="${q[3]}" data-u="${u}"></div>`;
+  el.innerHTML = `<h3>Waveforms</h3><p>Choose how the carriage moves, then change the signal. Drag across the screen to read any moment. The bench above replays the motion slowly.</p><div class="scr2" role="img" aria-label="Oscilloscope: carriage position and sensor signals against time"><svg></svg></div><p class="told" aria-live="polite"></p>
+  <div class="knobs"><div><fieldset class="seg" data-g="m"><legend>Carriage motion</legend><div></div></fieldset>${sl("amp", "How far, each way", [1, Math.floor(span / 2), 1, s.amp], "mm")}${sl("hz", "Shakes per second", [5, 200, 5, s.hz], "Hz")}</div>
+  <div>${W0.ctl.map((c) => sl(...c)).join("")}${key === "enc" ? "" : `<fieldset class="seg" data-g="gain"><legend>Signal height on the screen</legend><div></div></fieldset>`}</div><div><fieldset class="seg" data-g="win"><legend>Time across the screen</legend><div></div></fieldset>${sl("cur", "Read at", [0, 1, 0.005, s.cur], "")}<button type="button" class="btn">Hold the replay</button></div></div>`;
+  W0.ctl.forEach(([id, , q]) => (x[id] = q[3]));
+  const svg = $("svg", el), btn = $(".btn", el), told = $(".told", el), pick = (g, v) => $$(`[data-g=${g}] button`, el).forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === String(v)));
+  let geo = null, sig = "", vis = false, raf = 0, last = 0, handSet = f.set;
+  const pos = () => motionAt(s.m, s.mid, s.amp, s.hz, s.win, cfg.min, cfg.max);
+  const paint = () => {
+    const w = pane(svg, 10), P0 = pos(), chans = [{ n: "Carriage position", u: "mm", fix: 1, r: [cfg.min, cfg.max], c: "w0", d: 1, slow: 1, f: (t, p) => p }, ...W0.ch(f.o, x)].map((c) => (c.fix ? c : { ...c, r: c.r.map((v) => v / s.gain) })), L = 100, H = chans.length * L + 24, a = 8, b = w - 8, cols = Math.round(b - a);
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${w} ${H}`); let out = "", over = false;
+    for (let i = 0; i <= 10; i++) out += `<path class="g" d="M${a + ((b - a) * i) / 10} 0V${chans.length * L}"/>`;
+    chans.forEach((c, k) => { const y0 = k * L + 24, y1 = k * L + 94, Y = (v) => y1 - ((clamp(v, c.r[0], c.r[1]) - c.r[0]) / (c.r[1] - c.r[0])) * (y1 - y0), n = c.slow ? 1 : 8; let d = "";
+      for (let i = 0; i <= cols; i++) { let lo = 1e9, hi = -1e9, first = 0; for (let j = 0; j < n; j++) { const t = ((i + j / n) / cols) * s.win, v = c.f(t, P0(t), P0), y = Y(v); if (v > c.r[1] * 1.001 || v < c.r[0] * 1.001 - 1e-6) over = true; if (!j) first = y; lo = Math.min(lo, y); hi = Math.max(hi, y); } d += (i ? "L" : "M") + (a + i) + " " + first.toFixed(1); if (hi - lo > 0.6) d += `L${a + i} ${lo.toFixed(1)}L${a + i} ${hi.toFixed(1)}`; }
+      const zero = c.r[0] < 0 ? Y(0) : y1; out += `<path class="g" d="M${a} ${zero}H${b}"/><path class="${c.c} wv2" d="${d}"/><text x="${a}" y="${y0 - 8}" class="${c.c}">${c.n}</text><text x="${b}" y="${y0 - 8}" text-anchor="end" class="val ${c.c}"></text>`; });
+    out += `<text x="${a}" y="${H - 5}" class="ax3">0</text><text x="${b}" y="${H - 5}" text-anchor="end" class="ax3">${s.win} ms</text><path class="cur2"/>`;
+    svg.innerHTML = out; geo = { a, b, chans, P0, h: chans.length * L }; read(); const n = (over ? "A trace runs off the screen. Lower the signal height. " : "") + W0.note(f.o, x, P0(s.cur * s.win)); if (told.textContent !== n) told.textContent = n;
+  };
+  const read = () => { const t = s.cur * s.win, X = geo.a + s.cur * (geo.b - geo.a); $(".cur2", svg).setAttribute("d", `M${X.toFixed(1)} 0V${geo.h}`); $$(".val", svg).forEach((e, i) => { const c = geo.chans[i]; e.textContent = fx(c.f(t, geo.P0(t), geo.P0), c.d) + " " + c.u; }); const r = $("[data-k=cur]", el); if (document.activeElement !== r) r.value = s.cur; $("output", r.parentElement).textContent = fx(t, s.win < 1 ? 3 : s.win < 20 ? 2 : 1) + " ms"; };
+  const labels = () => { $$(".var input", el).forEach((i) => { if (i.dataset.k !== "cur") $("output", i.parentElement).textContent = fx(+i.value, (i.step.split(".")[1] || "").length) + (i.dataset.u === "%" || i.dataset.u === "°" ? "" : "\u00a0") + i.dataset.u; }); $("[data-k=amp]", el).disabled = s.m === "hold"; $("[data-k=hz]", el).disabled = s.m !== "sine"; btn.hidden = s.m === "hold"; btn.textContent = s.run ? "Hold the replay" : "Replay the motion"; };
+  /* put the bench where the cursor is */
+  const follow = () => { if (s.m === "hold") return; f.tour = false; f.p = f.to = geo.P0(s.cur * s.win); f.draw(); };
+  const tick = (now) => { raf = 0; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; if (!vis || s.m === "hold" || !s.run || motion.off) return; s.cur = (s.cur + dt / 9) % 1; read(); follow(); raf = requestAnimationFrame(tick); };
+  const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  const setM = (m) => { if (s.m === "hold" && m !== "hold") { const e = s.amp; s.mid = clamp(f.p, cfg.min + Math.min(e, span / 2), cfg.max - Math.min(e, span / 2)); if (s.win < 50) { s.win = 50; pick("win", 50); } s.run = !matchMedia("(prefers-reduced-motion: reduce)").matches; } if (m === "hold") s.mid = f.p; s.m = m; labels(); paint(); follow(); go(); };
+  segs($("[data-g=m]", el), [["hold", "By hand"], ["sine", "Shake"], ["step", "Sudden jump"], ["ramp", "Steady push"]], s.m, setM);
+  segs($("[data-g=win]", el), [["0.2", "0.2 ms"], ["2", "2 ms"], ["10", "10 ms"], ["50", "50 ms"]], String(s.win), (v) => { s.win = +v; paint(); follow(); });
+  if (key !== "enc") segs($("[data-g=gain]", el), [["1", "× 1"], ["2", "× 2"], ["4", "× 4"], ["8", "× 8"]], String(s.gain), (v) => { s.gain = +v; paint(); follow(); });
+  btn.addEventListener("click", () => { s.run = !s.run; labels(); go(); });
+  el.addEventListener("input", (e) => { const k = e.target.dataset.k, v = +e.target.value; if (!k) return; if (k === "cur") { s.cur = v; s.run = false; labels(); read(); follow(); return; } if (k in x) x[k] = v; else { s[k] = v; if (k === "amp") s.mid = clamp(s.mid, cfg.min + v, cfg.max - v); } labels(); paint(); follow(); });
+  /* touching the carriage hands control back to the person */
+  f.set = (v, u) => { if (s.m !== "hold") { s.m = "hold"; pick("m", "hold"); labels(); } handSet(v, u); };
+  let t0 = 0; f.listeners.push(() => { if (s.m === "hold") s.mid = f.p; const n = JSON.stringify(f.o) + (s.m === "hold" ? f.p.toFixed(1) : ""), now = performance.now(); if (n === sig || !vis || (s.m === "hold" && f.p !== f.to && now - t0 < 70)) return; sig = n; t0 = now; paint(); });
+  let grab = null; const box = $(".scr2", el), mv = (e) => { const r = svg.getBoundingClientRect(); s.cur = clamp((e.clientX - r.left - 8) / (r.width - 16), 0, 1); s.run = false; labels(); read(); follow(); };
+  box.addEventListener("pointerdown", (e) => { grab = e.pointerId; if (e.pointerType === "mouse") { box.setPointerCapture(grab); mv(e); } }); box.addEventListener("pointermove", (e) => { if (grab === e.pointerId) mv(e); }); for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => (grab = null));
+  new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; if (vis) { sig = ""; paint(); go(); } }, { rootMargin: "60px" }).observe(el);
+  $("#still").addEventListener("click", () => setTimeout(go)); let w0 = 0; new ResizeObserver(() => { if (svg.clientWidth !== w0) { w0 = svg.clientWidth; paint(); } }).observe(box); labels(); paint();
+}
+
 /* ---------- small figures with live controls ----------
    DEMO[key] = { label, c: controls, draw(svg, x) → markup, rows(x) → [[name, value]], say(x) → sentence }
    control: [key, label, [min, max, step, start], unit] or [key, label, [[value, text], …], start] */
@@ -2877,7 +2956,7 @@ function buildLab(host) {
     if (key === "mag" && Math.abs(tof(p) - 25) < 0.06 && Math.abs(p - f.to) < 0.05) done("mag", "Right. 25 µs is 75 mm from the pickup, so 55 mm on the ruler.");
   });
   s.addEventListener("input", () => f.set(+s.value));
-  new ResizeObserver(redraw).observe(chart); redraw();
+  new ResizeObserver(redraw).observe(chart); redraw(); buildWave(host, key, f);
 }
 
 /* accuracy lab */
