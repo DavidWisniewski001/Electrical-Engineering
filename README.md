@@ -11,7 +11,7 @@
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines |
 | [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
-| [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change |
+| [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change, in four languages |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting and flyback supplies and on transformer and choke design, with waveforms at every part and 17 problems you can change |
 
 ## Circuit analysis
@@ -119,7 +119,7 @@ Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-
 
 ## Substation automation
 
-Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of a standard textbook, from the switchyard to IEC 61850 files. It is free and works offline, in English. [Open the lesson folder](substation-automation) to download it.
+Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of a standard textbook, from the switchyard to IEC 61850 files. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](substation-automation) to download it.
 
 <p>
 <img src="substation-automation/preview-switchyard.png" width="48%" alt="A double busbar switchyard where one jammed breaker makes a line fault take out two circuits">

@@ -11,6 +11,8 @@ An interactive lesson on substation automation systems that covers all 19 chapte
 
 Download [substation-automation.html](substation-automation.html) and open it in a browser. It is one file and works offline, on a phone too. You need basic algebra.
 
+Pick English, Spanish, Portuguese or Tagalog at the top of the page. The lesson remembers your choice. The Tagalog version keeps engineering terms such as breaker, disconnector and voltage in English. The translations have not been reviewed by a native-speaking engineer yet, so corrections are welcome.
+
 Each problem has a prediction, controls, a table of results compared with the starting values, the theory, a solution worked with your own numbers, and one more question. Most also have a plot.
 
 ## Problems
@@ -60,12 +62,14 @@ npm run test:browser
 
 | File | What it holds |
 |---|---|
-| `src/text.js` | Every word on the page except the labels drawn on the figures |
+| `src/text.js` | The English text, except the labels drawn on the figures |
+| `src/lang/` | The Spanish, Portuguese and Tagalog text, with the figure labels |
+| `src/i18n.js` | Switches the language and falls back to English for anything missing |
 | `src/models.js` | The calculations |
 | `src/config.js` | Control ranges, number formats and plots |
 | `src/figures.js`, `src/parts.js` | The figures, their labels and the parts they are built from |
 | `src/app.js`, `src/style.css` | The page |
-| `tests/` | `math.cjs` checks that all 19 chapters have a lesson, the book's values, and every model at the ends of its controls. `browser.py` moves every control at four screen widths |
+| `tests/` | `math.cjs` checks that all 19 chapters have a lesson, the book's values, and every model at the ends of its controls. `languages.cjs` checks that no translation is missing, and `same.json` lists the words that stay the same on purpose. `browser.py` moves every control at four screen widths in English and two in each other language |
 
 ## Limits
 

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/math.cjs",
+    "test": "node tests/math.cjs && node tests/languages.cjs",
     "test:browser": "python3 tests/browser.py"
   }
 }

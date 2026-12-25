@@ -1,5 +1,6 @@
 // Structure only: control ranges, output formats, plots. All wording lives in text.js.
-const n0 = (v) => Math.round(v).toLocaleString('en-US'), n1 = (v) => (+v.toFixed(1)).toLocaleString('en-US'), n2 = (v) => v.toFixed(2), n3 = (v) => v.toFixed(3);
+const nf = (v, d = 6) => (+v.toFixed(d)).toLocaleString(TXT.ui.loc, { maximumFractionDigits: d }), nx = (v, d) => v.toLocaleString(TXT.ui.loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+const n0 = (v) => nf(v, 0), n1 = (v) => nf(v, 1), n2 = (v) => nx(v, 2), n3 = (v) => nx(v, 3);
 const big = (v) => v >= 100 ? n0(v) : v >= 10 ? n1(v) : n2(v);
 const ohm = (v) => v === Infinity ? '∞' : n1(v);
 const sweep = (id, key, a, b, f, n = 60) => (s) => Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, f(M[id]({ ...s, [key]: x }))]; });
@@ -25,7 +26,7 @@ const CFG = {
     plot: { x: 'di', y: 'inputs', lines: (s) => [['pole', sweep('p9', 'di', 1, 4, (o) => o.inputs, 3)({ ...s, drive: 'pole' })], ['common', sweep('p9', 'di', 1, 4, (o) => o.inputs, 3)({ ...s, drive: 'common' })]], at: (s, o) => [s.di, o.inputs] } },
   p10: { ctl: [['mode', ['poll', 'unsol'], 'poll'], ['n', 1, 40, 1, 12], ['b', 20, 1000, 20, 200], ['baud', [1200, 2400, 9600, 19200], 9600]], out: [['frames', n0], ['rep', n0], ['each', n3], ['cycle', n2], ['age', n2, 'hot']],
     plot: { x: 'n', y: 'age', lines: (s) => [['poll', sweep('p10', 'n', 1, 40, (o) => o.age)({ ...s, mode: 'poll' })], ['unsol', sweep('p10', 'n', 1, 40, (o) => o.age)({ ...s, mode: 'unsol' })]], at: (s, o) => [s.n, o.age] } },
-  p11a: { ctl: [['red', ['sum', 'active', 'single'], 'sum'], ['path', ['book', 'series'], 'book'], ['bc', 100, 2000, 10, 950], ['sc', 50, 500, 10, 200], ['hmi', 20, 400, 5, 100], ['mttr', 1, 72, 1, 7]], out: [['seg1', n0, 'bc'], ['seg2', n0, 'cp'], ['seg3', n0, 'st'], ['seg4', n0, 'pc'], ['sys', n0], ['a', (v) => v.toFixed(4)], ['down', n1], ['cls', String]],
+  p11a: { ctl: [['red', ['sum', 'active', 'single'], 'sum'], ['path', ['book', 'series'], 'book'], ['bc', 100, 2000, 10, 950], ['sc', 50, 500, 10, 200], ['hmi', 20, 400, 5, 100], ['mttr', 1, 72, 1, 7]], out: [['seg1', n0, 'bc'], ['seg2', n0, 'cp'], ['seg3', n0, 'st'], ['seg4', n0, 'pc'], ['sys', n0], ['a', (v) => nx(v, 4)], ['down', n1], ['cls', String]],
     plot: { x: 'mttr', y: 'down', lines: (s) => [['', sweep('p11a', 'mttr', 1, 72, (o) => o.down)(s)]], at: (s, o) => [s.mttr, o.down], limit: [['a3', 0.0005 * 8766 * 60]] } },
   p11b: { ctl: [['top', ['single', 'double', 'ring', 'cross'], 'single'], ['fail', ['none', 'node', 'trunk', 'leaf'], 'none']], out: [['reach', n0, 'e'], ['links', n0], ['hops', n0], ['r0', String], ['r1', String], ['r2', String]] },
   p12: { ctl: [['t', 0, 200, 5, 50], ['rip', 0, 20, 1, 0], ['c', 100, 2200, 10, 470], ['p', 5, 40, 1, 20], ['v', 88, 140, 1, 110]], out: [['v0', n1], ['hold', n1, 'cap'], ['vEnd', n1], ['margin', n1], ['okT', String, 'dut']],
@@ -47,14 +48,15 @@ const CFG = {
 const wrap = (id, s) => {
   const o = M[id](s), t = TXT[id].w || {};
   if (id === 'p2') Object.assign(o, { result: o.ok ? t.done : t.refused, stopAt: o.ok ? t.nowhere : t.at[o.stop], who: o.allowed.map((k) => t.lv[k]).join(', '), breaker: t[o.breaker], symbol: t.sym[o.symbol] });
-  if (id === 'p3') Object.assign(o, { fitT: o.fit ? t.fit : t.nofit, style: o.pubsub ? t.ps : t.cs });
+  if (id === 'p3') Object.assign(o, { fitT: o.fit ? t.fit : t.nofit, style: o.pubsub ? t.ps : t.cs, bus: T_(o.bus) });
   if (id === 'p4') Object.assign(o, { tripT: o.trips.length ? o.trips.sort().join(', ') : t.none, lostT: o.lost.length ? o.lost.map((c) => c[1]).join(', ') : t.none });
   if (id === 'p6') o.orderT = t[o.order];
   if (id === 'p7a') { o.res = o.ok ? t.yes : t.no; o.kind = t.kind[o.kind]; o.reason = t.reason[o.reason] || o.reason; }
   if (id === 'p7b') Object.assign(o, { tests: o.dead ? t.na : `${o.passed} / 3`, res: o.ok ? t.yes : t.no });
   if (id === 'p7c') o.okT = o.ok ? t.yes : t.no;
-  if (id === 'p8') Object.assign(o, { contacts: [o.c1, o.c2, o.c3, o.c4].map((c, i) => (c ? i + 1 : null)).filter(Boolean).join(', '), alarmT: o.shown === 'Invalid' ? t.inv : o.alarm ? t.long : t.none });
+  if (id === 'p8') Object.assign(o, { contacts: [o.c1, o.c2, o.c3, o.c4].map((c, i) => (c ? i + 1 : null)).filter(Boolean).join(', '), alarmT: o.bits === '11' ? t.inv : o.alarm ? t.long : t.none, shown: T_(o.shown), truth: T_(o.truth) });
   if (id === 'p9') o.fitT = o.fits ? t.yes(o.free) : t.no(-o.free);
+  if (id === 'p11a') o.cls = t[o.cls] || o.cls;
   if (id === 'p11b') { o.r0 = t[o.rate[0]]; o.r1 = t[o.rate[1]]; o.r2 = t[o.rate[2]]; }
   if (id === 'p12') o.okT = o.ok ? t.yes : t.no;
   if (id === 'p14') { o.reading = s.test === 'ins' ? (o.cross ? t.insX : t.ins) : o.r === Infinity ? '∞' : n1(o.r) + ' Ω'; o.tripT = o.trips ? t.yes : t.no; }

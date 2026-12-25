@@ -1,4 +1,5 @@
-const U = TXT.ui, $ = (s, r = document) => r.querySelector(s), W = 720, H = 470;
+let U = TXT.ui, lang = 'en';
+const $ = (s, r = document) => r.querySelector(s), W = 720, H = 470;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let cur = null, S0 = {}, st = {}, vis = {}, base = null, showOld = false, raf = 0, last = 0, changed = {}, checked = {};
@@ -14,7 +15,7 @@ function scene(id, s, o, v, svg) {
   const it = [], lb = [];
   D[id].draw(v, s, o, {
     add: (key, xy, str, q = {}) => it.push({ key, l: q.layer ?? 1, d: (xy ? depthOf([xy[0], xy[1], 0], P) : 0) + (q.bias || 0), str }),
-    lab: (key, p, text, dx, dy, cls = '') => lb.push({ key, p, text: TXT.labels[text] || text, dx, dy, cls }),
+    lab: (key, p, text, dx, dy, cls = '') => lb.push({ key, p, text: T_(text), dx, dy, cls }),
   });
   it.sort((a, b) => a.l - b.l || a.d - b.d);
   const root = svg.querySelector('.items'), have = svg._g || (svg._g = new Map());
@@ -71,11 +72,11 @@ function table() {
   $('.vals').innerHTML = `<thead><tr><th></th><th>${showOld ? U.before : U.now}</th><th>${U.before}</th></tr></thead><tbody>` + c.map(([k, f]) => { const x = show(cur, a, k, f), y = show(cur, b, k, f), d = x !== y; const ar = d && num(a, k) ? (val(a, k) > val(b, k) ? ' ▲' : ' ▼') : ''; return `<tr class="${d ? 'ch' : ''}"><td>${lab(cur, k)[0]}</td><td class="v">${esc(x)}${ar}</td><td class="v old">${esc(y)}</td></tr>`; }).join('') + '</tbody>';
   $('.steps').innerHTML = TXT[cur].steps(shown(), a).map((x) => `<li>${x}</li>`).join('');
 }
-const ctlText = (k, v) => { const t = TXT[cur], c = CFG[cur].ctl.find((q) => q[0] === k); if (CFG[cur].toggles) return v === 'on' ? U.on : U.off; if (Array.isArray(c[1])) return t.opt[k][v]; const u = t.c[k][2]; if (u && u[0] === '×') return (v * 1000).toLocaleString('en-US') + ' h'; return (+v).toLocaleString('en-US') + (u ? (u === '%' || u === '°' ? u : ' ' + u) : ''); };
+const ctlText = (k, v) => { const t = TXT[cur], c = CFG[cur].ctl.find((q) => q[0] === k); if (CFG[cur].toggles) return v === 'on' ? U.on : U.off; if (Array.isArray(c[1])) return t.opt[k][v]; if (cur === 'p16' && k !== 'share') return v + '. ' + t.stages[v - 1]; const u = t.c[k][2]; if (u && u[0] === '×') return (v * 1000).toLocaleString(U.loc) + ' h'; return (+v).toLocaleString(U.loc) + (u ? (u === '%' || u === '°' ? u : ' ' + u) : ''); };
 function moved(key) {
   const t = TXT[cur], a = wrap(cur, st), b = wrap(cur, base), up = [], flat = []; changed = {};
   for (const [k, f, part] of CFG[cur].out) {
-    const x = show(cur, a, k, f), y = show(cur, b, k, f), n = lab(cur, k)[0].toLowerCase().replace(/hmi/g, 'HMI').replace(/ieds?/g, (m) => m.replace('ied', 'IED')).replace(/mttf/g, 'MTTF').replace(/(ssd|icd|scd|cid) /g, (m) => m.toUpperCase());
+    const x = show(cur, a, k, f), y = show(cur, b, k, f), n = lab(cur, k)[0].replace(/\S+/g, (w) => (/[A-Z]{2}/.test(w) ? w : w.toLowerCase()));
     if (x === y) { flat.push(n); continue; }
     const s = num(a, k) ? Math.sign(val(a, k) - val(b, k)) : 0; if (part) changed[part] = s;
     up.push(num(a, k) ? `${n} ${s > 0 ? U.up : U.down} <b>${esc(x)}</b>` : `${n}: <b>${esc(x)}</b>`);
@@ -96,9 +97,9 @@ function plot() {
   y0 = Math.floor(y0 / stp + 1e-9) * stp; y1 = Math.ceil(y1 / stp - 1e-9) * stp;
   const x0 = xs[0], x1 = xs[xs.length - 1], X = (v) => L + (v - x0) / (x1 - x0) * (w - L - R), Y = (v) => T + (y1 - v) / (y1 - y0) * (h - T - Bm);
   let g = `<text x="0" y="13">${esc(t.plotY)}</text>`;
-  for (let v = y0; v <= y1 + stp / 2; v += stp) g += `<line class="ax" x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${(+v.toPrecision(6)).toLocaleString('en-US')}</text>`;
+  for (let v = y0; v <= y1 + stp / 2; v += stp) g += `<line class="ax" x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${(+v.toPrecision(6)).toLocaleString(U.loc)}</text>`;
   const xr = (x1 - x0) / 5, xm = 10 ** Math.floor(Math.log10(xr)), xs1 = Math.max(xs.length < 10 ? 1 : 0, [1, 2, 2.5, 5, 10].map((q) => q * xm).find((q) => q >= xr));
-  for (let v = Math.ceil(x0 / xs1 - 1e-9) * xs1; v <= x1 + 1e-9; v += xs1) g += `<text x="${X(v)}" y="${h - Bm + 18}" text-anchor="middle">${(+v.toFixed(2)).toLocaleString('en-US')}</text>`;
+  for (let v = Math.ceil(x0 / xs1 - 1e-9) * xs1; v <= x1 + 1e-9; v += xs1) g += `<text x="${X(v)}" y="${h - Bm + 18}" text-anchor="middle">${(+v.toFixed(2)).toLocaleString(U.loc)}</text>`;
   const xc = t.c[c.x]; g += `<text x="${(L + w - R) / 2}" y="${h - 2}" text-anchor="middle">${esc(xc[0])}${xc[2] ? ` (${xc[2]})` : ''}</text>`;
   for (const [n, v] of lim) if (v <= y1 && v >= y0) g += `<line class="lim" x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="limt" x="${L + 6}" y="${Y(v) - 6 < T + 6 ? Y(v) + 16 : Y(v) - 6}">${esc(t.lim[n])}</text>`;
   const near = ls.map(([, p]) => { let b = 1e9, e = 0; for (const q of p) { const dd = Math.abs(q[0] - now[0]); if (dd < b) { b = dd; e = Math.abs(q[1] - now[1]); } } return e; }); const act = near.indexOf(Math.min(...near));
@@ -111,7 +112,7 @@ function plot() {
 function refresh() { table(); plot(); run(); }
 
 // ---- pages -----------------------------------------------------------------
-const prob = (id) => { const same = ORDER.filter((q) => TXT[q].ch === TXT[id].ch); return same.length > 1 ? ` (${same.indexOf(id) + 1} of ${same.length})` : ''; };
+const prob = (id) => { const same = ORDER.filter((q) => TXT[q].ch === TXT[id].ch); return same.length > 1 ? ` (${same.indexOf(id) + 1} ${U.of} ${same.length})` : ''; };
 const ctlHtml = (id) => {
   const t = TXT[id];
   return CFG[id].ctl.map(([k, ...r]) => {
@@ -168,21 +169,30 @@ function openHome() {
   <section><p class="lims">${U.book}</p><p class="lims">${U.safety}</p></section>`;
   fit(); const s = { from: 'station', yard: 'R', bay: 'R' }, o = M.p2(s); changed = {}; scene('p2', s, o, { c: 1 }, $('.hero svg'));
 }
+const langMenu = () => `<select class="lang" aria-label="${U.lang}">${Object.entries(LANGS).map(([k, n]) => `<option value="${k}" lang="${k}"${k === lang ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
 function navHtml() {
+  $('#lang').innerHTML = langMenu(); $('#pick').setAttribute('aria-label', U.menu);
   const at = cur || 'home';
-  $('nav').innerHTML = `<a href="#home" ${at === 'home' ? 'aria-current="page"' : ''}>${U.home}</a>` + U.groups.map(([g, c]) => `<h2>${g}</h2>` + c.map((n) => { const ids = ORDER.filter((q) => TXT[q].ch === n); return ids.map((q, i) => `<a href="#${q}" ${at === q ? 'aria-current="page"' : ''}><b>${i ? '' : n}</b><span>${TXT[q].nav || TXT.ch[n]}</span>${checked[q] ? `<i role="img" aria-label="${U.done}">✓</i>` : ''}</a>`).join(''); }).join('')).join('');
+  $('nav').setAttribute('aria-label', U.chapters); $('nav').innerHTML = langMenu() + `<a href="#home" ${at === 'home' ? 'aria-current="page"' : ''}>${U.home}</a>` + U.groups.map(([g, c]) => `<h2>${g}</h2>` + c.map((n) => { const ids = ORDER.filter((q) => TXT[q].ch === n); return ids.map((q, i) => `<a href="#${q}" ${at === q ? 'aria-current="page"' : ''}><b>${i ? '' : n}</b><span>${TXT[q].nav || TXT.ch[n]}</span>${checked[q] ? `<i role="img" aria-label="${U.done}">✓</i>` : ''}</a>`).join(''); }).join('')).join('');
   $('#pick').innerHTML = `<option value="home">${U.home}</option>` + ORDER.map((q) => `<option value="${q}">${TXT[q].ch}. ${TXT.ch[TXT[q].ch]}${prob(q)}</option>`).join(''); $('#pick').value = at;
 }
-function route() { const h = location.hash.slice(1); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (ORDER.includes(h)) openProblem(h); else openHome(); navHtml(); scrollTo(0, 0); const a = $('nav [aria-current]'); if (a) { const n = $('nav'); if (a.offsetTop > n.scrollTop + n.clientHeight - 60 || a.offsetTop < n.scrollTop) n.scrollTop = a.offsetTop - 120; } document.title = (cur ? TXT[cur].title + ' | ' : '') + 'Substation automation lesson'; }
+function route() { const h = location.hash.slice(1); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (ORDER.includes(h)) openProblem(h); else openHome(); navHtml(); scrollTo(0, 0); const a = $('nav [aria-current]'); if (a) { const n = $('nav'); if (a.offsetTop > n.scrollTop + n.clientHeight - 60 || a.offsetTop < n.scrollTop) n.scrollTop = a.offsetTop - 120; } document.title = (cur ? TXT[cur].title + ' | ' : '') + U.doc; }
 const theme = () => { const a = document.documentElement.dataset.theme, d = a ? a === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.dataset.t = d ? 'dark' : 'light'; document.body.classList.add('iso'); document.body.dataset.theme = d ? 'dark' : 'light'; };
 new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
 theme();
-$('#pick').setAttribute('aria-label', U.menu); $('#pick').addEventListener('change', (e) => { location.hash = e.target.value; });
+$('#pick').addEventListener('change', (e) => { location.hash = e.target.value; });
 addEventListener('hashchange', route);
+function setLang(l, redraw) {
+  lang = LANGS[l] ? l : 'en'; TXT = textFor(lang); U = TXT.ui; memo.clear(); document.documentElement.lang = U.html;
+  if (!redraw) return;
+  try { localStorage.setItem('sas-lang', lang); } catch (e) { /* private mode */ }
+  const keep = cur && { ...st }, y = scrollY; route(); if (keep) { st = keep; sync(); vis = target(); table(); plot(); paint(); } scrollTo(0, y);
+}
+document.addEventListener('change', (e) => { if (e.target.matches('.lang')) { const inNav = e.target.closest('nav'); setLang(e.target.value, true); $(inNav ? 'nav .lang' : '#lang .lang').focus({ preventScroll: true }); } });
 let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fit(); if (cur) { plot(); paint(); } else openHome(); }, 120); });
-const boot = (d) => { if (d && d.id && ORDER.includes(d.id) && !location.hash) location.hash = d.id; route(); if (d && d.st && d.id === cur) { st = { ...st, ...d.st }; sync(); refresh(); } };
+const boot = (d) => { let l = d && d.lang; try { l = l || localStorage.getItem('sas-lang'); } catch (e) { /* private mode */ } setLang(l); if (d && d.id && ORDER.includes(d.id) && !location.hash) location.hash = d.id; route(); if (d && d.st && d.id === cur) { st = { ...st, ...d.st }; sync(); refresh(); } };
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => ({ id: cur, st }));
+if (hot && hot.snapshot) hot.snapshot(() => ({ id: cur, st, lang }));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cur) { paint(); } });
 if (hot && hot.ready) hot.ready(boot); else boot(null);

@@ -1,6 +1,6 @@
 // Chapter coverage, book values, and every model at the ends of its controls.
 const fs = require('fs'), path = require('path'), assert = require('assert');
-const src = ['models', 'text', 'config'].map((f) => fs.readFileSync(path.join(__dirname, '../src', f + '.js'), 'utf8')).join('\n');
+const src = ['models', 'text', 'i18n', 'config'].map((f) => fs.readFileSync(path.join(__dirname, '../src', f + '.js'), 'utf8')).join('\n');
 const { M, TXT, CFG, ORDER, wrap, val, D } = new Function('module', src + '\nreturn { M, TXT, CFG, ORDER, wrap, val };')({});
 const near = (a, b, tol, m) => assert(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b}`);
 

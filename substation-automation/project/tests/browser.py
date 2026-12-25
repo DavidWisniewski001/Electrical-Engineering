@@ -1,9 +1,9 @@
-# Moves every control and presses every button at four screen widths.
+# Moves every control and presses every button in every language, at up to four screen widths.
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 PAGE=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../substation-automation.html'))
 FAIL=[]
-JS='''async()=>{const L=lesson,out=[];const wait=(m)=>new Promise(r=>setTimeout(r,m));const bad=(id,why)=>out.push(id+': '+why);
+JS='''async(lang)=>{lesson.setLang(lang,true);const L=lesson,out=[];const wait=(m)=>new Promise(r=>setTimeout(r,m));const bad=(id,why)=>out.push(id+': '+why);
 const chk=(id,tag)=>{const m=document.querySelector('main');if(/NaN|undefined|\\[object/.test(m.innerHTML))bad(id,'NaN/undefined '+tag+' '+(m.innerHTML.match(/.{40}(NaN|undefined|\\[object).{30}/)||[''])[0]);
  if(document.documentElement.scrollWidth>innerWidth+1)bad(id,'sideways '+tag+' '+document.documentElement.scrollWidth);
  const box=[...document.querySelectorAll('.lab .lb text.t')].filter(t=>getComputedStyle(t).display!='none').map(t=>[t.textContent,t.getBoundingClientRect()]);const pins=[...document.querySelectorAll('.lab .lb .pin circle')].filter(t=>getComputedStyle(t.parentNode).display!='none').map((t,i)=>['pin'+(i+1),t.getBoundingClientRect()]);
@@ -22,9 +22,9 @@ return [...new Set(out)]}'''
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--no-sandbox'])
-    for w,rm in ((1280,'reduce'),(390,'reduce'),(1024,'no-preference'),(768,'reduce')):
+    for w,rm,lang in ((1280,'reduce','en'),(390,'reduce','en'),(1024,'no-preference','en'),(768,'reduce','en'),*((w,'reduce',l) for l in ('es','pt','tl') for w in (1280,390))):
       pg=await b.new_page(viewport={'width':w,'height':900},reduced_motion=rm)
-      pg.on('pageerror',lambda e:FAIL.append(str(e)));       await pg.goto('file://'+PAGE+''); r=await pg.evaluate(JS); print(w,'px:',len(r),'problems'); FAIL.extend(r)
+      pg.on('pageerror',lambda e:FAIL.append(str(e)));       await pg.goto('file://'+PAGE+''); r=await pg.evaluate(JS,lang); print(lang,w,'px:',len(r),'problems'); FAIL.extend(f'{lang} {w} {x}' for x in r)
     await b.close()
 asyncio.run(main())
 print('\n'.join(FAIL) or 'passed'); sys.exit(bool(FAIL))

@@ -120,7 +120,7 @@ D.p4 = {
     sc.lab('busA', half ? [-92, 56, zb] : [-100, -8, zb], 'Busbar A', half ? -30 : -14, half ? 52 : -44);
     sc.lab('busB', half ? [92, -60, zb] : [80, 8, zb], 'Busbar B', half ? 10 : 30, half ? -58 : 74);
     const cl = half ? [['c1', -29, -1], ['c2', 29, -1], ['c3', -29, 1], ['c4', 29, 1]] : [['c1', -62, -1], ['c3', 22, -1], ['c2', -34, 1], ['c4', 50, 1]];
-    for (const [c, x, k] of cl) sc.lab(c, k < 0 ? [x, -70, 63] : [x + 9, 70, 53], 'Circuit ' + c[1] + (o.lost.includes(c) ? ' (lost)' : ''), k < 0 ? 14 : 16, k < 0 ? -20 : 96, o.lost.includes(c) ? 'bad' : '');
+    for (const [c, x, k] of cl) sc.lab(c, k < 0 ? [x, -70, 63] : [x + 9, 70, 53], T_('Circuit') + ' ' + c[1] + (o.lost.includes(c) ? ` (${T_('lost')})` : ''), k < 0 ? 14 : 16, k < 0 ? -20 : 96, o.lost.includes(c) ? 'bad' : '');
   },
 };
 const boltAt = (x, y, z) => { const p = at([x, y, z]), k = P.scale * 1.26; const d = [[0, 0], [5, -9], [1.5, -8.4], [6, -18], [-3, -7], [0.8, -7.6]].map(([a, b]) => [p[0] + a * k, p[1] + b * k]); return `<path class="bolt" d="${pathOf(d, true)}"/>` + Ln(ring(x, y, 7, 0.3, P), { tone: 'red', className: 'bold' }); };
@@ -163,12 +163,12 @@ D.p6 = {
     const on = s.gps === 'on';
     sc.add('w1', null, pipe([[26, -36, 0.8], [26, 88, 0.8]], on ? 'data' : 'cut', 1.4), { layer: 0 });
     sc.add('w2', null, pipe([[26, 34, 0.8], [26, -84, 0.8]], '', 1.1), { layer: -0.5 });
-    const clock = (y, ms) => cubicle(-10, y - 14, 22, 28, 50, { bare: 1, extra: (F) => fdial(F, 14, 34, 11, (((ms % 60) + 60) % 60) / 60, { full: 1, n: 60, every: 5 }) + lcd(F, 5, 23, 14, 20) + ft(F, 14, 15.6, (ms >= 0 ? '+' : '') + ms.toFixed(1) + ' ms', 4, 'hi') });
+    const clock = (y, ms) => cubicle(-10, y - 14, 22, 28, 50, { bare: 1, extra: (F) => fdial(F, 14, 34, 11, (((ms % 60) + 60) % 60) / 60, { full: 1, n: 60, every: 5 }) + lcd(F, 5, 23, 14, 20) + ft(F, 14, 15.6, (ms >= 0 ? '+' : '') + n1(ms) + ' ms', 4, 'hi') });
     sc.add('bc1', [0, 88], clock(88, 0)); sc.add('bc2', [0, 36], clock(36, -v.e));
     sc.add('srv', [0, -24], mast(-18, -42, 60, { gps: 1 }) + C('srvc', () => cubicle(-10, -38, 20, 26, 36, { bare: 1, extra: (F) => [0, 1, 2].map((i) => fr(F, 3, 23, 8 + i * 8, 14 + i * 8, 'fp2', 'mid') + [0, 1, 2, 3].map((j) => lamp(F, 6 + j * 3, 11 + i * 8, 0.6, 'off')).join('')).join('') })) + lamp(faceOf(-10, -38, 20, 26, 'x'), 20, 27, 1.1, on ? 'data' : 'red'));
     const first = o.order === 'wrong' ? 'BC2' : 'BC1', second = first === 'BC1' ? 'BC2' : 'BC1';
     const Fp = faceOf(-12, -104, 26, 34, 'x');
-    sc.add('prn', [0, -84], C('prn', () => box(-14, -104, 30, 36, 0, 14, { bevel: 0.6 }) + fr(faceOf(-14, -104, 30, 36, 'x'), 4, 32, 3, 10, 'fp', 'lo') + box(-8, -98, 14, 24, 14, 8, { bevel: 0.6, tone: 'hi' })) + poly3([[6, -72, 20], [6, -100, 20], [2, -100, 48], [2, -72, 48]], 'paper', 'hi') + [[first, 41], [second, 33]].map(([t, z]) => ft({ q: (u) => [4, -72 - u], p: Fp.p, side: 'right' }, 14, z, t === 'BC1' ? '1 relay trip' : '2 breaker open', 3.1, 'hi')).join(''));
+    sc.add('prn', [0, -84], C('prn', () => box(-14, -104, 30, 36, 0, 14, { bevel: 0.6 }) + fr(faceOf(-14, -104, 30, 36, 'x'), 4, 32, 3, 10, 'fp', 'lo') + box(-8, -98, 14, 24, 14, 8, { bevel: 0.6, tone: 'hi' })) + poly3([[6, -72, 20], [6, -100, 20], [2, -100, 48], [2, -72, 48]], 'paper', 'hi') + [[first, 41], [second, 33]].map(([t, z]) => ft({ q: (u) => [4, -72 - u], p: Fp.p, side: 'right' }, 14, z, T_(t === 'BC1' ? '1 relay trip' : '2 breaker open'), 3.1, 'hi')).join(''));
     sc.lab('bc1', [0, 88, 50], 'Bay controller 1 clock', -50, -40);
     sc.lab('bc2', [0, 36, 50], 'Bay controller 2 clock', -76, -54);
     sc.lab('gps', [-18, -42, 72], 'GPS antenna and time server', -40, -16);
@@ -211,7 +211,7 @@ D.p7b = {
     sc.add('pl', null, plate({ x: -60, y: -92, w: 112, d: 182 }), { layer: -1 });
     const live = s.line === 'live', [zl, zh] = cbZ(1.15);
     sc.add('pn', [0, -30], C('pnl', () => box(-20, -82, 30, 96, 0, 6, { bevel: 0.6, tone: 'lo' })) + cubicle(-14, -78, 18, 88, 62, { bare: 1, extra: (F) =>
-      fdial(F, 15, 44, 11, (115 - 90) / 50, { n: 25, every: 5 }) + ft(F, 15, 28.5, 'BUS', 4, 'mid') + fdial(F, 73, 44, 11, (v.v - 90) / 50, { n: 25, every: 5 }) + ft(F, 73, 28.5, 'LINE', 4, 'mid')
+      fdial(F, 15, 44, 11, (115 - 90) / 50, { n: 25, every: 5 }) + ft(F, 15, 28.5, T_('BUS'), 4, 'mid') + fdial(F, 73, 44, 11, (v.v - 90) / 50, { n: 25, every: 5 }) + ft(F, 73, 28.5, T_('LINE'), 4, 'mid')
       + fdial(F, 44, 42, 15.5, v.ph / 360, { full: 1, n: 36, every: 3, ref: 0 }) + fpl(F, [-10, -5, 0, 5, 10].map((a) => [44 + 13.9 * Math.sin(a * Math.PI / 180), 42 + 13.9 * Math.cos(a * Math.PI / 180)]), 'hi', 'okarc')
       + [['V', o.okV], ['f', o.okF], ['φ', o.okP]].map(([t, ok], i) => lamp(F, 30 + i * 14, 16, 2, !live ? 'off' : ok ? 'ok' : 'red') + ft(F, 30 + i * 14, 8.5, t, 4, 'mid')).join('') }));
     sc.add('cb', [6, 56], breaker(2, 54, v.c, { k: 1.15, top: true, bot: live || o.ok }));
@@ -240,7 +240,7 @@ D.p7c = {
     t += fr(G, 4, 26, 7, 51, 'fp', 'lo') + `<path class="iso-line" data-tone="hi" data-free d="${pathOf([at(G.p(8, 8.5)), at(G.p(8, 49.5))])}"/>` + Ln(tk, { tone: 'lo', free: true }) + Ln(tm, { tone: 'mid', free: true }) + ft(G, 18, 48, '+8', 3.6) + ft(G, 18, 28, '0', 3.6) + ft(G, 18, 8.4, '−8', 3.6);
     const z = 29 + v.tap * 2.5; t += fr(G, 5, 11, z - 1.3, z + 1.3, 'ptr', 'lit');
     sc.add('ol', [2, -24], t);
-    sc.add('vrr', [40, 40], cubicle(18, 26, 22, 36, 46, { bare: 1, extra: (H) => fdial(H, 18, 30, 12, (v.v - 95) / 40, { n: 40, every: 10, cls: o.ok ? '' : 'red' }) + fpl(H, [109.25, 112, 115, 118, 120.75].map((q) => { const a = (-135 + 270 * (q - 95) / 40) * Math.PI / 180; return [18 + 10.8 * Math.sin(a), 30 + 10.8 * Math.cos(a)]; }), 'hi', 'okarc') + lcd(H, 8, 28, 6, 13) + ft(H, 18, 7.6, v.v.toFixed(1) + ' kV', 4.4) }));
+    sc.add('vrr', [40, 40], cubicle(18, 26, 22, 36, 46, { bare: 1, extra: (H) => fdial(H, 18, 30, 12, (v.v - 95) / 40, { n: 40, every: 10, cls: o.ok ? '' : 'red' }) + fpl(H, [109.25, 112, 115, 118, 120.75].map((q) => { const a = (-135 + 270 * (q - 95) / 40) * Math.PI / 180; return [18 + 10.8 * Math.sin(a), 30 + 10.8 * Math.cos(a)]; }), 'hi', 'okarc') + lcd(H, 8, 28, 6, 13) + ft(H, 18, 7.6, n1(v.v) + ' kV', 4.4) }));
     sc.add('w', null, pipe([[26, 26, 0.7], [26, -24, 0.7], [6, -24, 0.7]], 'data', 1.2), { layer: 0 });
     sc.add('hv', [-30, -56], rod([[-31, -37, 68], [-31, -74, 74]], 1.2, 'live') + rod([[-31, -22, 68], [-44, -74, 74]], 1.2, 'live') + rod([[-31, -7, 68], [-57, -74, 74]], 1.2, 'live'), { layer: 1, bias: -40 });
     sc.lab('vp', [-31, -60, 72], 'Incoming 230 kV side', 60, -10);
@@ -273,7 +273,7 @@ D.p8 = {
     const wires = [0, 1, 2, 3].filter((i) => used[i]);
     let w = ''; wires.forEach((i, k) => { const y = -35 + i * 21, brk = s.fault === 'wire' && i === 2; w += brk ? rod([[14, y, 5], [26, y, 0.8], [34, y, 0.8]], 1.1, 'fault') + rod([[42, y, 0.8], [50, y, 0.8], [50, k * 5, 0.8], [60, k * 5, 0.8]], 1.1, '') : rod([[14, y, 5], [26, y, 0.8], [50, y, 0.8], [50, k * 5, 0.8], [60, k * 5, 0.8]], 1.1, on[i] ? 'data' : ''); });
     sc.add('wr', [24, 10], w, { bias: 6 });
-    const sym = (F) => { const c = 12, z = 34; const lit = o.shown === 'Invalid' || o.alarm ? 'red' : 'hi'; let q = fl(F, [3, z], [7, z], 'hi') + fl(F, [17, z], [21, z], 'hi'); if (o.shown === 'Closed') q += fl(F, [7, z], [17, z], 'hi'); else if (o.shown === 'Open') q += fl(F, [7, z], [14, z + 7], 'hi'); else if (o.shown === 'In transit') q += fl(F, [7, z], [16, z + 3.6], 'hi') + fc(F, 17, z, 1, 'hub', 'hi', 8); else q += fl(F, [8, z - 4], [16, z + 4], 'red') + fl(F, [8, z + 4], [16, z - 4], 'red'); return q + ft(F, c, 24, o.shown, 3.6, 'hi'); };
+    const sym = (F) => { const c = 12, z = 34; const lit = o.shown === 'Invalid' || o.alarm ? 'red' : 'hi'; let q = fl(F, [3, z], [7, z], 'hi') + fl(F, [17, z], [21, z], 'hi'); if (o.shown === 'Closed') q += fl(F, [7, z], [17, z], 'hi'); else if (o.shown === 'Open') q += fl(F, [7, z], [14, z + 7], 'hi'); else if (o.shown === 'In transit') q += fl(F, [7, z], [16, z + 3.6], 'hi') + fc(F, 17, z, 1, 'hub', 'hi', 8); else q += fl(F, [8, z - 4], [16, z + 4], 'red') + fl(F, [8, z + 4], [16, z - 4], 'red'); return q + ft(F, c, 24, T_(o.shown), 3.6, 'hi'); };
     sc.add('bc', [78, 0], cubicle(60, -14, 24, 30, 52, { bare: 1, extra: (F) => lcd(F, 3, 21, 21, 44) + sym(F) + lamp(F, 25.5, 40, 1.5, o.alarm || o.shown === 'Invalid' ? 'red' : 'off') + fr(F, 4, 25, 6, 16, 'fp2', 'mid') + ft(F, 14.5, 9, o.bits, 6, 'hi') }));
     sc.lab('blade', [X, -30, 33], 'Disconnector blade', -30, -46);
     sc.lab('cont', [-10, 30, 11], 'Auxiliary contacts 1 to 4', -84, 70);
@@ -292,7 +292,7 @@ D.p9 = {
     const ni = Math.round(v.i), nq = Math.round(v.q), n = ni + nq;
     for (let i = 0; i < 8; i++) {
       const y = 48 - i * 14.2;
-      if (i < n) { const isIn = i < ni; const F = faceOf(-38, y - 5.6, 34, 11.4, 'x'); t = t; sc.add('cd' + i, [-21, y], C(`cd${i}${isIn}`, () => box(-38, y - 5.6, 34, 11.4, 10, 34, { r: 0.3, bevel: 0.3, tone: 'hi' }) + fr(F, 1.4, 10, 12, 42, 'fp', 'lo') + Array.from({ length: isIn ? 8 : 4 }, (_, k) => lamp(F, 3.4, 39 - k * (isIn ? 3 : 6), 0.7, isIn ? 'data' : 'live') + fr(F, 5.4, 8.8, 38.2 - k * (isIn ? 3 : 6), 39.8 - k * (isIn ? 3 : 6), 'slot', 'lo')).join('') + ft(F, 5.7, 13, isIn ? 'IN' : 'OUT', 3, 'mid') + cyl(-6, y - 4, 0.1, 44, 0.1))); }
+      if (i < n) { const isIn = i < ni; const F = faceOf(-38, y - 5.6, 34, 11.4, 'x'); t = t; sc.add('cd' + i, [-21, y], C(`cd${i}${isIn}`, () => box(-38, y - 5.6, 34, 11.4, 10, 34, { r: 0.3, bevel: 0.3, tone: 'hi' }) + fr(F, 1.4, 10, 12, 42, 'fp', 'lo') + Array.from({ length: isIn ? 8 : 4 }, (_, k) => lamp(F, 3.4, 39 - k * (isIn ? 3 : 6), 0.7, isIn ? 'data' : 'live') + fr(F, 5.4, 8.8, 38.2 - k * (isIn ? 3 : 6), 39.8 - k * (isIn ? 3 : 6), 'slot', 'lo')).join('') + ft(F, 5.7, 13, T_(isIn ? 'IN' : 'OUT'), 3, 'mid') + cyl(-6, y - 4, 0.1, 44, 0.1))); }
       else sc.add('cd' + i, [-21, y], C('sl' + i, () => box(-40, y - 6, 36, 0.6, 10, 1, { r: 0 }) + box(-40, y + 5.4, 36, 0.6, 10, 1, { r: 0 })));
     }
     sc.add('fr', [-60, -80], t, { bias: -30 });
@@ -326,7 +326,7 @@ D.p10 = {
     }
     const h = Math.floor((s.n - 1) / 8), lx = -28 + ((s.n - 1) % 8) * 14;
     sc.lab('master', [-62, 0, 34], 'Master station', -80, -52);
-    sc.lab('link', [-40, 60, 1], 'Shared line, ' + s.baud + ' bit/s', -30, 48);
+    sc.lab('link', [-40, 60, 1], T_('Shared line') + ', ' + n0(s.baud) + ' bit/s', -30, 48);
     sc.lab('n', [-28, -75, 20], 'Outstations', 40, -44);
     sc.lab('hot', [lx, -75 + h * 31, 16], 'Change happens here, just after its turn', 44, 50);
   },
@@ -399,7 +399,7 @@ D.p12 = {
     t += `<path class="lvl ${o.ok ? '' : 'red'}" d="${pathOf([...Fc.map(([a, b]) => at([a, b, 4.8])), ...Fc.slice().reverse().map(([a, b]) => at([a, b, 4.8 + hh]))], true)}"/>`;
     t += cyl(x - 3, y, 1, 5.2 + h, 2) + cyl(x + 3, y, 1, 5.2 + h, 2);
     t += C('fp', () => box(88, -35, 4, 70, 3, 16, { bevel: 0.3, tone: 'hi' }));
-    const F = faceOf(88, -35, 4, 70, 'x'); t += lcd(F, 8, 34, 7, 16, o.ok) + ft(F, 21, 9.6, o.ok ? 'RUNNING' : 'RESTART', 4.4, 'hi') + lamp(F, 44, 11.5, 2, o.ok ? 'ok' : 'red');
+    const F = faceOf(88, -35, 4, 70, 'x'); t += lcd(F, 8, 34, 7, 16, o.ok) + ft(F, 21, 9.6, T_(o.ok ? 'RUNNING' : 'RESTART'), 4.4, 'hi') + lamp(F, 44, 11.5, 2, o.ok ? 'ok' : 'red');
     sc.add('dut', [54, 0], t);
     sc.lab('src', [-70, 0, 46], 'DC supply with ripple', -40, -46);
     sc.lab('sw', [-20, 0, 18], 'Interruption switch', -90, 84);
@@ -569,11 +569,11 @@ D.p19 = {
     for (const [id, y] of [['a', 88], ['b', -88]]) { sc.add('g' + id, [-30, y], gantry(-30, y, 26, 58, 'x')); }
     const pts = (x) => Array.from({ length: 13 }, (_, i) => { const t = i / 12; return [x, 88 - 176 * t, 60 - 60 * t * (1 - t) * 0.9]; });
     [-40, -30, -20].forEach((x, i) => sc.add('ln' + i, [-30, 0], rod(pts(x), 0.8, 'live'), { layer: 0.5 }));
-    const pmu = (id, y, ang, clk) => { sc.add('v' + id, [-6, y], vt(-6, y - 14, 20)); sc.add('p' + id, [14, y], cubicle(6, y - 14, 18, 30, 48, { bare: 1, extra: (F) => fdial(F, 15, 32, 12, ang / 360, { full: 1, n: 36, every: 3 }) + (clk !== null ? `<path class="iso-line ref" data-free d="${pathOf([at(F.p(15, 32)), at(F.p(15 + 9 * Math.sin(clk * Math.PI / 180), 32 + 9 * Math.cos(clk * Math.PI / 180)))])}"/>` : '') + lcd(F, 5, 25, 8, 15) + ft(F, 15, 9.8, ang.toFixed(1) + '°', 4.4) })); };
+    const pmu = (id, y, ang, clk) => { sc.add('v' + id, [-6, y], vt(-6, y - 14, 20)); sc.add('p' + id, [14, y], cubicle(6, y - 14, 18, 30, 48, { bare: 1, extra: (F) => fdial(F, 15, 32, 12, ang / 360, { full: 1, n: 36, every: 3 }) + (clk !== null ? `<path class="iso-line ref" data-free d="${pathOf([at(F.p(15, 32)), at(F.p(15 + 9 * Math.sin(clk * Math.PI / 180), 32 + 9 * Math.cos(clk * Math.PI / 180)))])}"/>` : '') + lcd(F, 5, 25, 8, 15) + ft(F, 15, 9.8, n1(ang) + '°', 4.4) })); };
     pmu('a', 82, 0, null); pmu('b', -78, -v.m, -v.d);
     sc.add('w', null, pipe([[34, 82, 0.8], [34, -78, 0.8]], 'data', 1.3) + pipe([[24, 82, 0.8], [34, 82, 0.8]], 'data', 1.3) + pipe([[24, -78, 0.8], [34, -78, 0.8]], 'data', 1.3), { layer: 0 });
     sc.add('gps', [-2, 30], mast(-14, 34, 38, { gps: 1 }));
-    sc.add('pdc', [14, 0], C('pdcb', () => box(4, -20, 24, 40, 0, 4, { tone: 'lo' })) + unit(6, -18, 20, 36, 4, 9, 8) + unit(6, -18, 20, 36, 13.6, 9, 8) + (() => { const F = faceOf(6, -18, 20, 36, 'x'); return box(6, -18, 20, 36, 23.2, 14, { bevel: 0.4, tone: 'hi' }) + fr(F, 3, 33, 25, 35.4, 'scr on', 'mid') + ft(F, 18, 28, v.p.toFixed(0) + ' MW', 5.4); })());
+    sc.add('pdc', [14, 0], C('pdcb', () => box(4, -20, 24, 40, 0, 4, { tone: 'lo' })) + unit(6, -18, 20, 36, 4, 9, 8) + unit(6, -18, 20, 36, 13.6, 9, 8) + (() => { const F = faceOf(6, -18, 20, 36, 'x'); return box(6, -18, 20, 36, 23.2, 14, { bevel: 0.4, tone: 'hi' }) + fr(F, 3, 33, 25, 35.4, 'scr on', 'mid') + ft(F, 18, 28, n0(v.p) + ' MW', 5.4); })());
     sc.lab('a', [14, 88, 48], 'PMU at station A', -70, -34);
     sc.lab('line', [-30, 6, 47], 'Transmission line', -50, -56);
     sc.lab('b', [16, -78, 46], 'PMU at station B', 60, 20);

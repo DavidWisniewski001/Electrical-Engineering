@@ -1,6 +1,7 @@
-// Every word the learner reads. Copy this object to add a language.
-const TXT = {
+// Every word the learner reads, in English. lang/*.js holds the other languages, in the same shape.
+const EN = {
   ui: {
+    doc: 'Substation automation lesson', lang: 'Language', of: 'of', html: 'en', loc: 'en-US',
     title: 'Substation automation, one problem at a time',
     lead: 'Nineteen chapters, 22 problems. Each one starts with a piece of a substation you can change, and the theory follows from what it does.',
     book: 'Follows Evelio Padilla, Substation Automation Systems: Design and Implementation (Wiley, 2016). Page numbers refer to that edition. The book has no exercises and one worked calculation (Chapter 11), so every other problem was written for this lesson from facts on the pages cited.',
@@ -402,4 +403,5 @@ const TXT = {
     plotY: 'Power error (MW)',
   },
 };
+let TXT = EN;
 const ORDER = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7a', 'p7b', 'p7c', 'p8', 'p9', 'p10', 'p11a', 'p11b', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19'];
