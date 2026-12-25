@@ -1,4 +1,4 @@
-/* ---------- the six sensors ---------- */
+/* ---------- the seven sensors ---------- */
 const trace = (d, cls = "t1") => `<path class="tr ${cls}" d="${d}"/>`;
 const stext = (x, y, t, size = 6, cls = "", anchor = "start") => `<text class="st ${cls}" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}">${t}</text>`;
 const fn = (f, n = 90, w = SC.w) => { let d = ""; for (let i = 0; i <= n; i++) { const x = (i / n) * w; d += (i ? "L" : "M") + x.toFixed(2) + " " + f(x).toFixed(2); } return d; };
@@ -93,6 +93,44 @@ const lvdt = {
     const v = (a - b) * 5; return `<path class="iso-line" data-tone="mid" d="M0 26H92"/>` + trace(`M0 ${(26 - v * 1.35).toFixed(2)}H92`) + stext(4, 10, (v > 0.05 ? "+" : "") + fx(v, 2) + " V", 9, "big");
   },
   out: (f) => { const [a, b] = lv(f.p); return [["Core position", (f.p > 0.05 ? "+" : "") + fx(f.p, 1) + " mm"], ["Secondary A / B", fx(a, 2) + " / " + fx(b, 2) + " V rms"], f.o.demod === "raw" ? ["Raw difference", fx(Math.abs(a - b), 2) + " V rms"] : ["Demodulated", fx((a - b) * 5, 2) + " V dc"]]; },
+};
+
+/* 3b. Inductive: a coil whose inductance falls as the core is drawn out */
+const COP = 0.0039, MANG = 0.00002, WC = 2 * Math.PI * 10000; /* resistance change per °C; 10 kHz drive */
+const indZ = (p, o, hot) => {
+  const r = 60 * (1 + (o.wire === "manganin" ? MANG : COP) * (hot ? 60 : 0)), z = (l) => Math.hypot(r, WC * l * 1e-3);
+  return o.coils === "one" ? [z(indL(p))] : [z(8 - p / 5), z(2 + p / 5)];
+};
+const indL = (p) => 2 + 6 * (1 - p / 36);
+const indV = (p, o, hot) => { const z = indZ(p, o, hot); return o.coils === "one" ? z[0] * 0.01 : (z[1] - z[0]) * 0.01; };
+const indFalse = (p, o) => (o.temp === "80" ? (indV(p, o, true) - indV(p, o, false)) / ((indV(p + 0.01, o, false) - indV(p - 0.01, o, false)) / 0.02) : 0);
+const ind = {
+  cfg: { x0: 100, min: 0, max: 30 }, options: { coils: "one", wire: "copper", temp: "20" },
+  label: "An inductive sensor cut open: a nickel-iron core on an aluminum rod slides out of a wound coil inside a steel housing as the carriage moves right.",
+  build(id, o) {
+    const z = 30, F = axisX(CY, z), b = [], two = o.coils === "two", h0 = -52, h1 = 14, c = two ? -133 : -106, r = two ? 14 : 18;
+    b.push(pedestal(h0 + 2, 12, -14, 6, 16), pedestal(h1 - 14, 12, -14, 6, 16));
+    b.push(cableTo([h0 - 4, -8, 34], h0 - 14 > -54 ? h0 - 14 : -54, 12, -30));
+    b.push(S(G.disc(h0 - 4, h0, 17, F, P), { tone: "mid" }), cutTube(h0, h1, 15, 16.5, CY, z, { tone: "mid" }));
+    if (two) b.push(cutTube(-47, -19, 7.5, 14.6, CY, z, { tone: "hi", cls: "coilB", wires: 13, turns: 13 }), cutTube(-17, 11, 7.5, 14.6, CY, z, { tone: "hi", cls: "coilA", wires: 13, turns: 13 }));
+    else b.push(cutTube(-24, 12, 7.5, 14.6, CY, z, { tone: "hi", cls: "coilA", wires: 17, turns: 17 }));
+    const tool = S(G.disc(c - r, c + r, 5.2, F, P, { bevel: 0.4 }), { tone: "hi", lit: true, inner: L([-r + 2, r - 2].map((s) => G.arcOf(F, c + s, 5.2, P)).join(""), { tone: "lo" }) }) + S(G.disc(c + r, 8, 1.7, F, P), { tone: "hi" });
+    const front = S(G.ringBand(h1, h1 + 4, 5.8, 17, F, P), { tone: "hi" }) + D(G.dotsOf(F, h1 + 4, 12, 6, P, { all: true }), { size: 0.7 }) + `<g class="l-rod"></g>`;
+    const arm = box(-4, 18, 10, 8, 4.5, 15, 0.8, { tone: "hi" }, 0.3) + box(-4, -10, 25, 8, 32.5, 10, 1.2, { tone: "hi" }, 0.5) + S(G.disc(4, 7, 3.4, F, P), { tone: "mid" }) + S(G.disc(7, 10, 1.7, F, P), { tone: "hi" }) + D([at([0, 12, 35]), at([0, 18, 35])], { size: 0.6 });
+    return { back: b.join(""), tool, front, arm };
+  },
+  update(f, X) {
+    const z = indZ(f.p, f.o, f.o.temp === "80"), two = f.o.coils === "two"; f.svg.style.setProperty("--va", ((two ? z[1] : z[0]) / 520).toFixed(3)); f.svg.style.setProperty("--vb", (z[0] / 520).toFixed(3));
+    const key = X + f.o.coils; if (f.state.x !== key || !f.el(".l-rod").firstChild) { f.state.x = key; const F = axisX(CY, 30), end = X + (two ? -119 : -88), x0 = 16;
+      f.el(".l-rod").innerHTML = (end > x0 + 2.4 ? S(G.disc(x0, end, 5.2, F, P, { bevel: 0.4 }), { tone: "hi", lit: true }) : "") + S(G.disc(Math.max(x0, end), X - 3, 1.7, F, P), { tone: "hi" }) + L(G.arcOf(F, 18, end > x0 + 2.4 ? 5.2 : 1.7, P), { tone: "lo" }); }
+  },
+  curve: (p, o) => indV(p, o, o.temp === "80"), ideal: (p, o) => indV(p, o, false), y: [0, 6], range: (o) => (o.coils === "one" ? [0, 6] : [-4, 4]), yl: "Output, V", xt: [0, 10, 20, 30],
+  yname: (o) => (o.coils === "one" ? "Coil voltage, V rms" : "Coil 2 minus coil 1, V dc"),
+  screen(f) {
+    const hot = f.o.temp === "80", z = indZ(f.p, f.o, hot).map((v) => v * 0.01), ph = f.t * 5, w = (a) => fn((x) => 24 - a * 2.9 * Math.sin(x * 0.27 - ph)), v = indV(f.p, f.o, hot);
+    return f.o.coils === "one" ? trace(w(z[0])) + stext(4, 8, fx(v, 3) + " V", 7, "big") : trace(w(z[1]), "ta") + trace(w(z[0]), "tb") + stext(4, 7, "1  " + fx(z[0], 2) + " V", 5.5, "cb") + stext(88, 7, "2  " + fx(z[1], 2) + " V", 5.5, "ca", "end");
+  },
+  out: (f) => { const v = indV(f.p, f.o, f.o.temp === "80"), e = indFalse(f.p, f.o); return [["Core drawn out by", fx(f.p) + " mm"], f.o.coils === "one" ? ["Inductance", fx(indL(f.p), 2) + " mH"] : ["Coil 1 / coil 2", fx(8 - f.p / 5, 2) + " / " + fx(2 + f.p / 5, 2) + " mH"], ["Output", (f.o.coils === "two" && v > 0.0005 ? "+" : "") + fx(v, 3) + " V"], ["False movement from heat", (e > 0.005 ? "+" : "") + fx(e, 2) + " mm"]]; },
 };
 
 /* 4. Hall and magnetoresistive array */

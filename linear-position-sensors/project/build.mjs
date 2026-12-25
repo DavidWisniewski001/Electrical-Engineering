@@ -11,7 +11,7 @@ export function build(extra = "") {
   const css = kit.match(/export const ISO_CSS = `([\s\S]*?)`;/)[1];
   const kitBody = strip(kit.replace(/export const ISO_CSS = `[\s\S]*?`;/, 'const ISO_CSS = "";'));
   const uses = lathe.match(/^import \{([^}]*)\}.*$/m)[1].replace(/ as /g, ":");
-  const js = `const k=(()=>{${kitBody}\nreturn {${names(kit).filter((n) => n !== "ISO_CSS")}}})();\nconst G=(()=>{const {${uses}}=k;\n${strip(lathe)}\nreturn {${names(lathe)}}})();\n` + ["engine.js", "stations.js", "problems.js", "lesson.js"].map(read).join("\n") + extra;
+  const js = `const k=(()=>{${kitBody}\nreturn {${names(kit).filter((n) => n !== "ISO_CSS")}}})();\nconst G=(()=>{const {${uses}}=k;\n${strip(lathe)}\nreturn {${names(lathe)}}})();\n` + ["engine.js", "models.js", "stations.js", "problems.js", "book.js", "demos.js", "lesson.js"].map(read).join("\n") + extra;
   const face = (family, file, weight) => `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${readFileSync(join(here, "fonts", file)).toString("base64")}) format("woff2")}`;
   const fonts = [400, 500, 600].map((w) => face("Barlow", `barlow-latin-${w}-normal.woff2`, w)).concat([600, 700].map((w) => face("Barlow Semi Condensed", `barlow-semi-condensed-latin-${w}-normal.woff2`, w))).join("\n");
   return read("lesson.html").replace("/*FONTS*/", () => fonts).replace("/*ISO*/", () => css).replace("/*JS*/", () => js.replace(/<\/script/g, "<\\/script"));

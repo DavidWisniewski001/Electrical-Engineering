@@ -1,4 +1,4 @@
-/* The nine problems. v: [key, label, unit, min, max, step, start]; f: answer; s: working; slip: common mistakes; goal: design target. */
+/* The twelve problems. New ones go at the end, because saved progress is stored by index. v: [key, label, unit, min, max, step, start]; f: answer; s: working; slip: common mistakes; goal: design target. */
 const num = (v) => { if (!isFinite(v)) return "–"; const a = Math.abs(v), d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : a >= 0.1 ? 3 : 4; return v.toLocaleString("en-US", { maximumFractionDigits: d }).replace("-", "−"); };
 /* v: [key, label, unit, min, max, step, start] */
 const PROB = [
@@ -46,4 +46,22 @@ const PROB = [
     f: (x) => x.L / (2 ** x.b * 0.8), hint: "The card has 2 to the power of its bits in counts. The sensor uses only the 4 to 20 mA part, which is 80% of them.",
     s: (x) => [`Counts on the card = 2^${x.b} = ${num(2 ** x.b)}`, `Counts used by the sensor = 80% of that = ${num(2 ** x.b * 0.8)}`, `One count = ${num(x.L)} ÷ ${num(2 ** x.b * 0.8)} = <b>${num(x.L / (2 ** x.b * 0.8))} mm</b>`, "A very fine sensor gains you nothing if the card is this coarse."],
     slip: [[(x) => x.L / 2 ** x.b, "The bottom 4 mA is never used, so not every count is available."]], goal: ["See 0.1 mm or better over a stroke of at least 1000 mm.", (x, y) => x.L >= 1000 && y <= 0.1] },
+  /* 9 */
+  { t: "Will the machine run five years without a repair?", u: "%", v: [["M", "MTBF of one sensor", "thousand hours", 50, 2000, 50, 250], ["T", "Time in service", "years", 1, 15, 1, 5], ["n", "Sensors on the machine", "", 1, 12, 1, 3]],
+    q: (b) => `Each sensor has a mean time between failures of ${b.M}. The machine carries ${b.n} of them and runs around the clock for ${b.T}. What is the chance, in percent, that none of them fails?`,
+    f: (x) => 100 * Math.exp((-x.n * x.T * 8.76) / x.M), hint: "A year is 8,760 hours. One sensor survives with probability e^(−time ÷ MTBF). For several, multiply the probabilities, which is the same as multiplying the exponent by the number of sensors.",
+    s: (x) => [`Hours in service = ${num(x.T)} × 8,760 = ${num(x.T * 8760)}`, `One sensor: e^(−${num(x.T * 8760)} ÷ ${num(x.M * 1000)}) = ${num(100 * Math.exp((-x.T * 8.76) / x.M))}%`, `All ${num(x.n)}: raise that to the power ${num(x.n)} = <b>${num(100 * Math.exp((-x.n * x.T * 8.76) / x.M))}%</b>`],
+    slip: [[(x) => 100 * Math.exp((-x.T * 8.76) / x.M), "That is the chance for one sensor. All of them have to survive."], [(x) => 100 - 100 * Math.exp((-x.n * x.T * 8.76) / x.M), "That is the chance that at least one fails."]], goal: ["Give the machine at least a 90% chance of no failure over five years or more, with at least three sensors.", (x, y) => y >= 90 && x.T >= 5 && x.n >= 3] },
+  /* 10 */
+  { t: "How far can a 4 to 20 mA loop reach?", u: "m", v: [["V", "Supply", "V", 14, 36, 0.5, 24], ["T", "Transmitter needs", "V", 6, 13, 0.5, 12], ["R", "Receiver resistor", "Ω", 50, 500, 50, 250], ["c", "Cable, each conductor", "Ω/km", 10, 180, 2, 84]],
+    q: (b) => `A two-wire transmitter needs at least ${b.T} across its terminals. It runs from ${b.V} through a ${b.R} receiver resistor and a pair of conductors of ${b.c} each. What is the longest cable run that still allows a full 20 mA?`,
+    f: (x) => Math.max(0, ((x.V - x.T) / 0.02 - x.R) / (2 * x.c)) * 1000, hint: "At 20 mA, find the total resistance that uses up the spare volts. Take off the receiver resistor. What is left is cable, and the current goes out and back.",
+    s: (x) => { const t = (x.V - x.T) / 0.02; return [`Spare voltage = ${num(x.V)} − ${num(x.T)} = ${num(x.V - x.T)} V`, `Total resistance allowed at 20 mA = ${num(x.V - x.T)} ÷ 0.020 = ${num(t)} Ω`, `Left for cable = ${num(t)} − ${num(x.R)} = ${num(t - x.R)} Ω`, t > x.R ? `Length = ${num(t - x.R)} ÷ (2 × ${num(x.c)}) = <b>${num(((t - x.R) / (2 * x.c)) * 1000)} m</b>` : `<b>Nothing is left for the cable.</b> Raise the supply or lower the receiver resistor.`]; },
+    slip: [[(x) => Math.max(0, ((x.V - x.T) / 0.02 - x.R) / x.c) * 1000, "The current has to come back too. Count both conductors."], [(x) => ((x.V - x.T) / 0.02 / (2 * x.c)) * 1000, "The receiver resistor takes its share of the voltage first."]], goal: ["Reach 4 km and keep the 250 Ω receiver.", (x, y) => y >= 4000 && x.R === 250] },
+  /* 11 */
+  { t: "What inductance does the coil have?", u: "mH", v: [["N", "Turns", "", 100, 1500, 50, 600], ["m", "Effective relative permeability", "", 1, 20, 0.5, 5], ["d", "Coil diameter", "mm", 5, 25, 1, 10], ["l", "Coil length", "mm", 20, 200, 5, 50]],
+    q: (b) => `A coil of ${b.N} turns is ${b.d} across and ${b.l} long. With its core in place, the effective relative permeability inside it is ${b.m}. What is its inductance in millihenries?`,
+    f: (x) => ((x.N ** 2 * 4e-7 * Math.PI * x.m * Math.PI * (x.d / 2000) ** 2) / (x.l / 1000)) * 1000, hint: "L = N² µ₀ µᵣ A ÷ l, with area and length in meters. µ₀ is 1.257 µH/m. Square the turns.",
+    s: (x) => { const A = Math.PI * (x.d / 2000) ** 2; return [`Area = π × (${num(x.d)} ÷ 2)² = ${num(A * 1e6)} mm²`, `µ₀ µᵣ = 1.257 × ${num(x.m)} = ${num(0.4 * Math.PI * x.m)} µH/m`, `L = ${num(x.N)}² × ${num(0.4 * Math.PI * x.m)} × 10⁻⁶ × ${num(A * 1e6)} × 10⁻⁶ ÷ ${num(x.l / 1000)} = <b>${num(((x.N ** 2 * 4e-7 * Math.PI * x.m * A) / (x.l / 1000)) * 1000)} mH</b>`]; },
+    slip: [[(x) => ((x.N ** 2 * 4e-7 * Math.PI * x.m * Math.PI * (x.d / 1000) ** 2) / (x.l / 1000)) * 1000, "You used the diameter where the radius belongs."], [(x) => ((x.N ** 2 * 4e-7 * Math.PI * Math.PI * (x.d / 2000) ** 2) / (x.l / 1000)) * 1000, "That is the empty coil. Include the core."]], goal: ["Reach 20 mH in a coil no wider than 12 mm, with no more than 1,000 turns.", (x, y) => y >= 20 && x.d <= 12 && x.N <= 1000] },
 ];

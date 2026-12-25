@@ -33,15 +33,17 @@ const LABS = {
   pot: { s: pot, start: 40, ctl: [["load", "Load on the wiper", [["none", "None"], ["50", "50 × strip"], ["10", "10 × strip"], ["2", "2 × strip"], ["1", "Equal to strip"]]], ["element", "Resistive strip", [["film", "Smooth film"], ["wire", "Wirewound, 50 turns"]]]] },
   cap: { s: cap, start: 38, ctl: [["plate", "Moving plate", [["equal", "Same width, 30 mm"], ["narrow", "Narrower, 22 mm"]]], ["sheet", "Insulator", [["air", "Air, εᵣ = 1"], ["plastic", "Plastic, εᵣ = 3"]]]], shift: true },
   lvdt: { s: lvdt, start: 9, ctl: [["demod", "Signal shown", [["raw", "Raw AC from A and B"], ["dc", "Demodulated, A − B"]]]] },
+  ind: { s: ind, start: 12, ctl: [["coils", "Coils", [["one", "One coil"], ["two", "Two coils compared"]]], ["wire", "Coil wire", [["copper", "Copper"], ["manganin", "Manganin"]]], ["temp", "Coil temperature", [["20", "20 °C"], ["80", "80 °C"]]]] },
   hall: { s: hall, start: 37, ctl: [["type", "Chip type", [["hall", "Hall"], ["mr", "Magnetoresistive"]]], ["face", "Magnet pole facing the chips", [["N", "North"], ["S", "South"]]]] },
   mag: { s: mag, start: 80, ctl: [["damper", "Damper at the far end", [["on", "Fitted"], ["off", "Removed"]]]] },
   enc: { s: enc, start: 46, ctl: [["code", "Code on the five tracks", [["binary", "Plain binary"], ["gray", "Gray code"]]]], power: true },
 };
 const done = (t, msg) => { const o = $(`[data-t="${t}"] output`); if (o.textContent !== msg) o.textContent = msg; if (!store.task[t]) { store.task[t] = 1; save(); score(); } };
+const done1 = (t, msg) => { if (!store.task[t]) $(`[data-t="${t}"] output`).textContent = msg; };
 function buildLab(host) {
   if (host.dataset.up) return; host.dataset.up = 1;
   const key = host.dataset.s, lab = LABS[key], st = lab.s, c = st.cfg;
-  host.innerHTML = `<div><div class="stage"></div><div class="slide"><label for="${key}-p">${key === "lvdt" ? "Core" : "Carriage"}</label><input id="${key}-p" type="range" min="${c.min}" max="${c.max}" step="0.1"></div></div><div><dl class="rows"></dl><div class="ctl"></div><svg class="chart" role="img" aria-label="Transfer curve"></svg></div>`;
+  host.innerHTML = `<div><div class="stage"></div><div class="slide"><label for="${key}-p">${key === "lvdt" || key === "ind" ? "Core" : "Carriage"}</label><input id="${key}-p" type="range" min="${c.min}" max="${c.max}" step="0.1"></div></div><div><dl class="rows"></dl><div class="ctl"></div><svg class="chart" role="img" aria-label="Transfer curve"></svg></div>`;
   const f = mountBench($(".stage", host), st, { start: lab.start }), s = $("input", host), rows = $(".rows", host), ctl = $(".ctl", host), chart = $(".chart", host); figs[key] = f;
   const task = {}; let geo = null;
   const redraw = () => {
@@ -61,6 +63,7 @@ function buildLab(host) {
     if (key === "pot" && o.load === "1" && o.element === "film") { const e = (x) => x / 20 - potV(x, o); if (e(p) >= e(65) * 0.997 && Math.abs(p - f.to) < 0.05) done("pot", `Found it at ${fx(p, 0)} mm. The curve peaks near 66 mm, close to the book's 67%.`); }
     if (key === "cap") { if (o.plate === "equal" && Math.abs(o.shift) >= 2) task.a = 1; if (task.a && o.plate === "narrow" && Math.abs(o.shift) >= 2) done("cap", "Yes. The narrow plate stays over the wide one."); }
     if (key === "lvdt") { const [a, b] = lv(p); if (o.demod === "raw" && Math.abs(a - b) <= 0.02) task.a = 1; if (o.demod !== "raw") { if (p > 1) task.pos = 1; if (p < -1) task.neg = 1; if (task.a && task.pos && task.neg) done("lvdt", "Null found, and the sign now shows the side."); } }
+    if (key === "ind" && o.temp === "80") { const e = Math.abs(indFalse(p, o)); if (e >= 0.2) task.bad = 1; if (task.bad && e <= 0.03) { task[o.wire === "manganin" ? "w" : "c"] = 1; if (task.w && task.c) done("ind", "Both work. Manganin removes the cause. Two matched coils cancel it, exactly so at the center."); else done1("ind", o.wire === "manganin" ? "That is one way: wire that hardly changes. Now do it with copper." : "That is one way: two coils that drift together. Now do it with a single coil."); } }
     if (key === "hall" && [20, 40, 60, 80].some((x) => Math.abs(p - x) <= 0.25) && Math.abs(p - f.to) < 0.05) done("hall", "Balanced. Fine position comes from this comparison.");
     if (key === "mag" && Math.abs(tof(p) - 25) < 0.06 && Math.abs(p - f.to) < 0.05) done("mag", "Right. 25 µs is 75 mm from the pickup, so 55 mm on the ruler.");
   });
@@ -99,6 +102,10 @@ const Q = [
   ["What would happen to a magnetostrictive sensor without its damper?", ["The current pulse would not flow", "Reflections from the wire end would reach the pickup", "The wire would stretch over time"], 1, "The twist leaves the magnet in both directions. The one heading away would bounce off the end and arrive later as a false signal."],
   ["Which step makes plain binary most risky with slightly misaligned detectors?", ["4 to 5", "6 to 7", "7 to 8"], 2, "0111 becomes 1000, so four bits change together. In Gray code the same step is 0100 to 1100, a single bit."],
   ["A hydraulic cylinder has a 2 m stroke, constant vibration, and must know its position at start-up. What fits best?", ["LVDT", "Potentiometer", "Magnetostrictive"], 2, "It is contactless and absolute, and it covers meters of range. The LVDT's range is too short and the potentiometer would wear."],
+  ["A sensor should give 4 to 20 mA. It reads 4.16 mA at zero and 20.32 mA at full range. What is wrong?", ["A 1% zero error and a 1% span error", "A 1% zero error and a 2% span error", "A 2% span error only"], 0, "At zero it is off by 0.16 of 16 mA, or 1%. At full range it is off by 0.32, or 2%. Span error is the difference between the two: 1%."],
+  ["A sensor has a lag of 2 ms and a time constant of 5 ms. How long after a sudden move should you wait to trust the reading?", ["5 ms", "7 ms", "27 ms"], 2, "Lag plus five time constants: 2 + 5 × 5 = 27 ms. At 7 ms the output has covered only 63% of the change."],
+  ["Flammable gas is present around a machine in normal operation. The cabinet must be nonhazardous inside. Which purge does that?", ["Type X", "Type Y", "Type Z"], 0, "Gas present in normal operation is Division 1. Type X takes Division 1 to nonhazardous. Type Y only gets it to Division 2, and type Z starts from Division 2."],
+  ["You swap an inductive sensor's aluminum pushrod for a plain steel one. What happens?", ["Nothing, because only the core counts", "The reading shifts, because steel adds inductance", "The coil resistance rises"], 1, "Steel is ferromagnetic, so wherever the rod sits inside the coil it raises the inductance as the core does. Rods are made of aluminum, plastic or annealed nonmagnetic stainless steel."],
 ];
 /* What each question sets up on the bench, and the nudge given after a wrong pick. */
 const press = (sel) => { const b = $(sel); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); };
@@ -113,6 +120,10 @@ const TRY = [
   ["#magnetostrictive .lab", () => { slideTo("mag-p", 60); press('#magnetostrictive [data-v="off"]'); }, "The damper is off. Follow the twist that heads right, and watch the scope after the real echo.", "The twist leaves the magnet in both directions. Where does the second one go?"],
   ["#encoder .lab", () => { press('#encoder [data-v="binary"]'); slideTo("enc-p", 46); }, "Creep past 48 mm, where 15 becomes 16, and watch the absolute reading. Then find a step on the scale that changes only one track.", "Write both numbers in binary and count the digits that change."],
   ["#choose .pick2", () => { slideTo("st", 72); press('#pw [data-v="yes"]'); press('#pp [data-v="yes"]'); }, "The picker is set to this job. See which of the three survive.", "Check the stroke first, then the vibration."],
+  ['[data-d="zs"]', () => { slideTo("d-zs-z", 1); slideTo("d-zs-g", 2); slideTo("d-zs-p", 100); }, "The figure has 1% of zero error and 2% of span error. Compare its two end readings with the question, then adjust the sliders until they match.", "Work out the error at each end, as a share of the 16 mA span. Then subtract."],
+  ['[data-d="step"]', () => { slideTo("d-step-l", 2); slideTo("d-step-t", 5); }, "The curve is set to 2 ms and 5 ms. Find where it stops climbing.", "Look at how much of the change has arrived at that moment."],
+  ['[data-d="area"]', () => { press('[data-d="area"] [data-v="gas"]'); press('[data-d="area"] [data-v="often"]'); }, "The picker is set to this site. Read the last row, then switch to “Only when something goes wrong”.", "Name the division first. Then ask where each purge type starts and ends."],
+  ["#inductive .lab", () => { press('#inductive [data-v="one"]'); press('#inductive [data-v="20"]'); slideTo("ind-p", 25); }, "The core is mostly out, so the rod now sits where the core was. Slide the core back in and watch the inductance.", "Look at which part of the moving assembly changes the inductance, and why."],
 ];
 const tried = {};
 function drawQuiz(host) {
@@ -123,7 +134,7 @@ function drawQuiz(host) {
 const calm = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 $$(".quiz").forEach((h) => { drawQuiz(h); h.addEventListener("click", (e) => {
   const b = e.target.closest("button"), n = +h.dataset.q; if (!b) return;
-  if ("try" in b.dataset) { const [sel, setup, tip] = TRY[n], t = $(sel); if (t.classList.contains("lab")) buildLab(t); setup(); t.scrollIntoView({ block: t.offsetHeight > innerHeight * 0.8 ? "start" : "center", behavior: calm() }); showTip(tip, h); return; }
+  if ("try" in b.dataset) { const [sel, setup, tip] = TRY[n], t = $(sel); if (t.classList.contains("lab")) buildLab(t); if (t.dataset.d) buildDemo(t); setup(); t.scrollIntoView({ block: t.offsetHeight > innerHeight * 0.8 ? "start" : "center", behavior: calm() }); showTip(tip, h); return; }
   const i = +b.dataset.i; store.quiz[n] = i; if (i !== Q[n][2]) tried[n].add(i); save(); drawQuiz(h); $(`[data-i="${i}"]`, h).focus({ preventScroll: true }); score(); }); });
 
 /* a floating instruction while testing, with the way back to the question */
@@ -190,7 +201,7 @@ let cleared = null;
 function score() {
   const n = Object.keys(store.quiz).length + Object.keys(store.task).length + Object.values(store.prob).filter((p) => p.open).length; if (cleared && n) { cleared = null; $("#again").textContent = "Clear answers"; }
   const r = Q.filter((q, i) => store.quiz[i] === q[2]).length, pr = Object.values(store.prob), t = Object.keys(store.task).length;
-  $("#sc").textContent = `${pr.filter((p) => p.right).length} of ${PROB.length} problems solved`; $("#sct").textContent = `${r} of ${Q.length} questions right, ${pr.filter((p) => p.goal).length} of ${PROB.length} design targets met, ${t} of 6 bench tasks finished.`;
+  $("#sc").textContent = `${pr.filter((p) => p.right).length} of ${PROB.length} problems solved`; $("#sct").textContent = `${r} of ${Q.length} questions right, ${pr.filter((p) => p.goal).length} of ${PROB.length} design targets met, ${t} of ${$$(".task").length} bench tasks finished.`;
 }
 $$(".prob").forEach(mountProb);
 const refill = () => { for (const k in tried) delete tried[k]; $$(".quiz").forEach(drawQuiz); $$(".prob").forEach((p) => p.load()); $$(".task output").forEach((o) => (o.textContent = store.task[o.closest(".task").dataset.t] ? "Finished earlier" : "")); save(); score(); };
@@ -215,8 +226,12 @@ $$(".task").forEach((t) => { if (store.task[t.dataset.t]) $("output", t).textCon
 }
 /* build each bench when it comes near; keep space until then */
 {
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); buildLab(e.target); } }), { rootMargin: "900px" });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); (e.target.dataset.d ? buildDemo : buildLab)(e.target); } }), { rootMargin: "900px" });
   $$(".lab").forEach((l) => { l.style.minHeight = Math.min(l.clientWidth, 760) * 0.68 + "px"; io.observe(l); });
+  $$(".demo").forEach((l) => { l.style.minHeight = "360px"; io.observe(l); });
   const nav = $$("nav a"), seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) nav.forEach((a) => { const on = a.hash === "#" + e.target.id; a.classList.toggle("now", on); if (on) { a.setAttribute("aria-current", "true"); const w = a.parentElement; w.scrollTo({ left: a.offsetLeft - w.clientWidth / 3 }); } else a.removeAttribute("aria-current"); }); }), { rootMargin: "-40% 0px -55%" });
   $$("main section[id]").forEach((s) => seen.observe(s));
 }
+
+/* where each section of the book is taught */
+$("#map").innerHTML = BOOK.map(([t, list], i) => `<details><summary><b>${i + 1}</b> ${t} <span>${list.length} sections</span></summary><ul>${list.map(([a, n], j) => `<li><span>${i + 1}.${j + 1}</span> <a href="#${a}">${n}</a></li>`).join("")}</ul></details>`).join("");

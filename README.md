@@ -4,7 +4,7 @@
 |---|---|
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 153 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
-| [linear-position-sensors](linear-position-sensors) | An interactive lesson on six position sensors, cut open on one test bench, with problems you can change |
+| [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with seven drawn machines built from textbook problems, in four languages |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with four drawn machines, sound and 54 problems, in four languages |
@@ -48,7 +48,7 @@ Full videos: [inside a running motor, 26 seconds](electrical-machines-course/pro
 
 ## Linear position sensors
 
-Drag a carriage and see how six different sensors measure it, then work out what your PLC really reads. The lesson is free and works offline. [Open the lesson folder](linear-position-sensors) to download it.
+Drag a carriage and see how seven different sensors measure it, then work out what your PLC really reads. The lesson is free and works offline. [Open the lesson folder](linear-position-sensors) to download it.
 
 <p>
 <a href="linear-position-sensors/promo/facebook-reel-time-a-twist.mp4"><img src="linear-position-sensors/promo/preview-reel-time-a-twist.gif" width="38%" alt="Moving preview: a twist travels along a wire to a pickup coil, then other sensors run on the same bench"></a>

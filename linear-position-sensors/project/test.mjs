@@ -1,9 +1,9 @@
-/* Checks the models and all nine problems against independent arithmetic.  node test.mjs */
+/* Checks the models and all twelve problems against independent arithmetic.  node test.mjs */
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-const src = ["stations.js", "problems.js"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
+const src = ["models.js", "stations.js", "problems.js", "book.js"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
 const helpers = "const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const SC={x:5,z:71,w:92,h:43,y:-42};";
-const M = new Function(`${helpers}${src}\nreturn {potV,capPF,lv,hallRead,HX,tof,tofR,bitsAt,decode,gray,PROB};`)();
+const M = new Function(`${helpers}${src}\nreturn {potV,capPF,lv,hallRead,HX,tof,tofR,bitsAt,decode,gray,PROB,MD,BOOK,indL,indV,indFalse};`)();
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
 /* sensors */
 near(M.potV(50, { load: "none", element: "film" }), 2.5);
@@ -16,8 +16,28 @@ for (const type of ["hall", "mr"]) for (const face of ["N", "S"]) for (let p = 0
 near(M.tof(55), 25); near(M.tof(80), 100 / 3);
 for (let n = 1; n < 32; n++) assert.equal((M.gray(n) ^ M.gray(n - 1)).toString(2).replace(/0/g, "").length, 1);
 for (let p = 0; p < 95.5; p += 0.1) { const t = Math.floor(p / 3), g = M.decode(M.bitsAt(p, { code: "gray" }), { code: "gray" }); assert.ok(Math.abs(g - t) <= 1); }
+/* inductive bench */
+near(M.indL(0), 8); near(M.indL(30), 3); near(M.indV(15, { coils: "two", wire: "copper" }, false), 0);
+near(M.indFalse(15, { coils: "two", wire: "copper", temp: "80" }), 0); assert.ok(M.indFalse(28, { coils: "one", wire: "copper", temp: "80" }) < -0.2);
+for (let p = 0; p <= 30; p++) assert.ok(Math.abs(M.indFalse(p, { coils: "one", wire: "manganin", temp: "80" })) < 0.03);
+/* the book's own numbers */
+near(M.MD.mA(0, 0, 0), 4); near(M.MD.mA(100, 0, 0), 20); near(M.MD.mA(51, 0, 0) - M.MD.mA(50, 0, 0), 0.16); /* 16 mA over 100 mm */
+near(M.MD.mA(0, 1, 1), 4.16); near(M.MD.mA(100, 1, 1), 20.32);
+near(M.MD.step(7, 2, 5), 0.632, 0.001); assert.ok(M.MD.step(27, 2, 5) > 0.99);
+near(M.MD.rel(44000, 250000, 1), 0.84, 0.002); near(M.MD.rel(44000, 250000, 3), 0.59, 0.002); /* the book prints 28% for three */
+near(M.MD.loop(0, 24, 0, 250).v, 1); near(M.MD.loop(100, 24, 0, 250).v, 5); assert.ok(M.MD.loop(100, 24, 500, 250).short); assert.ok(!M.MD.loop(100, 24, 60, 250).short);
+near(M.MD.rate(3), 983.6, 0.1); near(M.MD.rate(0.2), 5000);
+near(M.MD.lvOut(1.1, true), M.MD.lvOut(0.9, true)); assert.ok(M.MD.lvOut(1.1, false) > M.MD.lvOut(0.9, false));
+for (const v of [12, 24, 120, 250]) for (const d of [true, false]) assert.ok(M.MD.barrier(v, d, true).v <= 28); near(M.MD.barrier(250, true, false).v, 250); assert.ok(M.MD.barrier(120, true, true).blow && !M.MD.barrier(24, true, true).blow);
+near(M.MD.capOf("area", 60), M.MD.capOf("gap", 1)); near(M.MD.capOf("die", 60) / M.MD.capOf("die", 0), 3 / 1.0006, 1e-9);
+near(M.MD.elem("plastic", "div", 80, 1e9, "no"), 60, 1e-3); near(M.MD.elem("plastic", "two", 70, 100, "no"), 61.2, 1e-9);
+near(M.MD.five([1, 2, 9, 3, 1], "slide")[4], 2);
+near(M.MD.shake(0, 180, 0.04), 1); near(M.MD.coreErr(0, 100), 0);
+/* every section of every chapter has a place on the page */
+assert.deepEqual(M.BOOK.map(([, l]) => l.length), [6, 17, 11, 9, 10, 10, 9, 9, 12, 11]);
+{ const page = readFileSync(new URL("lesson.html", import.meta.url), "utf8"); for (const [, l] of M.BOOK) for (const [id] of l) assert.ok(page.includes(`id="${id}"`), id); }
 /* problems, at their starting numbers */
-const want = [20e6 / 864000, 500 * Math.sqrt(0.01 + 0.0025 + 0.0225) / 100, 10 * (60 / 23) / (60 / 23 + 2), 8.854 * 0.8, 3, 45, 292, 1, 1000 / 3276.8];
+const want = [20e6 / 864000, 500 * Math.sqrt(0.01 + 0.0025 + 0.0225) / 100, 10 * (60 / 23) / (60 / 23 + 2), 8.854 * 0.8, 3, 45, 292, 1, 1000 / 3276.8, 100 * Math.exp(-131400 / 250000), 350 / 168 * 1000, 600 ** 2 * 4e-7 * Math.PI * 5 * Math.PI * 25e-6 / 0.05 * 1000];
 assert.equal(M.PROB.length, want.length);
 M.PROB.forEach((D, i) => {
   const x = Object.fromEntries(D.v.map((v) => [v[0], v[6]])); near(D.f(x), want[i], 1e-9);
