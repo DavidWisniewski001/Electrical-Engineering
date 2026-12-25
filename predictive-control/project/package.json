@@ -4,8 +4,12 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs ../predictive-control.html",
-    "test": "node tests/math.mjs",
+    "test": "node tests/math.mjs && node tests/languages.mjs",
     "test:browser": "node tests/browser.mjs"
   },
-  "devDependencies": { "esbuild": "^0.25.0", "katex": "^0.16.0", "playwright": "^1.50.0" }
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "katex": "^0.16.0",
+    "playwright": "^1.50.0"
+  }
 }

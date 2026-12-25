@@ -11,6 +11,8 @@ An interactive lesson on model predictive control, the method that tries every s
 
 Download [predictive-control.html](predictive-control.html) and open it in a browser. It is one file and works offline, on a phone too. You need basic algebra and Ohm's law.
 
+Pick English, Spanish, Portuguese or Tagalog at the top of the page. Your numbers stay when you switch, and the lesson remembers your choice. The Tagalog version keeps engineering terms such as inverter, duty cycle and torque in English. A native-speaking engineer has not reviewed the translations yet, so corrections are welcome.
+
 In every problem you can:
 
 - change any boxed number in the text, or use the sliders, and watch the machine, the results and the worked solution follow
@@ -78,13 +80,14 @@ npm run test:browser
 
 | File | What it holds |
 |---|---|
-| `src/content.en.mjs`, `src/more.en.mjs` | All text. Copy and translate these for another language |
+| `src/lang/` | All text, two files per language. `index.mjs` lists the languages and the words engraved on the machines |
 | `src/problems.mjs` | Each problem's controls, book values, outputs and task |
 | `src/model.mjs`, `src/more.mjs`, `src/more2.mjs` | The simulations and formulas |
 | `src/figs.mjs` | The drawn machines |
 | `src/app.mjs`, `src/build.mjs` | The page |
 | `tests/math.mjs` | Compares the models with the book, proves most tasks can be solved, and tries extreme values |
-| `tests/browser.mjs` | Opens every chapter, moves every control and presses every button at two screen sizes |
+| `tests/languages.mjs` | Compares each translation with the English: same shape, numbers, placeholders and worked solutions |
+| `tests/browser.mjs` | Opens every chapter in every language, and moves every control and presses every button in English and Spanish |
 
 ## Limits
 

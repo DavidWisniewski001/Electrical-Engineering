@@ -6,7 +6,7 @@ const p = (x, d = 2) => (x < 0 ? `(${n(x, d)})` : n(x, d));
 const T = {
   lang: "en",
   title: "Predictive control of converters and drives",
-  search: "An interactive lesson on predictive control of power converters and electrical drives (FCS-MPC), covering all 13 chapters of the book by Rodriguez and Cortes. Twenty-seven problems whose numbers can be edited in the text, by slider or by touching isometric machines, with live graphs: thyristors, modulation, field orientation, inverters, rectifiers, matrix converters, motors, weights, delay and model error.",
+  search: "An interactive lesson on predictive control of power converters and electrical drives (FCS-MPC) in English, Spanish, Portuguese and Tagalog, covering all 13 chapters of the book by Rodriguez and Cortes. Twenty-seven problems whose numbers can be edited in the text, by slider or by touching isometric machines, with live graphs: thyristors, modulation, field orientation, inverters, rectifiers, matrix converters, motors, weights, delay and model error.",
   hero: { h: "Predictive control of converters and drives", p: "An inverter can only do eight things. Predictive control tries all eight on paper, every sample, and does the one that lands closest to the target. Twenty-seven problems, chapter by chapter, show how that works and where it goes wrong. Every number in them is yours to change.",
     cap: "Ten milliseconds of phase current, computed with the book’s Chapter 4 values. The thin curve is the target.", coarse: "100 µs per decision", fine: "25 µs per decision",
     src: "Built from Jose Rodriguez and Patricio Cortes, Predictive Control of Power Converters and Electrical Drives (Wiley, 2012), all 13 chapters and Appendices A to C. You need basic algebra and Ohm’s law." },
