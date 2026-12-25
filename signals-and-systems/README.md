@@ -38,9 +38,19 @@ Download [signals-and-systems.html](signals-and-systems.html) and open it in a b
 | Filters | Frequency response and cutoff, worked out from the differential equation, and the Fourier transform |
 | Stability | Poles on the round map and on the s-plane, and the Laplace transform |
 | Build one | Set five numbers to make a digital system and watch it run |
+| Car ride | A quarter-car suspension rig on curbs, potholes and washboard roads: natural frequency and damping |
+| Balance | An inverted pendulum: hold it up by hand, then with proportional and integral feedback |
+| Filter design | Drag poles and zeros and watch the frequency response, then take a whistle out of a note by ear |
+| Radio | Amplitude modulation, sidebands and an envelope detector you can listen to |
+| Spectrum | The DFT, leakage, windows and telling two close frequencies apart |
 | What next | Which Fourier tool to use, a reading order and the symbols |
 
-There are ten quick checks and sixteen practice problems with hints and full working.
+There are 54 problems in all:
+
+- **38 live problems**, with numbers from Ulaby and Yagle. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, or press **Test me** for fresh numbers.
+- **16 practice problems** with hints and full working.
+
+Each step also has goals to reach with the controls ("Find it yourself") and a quick check. Your progress is saved in your browser only.
 
 ## Change it
 
@@ -50,16 +60,22 @@ The source is in `project/`. Edit it there and rebuild. Don't edit the built HTM
 cd project
 node build.mjs
 node test.mjs
+node test-live.mjs
 ```
 
 | File | What it holds |
 |---|---|
 | `build.mjs` | The words, layout and styles, and the script that builds the page |
 | `lesson.js` | Everything that moves or responds, the quick checks and the practice problems |
-| `bench.mjs` | The two drawn machines |
+| `bench.mjs` | The crank recorder and the spring bench |
 | `i18n.js`, `lang-es.js`, `lang-pt.js`, `lang-tl.js` | Languages: English, Spanish, Portuguese and Tagalog |
 | `texts.mjs` | Lists the English texts in the code, for the test |
 | `test.mjs` | Solves every problem in a browser, in every language, and checks key numbers against the books |
+| `rigs.mjs` | The car suspension rig and the balance cart |
+| `live.js` | The 38 live problems: one entry each, with the model, plot, working and the book's printed answer |
+| `labs.js` | The five workshop steps and the missions |
+| `finish.js` | Quick checks, score and start-up |
+| `test-live.mjs` | Checks every live problem against the book, every slider at both ends, and that every mission can be reached |
 | `promo/` | The scripts that make the pictures and videos in `../promo`; `make.mjs` says how to run them |
 
 ## Languages
@@ -72,6 +88,10 @@ This is a teaching model. The workplace examples are there to show where an idea
 
 ## Sources and third-party parts
 
-The lesson follows D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008). Eleven of the practice problems are adapted from A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011), and each one names the problem it comes from. The five calculus problems, the explanations and the drawings are new, and neither book is included.
+The lesson follows D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008). Eleven of the practice problems are adapted from A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011), and each one names the problem it comes from. The five calculus problems, the explanations and the drawings are new, and none of the books is included.
+
+The live problems and the five workshop steps, from the car ride to the spectrum, use the numbers and applications in F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications*, 2nd edition (Michigan Publishing, 2024). Each problem names its exercise and page. The colours follow that book too.
+
+One printed result there doesn't hold up. In Examples 2-17(c) and 2-18(b), the underdamped car responses don't satisfy the book's own equation 2.158. The lesson uses the corrected response and says so on that problem.
 
 The drawing kit in `project/kit` and the browser tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.

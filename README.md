@@ -7,7 +7,7 @@
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on six position sensors, cut open on one test bench, with problems you can change |
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with seven drawn machines built from textbook problems, in four languages |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
-| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with two drawn machines, sound and practice problems, in four languages |
+| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with four drawn machines, sound and 54 problems, in four languages |
 
 ## Circuit analysis
 
@@ -68,7 +68,7 @@ Crank a generator, pull two coils apart, or push a busbar off center inside a Ro
 
 ## Signals and systems
 
-Turn a crank and draw a wave, then see what a machine does to it. Each idea starts as a picture you can move, followed by the calculus a course will ask for. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](signals-and-systems) to download it.
+Turn a crank and draw a wave, then see what a machine does to it. Each idea starts as a picture you can move, followed by the calculus a course will ask for. Then fix a car's suspension, balance a rod, design a filter and tune a radio. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](signals-and-systems) to download it.
 
 <p>
 <a href="signals-and-systems/promo/facebook-reel-signals-from-zero.mp4"><img src="signals-and-systems/promo/preview-reel-signals-from-zero.gif" width="38%" alt="Moving preview: a crank draws a wave, a spring bench smooths one, and smooth waves stack into a square"></a>
