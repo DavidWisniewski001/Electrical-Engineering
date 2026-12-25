@@ -2,6 +2,34 @@
 import { sym } from "./strings.en.mjs";
 const { Vo, Io, Vdc, Vr, Ts, Ton, Tr, Lo, Co, Ro, Ip, Rl, fr } = sym;
 export const STEPS = {
+  mains: (s, r, u) => [
+    ["Peak of the line", `1.41 · ${u.n(s.Vac)} = <b>${u.V(1.41 * s.Vac)}</b>`],
+    ["DC voltage without load", r.dbl ? `2 · (${u.n(1.41 * s.Vac)} − 1) = <b>${u.V(r.Vpk)}</b>` : `${u.n(1.41 * s.Vac)} − 2 = <b>${u.V(r.Vpk)}</b>`],
+    ["Off transistor at a 15% high line", `1.15 · ${u.n(r.Vpk)} = <b>${u.V(r.Vst)}</b>`],
+    ["Power the converter draws", `${fr(u.n(s.Po), "0.8")} = <b>${u.W(s.Po / 0.8)}</b>`],
+    ["Lowest point of the ripple", `<b>${u.V(r.Vlo)}</b>, from stepping through the line cycle`],
+  ],
+  block: (s, r, u) => [
+    ["Primary voltage", `${fr(u.n(s.Vdc), "2")} = <b>±${u.V(r.half)}</b>`],
+    ["Primary current, Eq. 3.1", `3.13 · ${fr(u.n(s.Po), u.n(s.Vdc))} = <b>${u.A(r.Ip)}</b>`],
+    ["On-time", `0.8 · T/2 = <b>${u.us(r.Ton)}</b>`],
+    ["Voltage lost during the pulse, Eq. 3.4", s.fit === "yes" ? `${fr(`${u.n(r.Ip)} · ${u.n(r.Ton * 1e6)} µs`, `${u.n(s.Cb * 1e6)} µF`)} = <b>${u.V(r.dV)}</b>, ${u.pc(r.droop)} of the pulse` : "None. A wire takes the capacitor's place"],
+    ["Midpoint offset", !s.off ? "None" : s.fit === "yes" ? `The capacitor holds it: ${u.n(s.off)} · ${u.n(r.half)} = <b>${u.V(r.Vcb)}</b>` : `Nothing holds it, so each cycle leaves <b>${u.pc(r.gain)}</b> of the swing in the core`],
+  ],
+  shoot: (s, r, u) => [
+    ["Half a cycle", `1/(2f) = <b>${u.us(r.h)}</b>`],
+    ["Gap between drive pulses", `(1 − ${u.n(s.share)}) · ${u.n(r.h * 1e6)} µs = <b>${u.us(r.gap)}</b>`],
+    ["Left after the storage time", `${u.n(r.gap * 1e6)} − ${u.n(s.ts * 1e6)} = <b>${u.us(r.dead)}</b>`],
+    ["Current from the overlap", r.ov ? `${fr(`336 V · ${u.n(r.ov * 1e6)} µs`, `${u.n(s.Lw * 1e9)} nH`)} = <b>${u.A(r.Ish)}</b>` : "None. The transistors never conduct together"],
+    ["Longest safe on-time", `1 − ${fr(u.n(s.ts * 1e6), u.n(r.h * 1e6))} = <b>${u.pc(r.safe)}</b> of the half cycle`],
+  ],
+  bridge: (s, r, u) => [
+    ["Highest supply voltage", `2 · 1.41 · ${u.n(s.Vac)} · 1.1 · ${u.n(1 + s.trans)} = <b>${u.V(r.Vhi)}</b>`],
+    ["Lowest supply voltage", `2 · 1.41 · ${u.n(s.Vac)} ÷ 1.1 ÷ ${u.n(1 + s.trans)} = <b>${u.V(r.Vlo)}</b>`],
+    ["Current per transistor", `${s.kind === "full" ? "1.56" : "3.13"} · ${fr(u.n(s.Po), u.n(r.Vlo))} = <b>${u.A(r.Ip)}</b>`],
+    ["Primary RMS current", `${u.n(r.Ip)} · √${s.kind === "double" ? "0.4" : "0.8"} = <b>${u.A(r.Irms)}</b>`],
+    ["Primary wire at 500 circular mils per amp", `500 · ${u.n(r.Irms)} = <b>${u.n(r.cmil)} circular mils</b>`],
+  ],
   master: (s, r, u) => [
     ["Master pulse after the rectifier", `(${u.n(s.Vdc)} − 1) · 3/16 − 0.5 = <b>${u.V(r.V)}</b>`],
     ["Master choke runs dry below", `<b>${u.A(r.dry)}</b>. The load draws ${u.n(s.Im)} A, so it ${r.isDry ? "<b>has run dry</b>" : "carries current all the time"}`],

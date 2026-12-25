@@ -63,8 +63,8 @@ export function ends({ Vac, Po, Vo, trans, kind }) {
 }
 
 // ---- Waveforms. g(t) returns every signal at time t; between two breakpoints each signal is a straight line.
-const trace = (T, cuts, g, k, j) => { const c = [...new Set([0, T, ...cuts.filter((t) => t > 0 && t < T)])].sort((a, b) => a - b), o = []; for (let i = 1; i < c.length; i++) { const e = (c[i] - c[i - 1]) * 1e-6; if (c[i] - c[i - 1] < T * 1e-9) continue; o.push([c[i - 1] / T, g(c[i - 1] + e)[k][j]], [c[i] / T, g(c[i] - e)[k][j]]); } o[0][0] = 0; o.at(-1)[0] = 1; return o; };
-const flat = (v) => [[0, v], [1, v]];
+export const trace = (T, cuts, g, k, j) => { const c = [...new Set([0, T, ...cuts.filter((t) => t > 0 && t < T)])].sort((a, b) => a - b), o = []; for (let i = 1; i < c.length; i++) { const e = (c[i] - c[i - 1]) * 1e-6; if (c[i] - c[i - 1] < T * 1e-9) continue; o.push([c[i - 1] / T, g(c[i - 1] + e)[k][j]], [c[i] / T, g(c[i] - e)[k][j]]); } o[0][0] = 0; o.at(-1)[0] = 1; return o; };
+export const flat = (v) => [[0, v], [1, v]];
 export function waves02(id, s, r) {
   const T = r.T, push = r.pw === "slave" || r.pw === "walk" || r.pw === "heat", pair = r.pw === "pair", h = T / 2;
   let g, cuts, Vdc = s.Vdc ?? r.Vdc, Vo, Io, parts, extra = [];

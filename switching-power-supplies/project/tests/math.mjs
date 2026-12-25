@@ -1,4 +1,4 @@
-import * as m0 from "../src/model.mjs"; import * as lp from "../src/loop.mjs"; import * as pf from "../src/ch2.mjs"; const m={...m0,...lp,...pf}; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
+import * as m0 from "../src/model.mjs"; import * as lp from "../src/loop.mjs"; import * as pf from "../src/ch2.mjs"; import * as pb from "../src/ch3.mjs"; const m={...m0,...lp,...pf,...pb}; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
 let bad=0; const near=(n,a,b,tol)=>{const ok=Math.abs(a-b)<=tol; if(!ok)bad++; console.log(ok?"ok  ":"FAIL",n,"model",+a.toPrecision(5),"book",b);};
 const row=(Vo,b)=>{const r=m.linear({Vo,Io:10,T:15,Vr:0,head:2.5}); near(`p7 ${Vo}V Vdcmax`,r.Vhigh,b[0],.06);near(" Pin",r.Pin,b[1],1);near(" PQ1",r.Pq,b[2],1);near(" eff",r.eff*100,b[3],1);};
 row(5,[10.1,101,51,50]);row(15,[23.7,237,87,63]);row(30,[44,440,140,68]);
@@ -20,7 +20,7 @@ for(const [i,fn] of [[0,m.linear],[1,m.buckLoss],[3,m.outCap]])for(let n=0;n<16;
 const bd=m.boostDesign({Vdc:5,Vo:12,Io:.5,f:50e3}),id=m.inverterDesign({Vdc:12,Vo:5,Io:1,f:50e3});console.log(bd,id);
 const b=m.boost(initial(PROBLEMS[4])),v=m.inverter(initial(PROBLEMS[5]));console.log(b,v);
 near("Eq1.16 boost Vo",5*Math.sqrt(.8*24*bd.Ton/(2*bd.L)),12,1e-9);near("Eq1.14 power",b.Pstored+b.Pdirect,6,1e-9);
-const FN={master:m.slaves,walk:m.walk,pheat:m.pushHeat,reset:m.reset,ends:m.ends,linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore,xcore:m.xcore,layers:m.layers,gap:m.gapChoke,kool:m.koolChoke,powder:m.powder,swing:m.swingChoke,off:m.hardOff,rcd:m.rcd,spike:m.spike,lossless:m.lossless,clamp:m.clamped,lcf:m.lcFilter,type2:m.loop2,type3:m.loop3,cond:m.condLoop,flyloop:m.flyLoop};
+const FN={mains:m.mains,block:m.block,shoot:m.shoot,bridge:m.bridge,master:m.slaves,walk:m.walk,pheat:m.pushHeat,reset:m.reset,ends:m.ends,linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore,xcore:m.xcore,layers:m.layers,gap:m.gapChoke,kool:m.koolChoke,powder:m.powder,swing:m.swingChoke,off:m.hardOff,rcd:m.rcd,spike:m.spike,lossless:m.lossless,clamp:m.clamped,lcf:m.lcFilter,type2:m.loop2,type3:m.loop3,cond:m.condLoop,flyloop:m.flyLoop};
 for(const p of PROBLEMS)CHALLENGES[p.id].forEach((g,n)=>{const S=(x)=>{const s=initial(p);for(const k in x){const c=p.controls.find(c=>c.key===k);if(c){const st=(x[k]-c.min)/c.step;if(x[k]<c.min||x[k]>c.max||Math.abs(st-Math.round(st))>1e-6){bad++;console.log("off-slider",p.id,n,k)}s[k]=x[k]*c.scale}else s[k]=x[k]}return s};
  const a=S({...g.keep,...(g.from||{})}),b=S({...g.keep,...g.sol});const ra=FN[p.id](a),rb=FN[p.id](b);if(g.need.every(q=>meets(a,ra,q))){bad++;console.log("already solved",p.id,n)}if(!g.need.every(q=>meets(b,rb,q))){bad++;console.log("solution fails",p.id,n,g.need.map(q=>[q[0],rb[q[0]]??b[q[0]]]))}});
 // instant readings: volt-seconds of the choke and charge of the capacitors must balance over a cycle
@@ -88,9 +88,22 @@ for(const k of ["Co","Cs"])if(g(k)&&Math.abs(int(g(k).i))>.012*((g(k==="Co"?"Loa
 if(p.id!=="walk"&&r.ok!==false)for(const k of ["T1","T2"])if(g(k)&&Math.abs(int(g(k).v))>1e-3*abs(g(k).v))fail("core "+k,int(g(k).v));
 if(p.id==="pheat"&&r.fits){const D=r.Ton/r.T,edge=int(g("Q1").p.filter(q=>q[0]>=D-1e-9&&q[0]<=D+2*s.Ts*s.f+1e-9));if(Math.abs(edge-r.Pac)>.35*r.Pac)fail("switching heat",[edge,r.Pac])}
 for(const k of ["Q1","Q2","D1","D2"])if(g(k)&&Math.min(...g(k).i.map(q=>q[1]))<(p.id==="walk"?(k[0]==="Q"?-10:-1e-6):p.id==="master"?-.35:-.02))fail("reverse current "+k,Math.min(...g(k).i.map(q=>q[1])));}}
+// Chapter 3
+{const B=(id,o={})=>FN[id]({...initial(PROBLEMS.find(p=>p.id===id)),...o}),a=B("mains"),e=B("mains",{Vac:220,sw:"open"}),c=B("block"),h=B("bridge"),f=B("bridge",{kind:"full"}),d=B("bridge",{kind:"double"});
+near("p104 doubled 120 V",a.Vpk,336,.5);near("p104 220 V",e.Vpk,308,.3);near("p105 15% high",a.Vst,386,1);near("p108 Ip",c.Ip,1.73,.005);near("p108 droop V",c.dV,14,.1);near("p111 max V",h.Vhi,428,.2);near("p111 min V",h.Vlo,268,.6);near("p111 500 W, A",h.Ip,5.84,.02);near("p111 1000 W, about 12 A",B("bridge",{Po:1000}).Ip,12,.35);
+near("Eq 3.2",h.Irms*h.Vlo/500,2.79,.012);near("Eq 3.3",h.cmil*h.Vlo/500,1395,6);near("Eq 3.8",f.Irms*f.Vlo/500,1.4,.006);near("Eq 3.9",f.cmil*f.Vlo/500,700,3);near("p110 985 circular mils",d.cmil*d.Vlo/500,985,6);near("80% limit at 50 kHz leaves us",B("shoot").gap*1e6,2,1e-9);
+const int=(a)=>{let e=0;for(let k=1;k<a.length;k++)e+=(a[k][1]+a[k-1][1])/2*(a[k][0]-a[k-1][0]);return e},abs=(a)=>int(a.map(([x,y])=>[x,Math.abs(y)]));
+for(const p of PROBLEMS.filter(p=>p.ch===3))for(let n=0;n<300;n++){const s=initial(p);for(const c of p.controls)s[c.key]=(n<32?((n>>p.controls.indexOf(c))&1?c.max:c.min):c.min+Math.round(Math.random()*(c.max-c.min)/c.step)*c.step)*c.scale;if(p.toggle)s[p.toggle.key]=p.toggle.options[n%p.toggle.options.length];const r=FN[p.id](s),fail=(t,x)=>{bad++;console.log("ch3",p.id,t,x,JSON.stringify(s))};
+for(const k in r)if(typeof r[k]==="number"&&!isFinite(r[k]))fail("NaN",k);const w=m.waves(p.id,s,r),g=(k)=>w.list.find(q=>q.part===k);let ok=true;
+for(const c of w.list)for(const k of ["v","i","p","saw","gate","gate2","fx"])if(c[k]&&(c[k][0][0]!==0||c[k].at(-1)[0]!==1||c[k].some((q,j)=>!isFinite(q[1])||(j&&q[0]<c[k][j-1][0]-1e-9)))){fail("shape",c.part+k);ok=false}
+if(!ok)break;if(r.hb==="mains"){for(const k of ["C1","C2"])if(Math.abs(int(g(k).i))>.03*abs(g(k).i))fail("charge "+k,int(g(k).i));const P=int(g("Load").v.map(([x,y],j)=>[x,y*g("Load").i[j][1]]));if(r.Vlo>200&&Math.abs(P-s.Po/.8)>.01*P)fail("power",P);continue}
+if(Math.abs(int(g("L").v))>.012*abs(g("L").v)+.01)fail("volt-seconds",int(g("L").v));if(Math.abs(int(g("Co").i))>.012*g("Load").i[0][1])fail("charge Co",int(g("Co").i));
+if(g("Cb")&&Math.abs(int(g("Cb").i))>1e-6*(1+abs(g("Cb").i)))fail("charge Cb",int(g("Cb").i));if(!r.bad&&!r.ov&&Math.abs(int(g("T1").v))>2e-3*abs(g("T1").v))fail("core",int(g("T1").v));
+if(!r.bad&&g("T1").fx&&Math.abs(g("T1").fx[0][1]-g("T1").fx.at(-1)[1])>1e-6)fail("flux does not close",g("T1").fx.at(-1)[1]);
+for(const k of ["C1","C2"])if(g(k)&&Math.abs(int(g(k).i))>1e-6*(1+abs(g(k).i)))fail("charge "+k,int(g(k).i));}}
 // waveform checks: choke volt-seconds, capacitor charge and Q1 power, integrated from the drawn traces
 const area=(p)=>{let a=0;for(let j=1;j<p.length;j++)a+=(p[j][0]-p[j-1][0])*(p[j][1]+p[j-1][1])/2;return a};
-for(const p of PROBLEMS){if(["core","layers","xcore"].includes(p.id)||p.ch>=11||p.ch===2)continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
+for(const p of PROBLEMS){if(["core","layers","xcore"].includes(p.id)||p.ch>=11||p.ch===2||p.ch===3)continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
  let r=FN[p.id](s);if(p.id==="cap")r={...r,Ton:s.D/s.f,Tr:(1-s.D)/s.f};const w=m.waves(p.id,s,r),fail=(t,...x)=>{bad++;console.log("wave",p.id,t,...x,s)};let stop=false;
  for(const q of w.list)for(const k of ["v","i","p","saw","gate"])if(q[k]){if(q[k][0][0]!==0||q[k].at(-1)[0]!==1||q[k].some((z,j)=>!isFinite(z[1])||(j&&z[0]<q[k][j-1][0]-1e-12))){fail("shape "+q.part+k,JSON.stringify(q[k]).slice(0,200));stop=true}}
  const g=(P,win)=>w.list.find(q=>q.part===P&&(!win||q.win===win));const Io=r.Io??s.Io??5;
