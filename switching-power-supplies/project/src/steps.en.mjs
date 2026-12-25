@@ -112,6 +112,40 @@ export const STEPS = {
     ["Load where it runs dry", `<b>${u.mA(r.dry)}</b>. A choke fixed at its 10 A inductance would run dry at ${u.mA(r.dryFixed)}`],
     ["Copper loss", `${r.awg} AWG: <b>${u.W(r.P)}</b>, about ${u.n(r.rise)} °C of rise`],
   ],
+  off: (s, r, u) => [
+    ["Peak primary current, Eq. 2.28", `${fr(`3.13 · ${u.n(s.Po)}`, "136 V")} = <b>${u.A(r.Ip)}</b>`],
+    ["Voltage Q1 jumps to", `2 · ${u.n(s.Vdc)} = <b>${u.V(r.V)}</b>`],
+    ["Energy lost in one edge", `${u.n(r.V)} · ${u.n(r.Ip)} · (${fr(u.n(s.tf * 1e6), "2")}${s.hang ? ` + ${u.n(s.hang * 1e6)}` : ""}) µs = <b>${u.n(r.E * 1e6)} µJ</b>`],
+    ["Average over the cycle", `${u.n(r.E * 1e6)} µJ · ${u.n(s.f / 1e3)} kHz = <b>${u.W(r.P)}</b>`],
+  ],
+  rcd: (s, r, u) => [
+    ["Capacitor by Eq. 11.3", `${fr(`(${u.n(r.Ip)} ÷ 2) · ${u.n(s.tf * 1e6)} µs`, `2 · ${u.n(s.Vdc)}`)} = <b>${u.n(r.Cdes * 1e9)} nF</b>. You have ${u.n(s.C * 1e9)} nF`],
+    ["Resistor by Eq. 11.1", `${fr(`${u.n(r.Ton * 1e6)} µs`, `3 · ${u.n(s.C * 1e9)} nF`)} = <b>${u.n(r.Ton / (3 * s.C))} Ω</b> or less. You have ${u.n(s.R)} Ω`],
+    ["Heat in R1, worst case", `½ · ${u.n(s.C * 1e9)} nF · ${u.n(2 * s.Vdc)}² · 100 kHz = <b>${u.W(r.Pr)}</b>`],
+    ["Heat in Q1", `<b>${u.W(r.Pq)}</b>, from the waveforms. Without the snubber it is ${u.W(r.Pq0)}`],
+    ["Voltage left on C1 at turn-off", `<b>${u.V(r.v0)}</b>. Q1's voltage jumps by this much before C1 can help`],
+  ],
+  spike: (s, r, u) => [
+    ["Characteristic impedance", `√(${u.n(s.L * 1e6)} µH ÷ ${u.n(s.C * 1e9)} nF) = <b>${u.n(r.Zo)} Ω</b>`],
+    ["Peak voltage, the book's estimate", `368 + ${fr(u.n(s.Ip), "2")} · ${u.n(r.Zo)} = <b>${u.V(r.book)}</b>`],
+    ["Peak voltage, from the waveforms", `<b>${u.V(r.peak)}</b>`],
+    ["Closest approach to the limit", `at ${u.V(r.at[1])} and ${u.A(r.at[2])}: <b>${r.margin < 0 ? `${u.V(-r.margin)} past it` : `${u.V(r.margin)} to spare`}</b>`],
+    ["What C1 costs in R1", `½ · ${u.n(s.C * 1e9)} nF · 368² · 100 kHz = <b>${u.W(r.Pr)}</b>`],
+  ],
+  lossless: (s, r, u) => [
+    ["Time to turn C1 around", `π · √(${u.n(s.L1 * 1e6)} µH · ${u.n(s.C * 1e9)} nF) = <b>${u.us(r.half)}</b>`],
+    ["Time available", `Q1 is on for <b>${u.us(r.Ton)}</b>, so ${r.done ? "C1 finishes" : "C1 does <b>not</b> finish"}`],
+    ["Peak current in L1", `${u.n(s.Vdc)} · √(${u.n(s.C * 1e9)} nF ÷ ${u.n(s.L1 * 1e6)} µH) = <b>${u.A(r.I1)}</b>, and Q1 carries it too`],
+    ["Heat in Q1 at turn-off", `<b>${u.W(r.Pq)}</b>`],
+    ["Heat an RCD snubber with this C1 would make", `½ · ${u.n(s.C * 1e9)} nF · ${u.n(2 * s.Vdc)}² · 100 kHz = <b>${u.W(r.saved)}</b>`],
+  ],
+  clamp: (s, r, u) => [
+    ["Peak voltage on Q1", `<b>${u.V(r.peak)}</b>, which is ${u.V(r.over)} above 2V<sub>dc</sub>`],
+    ["Heat in Q1", `<b>${u.W(r.Pq)}</b>`],
+    ["Heat in R1, worst case", `½ · ${u.n(s.C * 1e9)} nF · 368² · 100 kHz = <b>${u.W(r.Pr)}</b>`],
+    ["Leakage energy", `½ · ${u.n(s.L * 1e6)} µH · 3.45² = ${u.n(0.5 * s.L * 3.45 ** 2 * 1e6)} µJ each cycle`],
+    ["Sent back to the supply", s.on === "yes" ? `<b>${u.W(r.Pret)}</b> of the ${u.W(0.5 * s.L * 3.45 ** 2 * 1e5)} that the leakage holds` : "none, because the clamp is not fitted"],
+  ],
 };
 const flySteps = (s, r, u) => [
   r.cont ? ["On-time in continuous mode", `T · ${fr(`${u.n(s.n)} · ${u.n(s.Vo + 1)}`, `${u.n(s.Vdc - 1)} + ${u.n(s.n)} · ${u.n(s.Vo + 1)}`)} = <b>${u.us(r.Ton)}</b>`]

@@ -120,10 +120,11 @@ export function boardKit(k) {
     const o = [], cx = -57, cy = 10;
     const tr = (pts) => L(k.onTop(pts, 0, P), { tone: "lo" });
     o.push(tr([[cx + 11.4, cy - 2], [cx + 16, cy - 2], [cx + 16, gateY + 3], [gateX - 6, gateY + 3]]));
-    if (fly) { o.push(tr([[cx - 3, cy + 7.5], [cx - 3, 31], [-3, 31]]), tr([[10, 31], [84, 31], [84, 20]])); }
+    if (fly === "sn") o.push(D([[gateX - 6, gateY + 3, 0]].map(at), { size: 1.2, tone: "hi" }));
+    else if (fly) { o.push(tr([[cx - 3, cy + 7.5], [cx - 3, 31], [-3, 31]]), tr([[10, 31], [84, 31], [84, 20]])); }
     else o.push(tr([[cx + 11.4, cy + 1.8], [cx + 24, cy + 1.8], [cx + 24, 32], [84, 32], [84, 20]]));
-    o.push(D([[gateX - 6, gateY + 3, 0], [84, 20, 0]].map(at), { size: 1.2, tone: "hi" }));
-    if (fly) o.push(box(-4, 27, 15, 8, 0.5, 0.6, 4, { tone: "hi", className: "epoxy" }, 2, 0.4));
+    if (fly !== "sn") o.push(D([[gateX - 6, gateY + 3, 0], [84, 20, 0]].map(at), { size: 1.2, tone: "hi" }));
+    if (fly === true) o.push(box(-4, 27, 15, 8, 0.5, 0.6, 4, { tone: "hi", className: "epoxy" }, 2, 0.4));
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) o.push(box(cx + (s < 0 ? -12 : 7.6), cy - 6.6 + i * 3.8, 4.4, 1.7, 0.2, 0, 0.9, { tone: "mid", crease: "none" }, 1));
     o.push(box(cx - 8, cy - 8, 16, 16, 0.6, 0.6, 4.6, { tone: "hi", className: "epoxy" }, 2, 0.5));
     o.push(L(k.ring(cx - 5, cy - 5, 1.2, 5.2, P, 14), { tone: "lo" }));
@@ -168,6 +169,46 @@ export function boardKit(k) {
     return { under: base(), over: o.join("") };
   }
   let size_txt = "One skin depth";
+  // Chapter 11: the primary side of a forward converter, with room for a snubber beside Q1.
+  const SQ = 2, SC = 54, SR = 94, VB = -68, TX = -36;
+  function film(x, y, c, lit) {
+    const w = 11 * c, d = 27 * c, h = 19 * c, o = [L(k.planOutline({ x: x - w / 2 - 1.6, y: y - d / 2 - 1.6, w: w + 3.2, d: d + 3.2, r: 1.5 }, 0, P, 3), { tone: "lo" })];
+    for (const s of [-1, 1]) o.push(box(x - 0.7, y + s * d * 0.33 - 0.7, 1.4, 1.4, 0.2, 0, 1.6, { tone: "mid", crease: "none" }, 1));
+    o.push(box(x - w / 2, y - d / 2, w, d, 1.6, 1.6, h, { tone: lit ? "hi" : "mid", lit, inner: L(k.sideSeam({ x: x - w / 2, y: y - d / 2, w, d, r: 1.6 }, 1.6 + h * 0.8, P, 3), { tone: "faint" }) }, 3, 0.8));
+    return o.join("");
+  }
+  function smallDiode(x, y, along) {
+    const [w, d] = along ? [13, 7.5] : [7.5, 13], o = [];
+    for (const s of [-1, 1]) o.push(along ? box(x + s * 7.6 - 1.4, y - 2, 2.8, 4, 0.3, 0, 1.4, { tone: "mid", crease: "none" }, 1) : box(x - 2, y + s * 7.6 - 1.4, 4, 2.8, 0.3, 0, 1.4, { tone: "mid", crease: "none" }, 1));
+    o.push(box(x - w / 2, y - d / 2, w, d, 0.5, 0.5, 5, { tone: "hi", crease: "lo", className: "epoxy" }, 2, 0.4));
+    o.push(L(along ? k.lineOnTop([x + 3.6, y - d / 2 + 0.6], [x + 3.6, y + d / 2 - 0.6], 5.5, P) : k.lineOnTop([x - w / 2 + 0.6, y + 3.6], [x + w / 2 - 0.6, y + 3.6], 5.5, P), { tone: "hi" }));
+    return o.join("");
+  }
+  function hotResistor(x, y, s, heat) {
+    const w = 11.5 * s, d = 29 * s, o = [];
+    for (const q of [-1, 1]) o.push(box(x - w * 0.36, y + q * d * 0.38 - 1, w * 0.72, 2, 0.4, 0, 4.2, { tone: "mid" }, 2));
+    o.push(box(x - w / 2, y - d / 2, w, d, 0.8, 4, 11 * s, { tone: "mid", crease: "lo", className: "cement", inner: L(k.sideSeam({ x: x - w / 2, y: y - d / 2, w, d, r: 0.8 }, 4 + 8.5 * s, P, 2), { tone: "faint" }) }, 2, 0.7));
+    return `<g class="glow" style="--h:${Math.round(100 * Math.min(1, heat))}%">${o.join("")}</g>`;
+  }
+  const drum = (x, y, s) => S(k.cylinder(x, y, 9.5 * s, 0, 2, P, 40), { tone: "mid", className: "ferrite" }) + S(k.cylinder(x, y, 7.4 * s, 2, 9 * s, P, 40), { tone: "mid", className: "winding", inner: `<path class="turns" d="${[1, 2, 3, 4, 5].map((i) => k.sideArc(x, y, 7.4 * s, 2 + (9 * s * i) / 6, P, 28)).join("")}"/>` }) + S(k.cylinder(x, y, 9.5 * s, 2 + 9 * s, 2, P, 40), { tone: "hi", className: "ferrite" });
+  const pads = (list) => L(list.map(([x, y, w, d]) => k.planOutline({ x: x - w / 2, y: y - d / 2, w, d, r: 1.5 }, 0, P, 3)).join(""), { tone: "mid" });
+  function snubScene(cfg, z) {
+    const b = 6.5, L0 = TERM - 6, ll = cfg.snub === "lossless", cl = cfg.snub === "clamp", none = cfg.snub === "none", end = cl ? 118 : SC + 6;
+    const cop = [cu(L0, TOP - b, TX - 9 - L0, b * 2), cu(TX + 9, TOP - b, end - TX - 9, b * 2), cu(L0, GND - b, 106 - L0, b * 2), cu(IN - 4.5, TOP + b, 9, 23), cu(IN - 4.5, 18, 9, GND - b - 18), cu(SQ - 4.5, TOP + b, 9, 23), cu(SQ - 4.5, 18, 9, GND - b - 18), cu(TX - 5, -56, 60, 8),
+      cu(SC - 4.5, TOP + b, 9, 9), cu(SC - 4.5, 0, (ll ? 124 : SR + 5) - SC + 4.5, 9), ...(ll ? [] : [cu(SC - 4.5, 34, 9, GND - b - 34)]), cu(SR - 4.5, 9, 9, 6), cu(SR - 4.5, 36, 9, GND - b - 36)];
+    if (ll || cl) cop.push(cu(-122, VB, 9, TOP - b - VB), cu(-122, VB - 4, 246, 8)); if (ll) cop.push(cu(115, VB + 4, 9, 4 - VB - 4)); if (cl) cop.push(cu(109, VB + 4, 9, 9), cu(109, TOP - b - 5, 9, 5));
+    const cc = Math.max(0.6, Math.min(1.5, Math.cbrt((z.C || 1.4e-9) / 1.4e-9))), ch = 1.6 + 19 * cc, over = [silk(TERM + 7, 65, "In", 10), silk(IN, 36, "Cin", 9), silk(-64, 37, "PWM", 8), silk(-64, -17, "T1", 10), silk(SQ, 65, "Q1", 11), silk(50, -55, "Out", 9)];
+    if (none) over.push(silk(SC + 20, 65, STR_.none, 10)); else over.push(silk(SC, 65, ll ? "" : "D1", 11), silk(76, -27, "C1", 10), silk(SR, 65, ll ? "L1" : "R1", 11)); if (ll) over.push(silk(108, 24, "D1", 9), silk(SR - 14, 17, "D2", 8)); if (cl) over.push(silk(134, -40, "Tc", 10));
+    over.push(terminal(TOP));
+    if (cl) over.push(part("Tc", z.on ? choke(113, -51, 0.52, { split: 1, lit: cfg.lit === "Tc" }) : pads([[113, -51, 22, 13]])));
+    over.push(box(20, -59, 16, 13, 0.8, 0, 10, { tone: "mid" }, 2, 0.4) + S(k.cylinder(24.5, -52.5, 2.6, 10, 0.8, P, 20), { tone: "hi" }) + S(k.cylinder(31.5, -52.5, 2.6, 10, 0.8, P, 20), { tone: "hi" }));
+    over.push(part("L", choke(TX, TOP, 0.92, { split: 3 })), part("Cin", can(IN, 4, 9.5, 28)));
+    if (none) over.push(pads([[SC, -14, 13, 29], [SC, 24, 9, 17], [SR, 25, 13, 30]]));
+    else over.push(part("C1", film(SC, -13, cc, cfg.lit === "C1")), ll ? part("D1", smallDiode(109, 4.5, true)) : part("D1", smallDiode(SC, 21, false)), ll ? smallDiode(SR, 15, false) + part("L1", drum(SR, 33, z.ls)) : part("R1", hotResistor(SR, 25, z.rs, z.heat)));
+    over.push(part("Ctl", control(SQ, 14, "sn")), part("Q1", sinkPart(SQ, 14, z.Q1, { lit: cfg.lit === "Q1" })), terminal(GND));
+    return { under: base() + cop.join("") + ruler(), over: over.join("") };
+  }
+  const STR_ = { none: "Snubber" };
   // Current loops. Each is a list of floor points walked in the direction the current flows.
   const T0 = TERM + 4, path = {
     "in-s1-s2-load": [[T0, TOP], [RL, TOP], [RL, GND], [T0, GND]],
@@ -177,6 +218,8 @@ export function boardKit(k) {
     "co-load-neg": [[CO, TOP], [CO, GND], [RL, GND], [RL, TOP], [CO, TOP]],
     "fly-pri": [[T0, TOP], [-6.5, TOP], [-6.5, -8], [FQ, -8], [FQ, GND], [T0, GND]],
     "fly-sec": [[SEC - 0.5, GND], [SEC - 0.5, TOP], [RL, TOP], [RL, GND], [SEC - 0.5, GND]],
+    "sn-src": [[T0, TOP], [SQ, TOP]], "sn-q": [[SQ, TOP], [SQ, GND], [T0, GND]], "sn-cap": [[SQ, TOP], [SC, TOP], [SC, GND], [SQ, GND]],
+    "sn-dis": [[SR, GND], [SR, 4.5], [SC, 4.5], [SC, TOP], [SQ, TOP], [SQ, GND], [SR, GND]], "sn-back": [[SQ, TOP], [SC, TOP], [SC, 4.5], [119.5, 4.5], [119.5, VB], [-117.5, VB], [-117.5, TOP]], "sn-clamp": [[SQ, TOP], [113.5, TOP], [113.5, VB], [-117.5, VB], [-117.5, TOP]],
     "inv-off": [[MID, TOP], [MID, GND], [RL, GND], [RL, TOP], [MID, TOP]],
   };
   function flow(names, amps, dim = 0) {
@@ -207,6 +250,7 @@ export function boardKit(k) {
   const ampWidth = (a) => Math.min(7, 1.6 + 0.62 * a);
   function scene(cfg, size, changed = {}) {
     if (cfg.bench === "core") return coreScene(size);
+    if (cfg.snub) return snubScene(cfg, size);
     if (cfg.bench === "layers") { size_txt = cfg.txt || size_txt; return layerScene(size); }
     const slot = (name, x, y, where) => {
       const lit = cfg.lit === where;
@@ -238,6 +282,11 @@ export function boardKit(k) {
   const top3 = (x, y, z) => at([x, y, z]);
   function probes(cfg, size) {
     if (cfg.bench) return cfg.bench === "core" ? { L: { at: [310, 0], tip: top3(-8, -12, 2 + 32 * size.L) } } : {};
+    if (cfg.snub) {
+      const cc = Math.max(0.6, Math.min(1.5, Math.cbrt((size.C || 1.4e-9) / 1.4e-9))), o = { Cin: { at: [14, 0], tip: top3(IN, 4, 28) }, Ctl: { at: [14, 1], tip: top3(-57, 16, 5) }, L: { at: [162, 0], tip: top3(TX, TOP, 2 + 32 * 0.92) }, Q1: { at: [172, 1], tip: top3(SQ, 20, 10) } };
+      if (cfg.snub === "none") return o; const ls = cfg.snub === "lossless"; o.C1 = { at: [ls ? 310 : 458, 0], tip: top3(SC, -16, 1.6 + 19 * cc) }; o.D1 = { at: [ls ? 606 : 310, 0], tip: ls ? top3(109, 4.5, 5.5) : top3(SC, 19, 5.5) };
+      if (cfg.snub === "lossless") o.L1 = { at: [458, 0], tip: top3(SR, 33, 4 + 9 * size.ls) }; else o.R1 = { at: cfg.snub === "clamp" ? [606, 1] : [606, 0], tip: top3(SR + 2, 26, 4 + 11 * size.rs) }; if (cfg.snub === "clamp") o.Tc = { at: [606, 0], tip: top3(113, -51, size.on ? 18.6 : 0) }; return o;
+    }
     const c3 = Math.cbrt(size.C || 1), coH = cfg.fly ? Math.min(44, 30 * c3) : 30 * c3, o = {}, up = [14, 162, 310, 458, 606], dn = [14, 172];
     const sink = (n, x, y) => top3(x - 14, y, size[n]), chk = (x, y) => (cfg.toroid && !cfg.fly ? top3(x - 14, y, 17.4) : top3(x, y, 2 + 32 * size.L));
     o.Cin = { at: [up[0], 0], tip: top3(IN, 4, 28) }; o.Ctl = { at: [dn[0], 1], tip: top3(-57, 16, 5) };

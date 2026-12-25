@@ -23,6 +23,12 @@ export const PROBLEMS = [
   { id: "kool", ch: 7, controls: [c("N", "N", "", 30, 350, 1, 70), c("Io", "I<sub>o</sub>", "A", 1, 20, 0.5, 10), c("f", "f", "kHz", 20, 100, 5, 25, 1e3)], fixed: { Vdc: 25 } },
   { id: "powder", ch: 7, controls: [c("N", "N", "", 30, 120, 1, 53), c("Idc", "I<sub>dc</sub>", "A", 1, 15, 0.5, 10)], toggle: { key: "mix", options: [40, 8, 60], val: 40 }, fixed: { Vdc: 100, Vo: 200, f: 50e3 } },
   { id: "swing", ch: 7, controls: [c("Io", "I<sub>o</sub>", "A", 0.05, 25, 0.05, 10), c("N", "N", "", 40, 150, 1, 98), c("f", "f", "kHz", 20, 100, 5, 25, 1e3)], fixed: { Vdc: 25 } },
+  // Chapter 11
+  { id: "off", ch: 11, controls: [c("tf", "t<sub>f</sub>", "ns", 50, 2000, 10, 300, 1e-9), c("hang", "Delay", "ns", 0, 500, 25, 0, 1e-9, "added"), c("Po", "P<sub>o</sub>", "W", 50, 300, 10, 150), c("Vdc", "V<sub>dc</sub>", "V", 136, 184, 2, 184), c("f", "f", "kHz", 20, 200, 5, 100, 1e3)] },
+  { id: "rcd", ch: 11, controls: [c("C", "C1", "nF", 0.3, 4, 0.1, 1.4, 1e-9), c("R", "R1", "Ω", 100, 3000, 2, 714), c("tf", "t<sub>f</sub>", "ns", 50, 1000, 10, 300, 1e-9), c("Vdc", "V<sub>dc</sub>", "V", 136, 184, 2, 184)] },
+  { id: "spike", ch: 11, controls: [c("C", "C1", "nF", 0.3, 4, 0.1, 1.4, 1e-9), c("L", "L<sub>l</sub>", "µH", 2, 40, 1, 15, 1e-6), c("Ip", "I<sub>p</sub>", "A", 1, 10, 0.05, 3.45)], toggle: { key: "bias", options: ["rev", "none"], val: "rev" }, fixed: { Vdc: 184 } },
+  { id: "lossless", ch: 11, controls: [c("L1", "L1", "µH", 20, 1500, 10, 150, 1e-6, "added"), c("C", "C1", "nF", 0.3, 6, 0.1, 1.4, 1e-9), c("Vdc", "V<sub>dc</sub>", "V", 136, 184, 2, 184)], fixed: { Ip: 3.45 } },
+  { id: "clamp", ch: 11, controls: [c("C", "C1", "nF", 0.3, 4, 0.1, 1.4, 1e-9), c("L", "L<sub>l</sub>", "µH", 2, 40, 1, 15, 1e-6), c("Lt", "L<sub>c</sub>", "µH", 0, 10, 0.5, 0, 1e-6, "added")], toggle: { key: "on", options: ["no", "yes"], val: "no" }, fixed: { Vdc: 184 } },
 ];
 export const initial = (p) => { const s = { ...(p.fixed || {}) }; for (const q of p.controls) s[q.key] = q.val * q.scale; if (p.toggle) s[p.toggle.key] = p.toggle.val; return s; };
 
@@ -97,5 +103,25 @@ export const CHALLENGES = {
     { keep: { Io: 15, f: 25 }, need: [["L", ">=", 1e-3]], sol: { N: 116 } },
     { keep: { Io: 10, f: 25 }, need: [["ratio", ">=", 4.5]], sol: { N: 125 } },
     { keep: { Io: 10, f: 25 }, need: [["P", "<=", 5], ["L", ">=", 0.8e-3]], sol: { N: 75 } }],
+  off: [
+    { keep: { Po: 150, Vdc: 184, f: 100, hang: 0 }, need: [["P", "<=", 5]], sol: { tf: 70 } },
+    { keep: { Po: 150, Vdc: 184, tf: 300 }, need: [["P", "<=", 6]], sol: { f: 30 } },
+    { keep: { Po: 150, Vdc: 184, f: 100, hang: 75 }, need: [["P", "<=", 19.1]], sol: { tf: 150 } }],
+  rcd: [
+    { keep: { tf: 300, Vdc: 184 }, need: [["Pq", "<=", 2.8], ["v0", "<=", 10]], sol: { C: 2, R: 500 } },
+    { keep: { tf: 300, Vdc: 184 }, need: [["total", "<=", 11]], sol: { C: 0.8 } },
+    { keep: { tf: 100, Vdc: 184 }, need: [["total", "<=", 5.7], ["peak", "<=", 700]], sol: { C: 0.7, R: 1400 } }],
+  spike: [
+    { keep: { bias: "none", L: 15, Ip: 3.45 }, need: [["margin", ">=", 0]], sol: { C: 2.6 } },
+    { keep: { bias: "none", C: 1.4, Ip: 3.45 }, need: [["margin", ">=", 0]], sol: { L: 8 } },
+    { keep: { bias: "rev", L: 15, Ip: 8 }, need: [["margin", ">=", 0]], sol: { C: 2.4 } }],
+  lossless: [
+    { keep: { C: 3, Vdc: 184 }, need: [["I1", "<=", 0.65], ["done", "is", true]], sol: { L1: 290 } },
+    { keep: { Vdc: 184 }, need: [["Pq", "<=", 2], ["done", "is", true]], sol: { C: 2.4 } },
+    { keep: { C: 6, Vdc: 184 }, need: [["done", "is", true], ["I1", "<=", 1.25]], sol: { L1: 140 } }],
+  clamp: [
+    { keep: { on: "no", L: 15 }, need: [["peak", "<=", 450]], sol: { C: 2.6 } },
+    { keep: { L: 15 }, need: [["Pr", "<=", 4], ["peak", "<=", 400]], sol: { on: "yes", C: 0.5 } },
+    { keep: { on: "yes", L: 15, Lt: 5 }, need: [["peak", "<=", 430]], sol: { C: 3 } }],
 };
 export const meets = (s, r, [k, op, v]) => { const q = k in r ? r[k] : s[k]; return op === "is" ? q === v : op === ">=" ? q >= v * (1 - 1e-9) : q <= v * (1 + 1e-9); };

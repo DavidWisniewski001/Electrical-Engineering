@@ -6,6 +6,7 @@ An interactive lesson for engineers on how switching power supplies work, built 
 <img src="preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside sliders for load, voltage, inductance and frequency">
 <img src="preview-flyback-scope.png" width="48%" alt="Voltage and current waveforms at every part of a flyback converter on one time axis">
 <img src="preview-foil.png" width="97%" alt="Two layers of thick copper foil cut open, colored by which way the current flows inside them, beside sliders for layers, thickness and frequency">
+<img src="preview-snubber.png" width="97%" alt="A forward converter with a snubber beside its transistor, zoomed in on the half microsecond of turn-off, with a small scope on every part">
 </p>
 
 ## Use it
@@ -16,7 +17,7 @@ In each problem you can:
 
 - change the inputs and compare the results with the book's values
 - read the voltage and current waveforms at every part, and drag through the switching cycle
-- take on three design challenges, 51 in all
+- take on three design challenges, 66 in all
 - plot any result against any input, and save up to three designs to compare
 - follow the solution worked with your own numbers
 
@@ -45,6 +46,11 @@ The core saturation problem has no waveforms, because the book gives only its pe
 | 7 | A Kool Mµ powder toroid | Section 7.11.3, pp. 397–402 | The force and permeability agree. The turns do not |
 | 7 | One boost choke in three powder materials | Section 7.12, pp. 403–417 | Yes |
 | 7 | A swinging choke | Section 7.13, pp. 417–421 | Yes, except the swing |
+| 11 | Turn-off loss without a snubber | Section 11.2, pp. 547–548 | Yes |
+| 11 | An RCD snubber | Sections 11.3 to 11.5, pp. 548–552 | Yes |
+| 11 | The leakage spike and the safe area | Section 11.7, pp. 555–558 | Yes, within 2% |
+| 11 | A lossless snubber | Section 11.6, pp. 553–555. The inductor was chosen for the lesson | The book gives no numbers |
+| 11 | A clamp transformer | Section 11.8, pp. 558–559. Uses the converter from the earlier examples | The book gives no numbers |
 
 The two added problems have no printed answer. They were checked against the book's equations and with an energy balance.
 
@@ -61,6 +67,11 @@ The two added problems have no printed answer. They were checked against the boo
 - **p. 399:** the Kool Mµ toroid needs about 220 turns, not 70. The book divides by 25.5 × 10⁻⁶ where it should be 25.5 × 10⁻⁹. With 70 turns the inductance is about 0.14 mH, not 1.2 mH.
 - **p. 410:** the iron powder core loss prints as 13.4 W. Its own figures, 47.7 cm³ at 300 mW/cm³, give 14.3 W.
 - **p. 420:** 2 A through 98 turns gives 20 oersteds, not 2. The choke then swings about 3.6 to 1 from 2 A to 20 A, not 5 to 1.
+- **p. 548:** one line prints 63 where it means 635. The 19 W result is right.
+- **p. 550, Eq. 11.2:** the resistor's heat is printed with V<sub>dc</sub>². It should be (2V<sub>dc</sub>)², as the worked example on p. 552 uses.
+- **p. 552:** the 3.2 W in the transistor assumes an empty snubber capacitor. With the book's 714 Ω, some 10 V is left on it, and the loss is 3.7 W.
+- **p. 555:** the ring current in the lossless snubber peaks after a quarter period, not half, and the diode stops it at half. The capacitor needs half a ring period, not a full one.
+- **p. 557:** the book has 1.7 A still flowing in the transistor at the top of the spike. Section 11.4 sizes the capacitor so that the current has already reached zero.
 
 ## Change it
 
@@ -84,9 +95,9 @@ npm run test:browser
 
 ## Limits
 
-The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem draws switching edges at their real length. Ringing and diode recovery are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
+The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
 
-Chapters 2, 3, 5, 6 and 8 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 4.9 and 4.10 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
+Chapters 2, 3, 5, 6, 8 to 10 and 12 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 4.9 and 4.10 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
 
 ## Sources and third-party parts
 

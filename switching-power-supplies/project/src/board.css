@@ -6,6 +6,7 @@
 .iso-svg .alu{fill:var(--anatomy-top);stroke:none}
 .iso-svg .slot{fill:var(--bg,#fbfbfa);stroke:var(--anatomy-mid);stroke-width:.7}.iso-svg .wires{fill:none;stroke:var(--wind-2);stroke-width:1.7}.iso-svg .hole{fill:var(--dk-0);stroke:var(--anatomy-hi);stroke-width:.6}.winding.second>.iso-shade[data-shade="0"]{fill:var(--sec-0)}.winding.second>.iso-shade[data-shade="1"]{fill:var(--sec-1)}.winding.second>.iso-shade[data-shade="2"]{fill:var(--sec-2)}.winding.second>.iso-shade[data-shade="3"]{fill:var(--sec-3)}.second .turns{stroke:var(--sec-line)}
 .iso-svg .needle{fill:none;stroke:var(--anatomy-lit);stroke-width:2.2;stroke-linecap:round}.iso-svg .needle.hot{stroke:var(--heat)}.iso-svg .jq,.iso-svg .jf{stroke:none;fill:var(--amp);fill-opacity:0}.iso-svg .foiledge{fill:none;stroke:var(--anatomy-hi);stroke-width:.7}.iso-svg .skinbar{fill:none;stroke:var(--ink);stroke-width:1.6}.foil>.iso-top,.foil>.iso-shade{fill:var(--bg)!important}
+.glow>.cement>.iso-top{fill:color-mix(in srgb,var(--heat) var(--h),var(--anatomy-top))}.glow>.cement>.iso-shade{fill:color-mix(in srgb,var(--heat) var(--h),var(--anatomy-top))}.glow>.cement>.iso-shade[data-shade="0"],.glow>.cement>.iso-shade[data-shade="1"]{filter:brightness(.84)}
 .iso-svg .silk text{font-family:inherit;font-weight:600;letter-spacing:0}
 .iso-svg .silk.changed text{fill:var(--amp)}
 .pcb>.iso-top{fill:var(--pcb)}

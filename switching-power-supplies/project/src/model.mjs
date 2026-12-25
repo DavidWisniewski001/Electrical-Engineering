@@ -171,6 +171,7 @@ export function flyInstant(id, s, r, ph) {
 const seg = (r, f) => { const a = r.Ton / r.T, b0 = a + (r.Tr ?? r.Tfall ?? r.T - r.Ton) / r.T, b = b0 > 1 - 1e-6 ? 1 : b0, o = []; for (const [p, q] of [[0, a], [a, b], [b, 1]]) if (q - p > 1e-6) { const e = Math.min(1e-7, (q - p) / 10); o.push([p, f(p + e)], [q, f(q - e)]); } return o; };
 export const at01 = (pts, x) => { for (let j = 1; j < pts.length; j++) if (x <= pts[j][0]) { const [a, b] = [pts[j - 1], pts[j]]; return b[0] - a[0] < 1e-12 ? b[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return pts.at(-1)[1]; };
 export function waves(id, s, r) {
+  if (r.Ip && (r.e || id === "off")) return waves11(id, s, r);
   const Vo = s.Vo ?? 5;
   if (id === "linear") {                                              // 120 Hz ripple; the capacitor recharges for a fifth of each half cycle
     const c = 0.2, rip = (v) => [[0, v - s.Vr / 2], [c, v + s.Vr / 2], [1, v - s.Vr / 2]], flat = (v) => [[0, v], [1, v]];
@@ -277,4 +278,88 @@ export function swingChoke({ Io, N, f, Vdc = 25 }) {
   let dry = 0.001; for (let k = 0; k < 60; k++) dry = VT / Lat(dry) / 2;
   const g = awgFor(2.66 / N), R = AWG[g][1] * N * 12.4, P = Io * Io * R;
   return { ...b, H: Hof(Io), pct: perm60(Hof(Io)), L, dry, dryFixed: VT / Lat(10) / 2, ratio: Lat(2) / Lat(20), awg: g, P, rise: 4.6 * P, E: 0.5 * L * Io * Io, Bac: (5.6 * b.Tfall) / (N * 4.17e-4), Bat: fluxOf(Al, N, 4.17e-4, 12.3, perm60), Lat };
+}
+
+// ---- Chapter 11: the turn-off edge of a forward converter with equal power and reset turns.
+// The transistor current falls in a straight line. Up to Vdc the load holds the primary current steady. Above Vdc the output
+// diodes take over and only the leakage inductance pushes, so its current falls. The reset winding then holds the drain at 2Vdc.
+export const RBSOA = { rev: [[350, 20], [400, 14.1], [453, 10], [495, 8], [547, 6], [594, 4.9], [696, 3.15], [800, 2.3], [850, 2.1], [850, 0]], none: [[350, 20], [453, 0]] };   // read from Fig. 11.5
+export const soaV = (bias, i) => { const q = RBSOA[bias]; if (i >= 20) return 350; for (let k = 1; k < q.length; k++) if (i >= q[k][1]) { const [a, b] = [q[k - 1], q[k]], t = a[1] === b[1] ? 1 : (a[1] - i) / (a[1] - b[1]); return a[0] * (b[0] / a[0]) ** t; } return q.at(-1)[0]; };
+const turnOns = (Vdc) => (0.4 * 10e-6 * 136) / Math.max(136, Vdc);                 // 0.8T/2 at the lowest input, 136 V, and shorter in proportion above it, at 100 kHz
+export function edge({ Vdc, Ip, tf, C, L, v0 = 0, clamp = 0, Lt = 0 }) {
+  const V2 = 2 * Vdc, Im = Math.min(0.345, 0.5 * Ip), w = Math.sqrt(L * C), dt = Math.min(tf / 160, w / 40, clamp && Lt ? Math.sqrt(((L * Lt) / (L + Lt)) * C) / 14 : 1), pts = [];
+  let t = 0, v = v0, iL = Ip, it = 0, E = 0, Eret = 0, pk = v0, up = true;           // up: C1 is still charging
+  const icAt = (x) => Math.max(0, Ip * (1 - x / tf));
+  for (let n = 0; n < 8000; n++) {
+    const ic = icAt(t), ix = Math.max(0, iL - ic - it); pts.push([t, v, ic, up ? ix : 0, iL, it]);
+    if (iL <= Im * 1.0001 && (!up || v >= V2 * 0.9999)) break;
+    let vn; const ic1 = icAt(t + dt);
+    if (up) { vn = v + (ix / C) * dt; if (clamp && !Lt) vn = Math.min(vn, V2); } else vn = Lt ? (Vdc / L + V2 / Lt + (t < tf ? Ip / tf : 0)) / (1 / L + 1 / Lt) : V2;
+    const vm = (v + vn) / 2; if (vm > Vdc) iL = Math.max(Im, iL - ((vm - Vdc) / L) * dt);
+    if (clamp) { it = !Lt ? (vn >= V2 ? Math.max(0, iL - ic1) : 0) : up ? Math.max(0, it + ((vn - V2) / Lt) * dt) : Math.max(0, iL - ic1); Eret += (vm - Vdc) * it * dt; }
+    E += vm * ic * dt; v = vn; t += dt; pk = Math.max(pk, v);
+    if (iL - ic1 - it <= 0 && !(iL <= Im * 1.0001 && v < V2)) { if (it <= 0) { pts.push([t, v, ic1, 0, iL, 0]); break; } up = false; }
+  }
+  // C1 has stopped charging. Any current left in Q1 comes down with the leakage inductance in step, then the reset winding holds 2Vdc.
+  if (t < tf) { const vb = Math.min(pk, Math.max(V2, Vdc + (L * Ip) / tf)); E += vb * Ip * (tf - t) * (1 - t / tf) / 2; for (let k = 1; k <= 24; k++) { const x = t + (tf - t) * (k / 24) ** 2.2; pts.push([x, vb, icAt(x), 0, Math.max(Im, icAt(x)), 0]); } t = tf; }
+  const last = pts.at(-1)[1]; if (last < V2 * 0.9999 && pk < V2 * 0.9999) { const d = ((V2 - last) * C) / Im; for (let k = 0; k <= 8; k++) pts.push([t + (d * k) / 8, last + ((V2 - last) * k) / 8, 0, Im, Im, 0]); t += d; }   // the magnetizing current finishes the job
+  pts.push([t + 4e-9, V2, 0, 0, Im, 0]);
+  return { pts, E, Eret, pk: Math.max(pk, V2), end: t + 4e-9 };
+}
+const cycle11 = { T: 1e-5, Vdc: 184, f: 1e5 };
+export function hardOff({ Po, Vdc, tf, hang, f }) {
+  const Ip = (3.13 * Po) / 136, V = 2 * Vdc, T = 1 / f, Ton = turnOns(Vdc) * (1e5 / f), E = V * Ip * (tf / 2 + hang);
+  return { T, Ton, Tr: Ton, Ip, V, Ppk: V * Ip, E, P: E * f, tot: tf + hang, share: (tf + hang) / T };
+}
+// C1 at turn-on: 2Vdc while the core resets (as long as Q1 was on), then R1 lets it follow the drain down toward Vdc.
+const cStart = (Vdc, Ton, T, tau, e) => { const t2 = Math.max(Ton, e.end), x = 2 * Vdc + Math.max(0, e.pk - 2 * Vdc) * Math.exp(-(t2 - e.end) / tau); return Vdc + (x - Vdc) * Math.exp(-(T - Ton - t2) / tau); };
+export function rcd({ Vdc, Ip = 3.45, tf, C, R = 714, L = 15e-6, f = 1e5, clamp = 0, Lt = 0 }) {
+  const T = 1 / f, Ton = turnOns(Vdc) * (1e5 / f), tau = R * C, left = Math.exp(-Ton / tau), book = 2 * Vdc + (Ip / 2) * Math.sqrt(L / C), st0 = cStart(Vdc, Ton, T, tau, { pk: clamp ? 2 * Vdc : book, end: 2 * tf }), go = (v0) => edge({ Vdc, Ip, tf, C, L, v0, clamp, Lt }), st = Array.from({ length: left > 0.08 ? 5 : 1 }).reduce((x) => cStart(Vdc, Ton, T, tau, go(x * left)), st0), v0 = st * left, e = go(v0), Pr = 0.5 * C * (2 * Vdc) ** 2 * f * (1 - left * left), Pq = e.E * f;
+  return { T, Ton, Tr: Ton, Ip, R, e, Pq, Pr, total: Pq + Pr, Pq0: (2 * Vdc * Ip * tf * f) / 2, Cdes: (Ip * tf) / (4 * Vdc), left, v0, st, Ix: st / R, peak: e.pk, book, Zo: Math.sqrt(L / C) };
+}
+export function spike({ C, L, Ip, Vdc, bias }) {
+  const q = rcd({ Vdc, Ip, tf: 0.3e-6, C, L, R: turnOns(Vdc) / (3 * C) }); let margin = Infinity, at = null;
+  for (const p of q.e.pts) { const m = soaV(bias, p[2]) - p[1]; if (m < margin) { margin = m; at = p; } }
+  return { ...q, margin, at, over: q.peak - 2 * Vdc };
+}
+// The snubber alone: leakage left out, so the full current holds until the drain reaches 2Vdc.
+export function lossless({ C, L1, Vdc, Ip }) {
+  const T = 1e-5, tf = 0.3e-6, V2 = 2 * Vdc, Ton = turnOns(Vdc), half = Math.PI * Math.sqrt(L1 * C), done = half <= Ton, x = -Vdc * Math.cos(Math.PI * Math.min(1, Ton / half)), v0 = Vdc - x, vOf = (t) => v0 + (t < tf ? (Ip * t * t) / (2 * C * tf) : (Ip * (t - tf / 2)) / C);
+  const q = V2 - v0, up = (q * C) / Ip <= tf / 2 ? Math.sqrt((2 * C * tf * q) / Ip) : (q * C) / Ip + tf / 2, end = Math.max(up, tf), pts = []; let E = 0;
+  for (let k = 0; k <= 200; k++) { const t = (end * k) / 200, v = Math.min(V2, vOf(t)), ic = Math.max(0, Ip * (1 - t / tf)); pts.push([t, v, ic, k < 200 && t < up ? Ip - ic : 0, k < 200 && t < up ? Ip : ic, 0]); if (k) { const a = pts[k - 1]; E += ((v * ic + a[1] * a[2]) / 2) * (t - a[0]); } }
+  return { T, Ton, Tr: Ton, Ip, half, full: 2 * half, done, x, v0, e: { pts, E, pk: V2, end }, I1: Vdc * Math.sqrt(C / L1), Pq: E / T, saved: (0.5 * C * V2 * V2) / T };
+}
+export function clamped({ C, L, Lt, Vdc, on }) {
+  const q = rcd({ Vdc, tf: 0.3e-6, C, L, R: turnOns(Vdc) / (3 * C), clamp: on === "yes" ? 1 : 0, Lt });
+  return { ...q, over: q.peak - 2 * Vdc, Pret: q.e.Eret * 1e5, It: Math.max(...q.e.pts.map((p) => p[5])) };
+}
+// Every signal on one time grid over a period. ip: primary, iq: Q1, vc/ic: C1, id: D1, vr/ir: R1, vl/il: L1, it: clamp transformer.
+export function waves11(id, s, r) {
+  const { T, Ton, Ip } = r, V = s.Vdc, off = id === "off", ll = id === "lossless", rows = [], add = (t, o) => rows.push({ t, node: 0, ip: 0, iq: 0, vc: 0, ic: 0, vd: 0, id: 0, vr: 0, ir: 0, vl: 0, il: 0, it: 0, ...o });
+  const ramp = (t) => Ip * (0.8 + (0.2 * t) / Ton), R = r.R ?? s.R, tau = R * s.C;
+  if (off) {
+    add(0, { ip: ramp(0), iq: ramp(0) }); add(Ton, { ip: Ip, iq: Ip });
+    add(Ton, { node: r.V, ip: Ip, iq: Ip }); if (s.hang) add(Ton + s.hang, { node: r.V, ip: Ip, iq: Ip });
+    for (let k = 1; k <= 12; k++) add(Ton + s.hang + (s.tf * k) / 12, { node: r.V, ip: Ip * (1 - k / 12), iq: Ip * (1 - k / 12) });
+    const z = Math.max(2 * Ton, Ton + s.hang + s.tf); add(z, { node: r.V }); add(z, { node: V }); add(T, { node: V });
+  } else if (ll) {
+    const n = 48, h = Math.min(r.half, Ton);
+    for (let k = 0; k <= n; k++) { const t = (h * k) / n, a = (Math.PI * t) / r.half, il = r.I1 * Math.sin(a), vc = V * Math.cos(a); add(t, { ip: ramp(t), iq: ramp(t) + il, vc, ic: -il, vd: -vc - V, vl: vc, il }); }
+    const vc = -r.x; if (r.done) { add(h, { ip: ramp(h), iq: ramp(h), vc: -V }); add(Ton, { ip: Ip, iq: Ip, vc: -V }); }
+    for (const p of r.e.pts) add(Ton + p[0], { node: p[1], ip: p[4], iq: p[2], vc: p[1] - V, ic: p[3], id: p[3] });
+    add(2 * Ton, { node: 2 * V, vc: V }); add(2 * Ton, { node: V, vc: V, vd: -V }); add(T, { node: V, vc: V, vd: -V });
+  } else {
+    const rel = (t, node, vc, o = {}) => { const vr = Math.max(0, vc - node); add(t, { node, vc, vr, ir: vr / R, ic: -vr / R, vd: -vr, ...o }); }, st = r.st;
+    const on = (t) => { const vc = st * Math.exp(-t / tau); rel(t, 0, vc, { ip: ramp(t), iq: ramp(t) + vc / R }); };
+    for (let k = 0; k <= 30; k++) on((Math.min(Ton, 5 * tau) * k) / 30); if (5 * tau < Ton) on(Ton);
+    let vc = r.v0, tp = 0;
+    for (const p of r.e.pts) { if (p[3] > 0) { vc = p[1]; tp = p[0]; add(Ton + p[0], { node: p[1], ip: p[4], iq: p[2], vc, ic: p[3], id: p[3], it: p[5] }); } else { const x = p[1] + Math.max(0, vc - p[1]) * Math.exp(-(p[0] - tp) / tau); rel(Ton + p[0], p[1], Math.max(p[1], x), { ip: p[4], iq: p[2], it: p[5] }); } }
+    const t1 = Ton + r.e.end, t2 = Math.max(t1, 2 * Ton), v1 = rows.at(-1).vc, grid = (a, b, n) => { const c = Math.min(b, a + 5 * tau), o = []; for (let k = 0; k <= n; k++) o.push(a + ((c - a) * k) / n); if (c < b) o.push(b); return o; }; for (const t of grid(t1, t2, 14)) { rel(t, 2 * V, 2 * V + Math.max(0, v1 - 2 * V) * Math.exp(-(t - t1) / tau)); }
+    const v2 = rows.at(-1).vc; for (const t of grid(t2, T, 24)) rel(t, V, V + (v2 - V) * Math.exp(-(t - t2) / tau));
+  }
+  const g = (f) => rows.map((q) => [q.t / T, f(q)]), iin = (q) => q.ip - (ll ? q.id : 2 * q.it); let avg = 0; for (let k = 1; k < rows.length; k++) avg += ((iin(rows[k]) + iin(rows[k - 1])) / 2) * ((rows[k].t - rows[k - 1].t) / T);
+  const D = Ton / T, L = [{ part: "Ctl", saw: [[0, 0], [1, 3]], level: 3 * D, gate: [[0, 1], [D, 1], [D, 0], [1, 0]] }, { part: "Cin", v: g(() => V), i: g((q) => avg - iin(q)) }, { part: "L", v: g((q) => V - q.node), i: g((q) => q.ip) }, { part: "Q1", v: g((q) => q.node), i: g((q) => q.iq), p: g((q) => q.node * q.iq) }];
+  if (!off) L.push({ part: "C1", v: g((q) => q.vc), i: g((q) => q.ic) }, { part: "D1", v: g((q) => q.vd), i: g((q) => q.id) }, ll ? { part: "L1", v: g((q) => q.vl), i: g((q) => q.il) } : { part: "R1", v: g((q) => q.vr), i: g((q) => q.ir), p: g((q) => q.vr * q.ir) });
+  if (s.on === "yes") L.push({ part: "Tc", v: g((q) => q.node - V), i: g((q) => q.it) });
+  return { T, on: D, list: L, rows };
 }

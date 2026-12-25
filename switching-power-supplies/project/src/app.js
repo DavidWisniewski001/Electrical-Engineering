@@ -41,6 +41,14 @@ Object.assign(SPEC, {
   swing: { fn: swingChoke, px: "Io", mag: "G", outs: { H: un(1, "Oe"), pct: u.pc, L: mH, dI: u.A, dry: u.mA, P: u.W }, parts: { L: ["L"] }, cfg: chokeCfg, size: () => ({ Q1: 26, D1: 22, L: 1.15, C: 1 }), cycle: true, win: 80 },
 });
 SPEC.linear.px = "Vo";
+const uJ = un(1e6, "µJ"), nF = un(1e9, "nF"), snR = (P) => ({ rs: Math.max(0.62, Math.min(1.18, Math.cbrt(P / 9.5))), heat: P / 32 });
+Object.assign(SPEC, {
+  off: { fn: hardOff, snub: true, view: "edge", px: "tf", outs: { Ip: u.A, Ppk: u.W, E: uJ, share: u.pc, P: u.W }, parts: {}, cfg: { snub: "none", lit: "Q1" }, ids: ["Q1", "L", "Cin", "Ctl"], size: (s, r) => ({ Q1: sinkH(r.P, 1) }), cycle: true, win: 20 },
+  rcd: { fn: rcd, snub: true, view: "edge", px: "C", outs: { Pq: u.W, Pr: u.W, total: u.W, v0: u.V, peak: u.V, Cdes: nF }, parts: {}, bar: (r) => [r.Pq, r.Pr], cfg: { snub: "rcd", lit: "C1" }, ids: ["Q1", "C1", "D1", "R1", "L", "Cin", "Ctl"], size: (s, r) => ({ Q1: sinkH(r.Pq, 1), C: s.C, ...snR(r.Pr) }), cycle: true, win: 20 },
+  spike: { fn: spike, snub: true, view: "edge", outs: { peak: u.V, margin: u.V, Zo: un(1, "Ω"), Pq: u.W, Pr: u.W }, parts: {}, cfg: { snub: "rcd", lit: "Q1" }, ids: ["Q1", "C1", "D1", "R1", "L", "Cin", "Ctl"], size: (s, r) => ({ Q1: sinkH(r.Pq, 1), C: s.C, ...snR(r.Pr) }), cycle: true, win: 20, alarm: (s, r) => (r.margin < 0 ? "Q1" : "") },
+  lossless: { fn: lossless, snub: true, view: "on", outs: { half: u.us, Ton: u.us, I1: u.A, v0: u.V, Pq: u.W, saved: u.W }, parts: {}, cfg: { snub: "lossless", lit: "C1" }, ids: ["Q1", "C1", "D1", "L1", "L", "Cin", "Ctl"], size: (s, r) => ({ Q1: sinkH(r.Pq, 1), C: s.C, ls: Math.max(0.7, Math.min(1.15, Math.cbrt(s.L1 / 150e-6))) }), cycle: true, win: 20, alarm: (s, r) => (r.done ? "" : "C1") },
+  clamp: { fn: clamped, snub: true, view: "edge", px: "C", outs: { peak: u.V, Pq: u.W, Pr: u.W, total: u.W, It: u.A, Pret: u.W }, parts: {}, bar: (r) => [r.Pq, r.Pr], cfg: { snub: "clamp", lit: "Tc" }, ids: ["Q1", "C1", "D1", "R1", "Tc", "L", "Cin", "Ctl"], size: (s, r) => ({ Q1: sinkH(r.Pq, 1), C: s.C, on: s.on === "yes", ...snR(r.Pr) }), cycle: true, win: 20 },
+});
 const isFly = (id) => PROBLEMS.find((q) => q.id === id).ch === 4;
 const flows = (id, st, s, r) => {
   if (id === "core") return [["fly-pri"], [s.Ip]];
@@ -51,8 +59,8 @@ const flows = (id, st, s, r) => {
   if (id === "invert") return st === "on" ? [["in-mid", "co-load-neg"], [mean, io]] : st === "off" ? [["inv-off"], [mean]] : [["co-load-neg"], [io]];
   return st === "on" ? [["in-s1-s2-load"], [mean]] : st === "off" ? [["buck-off"], [mean]] : [["co-load"], [io]];
 };
-const MORE = { loss: { balance: (v) => num(v) + " : 1" }, choke: { margin: (v) => num(v) + " : 1" }, cap: { share: (v) => num(v) + " : 1" }, boost: { dead: u.pc }, invert: { dead: u.pc, Po: u.W }, dcm: { dead: u.pc, Vms: u.V }, fcap: { Is: u.A, ripBook: u.A }, ccm: { dead: u.pc, mid: u.A, midS: u.A }, core: { H: (v) => num(v) }, layers: { over: (v) => "× " + num(v) }, gap: { Bac: un(1e3, "mT") }, powder: { ratio: (v) => num(v) + " : 1" }, swing: { ratio: (v) => num(v) + " : 1" } };
-const family = { linear: "linear", loss: "buck", choke: "buck", cap: "buck", boost: "boost", invert: "invert", stress: "fly", dcm: "fly", fcap: "fly", ccm: "fly", core: "fly", xcore: "", layers: "", gap: "buck", kool: "buck", powder: "boost", swing: "buck" };
+const MORE = { loss: { balance: (v) => num(v) + " : 1" }, choke: { margin: (v) => num(v) + " : 1" }, cap: { share: (v) => num(v) + " : 1" }, boost: { dead: u.pc }, invert: { dead: u.pc, Po: u.W }, dcm: { dead: u.pc, Vms: u.V }, fcap: { Is: u.A, ripBook: u.A }, ccm: { dead: u.pc, mid: u.A, midS: u.A }, core: { H: (v) => num(v) }, layers: { over: (v) => "× " + num(v) }, gap: { Bac: un(1e3, "mT") }, powder: { ratio: (v) => num(v) + " : 1" }, swing: { ratio: (v) => num(v) + " : 1" }, rcd: { Pq0: u.W, Ix: u.A, book: u.V }, spike: { book: u.V, over: u.V }, lossless: { full: u.us }, clamp: { over: u.V } };
+const family = { linear: "linear", loss: "buck", choke: "buck", cap: "buck", boost: "boost", invert: "invert", stress: "fly", dcm: "fly", fcap: "fly", ccm: "fly", core: "fly", xcore: "", layers: "", gap: "buck", kool: "buck", powder: "boost", swing: "buck", off: "snub", rcd: "snub", spike: "snub", lossless: "snub", clamp: "snub" };
 
 // ---------- plots ----------
 function plot(el, { x, y, xl, yl, series = [], areas = [], hlines = [], vlines = [], dots = [], texts = [], cursor = false, label }) {
@@ -87,9 +95,9 @@ const labs = [];
 function mount(p, index) {
   const X = STR.problems[p.id], Z = SPEC[p.id], root = $("#" + p.id), added = p.id === "boost" || p.id === "invert" || p.id === "layers", fly = p.ch === 4;
   const base = initial(p), r0 = Z.fn(base), S = { ...base };
-  let phase = 0, mode = Z.cycle ? (still.matches ? (Z.bench ? "scrub" : "on") : "run") : null, shown = "", xOf = null, drawn = "", pick = { linear: "Q1", loss: "Q1", choke: "L", cap: "Co", boost: "L", invert: "L", stress: "Q1", dcm: "L", fcap: "Co", ccm: "L", core: "L" }[p.id] || "L", goal = null; const solved = new Set(), runs = [];
-  const nm = (k) => (Z.bench ? "T1" : fly && k === "L" ? STR.flyName : STR.partNames[k]), sh = (k) => (Z.bench ? "T1" : fly && k === "L" ? STR.flyShort : STR.partShort[k]);
-  const partIds = p.id === "core" || Z.bench ? [] : [...new Set([Z.cfg.s1, Z.cfg.mid, Z.cfg.s2, "Co", "Load", "Cin", "Ctl"].filter(Boolean))], fmtOf = (k) => Z.outs[k] || (MORE[p.id] || {})[k], nameOf = (k) => X.outs[k] || (X.more || {})[k] || X.controls[k], cOf = (k) => p.controls.find((c) => c.key === k), unit = (c) => c.unit.replace("µΩF", "Ω·µF"), shown_ = (c, v) => num(v / c.scale) + (c.unit ? N + unit(c) : "");
+  let phase = 0, mode = Z.cycle ? (still.matches ? (Z.bench || Z.snub ? "scrub" : "on") : "run") : null, shown = "", xOf = null, drawn = "", pick = { linear: "Q1", loss: "Q1", choke: "L", cap: "Co", boost: "L", invert: "L", stress: "Q1", dcm: "L", fcap: "Co", ccm: "L", core: "L", rcd: "C1", spike: "Q1", off: "Q1", lossless: "L1", clamp: "Tc" }[p.id] || "L", goal = null; const solved = new Set(), runs = [];
+  let view = Z.view; const nm = (k) => (Z.snub ? STR.snubNames[k] || STR.partNames[k] : Z.bench ? "T1" : fly && k === "L" ? STR.flyName : STR.partNames[k]), sh = (k) => (Z.snub ? STR.snubShort[k] || STR.partShort[k] : Z.bench ? "T1" : fly && k === "L" ? STR.flyShort : STR.partShort[k]);
+  const partIds = Z.ids ? Z.ids : p.id === "core" || Z.bench ? [] : [...new Set([Z.cfg.s1, Z.cfg.mid, Z.cfg.s2, "Co", "Load", "Cin", "Ctl"].filter(Boolean))], fmtOf = (k) => Z.outs[k] || (MORE[p.id] || {})[k], nameOf = (k) => X.outs[k] || (X.more || {})[k] || X.controls[k], cOf = (k) => p.controls.find((c) => c.key === k), unit = (c) => c.unit.replace("µΩF", "Ω·µF"), shown_ = (c, v) => num(v / c.scale) + (c.unit ? N + unit(c) : "");
   root.innerHTML = `
   <header class="ph"><h2><span class="pn">${STR.problem} ${index + 1}</span>${X.title}</h2><p class="ref">${X.ref}</p></header>
   <div class="intro"><div class="prose">${X.problem}</div>
@@ -97,11 +105,12 @@ function mount(p, index) {
   <div class="lab"><div class="board">
       <svg class="iso-svg" role="img"><g class="under"></g><g class="flow"></g><g class="over"></g><g class="minis" aria-hidden="true"></g></svg>
       ${p.id === "core" || p.id === "layers" ? "" : `<label class="ck"><input type="checkbox" id="${p.id}-mini" checked> ${STR.onBoard}</label>`}
-      ${Z.cycle ? `<div class="seg" role="group" aria-label="${STR.stateLabel}">${Object.entries(Z.bench ? { run: STR.states.run, scrub: STR.pause } : STR.states).filter(([k]) => k !== "dead" || (p.id !== "loss" && p.id !== "cap")).map(([k, t]) => `<button type="button" data-st="${k}">${t}</button>`).join("")}</div>
+      ${Z.snub ? `<p class="ih zl" id="${p.id}-zl">${STR.viewLabel}</p><div class="zm" role="group" aria-labelledby="${p.id}-zl">${Object.entries(STR.views).filter(([k]) => p.id !== "off" || k !== "on").map(([k, t]) => `<button type="button" data-z="${k}">${t}</button>`).join("")}</div>` : ""}
+      ${Z.cycle ? `<div class="seg" role="group" aria-label="${STR.stateLabel}">${Object.entries(Z.bench || Z.snub ? { run: STR.states.run, scrub: STR.pause } : STR.states).filter(([k]) => k !== "dead" || (p.id !== "loss" && p.id !== "cap")).map(([k, t]) => `<button type="button" data-st="${k}">${t}</button>`).join("")}</div>
       <div class="ctl scrub"><label for="${p.id}-time">${STR.time_}</label><output for="${p.id}-time"></output><input type="range" id="${p.id}-time" min="0" max="0.999" step="0.001" value="0"></div>` : ""}
       <div class="inspect" ${partIds.length ? "" : "hidden"}><p class="ih" id="${p.id}-ih">${STR.inspect}</p><div class="chips" role="group" aria-labelledby="${p.id}-ih">${partIds.map((k) => `<button type="button" data-part="${k}">${sh(k)}</button>`).join("")}</div><div class="read"></div></div>
       <p class="small cap">${Z.bench ? "" : fly ? STR.figHintFly : STR.figHint} ${X.cap}</p></div>
-    ${p.id === "core" ? "" : `<div class="scope"><h3>${STR.scope}</h3><div class="lanes"></div><p class="small">${p.id === "linear" ? STR.scopeLinear : `${STR.scopeHint} ${{ loss: STR.scopeLoss, xcore: STR.scopeCore, layers: STR.scopeLayers }[p.id] || STR.scopeIdeal}`}${p.id === "linear" || Z.bench ? "" : " " + STR.polarity}${Z.mag ? " " + STR.scopeFlux : ""}</p></div>`}
+    ${p.id === "core" ? "" : `<div class="scope"><h3>${STR.scope}</h3><div class="lanes"></div><p class="small">${p.id === "linear" ? STR.scopeLinear : `${STR.scopeHint} ${{ loss: STR.scopeLoss, xcore: STR.scopeCore, layers: STR.scopeLayers }[p.id] || (Z.snub ? STR.scopeSnub + " " + STR.scopeOwn[p.id] : STR.scopeIdeal)}`}${p.id === "linear" || Z.bench || Z.snub ? "" : " " + STR.polarity}${Z.mag ? " " + STR.scopeFlux : ""}</p></div>`}
     <div class="panel"><h3>${STR.lab}</h3>
       ${p.controls.map((c) => `<div class="ctl"><label for="${p.id}-${c.key}"><b>${c.sym}</b> ${X.controls[c.key]}</label><output for="${p.id}-${c.key}"></output><input type="range" id="${p.id}-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.val}"><span class="mark" style="--at:${(c.val - c.min) / (c.max - c.min)}">${added ? STR.startVal : c.source === "added" ? STR.startVal : STR.bookVal} ${c.val}</span></div>`).join("")}
       ${p.toggle ? `<fieldset class="tog"><legend>${X.toggle.label}</legend>${p.toggle.options.map((o, i) => `<label><input type="radio" name="${p.id}-tog" id="${p.id}-tog${i}" value="${i}" ${o === p.toggle.val ? "checked" : ""}> ${X.toggle.options[i]}</label>`).join("")}</fieldset>` : ""}
@@ -109,8 +118,8 @@ function mount(p, index) {
     <div class="goals"><h3>${STR.goals}</h3><div class="chips" role="group" aria-label="${STR.goals}">${X.goals.map((g, i) => `<button type="button" data-g="${i}">${g.t}</button>`).join("")}</div><div class="goal" aria-live="polite"></div></div>
     <div class="cause" role="status"></div>
     <div class="nums"><table><thead><tr><th scope="col">${STR.quantity}</th><th scope="col">${STR.now}</th><th scope="col">${added ? STR.start : STR.book}</th></tr></thead><tbody>${Object.keys(Z.outs).map((k) => `<tr data-k="${k}"><th scope="row">${X.outs[k]}</th><td class="now"></td><td>${Z.outs[k](r0[k])}</td></tr>`).join("")}</tbody></table>
-      ${Z.bar ? `<div class="bar ${p.id === "linear" ? "losses one" : p.id === "loss" ? "losses" : p.id === "powder" ? "mag" : ""}"><p>${X.bar.label}</p><div class="track"></div></div>` : ""}</div>
-    <figure class="plot"><figcaption>${X.plot}</figcaption><div class="pl"></div><p class="mode"></p>${p.id === "loss" || p.id === "core" ? "" : `<p class="small">${p.id === "linear" ? STR.dragLinear : p.id === "layers" ? STR.layersPlot : Z.px ? STR.dragSet[Z.px] : STR.dragPlot}</p>`}</figure>
+      ${Z.bar ? `<div class="bar ${p.id === "linear" ? "losses one" : p.id === "loss" ? "losses" : p.id === "powder" ? "mag" : Z.snub ? "losses one" : ""}"><p>${X.bar.label}</p><div class="track"></div></div>` : ""}</div>
+    <figure class="plot"><figcaption>${X.plot}</figcaption><div class="pl"></div><p class="mode"></p>${p.id === "loss" || p.id === "core" ? "" : `<p class="small">${p.id === "linear" ? STR.dragLinear : p.id === "layers" ? STR.layersPlot : p.id === "spike" ? STR.spikePlot : Z.px ? STR.dragSet[Z.px] : STR.dragPlot}</p>`}</figure>
     <div class="sweep"><h3>${STR.sweep}</h3><div class="axes"><label>${STR.sweepY} <select id="${p.id}-sy">${Object.keys({ ...Z.outs, ...(MORE[p.id] || {}) }).map((k) => `<option value="${k}">${plain(nameOf(k))}</option>`).join("")}</select></label><label>${STR.sweepX} <select id="${p.id}-sx">${p.controls.map((c) => `<option value="${c.key}">${plain(X.controls[c.key])}</option>`).join("")}</select></label></div><div class="sw"></div><p class="small">${STR.sweepHint}</p></div>
     <div class="runs"><h3>${STR.saved}</h3><button type="button" class="save">${STR.save}</button><div class="rt"></div></div>
   </div>
@@ -118,54 +127,56 @@ function mount(p, index) {
     <div class="work"><h3>${STR.work}</h3><ol></ol>${X.note ? `<p class="note">${X.note}</p>` : ""}</div>
     <fieldset class="quiz check"><legend>${STR.check}</legend><p>${X.check.q}</p><div class="opts">${X.check.options.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></fieldset></div>`;
   const el = { svg: $(".board svg", root), under: $(".under", root), flow: $(".flow", root), over: $(".over", root), pl: $(".pl", root), mode: $(".mode", root), cause: $(".cause", root), ol: $(".work ol", root), track: $(".track", root), read: $(".read", root), time: $(`#${p.id}-time`), goal: $(".goal", root), minis: $(".minis", root), lanes: $(".lanes", root), mini: $(`#${p.id}-mini`), sw: $(".sw", root), sx: $(`#${p.id}-sx`), sy: $(`#${p.id}-sy`), rt: $(".rt", root), save: $(".save", root) };
-  el.sy.value = { linear: "eff", loss: "eff", choke: "Icrit", cap: "total", boost: "Tdead", invert: "Ipk", stress: "Ipk", dcm: "Tdead", fcap: "spike", ccm: "Is", core: "Lnow", xcore: "Po", layers: "Rac", gap: "Bpk", kool: "L", powder: "total", swing: "dI" }[p.id]; el.sx.value = { linear: "Vo", loss: "f", choke: "L", cap: "C", boost: "Vdc", invert: "L", stress: "n", dcm: "L", fcap: "C", ccm: "L", core: "N", xcore: "f", layers: "h", gap: "N", kool: "N", powder: "Idc", swing: "Io" }[p.id];
+  el.sy.value = { linear: "eff", loss: "eff", choke: "Icrit", cap: "total", boost: "Tdead", invert: "Ipk", stress: "Ipk", dcm: "Tdead", fcap: "spike", ccm: "Is", core: "Lnow", xcore: "Po", layers: "Rac", gap: "Bpk", kool: "L", powder: "total", swing: "dI", off: "P", rcd: "Pq", spike: "peak", lossless: "I1", clamp: "peak" }[p.id]; el.sx.value = { linear: "Vo", loss: "f", choke: "L", cap: "C", boost: "Vdc", invert: "L", stress: "n", dcm: "L", fcap: "C", ccm: "L", core: "N", xcore: "f", layers: "h", gap: "N", kool: "N", powder: "Idc", swing: "Io", off: "f", rcd: "R", spike: "L", lossless: "L1", clamp: "L" }[p.id];
   let r = r0, swX = null, goalSig = "", readSig = "";
   const phNow = () => mode === "on" ? r.Ton / r.T / 2 : mode === "off" ? (r.Ton + (r.Tr ?? r.Tfall ?? r.T - r.Ton) / 2) / r.T : mode === "dead" ? 1 - r.Tdead / r.T / 2 : phase;
-  const now_ = (ph) => (Z.bench ? { st: "run", iL: 0 } : p.id === "core" ? { st: "on", iL: S.Ip } : fly ? flyInstant(p.id, S, r, ph) : instant(p.id, S, r, ph));
+  // Chapter 11 can look at the whole cycle, the on time or just the turn-off edge. span: the part of the period on show.
+  const span = () => { if (!Z.snub || view === "cycle") return [0, 1]; const T = r.T; return view === "on" ? [0, Math.min(1, (r.Ton * 1.05) / T)] : [(r.Ton - 0.08e-6) / T, Math.min(1, (r.Ton + (r.e ? r.e.end : r.tot) * 1.2 + 0.04e-6) / T)]; };
+  const clip = (q, a, b) => [[a, at01(q, a)], ...q.filter(([x]) => x > a + 1e-12 && x < b - 1e-12), [b, at01(q, b)]], zoomed = () => Z.snub && view !== "cycle", t0 = () => (Z.snub && view === "edge" ? r.Ton / r.T : 0);
+  const now_ = (ph) => (Z.snub ? { st: ph < r.Ton / r.T ? "on" : "off", iL: 0, ...Object.fromEntries((W ? W.list : []).filter((q) => !q.saw).map((q) => [q.part, [at01(q.v, ph), at01(q.i, ph)]])) } : Z.bench ? { st: "run", iL: 0 } : p.id === "core" ? { st: "on", iL: S.Ip } : fly ? flyInstant(p.id, S, r, ph) : instant(p.id, S, r, ph));
   // Small scopes standing over the board: voltage above, current below, two periods wide.
   let W = null, miniAt = [], laneX = null, laneOut = [];
   const tall = p.id === "linear" || p.id === "loss", MW = 140, MH = 78, yTop = tall ? -88 : -26, yBot = 372, frame = () => { const on = el.mini && el.mini.checked && innerWidth > 600; el.svg.setAttribute("viewBox", on ? `0 ${yTop - 4} ${B.W} ${(Z.bench ? B.H : yBot + MH + 8) - yTop}` : `0 ${tall || p.id === "layers" ? 0 : 62} ${B.W} ${tall || p.id === "layers" ? B.H : B.H - 62}`); el.minis.style.display = on ? "" : "none"; };
   const rng = (list) => { let a = 0, b = 0; for (const o of list) for (const q of o) { a = Math.min(a, q[1]); b = Math.max(b, q[1]); } return b - a < 1e-9 ? [a, a + 1] : [a, b]; };
-  const twice = (o) => [...o, ...o.map(([x, y]) => [x + 1, y])];
   function minis() {
     if (!W) return; frame(); miniAt = [];
     const pr = B.probes(Z.cfg, Z.size(S, r)), o = [];
     for (const k of Object.keys(pr)) {
       const ch = W.list.filter((q) => q.part === k); if (!ch.length) continue;
-      const [x, row] = pr[k].at, y = row ? yBot : yTop, [tx, ty] = pr[k].tip, half = (MH - 24) / 2, X = (t) => x + 6 + (t / 2) * (MW - 12);
-      const tr = (list, y0, cls) => { const [a, b] = rng(list), Y = (v) => y0 + half - 2 - ((v - a) / (b - a)) * (half - 4); return `<line class="mz" x1="${x + 6}" x2="${x + MW - 6}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>` + list.map((q, i) => `<path class="mt ${cls[i]}" d="M${twice(q).map(([t, v]) => X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("L")}"/>`).join(""); };
+      const [x, row] = pr[k].at, y = row ? yBot : yTop, [tx, ty] = pr[k].tip, half = (MH - 24) / 2, [za, zb] = zoomed() ? span() : [0, 2], X = (t) => x + 6 + ((t - za) / (zb - za)) * (MW - 12), twice = (o) => (zoomed() ? clip(o, za, zb) : [...o, ...o.map(([x, y]) => [x + 1, y])]);
+      const tr = (list, y0, cls) => { const [a, b] = rng(list.map(twice)), Y = (v) => y0 + half - 2 - ((v - a) / (b - a)) * (half - 4); return `<line class="mz" x1="${x + 6}" x2="${x + MW - 6}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>` + list.map((q, i) => `<path class="mt ${cls[i]}" d="M${twice(q).map(([t, v]) => X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("L")}"/>`).join(""); };
       const c = ch[0], up = c.saw ? tr([c.saw, [[0, c.level], [1, c.level]]], y + 19, ["ctl", "volt"]) : tr([c.v], y + 19, ["volt"]), low = c.saw ? tr([c.gate], y + 21 + half, ["ctl"]) : ch[1] ? tr([c.i, ch[1].i.map(([t, v]) => [t, v / S.n])], y + 21 + half, ["amps", "volt2"]) : c.fx && Z.bench ? tr([c.fx], y + 21 + half, ["ctl"]) : tr([c.i], y + 21 + half, ["amps"]);
       const cx = clamp(tx, x + 12, x + MW - 12), ey = row ? y : y + MH;
       o.push(`<g class="mini part" data-p="${k}"><path class="lead" d="M${cx.toFixed(1)} ${ey}L${tx.toFixed(1)} ${ty.toFixed(1)}"/><circle class="tip" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="2.6"/><rect class="ms" x="${x}" y="${y}" width="${MW}" height="${MH}" rx="3"/><text x="${x + 7}" y="${y + 14}">${c.saw ? (p.id === "linear" ? "" : STR.ctlName) : sh(k)}</text>${up}${low}${Z.cycle ? `<line class="mc" y1="${y + 18}" y2="${y + MH - 3}"/>` : ""}</g>`);
-      miniAt.push([x + 6, (MW - 12) / 2]);
+      miniAt.push([x + 6 - (za * (MW - 12)) / (zb - za), (MW - 12) / (zb - za)]);
     }
     el.minis.innerHTML = o.join(""); $$(".mini", el.minis).forEach((g) => g.classList.toggle("sel", g.dataset.p === pick));
   }
   // The full scope: one lane per signal, every lane on the same time axis.
   function lanes() {
     if (!el.lanes || !W || !el.lanes.clientWidth) return;
-    const w = el.lanes.clientWidth, sm = w < 560, m = { l: sm ? 92 : 178, r: sm ? 66 : 84 }, lh = sm ? 46 : 50, gap = 9, per = W.T * 1e6, win = p.id === "linear" || Z.bench ? 2 : (p.id === "loss" ? 40 : Z.win) / per, X = (t) => m.l + (t / win) * (w - m.l - m.r), o = [];
-    const reps = (q) => { const out = []; for (let k = 0; k < Math.ceil(win - 1e-9); k++) for (const [x, y] of q) { if (x + k > win + 1e-9) { const pv = out.at(-1); if (pv && pv[0] < win) out.push([win, at01(q, win - k)]); return out; } out.push([x + k, y]); } return out; };
-    const nam = (q) => (q.saw ? STR.ctlName : q.win ? (sm ? STR[q.win === "pri" ? "priT" : "secT"] : `T1 ${STR[q.win === "pri" ? "priS" : "secS"]}`) : q.part === "L" ? sh("L") : sm && (q.part === "Co" || q.part === "Cin") ? { Co: "Co", Cin: "Cin" }[q.part] : sh(q.part)), L = [];
+    const w = el.lanes.clientWidth, sm = w < 560, m = { l: sm ? 92 : 178, r: sm ? 66 : 84 }, lh = sm ? 46 : 50, gap = 9, per = W.T * 1e6, win = p.id === "linear" || Z.bench ? 2 : (p.id === "loss" ? 40 : Z.win) / per, [za, zb] = zoomed() ? span() : [0, win], X = (t) => m.l + ((t - za) / (zb - za)) * (w - m.l - m.r), o = [];
+    const reps = (q) => { if (zoomed()) return clip(q, za, zb); const out = []; for (let k = 0; k < Math.ceil(win - 1e-9); k++) for (const [x, y] of q) { if (x + k > win + 1e-9) { const pv = out.at(-1); if (pv && pv[0] < win) out.push([win, at01(q, win - k)]); return out; } out.push([x + k, y]); } return out; };
+    const nam = (q) => (q.saw ? STR.ctlName : q.win ? (sm ? STR[q.win === "pri" ? "priT" : "secT"] : `T1 ${STR[q.win === "pri" ? "priS" : "secS"]}`) : q.part === "L" ? (Z.snub && sm ? "T1" : sh("L")) : sm && (q.part === "Co" || q.part === "Cin") ? { Co: "Co", Cin: "Cin" }[q.part] : sh(q.part)), L = [];
     const flux = (q) => { const g = Z.mag !== "mT"; L.push({ q, n: nam(q), k: STR.flux, tr: [[q.fx, "ctl"]], un: g ? "G" : "mT", f: g ? 1e4 : 1e3, rd: q.fx }); };
     for (const q of W.list) { if (q.face) { L.push({ q, n: `${STR.layer} ${q.part.slice(2)}`, k: STR.faces, tr: [[q.face[0], "amps thin"], [q.face[1], "amps"]], un: STR.timesAvg, f: 1, rd: q.face[1] }); continue; }
       if (q.vk) { L.push({ q, n: nam(q), k: STR[q.vk], tr: [[q.v, "volt"]], un: "V", f: 1, rd: q.v }); flux(q); continue; }
       if (q.saw) { L.push({ q, n: nam(q), k: STR.ramp, tr: [[q.saw, "ctl"], [[[0, q.level], [1, q.level]], "volt"]], un: "V", f: 1, rd: q.saw }); L.push({ q, n: nam(q), k: STR.drive, tr: [[q.gate, "ctl"]], sw: true, rd: q.gate }); continue; }
       const rip = q.ripple, big = rip && Math.max(...q.v.map((z) => Math.abs(z[1]))) >= 0.5; L.push({ q, n: nam(q), k: rip ? STR.ripple : STR.volts, tr: [[q.v, "volt"]], un: rip && !big ? "mV" : "V", f: rip && !big ? 1e3 : 1, rd: q.v }); L.push({ q, n: nam(q), k: STR.amps, tr: [[q.i, "amps"]], un: "A", f: 1, rd: q.i }); if (q.p) L.push({ q, n: nam(q), k: STR.watts, tr: [[q.p, "pw"]], un: "W", f: 1, rd: q.p }); if (q.fx) flux(q); }
     const H = 8 + L.reduce((a, q, i) => a + lh + (i && L[i - 1].q !== q.q ? gap : 2), 0) + 26; let y = 8; laneOut = [];
-    const bot = H - 26; if (Z.cycle && W.on) for (let k = 0; k < win - 1e-9; k++) o.push(`<rect class="onb" x="${X(k)}" y="4" width="${Math.max(0, X(Math.min(win, k + W.on)) - X(k))}" height="${bot - 4}"/>`);
+    const bot = H - 26; if (zoomed()) o.push(`<rect class="onb" x="${m.l}" y="4" width="${Math.max(0, X(Math.min(zb, W.on)) - m.l)}" height="${bot - 4}"/>`); else if (Z.cycle && W.on) for (let k = 0; k < win - 1e-9; k++) o.push(`<rect class="onb" x="${X(k)}" y="4" width="${Math.max(0, X(Math.min(win, k + W.on)) - X(k))}" height="${bot - 4}"/>`);
     L.forEach((c, i) => {
-      if (i) y += lh + (L[i - 1].q !== c.q ? gap : 2); const [a, b] = rng(c.tr.map((t) => t[0])), Y = (v) => y + lh - 6 - ((v - a) / (b - a)) * (lh - 13), sel = c.q.part === pick;
+      if (i) y += lh + (L[i - 1].q !== c.q ? gap : 2); const [a, b] = rng(c.tr.map((t) => (zoomed() ? clip(t[0], za, zb) : t[0]))), Y = (v) => y + lh - 6 - ((v - a) / (b - a)) * (lh - 13), sel = c.q.part === pick;
       const fv = (v) => { const z = v * (c.f || 1); return Math.abs(z) < 5e-3 ? "0" : Math.abs(z) >= 100 ? z.toFixed(0) : Math.abs(z) >= 10 ? z.toFixed(1) : z.toFixed(2); }, first = !i || L[i - 1].q !== c.q;
       o.push(`<g class="lane${sel ? " sel" : ""}" data-p="${c.q.part}"><rect class="hit" x="0" y="${y}" width="${m.l - 6}" height="${lh}"/>${first && !sm ? `<text class="ln1" x="2" y="${y + 17}">${c.n}</text>` : ""}<text class="ln2" x="2" y="${y + (sm ? 17 : 35)}">${sm ? `${c.n} ${c.sw ? STR.drive.replace("Q1 ", "") : c.un}` : c.k}</text>
         ${c.sw ? "" : `<text class="tick" x="${m.l - 8}" y="${Y(b) + 6}" text-anchor="end">${fv(b)}</text>${a < 0 || Math.abs(Y(a) - Y(b)) > 20 ? `<text class="tick" x="${m.l - 8}" y="${Y(a) + 3}" text-anchor="end">${fv(a)}</text>` : ""}`}
-        <line class="mz" x1="${m.l}" x2="${w - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>${c.tr.map(([q, cls]) => `<path class="tr ${cls}" d="M${reps(q).map(([t, v]) => X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("L")}"/>`).join("")}<text class="rd" x="${w}" y="${y + lh / 2 + 5}" text-anchor="end"></text></g>`);
+        <line class="mz" x1="${m.l}" x2="${w - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>${c.tr.map(([q, cls]) => `<path class="tr ${cls}" d="M${(cls === "pw" ? [[za, 0], ...reps(q), [zb, 0]] : reps(q)).map(([t, v]) => X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("L")}"/>`).join("")}<text class="rd" x="${w}" y="${y + lh / 2 + 5}" text-anchor="end"></text></g>`);
       laneOut.push((ph) => { const v = at01(c.rd, ph); return c.sw ? (v > 0.5 ? STR.onW : STR.offW) : fv(v) + N + c.un; });
     });
-    const unit_ = p.id === "linear" ? ["ms", W.T * 1e3] : ["µs", per]; for (let k = 0; k <= 4; k++) o.push(`<text class="tick" x="${X((win * k) / 4)}" y="${H - 8}" text-anchor="middle">${num((win * k * unit_[1]) / 4)}${k === 4 ? "" : ""}</text>`);
+    const unit_ = p.id === "linear" ? ["ms", W.T * 1e3] : ["µs", per]; if (zoomed()) { const z = t0(), a = (za - z) * per, b = (zb - z) * per, st = [0.05, 0.1, 0.2, 0.5, 1].find((q) => (b - a) / q <= (sm ? 5 : 9)) || 2; for (let t = Math.ceil(a / st) * st; t <= b + 1e-9; t += st) o.push(`<text class="tick" x="${X(t / per + z)}" y="${H - 8}" text-anchor="middle">${num(Math.abs(t) < 1e-9 ? 0 : t)}</text>`); } else for (let k = 0; k <= 4; k++) o.push(`<text class="tick" x="${X((win * k) / 4)}" y="${H - 8}" text-anchor="middle">${num((win * k * unit_[1]) / 4)}${k === 4 ? "" : ""}</text>`);
     o.push(`<text class="tick" x="${w}" y="${H - 8}" text-anchor="end">${unit_[0]}</text>`, `<line class="cursor" y1="4" y2="${bot}" x1="-9" x2="-9"/>`);
     el.lanes.innerHTML = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${STR.scope}">${o.join("")}</svg>`;
-    laneX = X; X.inv = (px) => clamp(((px - m.l) / (w - m.l - m.r)) * win, 0, win - 1e-6); rds = $$(".rd", el.lanes); laneCur = $(".cursor", el.lanes);
+    laneX = X; X.inv = (px) => clamp(za + ((px - m.l) / (w - m.l - m.r)) * (zb - za), za, zb - 1e-6); rds = $$(".rd", el.lanes); laneCur = $(".cursor", el.lanes);
   }
   let rds = [], laneCur = null;
   function scopeCursor(ph) {
@@ -175,10 +186,10 @@ function mount(p, index) {
   let linPh = 0.1;
   function readView() {
     if (!partIds.length) return;
-    const q = now_(Z.cycle ? phNow() : 0), v = (() => { if (!W || !q[pick]) return q[pick]; const c = W.list.filter((z) => z.part === pick), z = c[1] && q.side !== "pri" ? c[1] : c[0]; if (!z) return q[pick]; const ph = Z.cycle ? phNow() : linPh % 1; return [z.ripple ? q[pick][0] : at01(z.v, ph), at01(z.i, ph)]; })(), cap = pick === "Co" || pick === "Cin", semi = pick === "Q1" || pick === "D1";
-    const heat = p.id === "linear" && pick === "Q1" ? r.Pq : p.id === "loss" && pick === "Q1" ? r.Pq : p.id === "loss" && pick === "D1" ? r.Pd : null;
+    const q = now_(Z.cycle ? phNow() : 0), v = (() => { if (!W || !q[pick]) return q[pick]; const c = W.list.filter((z) => z.part === pick), z = c[1] && q.side !== "pri" ? c[1] : c[0]; if (!z) return q[pick]; const ph = Z.cycle ? phNow() : linPh % 1; return [z.ripple ? q[pick][0] : at01(z.v, ph), at01(z.i, ph)]; })(), cap = pick === "Co" || pick === "Cin" || pick === "C1", semi = pick === "Q1" || pick === "D1";
+    const heat = Z.snub ? (pick === "Q1" ? r.Pq ?? r.P : null) : p.id === "linear" && pick === "Q1" ? r.Pq : p.id === "loss" && pick === "Q1" ? r.Pq : p.id === "loss" && pick === "D1" ? r.Pd : null;
     const amps = v && Math.abs(v[1]) < 5e-4 ? 0 : v && v[1], word = !v || p.id === "linear" ? "" : cap ? (amps > 0 ? STR.charging : amps < 0 ? STR.feeding : STR.idle) : semi ? (amps > 0 || (pick === "Q1" ? q.st === "on" : q.st === "off") ? STR.conducting : STR.blocking) : fly && pick === "L" && q.side ? STR[q.side] : "";
-    if (readSig !== pick) { readSig = pick; el.read.innerHTML = `<p><b>${nm(pick)}.</b> ${STR.parts[family[p.id]][pick]}</p>${v ? `<dl><div><dt>${STR.across}</dt><dd class="v"></dd></div><div><dt>${STR.through}</dt><dd class="i"></dd></div>${heat !== null ? `<div><dt>${STR.heatAvg}</dt><dd class="h"></dd></div>` : ""}</dl>` : ""}`; }
+    if (readSig !== pick + !!v) { readSig = pick + !!v; el.read.innerHTML = `<p><b>${nm(pick)}.</b> ${STR.parts[family[p.id]][pick]}</p>${v ? `<dl><div><dt>${STR.across}</dt><dd class="v"></dd></div><div><dt>${STR.through}</dt><dd class="i"></dd></div>${heat !== null ? `<div><dt>${STR.heatAvg}</dt><dd class="h"></dd></div>` : ""}</dl>` : ""}`; }
     if (v) { const f = (x) => (Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2)); $(".v", el.read).textContent = f(Math.abs(v[0])) + N + "V"; $(".i", el.read).textContent = f(Math.abs(amps)) + N + "A" + (word ? ", " + word : ""); if (heat !== null) $(".h", el.read).textContent = u.W(heat); }
   }
   const goalOk = (g) => Object.entries(g.keep).map(([k, v]) => { const c = cOf(k); return { t: c ? `${X.controls[k]} ${shown_(c, v * c.scale)}` : X.toggle.options[p.toggle.options.indexOf(v)], keep: true, ok: c ? Math.abs(S[k] / c.scale - v) < c.step / 100 : S[k] === v }; })
@@ -192,7 +203,7 @@ function mount(p, index) {
   }
   function sweepView() {
     if (!el.sw.clientWidth) return;
-    const c = cOf(el.sx.value), k = el.sy.value, f = fmtOf(k), K = { "%": 100, "µs": 1e6, "µH": 1e6, mV: 1e3, "mΩ": 1e3, "µΩ": 1e6, mJ: 1e3, mH: 1e3, mm: 1e3, mT: 1e3, mA: 1e3 }, un_ = f(1).split(N)[1] || "", mul = K[un_] || 1;
+    const c = cOf(el.sx.value), k = el.sy.value, f = fmtOf(k), K = { "%": 100, "µs": 1e6, "µH": 1e6, mV: 1e3, nF: 1e9, "µJ": 1e6, "mΩ": 1e3, "µΩ": 1e6, mJ: 1e3, mH: 1e3, mm: 1e3, mT: 1e3, mA: 1e3 }, un_ = f(1).split(N)[1] || "", mul = K[un_] || 1;
     const curve = (s0) => Array.from({ length: 121 }, (_, i) => { const d = c.min + ((c.max - c.min) * i) / 120; return [d, mul * Z.fn({ ...s0, [c.key]: d * c.scale })[k]]; });
     const now = curve(S), old = runs.map((q) => ({ id: q.id, pts: curve(q.s) })), top = Math.max(...now.concat(...old.map((q) => q.pts)).map((q) => q[1])) * 1.12 || 1, sx = S[c.key] / c.scale, sy = mul * r[k];
     swX = plot(el.sw, { x: [c.min, c.max], y: [0, top], xl: plain(X.controls[c.key]) + (c.unit ? ", " + unit(c) : ""), yl: plain(nameOf(k)) + (un_ && !un_.startsWith(":") ? ", " + un_ : ""), series: [...old.map((q) => ({ cls: "run", pts: q.pts })), { cls: "main", pts: now }], dots: [{ cls: "dot", x: sx, y: sy }],
@@ -259,6 +270,30 @@ function mount(p, index) {
       const c = cOf("N"), at = Array.from({ length: 91 }, (_, i) => powder({ ...S, N: 30 + i })), top = 1.12 * Math.max(r.total, Math.min(40, Math.max(...at.map((q) => q.total)))), line = (k) => at.map((q, i) => [30 + i, q[k]]).filter((q) => q[1] <= top);
       xOf = plot(el.pl, { x: [c.min, c.max], y: [0, top], xl: X.plotX, yl: X.plotY, series: [{ cls: "hot", pts: line("Pc") }, { cls: "amps", pts: line("Pw") }, { cls: "main", pts: line("total") }], dots: [{ cls: "dot", x: S.N, y: r.total }], texts: [{ x: S.N, y: r.total, dx: S.N > 95 ? -8 : 8, dy: -10, a: S.N > 95 ? "end" : "start", t: u.W(r.total) }], label: X.plot });
       el.mode.innerHTML = `<span class="key main">${L.t}</span><span class="key hot">${L.c}</span><span class="key amps">${L.w}</span><b class="${r.rise > 40.5 ? "warn" : ""}">${r.rise > 40.5 ? X.badMode : X.okMode}</b>`;
+    } else if (p.id === "off") {
+      const c = cOf("tf"), cur = (q) => [c.min, c.max].map((t) => [t, hardOff({ ...q, tf: t * 1e-9 }).P]), a = cur(S), g = cur(base), mv = S.hang !== base.hang || S.Po !== base.Po || S.Vdc !== base.Vdc || S.f !== base.f, top = 1.1 * a[1][1], x = S.tf * 1e9, cut = (q) => { const m = (q[1][1] - q[0][1]) / (q[1][0] - q[0][0]); return q[1][1] <= top ? q : [q[0], [q[0][0] + (top - q[0][1]) / m, top]]; };
+      xOf = plot(el.pl, { x: [0, c.max], y: [0, top], xl: X.plotX, yl: X.plotY, series: [...(mv && g[0][1] < top ? [{ cls: "ghost", pts: cut(g) }] : []), { cls: "main", pts: a }], dots: [{ cls: "dot", x, y: r.P }], texts: [{ x, y: r.P, dx: x > 1500 ? -9 : 9, dy: x > 1500 ? -6 : 20, a: x > 1500 ? "end" : "start", t: u.W(r.P) }], label: X.plot });
+      el.mode.innerHTML = "";
+    } else if (p.id === "rcd" || p.id === "clamp") {
+      const c = cOf("C"), cl = p.id === "clamp", n = 48, at = (q) => Array.from({ length: n }, (_, i) => { const C = c.min + ((c.max - c.min) * i) / (n - 1); return [C, Z.fn({ ...q, C: C * 1e-9 })]; }), x = S.C * 1e9;
+      if (cl) {
+        const no = at({ ...S, on: "no" }).map(([C, q]) => [C, q.peak]), yes = at({ ...S, on: "yes" }).map(([C, q]) => [C, q.peak]), top = Math.max(600, 1.08 * no[0][1]);
+        xOf = plot(el.pl, { x: [c.min, c.max], y: [0, top], xl: X.plotX, yl: X.plotY, hlines: [{ cls: "limit", v: 2 * S.Vdc }], series: [{ cls: "hot", pts: no }, { cls: "main", pts: yes }], dots: [{ cls: "dot", x, y: r.peak }], texts: [{ x: c.max, y: 2 * S.Vdc, a: "end", dy: 18, cls: "lim", t: L.two }, { x, y: r.peak, dx: 9, dy: -9, t: u.V(r.peak) }], label: X.plot });
+        el.mode.innerHTML = `<span class="key hot">${L.no}</span><span class="key main">${L.yes}</span>`;
+      } else {
+        const a = at(S), top = Math.min(1.1 * Math.max(...a.map((q) => q[1].total)), Math.max(44, 1.3 * r.total)), line = (k) => a.map(([C, q]) => [C, q[k]]).filter((q) => q[1] <= top);
+        xOf = plot(el.pl, { x: [c.min, c.max], y: [0, top], xl: X.plotX, yl: X.plotY, series: [{ cls: "hot", pts: line("Pr") }, { cls: "amps", pts: line("Pq") }, { cls: "main", pts: line("total") }], dots: [{ cls: "dot", x, y: r.total }], texts: [{ x, y: r.total, dx: x > 4.8 ? -8 : 8, dy: x > 4.8 ? -8 : 20, a: x > 4.8 ? "end" : "start", t: u.W(r.total) }], label: X.plot });
+        el.mode.innerHTML = `<span class="key main">${L.t}</span><span class="key hot">${L.r}</span><span class="key amps">${L.q}</span><b class="${r.v0 > 30 ? "warn" : ""}">${r.v0 > 30 ? X.badMode : ""}</b>`;
+      }
+    } else if (p.id === "spike") {
+      const top = Math.max(5, S.Ip * 1.2), xm = Math.max(1000, Math.ceil((r.peak * 1.08) / 100) * 100), soa = (b) => { const o = []; for (let i = 0; i <= 80; i++) { const q = (Math.min(20, top) * i) / 80; o.push([soaV(b, q), q]); } return [[soaV(b, 0), 0], ...o]; }, bad = r.margin < 0;
+      const X_ = plot(el.pl, { x: [0, xm], y: [0, top], xl: X.plotX, yl: X.plotY, areas: [{ cls: "tint2", pts: [[0, 0], ...soa(S.bias), [0, Math.min(20, top)]] }], series: [{ cls: "volt", pts: soa(S.bias) }, { cls: "sketch", pts: [[0, S.Ip / 2], [Math.min(xm, r.book), S.Ip / 2], [368, 0]] }, { cls: bad ? "hot" : "amps", pts: r.e.pts.map((q) => [q[1], q[2]]) }], dots: [{ cls: bad ? "dot bad jd" : "dot jd", x: 0, y: S.Ip }], texts: [{ x: r.peak, y: 0, dy: -10, a: "middle", t: u.V(r.peak) }], label: X.plot }), d = $(".jd", el.pl), qv = W.list.find((q) => q.part === "Q1");
+      paintJ = (ph) => { d.setAttribute("cx", X_(at01(qv.v, ph)).toFixed(1)); d.setAttribute("cy", X_.Y(Math.min(top, at01(qv.i, ph))).toFixed(1)); };
+      xOf = null; el.mode.innerHTML = `<span class="key ${bad ? "hot" : "amps"}">${L.path}</span><span class="key volt">${L.soa}</span><span class="key env2">${L.bk}</span><b class="${bad ? "warn" : ""}">${bad ? X.badMode : X.okMode}</b>`;
+    } else if (p.id === "lossless") {
+      const end = Math.max(4, Math.ceil(r.half * 1e6 * 1.05)), h = r.half * 1e6, V = S.Vdc, ton = r.Ton * 1e6, o = []; for (let i = 0; i <= 60; i++) o.push([(h * i) / 60, -V * Math.cos((Math.PI * i) / 60)]); o.push([end, V]);
+      xOf = plot(el.pl, { x: [0, end], y: [-200, 200], xl: X.plotX, yl: X.plotY, series: [{ cls: "run", pts: [[ton, -200], [ton, 200]] }, { cls: r.done ? "main" : "hot", pts: o }], dots: [{ cls: r.done ? "dot" : "dot bad", x: Math.min(h, ton), y: r.done ? V : r.x }], texts: [{ x: ton, y: -200, dx: ton > end * 0.8 ? -6 : 6, dy: -8, a: ton > end * 0.8 ? "end" : "start", cls: "lim", t: L.off }, { x: Math.min(h, ton), y: r.done ? V : r.x, dx: 9, dy: 20, t: r.done ? u.us(r.half) : u.V(r.x) }], cursor: true, label: X.plot }); xOf.end = ton;
+      el.mode.innerHTML = `<b class="${r.done ? "" : "warn"}">${r.done ? X.okMode : X.badMode}</b>`;
     } else if (p.id === "core") {
       const cs = [125, 60, 26, 14], line = (mu) => { const o = [], end = Math.min(15, MPP[mu].NI / S.N); for (let i = 0; i <= 40; i++) { const I = (end * i) / 40; o.push([I, 1e6 * mppCore({ mu, N: S.N, Ip: I }).Lnow]); } return o; }, ls = cs.map((mu) => [mu, line(mu)]), top = Math.max(200, Math.min(1.12 * ls[0][1][0][1], 5 * Math.max(139, 1e6 * r.L0)));
       const cut = (o) => { const i = o.findIndex((q) => q[1] <= top); return i < 0 ? [] : o.slice(i); };
@@ -277,19 +312,25 @@ function mount(p, index) {
     }
     if (p.id === "loss") el.mode.innerHTML = `<span class="key heat">${L.p}</span>${r.valid ? "" : `<b class="warn">${X.invalid}</b>`}`;
   }
-  let paintJ = null;
+  let paintJ = null, snKey = "";
   function benchFrame(ph) {
     $$(".seg button", root).forEach((b) => { const on = String(b.dataset.st === mode); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); });
-    el.time.value = ph; const t = (ph * r.T * 1e6).toFixed(2) + N + "µs"; $(".scrub output", root).textContent = t; el.time.setAttribute("aria-valuetext", t);
+    const [za, zb] = span(); el.time.value = (ph - za) / (zb - za); const t = ((ph - t0()) * r.T * 1e6).toFixed(2).replace("-0.00", "0.00") + N + "µs"; $(".scrub output", root).textContent = t; el.time.setAttribute("aria-valuetext", t);
     if (p.id === "layers") {
       const c = Math.cos(2 * Math.PI * ph), s = Math.sin(2 * Math.PI * ph), q = $$(".jq", el.over), jf = $$(".jf", el.over), M = B.STRIPS, top = Math.hypot(...layerJ(r.X, S.p, 1));
       for (let m = 0; m < S.p; m++) for (let i = 0; i <= M; i++) { const [a, b] = layerJ(r.X, m + 1, i === M ? 1 : (i + 0.5) / M), v = a * c - b * s, f = Math.min(1, Math.abs(v) / top) ** 0.75; for (const e of i === M ? [jf[m]] : [q[2 * (m * M + i)], q[2 * (m * M + i) + 1]]) { e.style.fill = v < 0 ? "var(--volt)" : "var(--amp)"; e.style.fillOpacity = f.toFixed(3); } }
       if (paintJ) paintJ(ph);
     }
+    if (Z.snub) {
+      const q = now_(ph), ll = p.id === "lossless", a = [["sn-src", q.L[1]], ["sn-q", q.Q1[1]], [ll ? "sn-back" : "sn-cap", q.D1 ? q.D1[1] : 0], ["sn-dis", q.R1 ? q.R1[1] : q.L1 ? q.L1[1] : 0], ["sn-clamp", q.Tc ? q.Tc[1] : 0]].filter((z) => z[1] > 0.02), key = a.map((z) => z[0]).join();
+      if (key !== snKey || !el.flow.firstChild) { snKey = key; el.flow.innerHTML = B.flow(a.map((z) => z[0]), a.map((z) => z[1])); } else { const w1 = $$(".amp", el.flow), w2 = $$(".amp-dash", el.flow); a.forEach((z, i) => { const w = B.ampWidth(z[1]); w1[i].style.strokeWidth = w.toFixed(2); w2[i].style.strokeWidth = Math.max(1.2, w * 0.42).toFixed(2); }); }
+      $$("[data-z]", root).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === view)));
+      const c = $(".cursor", el.pl); if (c && xOf && !Z.px) { const x = xOf(Math.min(ph * r.T * 1e6, xOf.end)); c.setAttribute("x1", x); c.setAttribute("x2", x); } if (paintJ) paintJ(ph); readView();
+    }
     scopeCursor(ph);
   }
   function drawFlow(force) {
-    if (Z.bench) return benchFrame(phNow());
+    if (Z.bench || Z.snub) return benchFrame(phNow());
     const ph = Z.cycle ? phNow() : 0, q = now_(ph), st = q.st, amps = Z.cycle && p.id !== "loss" ? [q.iL, r.Io ?? S.Io ?? 5] : null;
     if (st !== shown || force) { shown = st; const [names, a] = flows(p.id, st, S, r); if (amps && st !== "dead") a[0] = q.iL; el.flow.classList.toggle("sec", fly && st === "off"); el.flow.innerHTML = B.flow(names, a); $$(".seg button", root).forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.st === mode)); b.classList.toggle("live", (mode === "run" || mode === "scrub") && b.dataset.st === st); }); }
     else if (amps && st !== "dead") { const w = B.ampWidth(q.iL); $(".amp", el.flow).style.strokeWidth = w.toFixed(2); $(".amp-dash", el.flow).style.strokeWidth = Math.max(1.2, w * 0.42).toFixed(2); }
@@ -315,9 +356,10 @@ function mount(p, index) {
     el.cause.innerHTML = ch.length ? `<strong>${ch.join("; ")}</strong>${li("▲ " + STR.up + ":", up, "up")}${li("▼ " + STR.down + ":", down, "down")}${li(STR.same + ":", eq, "eq")}` : added ? STR.atStart : STR.atBook;
     if (Z.bar) { const v = Z.bar(r), t = v.reduce((a, b) => a + b, 0); el.track.innerHTML = v.map((q, i) => q / t > 1e-6 ? `<span class="b${i}" style="flex:${(q / t).toFixed(4)}"></span>` : "").join("") + `<span class="barkey">${v.map((q, i) => `<span class="k${i}">${X.bar.items[i]} ${u.W(q)}</span>`).join("")}</span>`; }
     el.ol.innerHTML = STEPS[p.id](S, r, u).map(([a, b]) => `<li><span>${a}</span><div>${b}</div></li>`).join("");
-    const db = Z.bench ? null : $('[data-st="dead"]', root); if (db) { db.disabled = r.Tdead < 1e-9; if (db.disabled && mode === "dead") mode = "off"; }
+    const db = Z.bench || Z.snub ? null : $('[data-st="dead"]', root); if (db) { db.disabled = r.Tdead < 1e-9; if (db.disabled && mode === "dead") mode = "off"; }
     el.svg.setAttribute("aria-label", `${X.title}. ` + Object.keys(Z.outs).map((k) => `${X.outs[k].replace(/<[^>]+>/g, "")}: ${Z.outs[k](r[k])}`).join("; "));
     if (p.id !== "core") { W = waves(p.id, S, r); minis(); lanes(); }
+    if (Z.snub) { const [a, b] = span(); if (phase <= a || phase >= b) phase = a + (view === "on" ? 0.25 : 0.45) * (b - a); }
     drawPlot(); drawFlow(true);
   }
   p.controls.forEach((c) => $(`#${p.id}-${c.key}`).addEventListener("input", (e) => { const v = +e.target.value; S[c.key] = v === c.val ? base[c.key] : v * c.scale; update(); }));
@@ -325,10 +367,11 @@ function mount(p, index) {
   $(".reset", root).addEventListener("click", () => { goal = null; Object.assign(S, base); update(); });
   $$(".seg button", root).forEach((b) => b.addEventListener("click", () => { mode = b.dataset.st; drawFlow(true); }));
   const scrub = (ph) => { mode = "scrub"; phase = clamp(ph, 0, 0.9999); drawFlow(false); };
-  if (el.time) el.time.addEventListener("input", () => scrub(+el.time.value));
+  if (el.time) el.time.addEventListener("input", () => { const [a, b] = span(); scrub(a + +el.time.value * (b - a)); });
+  $$("[data-z]", root).forEach((b) => b.addEventListener("click", () => { view = b.dataset.z; const [a, z] = span(); phase = a + (view === "on" ? 0.25 : 0.45) * (z - a); minis(); lanes(); drawFlow(true); }));
   const drag = (box, act) => { box.addEventListener("pointerdown", (e) => { if (e.button) return; const sv = $("svg", box), go = (ev) => act(ev.clientX - box.getBoundingClientRect().left); if (!sv) return; try { box.setPointerCapture(e.pointerId); } catch {} go(e); const mv = (ev) => go(ev), end = () => { box.removeEventListener("pointermove", mv); box.removeEventListener("pointerup", end); box.removeEventListener("pointercancel", end); }; box.addEventListener("pointermove", mv); box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end); }); };
   const setTo = (c, v) => { const d = +(c.min + Math.round((v - c.min) / c.step) * c.step).toFixed(4); S[c.key] = d === c.val ? base[c.key] : clamp(d, c.min, c.max) * c.scale; update(); };
-  if (p.id !== "loss" && p.id !== "core" && p.id !== "layers") { el.pl.classList.add("drag"); drag(el.pl, (px) => { const v = xOf.inv(px); if (Z.px) setTo(cOf(Z.px), v); else scrub((v * 1e-6 / r.T) % 1); }); }
+  if (p.id !== "loss" && p.id !== "core" && p.id !== "layers" && p.id !== "spike") { el.pl.classList.add("drag"); drag(el.pl, (px) => { const v = xOf.inv(px); if (Z.px) setTo(cOf(Z.px), v); else scrub((v * 1e-6 / r.T) % 1); }); }
   el.sw.classList.add("drag"); drag(el.sw, (px) => setTo(cOf(el.sx.value), swX.inv(px)));
   el.sx.addEventListener("change", sweepView); el.sy.addEventListener("change", sweepView);
   if (el.lanes) { el.lanes.classList.add("drag"); drag(el.lanes, (px) => { if (!laneX) return; const x = laneX.inv(px); if (Z.cycle) scrub(x % 1); else { linPh = x; scopeCursor(x); } }); }
@@ -348,12 +391,12 @@ function mount(p, index) {
     if (isPredict) $(".try", box).addEventListener("click", () => { Object.assign(S, base, q.apply || {}); if (q.state) mode = q.state; update(); $(".lab", root).scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" }); });
   }));
   quiz($(".predict", root), X.predict, true); quiz($(".check", root), X.check, false);
-  const lab = { visible: false, step(dt) { if (!Z.cycle || mode !== "run") return; phase = (phase + dt / 7) % 1; drawFlow(false); }, resize: () => { minis(); lanes(); drawPlot(); drawFlow(true); sweepView(); }, S, update, get r() { return r; } };
+  const lab = { visible: false, step(dt) { if (!Z.cycle || mode !== "run") return; const [a, b] = span(); phase = phase + (dt / 7) * (b - a); if (phase >= b) phase = a; drawFlow(false); }, resize: () => { minis(); lanes(); drawPlot(); drawFlow(true); sweepView(); }, S, update, get r() { return r; } };
   const io = new IntersectionObserver((es) => { lab.visible = es.at(-1).isIntersecting; root.classList.toggle("off", !lab.visible); }, { rootMargin: "80px 0px" }); io.observe($(".board", root));
   let lastW = 0; const ro = new ResizeObserver(() => { const w = el.pl.clientWidth; if (w && w !== lastW) { lastW = w; lab.resize(); } }); ro.observe(el.pl);
   runsView(); update(); if (partIds.length) choose(pick); labs.push(lab);
 }
-for (const ch of [1, 4, 7]) PROBLEMS.filter((p) => (p.ch || 1) === ch).forEach(mount);
+for (const ch of [1, 4, 7, 11]) PROBLEMS.filter((p) => (p.ch || 1) === ch).forEach(mount);
 { const c = SPEC.loss.cfg, sc = B.scene({ ...c, lit: "s2" }, { Q1: 30, D1: 24, L: 1.05, C: 1 }); $(".hero").innerHTML = sc.under + B.flow(["in-s1-s2-load"], [5]) + sc.over; }
 let last = 0;
 requestAnimationFrame(function tick(t) { const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; for (const l of labs) if (l.visible) l.step(dt); requestAnimationFrame(tick); });
