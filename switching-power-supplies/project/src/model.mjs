@@ -172,6 +172,7 @@ export function flyInstant(id, s, r, ph) {
 const seg = (r, f) => { const a = r.Ton / r.T, b0 = a + (r.Tr ?? r.Tfall ?? r.T - r.Ton) / r.T, b = b0 > 1 - 1e-6 ? 1 : b0, o = []; for (const [p, q] of [[0, a], [a, b], [b, 1]]) if (q - p > 1e-6) { const e = Math.min(1e-7, (q - p) / 10); o.push([p, f(p + e)], [q, f(q - e)]); } return o; };
 export const at01 = (pts, x) => { for (let j = 1; j < pts.length; j++) if (x <= pts[j][0]) { const [a, b] = [pts[j - 1], pts[j]]; return b[0] - a[0] < 1e-12 ? b[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return pts.at(-1)[1]; };
 export function waves(id, s, r) {
+  if (r.waves) return r.waves(s, r);
   if (r.loop) return waves12(id, s, r);
   if (r.cf) return waves05(id, s, r);
   if (r.hb) return waves03(id, s, r);

@@ -1,6 +1,6 @@
 // The power stage as a real board, drawn with the anatomy kit (k).
 // Series parts stand on the back rail, shunt parts between the rails, the return rail runs along the front.
-export function boardKit(k) {
+export function boardKit(k, PLANS = {}) {
   const W = 760, H = 430;
   const PCB = { x: -152, y: -78, w: 306, d: 152, r: 5 }, PCB_H = 3.2, FOOT = 7;
   const TOP = -34, GND = 46, S1 = -52, MID = 0, S2 = 50, CO = 96, RL = 131, IN = -104, TERM = -138;
@@ -340,6 +340,26 @@ export function boardKit(k) {
     "pw-co": [[PX.Co, OUT], [PX.Co, BY], [PX.Load, BY], [PX.Load, OUT], [PX.Co, OUT]],
     "inv-off": [[MID, TOP], [MID, GND], [RL, GND], [RL, TOP], [MID, TOP]],
   };
+  // Boards described as data (chapter files, PLANS). cu: [width, x, y, x, y, ...]; loops: [part, sign, floor points].
+  for (const [name, q] of Object.entries(PLANS)) q.loops.forEach((l, i) => { path[`p-${name}-${i}`] = l[2]; });
+  const strip = ([w, ...c]) => { const o = []; for (let i = 0; i + 3 < c.length; i += 2) { const [a, b, x, y] = c.slice(i, i + 4); o.push(cu(Math.min(a, x) - (a === x ? w / 2 : 0), Math.min(b, y) - (b === y ? w / 2 : 0), Math.abs(x - a) + (a === x ? w : 0), Math.abs(y - b) + (b === y ? w : 0))); } return o.join(""); };
+  // Each kind of part: how to draw it at its size, and where a probe touches it.
+  const KIND = {
+    sink: { s: 26, d: (x, y, s, o) => sinkPart(x, y, s, o), tip: (x, y, s) => [x - 8, y - 6, s] }, diode: { s: 22, d: (x, y, s, o) => sinkPart(x, y, s, { leads: 2, w: 32, ...o }), tip: (x, y, s) => [x - 8, y - 6, s] },
+    choke: { s: 0.72, d: (x, y, s, o) => choke(x, y, s, o), tip: (x, y, s) => [x, y, 2 + 32 * s] }, xfmr: { s: 0.86, d: (x, y, s, o) => choke(x, y, s, { split: 3, ...o }), tip: (x, y, s) => [x, y, 2 + 32 * s] },
+    can: { s: 1, d: (x, y, s, o) => can(x, y, 9.8 * s, 28 * s, o), tip: (x, y, s) => [x, y, 28 * s] }, film: { s: 0.7, d: (x, y, s, o) => film(x, y, s, o.lit), tip: (x, y, s) => [x, y + 4, 1.6 + 19 * s] }, drum: { s: 0.9, d: (x, y, s) => drum(x, y, s), tip: (x, y, s) => [x, y, 4 + 9 * s] },
+    small: { s: 1, d: (x, y, s, o) => smallDiode(x, y, !!o.along), tip: (x, y) => [x, y, 5.5] }, hot: { s: 0.8, d: (x, y, s, o) => hotResistor(x, y, s, o.heat || 0), tip: (x, y, s) => [x, y, 4 + 11 * s] }, chip: { s: 1, d: (x, y) => chip(x, y), tip: (x, y) => [x, y, 5] }, chipR: { s: 1, d: (x, y) => chipR(x, y), tip: (x, y) => [x, y, 3] }, chipC: { s: 1, d: (x, y, s) => chipC(x, y, s), tip: (x, y, s) => [x, y, 6 * s] },
+    load: { s: 1, d: (x, y) => load(x, y), tip: (x, y) => [x, y, 17.4] }, term: { s: 1, d: (x, y) => terminal(y, x), tip: (x, y) => [x - 2.5, y, 15.4] }, bar: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1, o.z, o.h, { tone: "mid", className: "ferrite" }, 3, 0.6), tip: (x, y) => [x, y, 0] },
+    block: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1.2, 0, o.h, { tone: "mid", crease: "lo", className: o.cls || "epoxy", inner: L(k.sideSeam({ x: x - o.w / 2, y: y - o.d / 2, w: o.w, d: o.d, r: 1.2 }, o.h * 0.82, P, 3), { tone: "faint" }) }, 3, 0.7), tip: (x, y, s, o) => [x, y, o.h] },
+  };
+  function planScene(cfg, z) {
+    const q = PLANS[cfg.pw], hide = z.hide || [], list = q.parts.filter((p) => !hide.includes(p.id)).map((p) => ({ ...p, key: k.depthOf([p.x, p.y + (p.o?.dz || 0), 0], P) })).sort((a, b) => a.key - b.key);
+    const labels = q.parts.filter((p) => p.lab && !(hide.includes(p.id) && !p.keep)).map((p) => silk(p.lab[1], p.lab[2], p.lab[0], p.lab[3] || 9)).join("") + (q.silk || []).map((l) => silk(l[1], l[2], l[0], l[3] || 9)).join("");
+    const pad = q.parts.filter((p) => hide.includes(p.id) && p.pad).map((p) => pads([[p.x, p.y, ...p.pad]])).join("");
+    return { under: base() + q.cu.map(strip).join("") + (q.via || []).map(via).join(""), over: labels + pad + list.map((p) => { const m = KIND[p.t], s = z[p.id] ?? p.s ?? m.s, g = m.d(p.x, p.y, s, { ...(p.o || {}), lit: cfg.lit === p.id, heat: z.heat?.[p.id] }); return p.id[0] === "_" ? g : part(p.id, g); }).join("") };
+  }
+  const planProbes = (cfg, z) => Object.fromEntries(PLANS[cfg.pw].parts.filter((p) => p.at && !(z.hide || []).includes(p.id)).map((p) => { const m = KIND[p.t]; return [p.id, { at: p.at[1] ? [p.at[0], 1] : [[14, 162, 310, 458, 606][p.at[0]], 0], tip: at(m.tip(p.x, p.y, z[p.id] ?? p.s ?? m.s, p.o || {})) }]; }));
+  const loops = (pw) => PLANS[pw].loops.map((l, i) => [`p-${pw}-${i}`, l[0], l[1]]);
   function flow(names, amps, dim = 0) {
     const o = [];
     names.forEach((name, i) => {
@@ -349,7 +369,7 @@ export function boardKit(k) {
       let tips = "";
       for (let j = 0; j < pts.length - 1; j++) {
         const [a0, b0] = [pts[j], pts[j + 1]], len = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), u = [(b0[0] - a0[0]) / len, (b0[1] - a0[1]) / len];
-        const spots = /^(pw|h|f|m)-/.test(name) ? (len > 22 ? [a0[1] === b0[1] ? (a0[0] + b0[0]) / 2 : (a0[1] + b0[1]) / 2] : []) : a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
+        const spots = /^(pw|h|f|m|p)-/.test(name) ? (len > 22 ? [a0[1] === b0[1] ? (a0[0] + b0[0]) / 2 : (a0[1] + b0[1]) / 2] : []) : a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
         for (const s of spots) {
           const horiz = a0[1] === b0[1], c = horiz ? [s, a0[1]] : [a0[0], s];
           const lo = horiz ? Math.min(a0[0], b0[0]) : Math.min(a0[1], b0[1]), hi = horiz ? Math.max(a0[0], b0[0]) : Math.max(a0[1], b0[1]), v = horiz ? c[0] : c[1];
@@ -367,6 +387,7 @@ export function boardKit(k) {
   const part = (name, svg) => (svg ? `<g class="part" data-p="${name}">${svg}</g>` : "");
   const ampWidth = (a) => Math.min(7, 1.6 + 0.62 * a);
   function scene(cfg, size, changed = {}) {
+    if (PLANS[cfg.pw]) return planScene(cfg, size);
     if (cfg.bench === "core") return coreScene(size);
     if (cfg.snub) return snubScene(cfg, size);
     if (cfg.loop) return loopScene(cfg, size);
@@ -404,6 +425,7 @@ export function boardKit(k) {
   // Where a small scope sits (left, top) and the point on its part that it probes.
   const top3 = (x, y, z) => at([x, y, z]);
   function probes(cfg, size) {
+    if (PLANS[cfg.pw]) return planProbes(cfg, size);
     if (cfg.bench) return cfg.bench === "core" ? { L: { at: [310, 0], tip: top3(-8, -12, 2 + 32 * size.L) } } : {};
     if (cfg.loop) {
       const up = [162, 310, 458, 606], o = { D1: { at: [14, 0], tip: cfg.loop === "sine" ? top3(SX_ - 7, LY, 21) : top3(LX.D1 - 10, LY - 6, 24) }, Co: { at: [up[2], 0], tip: top3(LX.Co, LY + 2, 27 * size.C) }, Load: { at: [up[3], 0], tip: top3(LX.Load, LY + 4, 17.4) } };
@@ -431,5 +453,5 @@ export function boardKit(k) {
     o.Co = { at: [up[3], 0], tip: top3(CO + 4, 0, coH) }; o.Load = { at: [up[4], 0], tip: top3(RL, 0, 17.4) };
     return o;
   }
-  return { W, H, STRIPS, scene, flow, ampWidth, probes };
+  return { W, H, STRIPS, scene, flow, ampWidth, probes, loops };
 }

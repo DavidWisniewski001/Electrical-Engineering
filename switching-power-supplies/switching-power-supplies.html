@@ -180,8 +180,8 @@ footer{padding:24px 0 60px}
 .cap2{font-weight:600;margin:12px 0 2px}.pl2 .lab{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;display:initial;font-size:14px;font-weight:500;fill:var(--ink)}.pl2 .lab.lim{fill:var(--heat)}.pl2 svg{display:block}.pl2 .heat{stroke:none}[data-alarm=EA] .part[data-p=EA] .iso-edge{stroke:var(--heat)!important;stroke-width:1.6}
 </style></head>
 <body class="iso" data-theme="light">
-<header class="top"><div><h1>Switching power supplies</h1><p class="lede">Forty problems on Chapters 1, 2, 3, 4, 5, 7, 11 and 12 of Pressman, Billings and Morey. Most come straight from the book, and the rest use its circuits with values chosen for this lesson. Move a value, probe the voltage and current at every part, step through the switching cycle, or take on a design challenge.</p><p class="source">Book: <cite>Switching Power Supply Design</cite>, 3rd edition, McGraw-Hill, 2009. Page numbers are the printed ones.</p></div><svg class="iso-svg hero" viewBox="0 50 760 380" aria-hidden="true"></svg><p class="safety"><strong>For learning, not for sign-off.</strong> These are the book's first-order formulas with ideal or near-ideal parts. A real supply can hold a lethal charge after it is unplugged, and a choke that saturates can destroy its transistor. Check any design against datasheets and measurements on a working unit.</p></header>
-<nav aria-label="Problems"><div class="chs" role="group" aria-label="Chapter"><button type="button" data-ch="1">Chapter 1: basics</button><button type="button" data-ch="2">Chapter 2: push-pull and forward</button><button type="button" data-ch="3">Chapter 3: bridges</button><button type="button" data-ch="4">Chapter 4: flyback</button><button type="button" data-ch="5">Chapter 5: current mode</button><button type="button" data-ch="7">Chapter 7: magnetics</button><button type="button" data-ch="11">Chapter 11: snubbers</button><button type="button" data-ch="12">Chapter 12: feedback loop</button></div><div><a href="#linear" data-c="1">Linear regulator</a><a href="#loss" data-c="1">Buck losses</a><a href="#choke" data-c="1">Buck choke</a><a href="#cap" data-c="1">Output capacitor</a><a href="#boost" data-c="1">Boost</a><a href="#invert" data-c="1">Inverter</a><a href="#master" data-c="2">Master and slave</a><a href="#walk" data-c="2">Flux walking</a><a href="#pheat" data-c="2">Push-pull losses</a><a href="#reset" data-c="2">Core reset</a><a href="#ends" data-c="2">Which forward converter</a><a href="#mains" data-c="3">The voltage link</a><a href="#block" data-c="3">The blocking capacitor</a><a href="#shoot" data-c="3">Shoot-through</a><a href="#bridge" data-c="3">Half or full bridge</a><a href="#stress" data-c="4">Turns ratio</a><a href="#dcm" data-c="4">50 W design</a><a href="#fcap" data-c="4">Flyback capacitor</a><a href="#ccm" data-c="4">Two modes</a><a href="#core" data-c="4">Core saturation</a><a href="#peak" data-c="5">Slope compensation</a><a href="#turnon" data-c="5">Turn-on snubber</a><a href="#overlap" data-c="5">Voltage-fed or current-fed</a><a href="#feed" data-c="5">Flyback current-fed</a><a href="#xcore" data-c="7">Core power</a><a href="#layers" data-c="7">Proximity effect</a><a href="#gap" data-c="7">Gapped choke</a><a href="#kool" data-c="7">Powder toroid</a><a href="#powder" data-c="7">Core materials</a><a href="#swing" data-c="7">Swinging choke</a><a href="#off" data-c="11">Turn-off loss</a><a href="#rcd" data-c="11">RCD snubber</a><a href="#spike" data-c="11">Leakage spike</a><a href="#lossless" data-c="11">Lossless snubber</a><a href="#clamp" data-c="11">Clamp transformer</a><a href="#lcf" data-c="12">The filter's delay</a><a href="#type2" data-c="12">Type 2 loop</a><a href="#type3" data-c="12">Type 3 loop</a><a href="#cond" data-c="12">Hidden oscillation</a><a href="#flyloop" data-c="12">Flyback loop</a><a href="#recap" data-c="1">Recap</a><a href="#recap-forward" data-c="2">Recap</a><a href="#recap-bridge" data-c="3">Recap</a><a href="#recap-flyback" data-c="4">Recap</a><a href="#recap-current" data-c="5">Recap</a><a href="#recap-magnetics" data-c="7">Recap</a><a href="#recap-snubbers" data-c="11">Recap</a><a href="#recap-loop" data-c="12">Recap</a></div></nav>
+<header class="top"><div><h1>Switching power supplies</h1><p class="lede">Forty-four problems on Chapters 1 to 7, 11 and 12 of Pressman, Billings and Morey. Most come straight from the book, and the rest use its circuits with values chosen for this lesson. Move a value, probe the voltage and current at every part, step through the switching cycle, or take on a design challenge.</p><p class="source">Book: <cite>Switching Power Supply Design</cite>, 3rd edition, McGraw-Hill, 2009. Page numbers are the printed ones.</p></div><svg class="iso-svg hero" viewBox="0 50 760 380" aria-hidden="true"></svg><p class="safety"><strong>For learning, not for sign-off.</strong> These are the book's first-order formulas with ideal or near-ideal parts. A real supply can hold a lethal charge after it is unplugged, and a choke that saturates can destroy its transistor. Check any design against datasheets and measurements on a working unit.</p></header>
+<nav aria-label="Problems"><div class="chs" role="group" aria-label="Chapter"><button type="button" data-ch="1">Chapter 1: basics</button><button type="button" data-ch="2">Chapter 2: push-pull and forward</button><button type="button" data-ch="3">Chapter 3: bridges</button><button type="button" data-ch="4">Chapter 4: flyback</button><button type="button" data-ch="5">Chapter 5: current mode</button><button type="button" data-ch="6">Chapter 6: special circuits</button><button type="button" data-ch="7">Chapter 7: magnetics</button><button type="button" data-ch="11">Chapter 11: snubbers</button><button type="button" data-ch="12">Chapter 12: feedback loop</button></div><div><a href="#linear" data-c="1">Linear regulator</a><a href="#loss" data-c="1">Buck losses</a><a href="#choke" data-c="1">Buck choke</a><a href="#cap" data-c="1">Output capacitor</a><a href="#boost" data-c="1">Boost</a><a href="#invert" data-c="1">Inverter</a><a href="#master" data-c="2">Master and slave</a><a href="#walk" data-c="2">Flux walking</a><a href="#pheat" data-c="2">Push-pull losses</a><a href="#reset" data-c="2">Core reset</a><a href="#ends" data-c="2">Which forward converter</a><a href="#mains" data-c="3">The voltage link</a><a href="#block" data-c="3">The blocking capacitor</a><a href="#shoot" data-c="3">Shoot-through</a><a href="#bridge" data-c="3">Half or full bridge</a><a href="#stress" data-c="4">Turns ratio</a><a href="#dcm" data-c="4">50 W design</a><a href="#fcap" data-c="4">Flyback capacitor</a><a href="#ccm" data-c="4">Two modes</a><a href="#core" data-c="4">Core saturation</a><a href="#peak" data-c="5">Slope compensation</a><a href="#turnon" data-c="5">Turn-on snubber</a><a href="#overlap" data-c="5">Voltage-fed or current-fed</a><a href="#feed" data-c="5">Flyback current-fed</a><a href="#xcore" data-c="7">Core power</a><a href="#layers" data-c="7">Proximity effect</a><a href="#gap" data-c="7">Gapped choke</a><a href="#kool" data-c="7">Powder toroid</a><a href="#powder" data-c="7">Core materials</a><a href="#swing" data-c="7">Swinging choke</a><a href="#off" data-c="11">Turn-off loss</a><a href="#rcd" data-c="11">RCD snubber</a><a href="#spike" data-c="11">Leakage spike</a><a href="#lossless" data-c="11">Lossless snubber</a><a href="#clamp" data-c="11">Clamp transformer</a><a href="#lcf" data-c="12">The filter's delay</a><a href="#type2" data-c="12">Type 2 loop</a><a href="#type3" data-c="12">Type 3 loop</a><a href="#cond" data-c="12">Hidden oscillation</a><a href="#flyloop" data-c="12">Flyback loop</a><a href="#scr" data-c="6">Thyristor half bridge</a><a href="#single" data-c="6">One thyristor</a><a href="#cuk" data-c="6">Cuk converter</a><a href="#royer" data-c="6">Royer oscillator</a><a href="#recap" data-c="1">Recap</a><a href="#recap-forward" data-c="2">Recap</a><a href="#recap-bridge" data-c="3">Recap</a><a href="#recap-flyback" data-c="4">Recap</a><a href="#recap-current" data-c="5">Recap</a><a href="#recap-6" data-c="6">Recap</a><a href="#recap-magnetics" data-c="7">Recap</a><a href="#recap-snubbers" data-c="11">Recap</a><a href="#recap-loop" data-c="12">Recap</a></div></nav>
 <main><section class="prob" id="linear" data-c="1"></section>
 <section class="prob" id="loss" data-c="1"></section>
 <section class="prob" id="choke" data-c="1"></section>
@@ -215,7 +215,13 @@ footer{padding:24px 0 60px}
 <section class="prob" id="overlap" data-c="5"></section>
 <section class="prob" id="feed" data-c="5"></section><section class="recap" id="recap-current" data-c="5"><h2>Two ways to put the current in charge</h2><p>Current-mode control is a way to decide when a pulse ends. Current-fed converters are a different circuit. Either can be used without the other.</p>
 <table><thead><tr><th scope="col">Idea</th><th scope="col">What limits the current</th><th scope="col">What it cures</th><th scope="col">What it costs</th></tr></thead><tbody><tr><th scope="row">Current-mode control</th><td data-l="What limits the current">The controller, pulse by pulse</td><td data-l="What it cures">Flux walking, and slow response to the line</td><td data-l="What it costs">Slope compensation above 50% on-time</td></tr><tr><th scope="row">Current-fed bridge</th><td data-l="What limits the current">A choke in front of the bridge</td><td data-l="What it cures">Shoot-through and output chokes</td><td data-l="What it costs">A buck stage, and a clamp for gaps</td></tr><tr><th scope="row">Flyback current-fed push-pull</th><td data-l="What limits the current">The primary of a flyback transformer</td><td data-l="What it cures">The buck stage as well</td><td data-l="What it costs">High peak currents at low input</td></tr></tbody></table>
-<ol><li>Peak-current control needs a falling control level above 50% on-time. Half the choke's down-slope is the standard choice.</li><li>A small choke in the diode's path takes the voltage while the transistor's current rises. The heat moves to a resistor and does not disappear.</li><li>A bridge fed from a capacitor must never overlap its pulses. One fed from a choke must never leave a gap.</li><li>With a choke in front, a push-pull works with on-times both below and above half a cycle, so it can take a wide range of inputs.</li></ol><h2 class="nx">Next: Chapter 7, transformers and chokes</h2><p>The circuits of these chapters all came back to their cores: how much energy they hold, how much current they survive and how their windings heat up. Chapter 7 designs those parts properly. Chapter 6 of the book, on resonant and other special circuits, is not in this lesson yet.</p><button type="button" class="try" data-goto="7">Open Chapter 7</button></section>
+<ol><li>Peak-current control needs a falling control level above 50% on-time. Half the choke's down-slope is the standard choice.</li><li>A small choke in the diode's path takes the voltage while the transistor's current rises. The heat moves to a resistor and does not disappear.</li><li>A bridge fed from a capacitor must never overlap its pulses. One fed from a choke must never leave a gap.</li><li>With a choke in front, a push-pull works with on-times both below and above half a cycle, so it can take a wide range of inputs.</li></ol><h2 class="nx">Next: Chapter 6, special circuits</h2><p>Chapters 1 to 5 cover the circuits in most power supplies. Chapter 6 collects four that solve a special problem: very high power, very low ripple, or very few parts.</p><button type="button" class="try" data-goto="6">Open Chapter 6</button></section>
+<section class="prob" id="scr" data-c="6"></section>
+<section class="prob" id="single" data-c="6"></section>
+<section class="prob" id="cuk" data-c="6"></section>
+<section class="prob" id="royer" data-c="6"></section><section class="recap" id="recap-6" data-c="6"><h2>Four circuits for special jobs</h2><p>Each of these does one thing better than the usual converters, and asks for something in return.</p>
+<table><thead><tr><th scope="col">Circuit</th><th scope="col">What it is good at</th><th scope="col">What it needs</th></tr></thead><tbody><tr><th scope="row">Thyristor half bridge</th><td data-l="What it is good at">Kilowatts from two cheap switches</td><td data-l="What it needs">A returning half-wave of at least 6 µs</td></tr><tr><th scope="row">Single thyristor</th><td data-l="What it is good at">A kilowatt from one switch</td><td data-l="What it needs">Reflected voltage under half the input</td></tr><tr><th scope="row">Cuk converter</th><td data-l="What it is good at">Smooth current at both ends</td><td data-l="What it needs">A capacitor that carries all the power</td></tr><tr><th scope="row">Current-fed Royer</th><td data-l="What it is good at">A few watts from very few parts</td><td data-l="What it needs">A square-loop core and a choke</td></tr></tbody></table>
+<ol><li>A thyristor in a ringing circuit turns itself off, if the returning half-wave lasts long enough.</li><li>The voltage reflected from the output must leave enough for the current to turn around, at every load.</li><li>Two chokes that see the same voltage can share a core, and the right coupling moves all of the ripple to one of them.</li><li>A choke in front of the center tap turns the Royer's worst moment into its easiest one.</li></ol><h2 class="nx">Next: Chapter 7, transformers and chokes</h2><p>The circuits of these chapters all came back to their cores: how much energy they hold, how much current they survive and how their windings heat up. Chapter 7 designs those parts properly.</p><button type="button" class="try" data-goto="7">Open Chapter 7</button></section>
 <section class="prob" id="xcore" data-c="7"></section>
 <section class="prob" id="layers" data-c="7"></section>
 <section class="prob" id="gap" data-c="7"></section>
@@ -237,7 +243,7 @@ footer{padding:24px 0 60px}
 <section class="prob" id="cond" data-c="12"></section>
 <section class="prob" id="flyloop" data-c="12"></section><section class="recap" id="recap-loop" data-c="12"><h2>Which amplifier for which filter</h2><p>The power stage decides what the error amplifier has to do. Look at the slope of its gain at the crossover first.</p>
 <table><thead><tr><th scope="col">Power stage</th><th scope="col">Slope at the crossover</th><th scope="col">Its lag there</th><th scope="col">Error amplifier</th></tr></thead><tbody><tr><th scope="row">Choke and capacitor with ESR</th><td data-l="Slope at the crossover">−1</td><td data-l="Its lag there">About 97°</td><td data-l="Error amplifier">Type 2, flat at the crossover</td></tr><tr><th scope="row">Choke and capacitor without ESR</th><td data-l="Slope at the crossover">−2</td><td data-l="Its lag there">180°</td><td data-l="Error amplifier">Type 3, rising at the crossover</td></tr><tr><th scope="row">Discontinuous flyback</th><td data-l="Slope at the crossover">Flat</td><td data-l="Its lag there">About 13°</td><td data-l="Error amplifier">Type 2, falling at the crossover</td></tr></tbody></table>
-<ol><li>The output filter shrinks a signal and delays it by up to 180°. The capacitor's ESR gives part of that delay back.</li><li>With an ESR zero below the crossover, a Type 2 amplifier is enough: flat gain at the crossover, more below it, less above.</li><li>Without ESR the filter lags 180°. A Type 3 amplifier wins the missing phase back with two zeros and two poles.</li><li>High gain can hide a frequency where the phase passes 360°. Check what the loop does when it loses gain, not only at its crossover.</li><li>A discontinuous flyback lags 90° at most. Its gain moves with load and input, so check the loop at the lightest load.</li></ol><h2 class="nx">Next: Chapter 6, special circuits</h2><p>That completes one supply, from power stage to loop. The chapters still missing from this lesson cover special circuits, drive circuits, rectifiers for high frequency, resonant converters and power factor correction.</p></section></main>
+<ol><li>The output filter shrinks a signal and delays it by up to 180°. The capacitor's ESR gives part of that delay back.</li><li>With an ESR zero below the crossover, a Type 2 amplifier is enough: flat gain at the crossover, more below it, less above.</li><li>Without ESR the filter lags 180°. A Type 3 amplifier wins the missing phase back with two zeros and two poles.</li><li>High gain can hide a frequency where the phase passes 360°. Check what the loop does when it loses gain, not only at its crossover.</li><li>A discontinuous flyback lags 90° at most. Its gain moves with load and input, so check the loop at the lightest load.</li></ol><h2 class="nx">Still to come: Chapter 8, base drive</h2><p>That completes one supply, from power stage to loop. The chapters still missing from this lesson cover drive circuits, magnetic amplifiers, resonant converters and power factor correction.</p></section></main>
 <script type="module">const AZIMUTH = 45;
 const ELEVATION = 30;
 const SHADES = 4;
@@ -1354,6 +1360,7 @@ function flyInstant(id, s, r, ph) {
 const seg = (r, f) => { const a = r.Ton / r.T, b0 = a + (r.Tr ?? r.Tfall ?? r.T - r.Ton) / r.T, b = b0 > 1 - 1e-6 ? 1 : b0, o = []; for (const [p, q] of [[0, a], [a, b], [b, 1]]) if (q - p > 1e-6) { const e = Math.min(1e-7, (q - p) / 10); o.push([p, f(p + e)], [q, f(q - e)]); } return o; };
 const at01 = (pts, x) => { for (let j = 1; j < pts.length; j++) if (x <= pts[j][0]) { const [a, b] = [pts[j - 1], pts[j]]; return b[0] - a[0] < 1e-12 ? b[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return pts.at(-1)[1]; };
 function waves(id, s, r) {
+  if (r.waves) return r.waves(s, r);
   if (r.loop) return waves12(id, s, r);
   if (r.cf) return waves05(id, s, r);
   if (r.hb) return waves03(id, s, r);
@@ -1783,7 +1790,7 @@ const sym = { Vo, Io, Vdc, Vr, Ts, Ton, Tr, Tdt, Lo, Co, Ro, Ip, Rl, fr };
 const STR = {
   lang: "en",
   title: "Switching power supplies",
-  lede: "Forty problems on Chapters 1, 2, 3, 4, 5, 7, 11 and 12 of Pressman, Billings and Morey. Most come straight from the book, and the rest use its circuits with values chosen for this lesson. Move a value, probe the voltage and current at every part, step through the switching cycle, or take on a design challenge.",
+  lede: "Forty-four problems on Chapters 1 to 7, 11 and 12 of Pressman, Billings and Morey. Most come straight from the book, and the rest use its circuits with values chosen for this lesson. Move a value, probe the voltage and current at every part, step through the switching cycle, or take on a design challenge.",
   source: "Book: <cite>Switching Power Supply Design</cite>, 3rd edition, McGraw-Hill, 2009. Page numbers are the printed ones.",
   safety: "<strong>For learning, not for sign-off.</strong> These are the book's first-order formulas with ideal or near-ideal parts. A real supply can hold a lethal charge after it is unplugged, and a choke that saturates can destroy its transistor. Check any design against datasheets and measurements on a working unit.",
   navLabel: "Problems", problem: "Problem", predict: "Predict first", lab: "Change it", theory: "What you just saw", work: "Worked with your numbers", check: "Check yourself",
@@ -2649,8 +2656,8 @@ const STR = {
   recapTitle5: "Two ways to put the current in charge", recapIntro5: "Current-mode control is a way to decide when a pulse ends. Current-fed converters are a different circuit. Either can be used without the other.",
   recapHead5: ["Idea", "What limits the current", "What it cures", "What it costs"],
   recapRows5: [["Current-mode control", "The controller, pulse by pulse", "Flux walking, and slow response to the line", "Slope compensation above 50% on-time"], ["Current-fed bridge", "A choke in front of the bridge", "Shoot-through and output chokes", "A buck stage, and a clamp for gaps"], ["Flyback current-fed push-pull", "The primary of a flyback transformer", "The buck stage as well", "High peak currents at low input"]],
-  nextTitle5: "Next: Chapter 7, transformers and chokes",
-  nextText5: "The circuits of these chapters all came back to their cores: how much energy they hold, how much current they survive and how their windings heat up. Chapter 7 designs those parts properly. Chapter 6 of the book, on resonant and other special circuits, is not in this lesson yet.",
+  nextTitle5: "Next: Chapter 6, special circuits",
+  nextText5: "Chapters 1 to 5 cover the circuits in most power supplies. Chapter 6 collects four that solve a special problem: very high power, very low ripple, or very few parts.",
   recapTitle7: "Three ways to spread the gap", recapIntro7: "A choke has to hold energy without saturating, so its core needs a gap somewhere. Where the gap is decides how the choke behaves.",
   recapHead7: ["Core", "Where the gap is", "When current rises", "Best for"],
   recapRows7: [["Gapped ferrite", "One cut in the core", "Holds, then drops off a cliff", "High ripple, high frequency"], ["Kool Mµ powder", "Between coated grains", "Sags gently", "Moderate ripple, and swinging chokes"], ["Iron powder", "Between coated grains", "Sags gently", "Low ripple, lowest price"]],
@@ -2664,8 +2671,8 @@ const STR = {
   recapTitle12: "Which amplifier for which filter", recapIntro12: "The power stage decides what the error amplifier has to do. Look at the slope of its gain at the crossover first.",
   recapHead12: ["Power stage", "Slope at the crossover", "Its lag there", "Error amplifier"],
   recapRows12: [["Choke and capacitor with ESR", "−1", "About 97°", "Type 2, flat at the crossover"], ["Choke and capacitor without ESR", "−2", "180°", "Type 3, rising at the crossover"], ["Discontinuous flyback", "Flat", "About 13°", "Type 2, falling at the crossover"]],
-  nextTitle12: "Next: Chapter 6, special circuits",
-  nextText12: "That completes one supply, from power stage to loop. The chapters still missing from this lesson cover special circuits, drive circuits, rectifiers for high frequency, resonant converters and power factor correction.",
+  nextTitle12: "Still to come: Chapter 8, base drive",
+  nextText12: "That completes one supply, from power stage to loop. The chapters still missing from this lesson cover drive circuits, magnetic amplifiers, resonant converters and power factor correction.",
   recapTitle: "Four circuits, side by side",
   recapIntro: "All four use the same few parts. Where each part sits decides what the circuit can do.",
   recapHead: ["Circuit", "Output", "Where the choke sits", "What limits it"],
@@ -2975,7 +2982,7 @@ const flySteps = (s, r, u) => [
 return { STEPS }; })();
 const { boardKit } = (() => {// The power stage as a real board, drawn with the anatomy kit (k).
 // Series parts stand on the back rail, shunt parts between the rails, the return rail runs along the front.
-function boardKit(k) {
+function boardKit(k, PLANS = {}) {
   const W = 760, H = 430;
   const PCB = { x: -152, y: -78, w: 306, d: 152, r: 5 }, PCB_H = 3.2, FOOT = 7;
   const TOP = -34, GND = 46, S1 = -52, MID = 0, S2 = 50, CO = 96, RL = 131, IN = -104, TERM = -138;
@@ -3315,6 +3322,26 @@ function boardKit(k) {
     "pw-co": [[PX.Co, OUT], [PX.Co, BY], [PX.Load, BY], [PX.Load, OUT], [PX.Co, OUT]],
     "inv-off": [[MID, TOP], [MID, GND], [RL, GND], [RL, TOP], [MID, TOP]],
   };
+  // Boards described as data (chapter files, PLANS). cu: [width, x, y, x, y, ...]; loops: [part, sign, floor points].
+  for (const [name, q] of Object.entries(PLANS)) q.loops.forEach((l, i) => { path[`p-${name}-${i}`] = l[2]; });
+  const strip = ([w, ...c]) => { const o = []; for (let i = 0; i + 3 < c.length; i += 2) { const [a, b, x, y] = c.slice(i, i + 4); o.push(cu(Math.min(a, x) - (a === x ? w / 2 : 0), Math.min(b, y) - (b === y ? w / 2 : 0), Math.abs(x - a) + (a === x ? w : 0), Math.abs(y - b) + (b === y ? w : 0))); } return o.join(""); };
+  // Each kind of part: how to draw it at its size, and where a probe touches it.
+  const KIND = {
+    sink: { s: 26, d: (x, y, s, o) => sinkPart(x, y, s, o), tip: (x, y, s) => [x - 8, y - 6, s] }, diode: { s: 22, d: (x, y, s, o) => sinkPart(x, y, s, { leads: 2, w: 32, ...o }), tip: (x, y, s) => [x - 8, y - 6, s] },
+    choke: { s: 0.72, d: (x, y, s, o) => choke(x, y, s, o), tip: (x, y, s) => [x, y, 2 + 32 * s] }, xfmr: { s: 0.86, d: (x, y, s, o) => choke(x, y, s, { split: 3, ...o }), tip: (x, y, s) => [x, y, 2 + 32 * s] },
+    can: { s: 1, d: (x, y, s, o) => can(x, y, 9.8 * s, 28 * s, o), tip: (x, y, s) => [x, y, 28 * s] }, film: { s: 0.7, d: (x, y, s, o) => film(x, y, s, o.lit), tip: (x, y, s) => [x, y + 4, 1.6 + 19 * s] }, drum: { s: 0.9, d: (x, y, s) => drum(x, y, s), tip: (x, y, s) => [x, y, 4 + 9 * s] },
+    small: { s: 1, d: (x, y, s, o) => smallDiode(x, y, !!o.along), tip: (x, y) => [x, y, 5.5] }, hot: { s: 0.8, d: (x, y, s, o) => hotResistor(x, y, s, o.heat || 0), tip: (x, y, s) => [x, y, 4 + 11 * s] }, chip: { s: 1, d: (x, y) => chip(x, y), tip: (x, y) => [x, y, 5] }, chipR: { s: 1, d: (x, y) => chipR(x, y), tip: (x, y) => [x, y, 3] }, chipC: { s: 1, d: (x, y, s) => chipC(x, y, s), tip: (x, y, s) => [x, y, 6 * s] },
+    load: { s: 1, d: (x, y) => load(x, y), tip: (x, y) => [x, y, 17.4] }, term: { s: 1, d: (x, y) => terminal(y, x), tip: (x, y) => [x - 2.5, y, 15.4] }, bar: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1, o.z, o.h, { tone: "mid", className: "ferrite" }, 3, 0.6), tip: (x, y) => [x, y, 0] },
+    block: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1.2, 0, o.h, { tone: "mid", crease: "lo", className: o.cls || "epoxy", inner: L(k.sideSeam({ x: x - o.w / 2, y: y - o.d / 2, w: o.w, d: o.d, r: 1.2 }, o.h * 0.82, P, 3), { tone: "faint" }) }, 3, 0.7), tip: (x, y, s, o) => [x, y, o.h] },
+  };
+  function planScene(cfg, z) {
+    const q = PLANS[cfg.pw], hide = z.hide || [], list = q.parts.filter((p) => !hide.includes(p.id)).map((p) => ({ ...p, key: k.depthOf([p.x, p.y + (p.o?.dz || 0), 0], P) })).sort((a, b) => a.key - b.key);
+    const labels = q.parts.filter((p) => p.lab && !(hide.includes(p.id) && !p.keep)).map((p) => silk(p.lab[1], p.lab[2], p.lab[0], p.lab[3] || 9)).join("") + (q.silk || []).map((l) => silk(l[1], l[2], l[0], l[3] || 9)).join("");
+    const pad = q.parts.filter((p) => hide.includes(p.id) && p.pad).map((p) => pads([[p.x, p.y, ...p.pad]])).join("");
+    return { under: base() + q.cu.map(strip).join("") + (q.via || []).map(via).join(""), over: labels + pad + list.map((p) => { const m = KIND[p.t], s = z[p.id] ?? p.s ?? m.s, g = m.d(p.x, p.y, s, { ...(p.o || {}), lit: cfg.lit === p.id, heat: z.heat?.[p.id] }); return p.id[0] === "_" ? g : part(p.id, g); }).join("") };
+  }
+  const planProbes = (cfg, z) => Object.fromEntries(PLANS[cfg.pw].parts.filter((p) => p.at && !(z.hide || []).includes(p.id)).map((p) => { const m = KIND[p.t]; return [p.id, { at: p.at[1] ? [p.at[0], 1] : [[14, 162, 310, 458, 606][p.at[0]], 0], tip: at(m.tip(p.x, p.y, z[p.id] ?? p.s ?? m.s, p.o || {})) }]; }));
+  const loops = (pw) => PLANS[pw].loops.map((l, i) => [`p-${pw}-${i}`, l[0], l[1]]);
   function flow(names, amps, dim = 0) {
     const o = [];
     names.forEach((name, i) => {
@@ -3324,7 +3351,7 @@ function boardKit(k) {
       let tips = "";
       for (let j = 0; j < pts.length - 1; j++) {
         const [a0, b0] = [pts[j], pts[j + 1]], len = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), u = [(b0[0] - a0[0]) / len, (b0[1] - a0[1]) / len];
-        const spots = /^(pw|h|f|m)-/.test(name) ? (len > 22 ? [a0[1] === b0[1] ? (a0[0] + b0[0]) / 2 : (a0[1] + b0[1]) / 2] : []) : a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
+        const spots = /^(pw|h|f|m|p)-/.test(name) ? (len > 22 ? [a0[1] === b0[1] ? (a0[0] + b0[0]) / 2 : (a0[1] + b0[1]) / 2] : []) : a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
         for (const s of spots) {
           const horiz = a0[1] === b0[1], c = horiz ? [s, a0[1]] : [a0[0], s];
           const lo = horiz ? Math.min(a0[0], b0[0]) : Math.min(a0[1], b0[1]), hi = horiz ? Math.max(a0[0], b0[0]) : Math.max(a0[1], b0[1]), v = horiz ? c[0] : c[1];
@@ -3342,6 +3369,7 @@ function boardKit(k) {
   const part = (name, svg) => (svg ? `<g class="part" data-p="${name}">${svg}</g>` : "");
   const ampWidth = (a) => Math.min(7, 1.6 + 0.62 * a);
   function scene(cfg, size, changed = {}) {
+    if (PLANS[cfg.pw]) return planScene(cfg, size);
     if (cfg.bench === "core") return coreScene(size);
     if (cfg.snub) return snubScene(cfg, size);
     if (cfg.loop) return loopScene(cfg, size);
@@ -3379,6 +3407,7 @@ function boardKit(k) {
   // Where a small scope sits (left, top) and the point on its part that it probes.
   const top3 = (x, y, z) => at([x, y, z]);
   function probes(cfg, size) {
+    if (PLANS[cfg.pw]) return planProbes(cfg, size);
     if (cfg.bench) return cfg.bench === "core" ? { L: { at: [310, 0], tip: top3(-8, -12, 2 + 32 * size.L) } } : {};
     if (cfg.loop) {
       const up = [162, 310, 458, 606], o = { D1: { at: [14, 0], tip: cfg.loop === "sine" ? top3(SX_ - 7, LY, 21) : top3(LX.D1 - 10, LY - 6, 24) }, Co: { at: [up[2], 0], tip: top3(LX.Co, LY + 2, 27 * size.C) }, Load: { at: [up[3], 0], tip: top3(LX.Load, LY + 4, 17.4) } };
@@ -3406,13 +3435,426 @@ function boardKit(k) {
     o.Co = { at: [up[3], 0], tip: top3(CO + 4, 0, coH) }; o.Load = { at: [up[4], 0], tip: top3(RL, 0, 17.4) };
     return o;
   }
-  return { W, H, STRIPS, scene, flow, ampWidth, probes };
+  return { W, H, STRIPS, scene, flow, ampWidth, probes, loops };
 }
 
 return { boardKit }; })();
+const { trace, flat } = (() => {// Chapter 2: push-pull and forward converters. Pure functions in SI units, no drawing and no text.
+const MU0 = 4e-7 * Math.PI, sat = { lo: 38, hi: 60 };
+// The core of the book's gap example, Ferroxcube 783E608-3C8: area m2, path m, permeability (p. 90; area from Table 7.1).
+const CORE2 = { Ae: 1.81e-4, lm: 0.097, mu: 2300 };
+const lmOf = (N, gap = 0) => (MU0 * N * N * CORE2.Ae) / (gap + CORE2.lm / CORE2.mu);   // Eqs. 2.38 and 2.39
+
+// Buck-type output fed by pulses of height V (after the diode), h apart. Returns the on-time that holds Vt at Io.
+const pulse = (V, Vt, Io, L, h) => { const ccm = (Vt / V) * h, dI = (Vt * (h - ccm)) / L; if (Io >= dI / 2) return { ton: ccm, dI, dry: 0, tf: h - ccm, crit: dI / 2 }; const ton = Math.sqrt((2 * L * h * Io * Vt) / (V * (V - Vt))), tf = (ton * (V - Vt)) / Vt; return { ton, dI: ((V - Vt) * ton) / L, tf, dry: h - ton - tf, crit: dI / 2 }; };
+
+// Master and slave outputs, Eqs. 2.1 to 2.3, plus winding resistance and a choke that can run dry.
+const M2 = { Np: 16, Nm: 3, Vm: 5, Rm: 5e-3, Rs: 0.15, Ls: 75e-6, T: 20e-6 };
+function slaves({ Vdc, Im, Is, Ns, Lm }) {
+  const { Np, Nm, Vm, Rm, Rs, Ls, T } = M2, h = T / 2, V = ((Vdc - 1) * Nm) / Np - 0.5, a = pulse(V, Vm + Im * Rm, Im, Lm, h), ton = a.ton;
+  const Vp = ((Vdc - 1) * Ns) / Np, W = Vp - 1, flat = (W * ton) / h, dI = (flat * (h - ton)) / Ls;
+  let Vx = flat, sdry = false; if (Is < dI / 2) { const k = (ton * ton * W) / (2 * Ls * h); Vx = (W * k) / (Is + k); sdry = true; }
+  const Vs = Vx - Is * Rs, dIs = ((W - Vx) * ton) / Ls, tfs = Math.min(h - ton, (ton * (W - Vx)) / Vx);
+  return { pw: "slave", T, h, Ton: ton, Tr: h - ton, a, V, Vs, step: ((Vdc - 1) * 2 * ton) / (Np * T), duty: ton / h, dry: a.crit, dryS: dI / 2, isDry: a.dry > 1e-12, W, Vx, dIs, tfs, sdry, Ipk: ((Im + (a.dry ? 0 : 0)) * Nm + Is * Ns) / Np, Vsp: V + 0.5, Vp };
+}
+
+// Flux walking. One half conducts dt longer than the other. The primary's resistance is what stops the walk.
+const W2 = { N: 5, Vdc: 38, ton: 8e-6, T: 20e-6, R: 0.02, Bk: 0.36 };
+const magI = (B, gap) => { const q = (B / W2.Bk) ** 2, k = q * q * q; return (B * ((CORE2.lm / (MU0 * CORE2.mu)) * (1 + k * k) + gap / MU0)) / W2.N; };
+function halfRun(B, sign, ton, If, R, gap, out, n = 40) {
+  const h = ton / n, k = W2.N * CORE2.Ae, f = (b) => (sign * (W2.Vdc - 1 - (If + sign * magI(b, gap)) * R)) / k, cap = (b) => Math.max(-0.6, Math.min(0.6, b));
+  for (let i = 0; i < n; i++) { if (out) out.push([(i / n) * ton, B]); const a = f(B), b = f(cap(B + a * h)); B = cap(B + ((a + b) / 2) * h); }
+  if (out) out.push([ton, B]); return B;
+}
+// Between pulses the rectifiers share the choke current, and that holds the flux, but only for a magnetizing current up to If.
+// Any excess flows through the diode across the other transistor and drives the flux back at once. dead: time available.
+const holdB = (sign, If, gap) => { let lo = 0, hi = 0.6; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (magI(m, gap) > If) hi = m; else lo = m; } return sign * lo; };
+const slew = (W2.Vdc + 1) / (W2.N * CORE2.Ae), rest = (B, bh, dead) => (Math.abs(B) <= Math.abs(bh) ? [B, 0] : (Math.abs(B - bh) / slew <= dead ? [bh, Math.abs(B - bh) / slew] : [B - Math.sign(B) * slew * dead, dead]));
+const cycle2 = (B, dt, If, R, gap, bh, o) => {
+  const a = halfRun(B, 1, W2.ton + dt, If, R, gap, o && o.b1), [b, x1] = rest(a, a > 0 ? bh : -bh, W2.T / 2 - W2.ton - dt), c = halfRun(b, -1, W2.ton, If, R, gap, o && o.b2), [d, x2] = rest(c, c > 0 ? bh : -bh, W2.T / 2 - W2.ton);
+  if (o) Object.assign(o, { top: a, x1, low: c, x2, B2: b, B1: d }); return d;
+};
+function stair(s, cycles = 300) { const If = (1.56 * s.Po) / W2.Vdc, R = W2.R + s.Rx, bh = holdB(1, If, s.gap), o = []; let B = -halfB(); for (let k = 0; k <= cycles; k++) { const q = {}; B = cycle2(B, s.dt, If, R, s.gap, bh, q); o.push([k, q.top]); } return o; }
+const halfB = () => ((W2.Vdc - 1) * W2.ton) / (2 * W2.N * CORE2.Ae);
+function walk(s) {
+  const { dt, Rx, gap, Po } = s, If = (1.56 * Po) / W2.Vdc, R = W2.R + Rx, bh = holdB(1, If, gap); let lo = -0.6, hi = 0.6;
+  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cycle2(m, dt, If, R, gap, bh) > m) lo = m; else hi = m; }
+  const o = { b1: [], b2: [] }; cycle2((lo + hi) / 2, dt, If, R, gap, bh, o);
+  const { b1, b2, top, low, x1, x2 } = o, I1 = If + magI(top, gap), I2 = If - magI(low, gap), rms = (q, z) => q.reduce((a, [, B]) => a + (If + z * magI(B, gap)) ** 2, 0) / q.length;
+  return { pw: "walk", T: W2.T, h: W2.T / 2, Ton: W2.ton + dt, Tr: W2.T / 2 - W2.ton - dt, If, b1, b2, x1, x2, B2: o.B2, B1: o.B1, gap, step: ((W2.Vdc - 1) * dt) / (W2.N * CORE2.Ae), Bpk: Math.max(top, -low), I1, I2, uneven: I1 / I2 - 1, Pr: Rx * (rms(b1, 1) * (W2.ton + dt) + rms(b2, -1) * W2.ton) / W2.T, Lm: lmOf(W2.N, gap), Ims: magI(halfB(), gap) };
+}
+
+// Transistor stress and heat in a push-pull, Eqs. 2.9 and 2.15 to 2.17. Current is set at the lowest input, overlap loss at the highest.
+function pushHeat({ Po, Vhi, Ts, f }) {
+  const T = 1 / f, Ip = (1.56 * Po) / sat.lo, Pdc = (0.624 * Po) / sat.lo, Pac = 2 * Ip * Vhi * Ts * f, Ton = (0.4 * T * (sat.lo - 1)) / (Vhi - 1);
+  return { pw: "heat", T, h: T / 2, Ton, Tr: T / 2 - Ton, Ip, Vp: 2.6 * Vhi, Pdc, Pac, P: Pdc + Pac, ratio: Pac / Pdc, fits: Ton + 2 * Ts < T / 2 };
+}
+
+// Reset winding with its own number of turns, Eqs. 2.30 to 2.34. D is the longest on-time, as a share of the period.
+function reset({ n, D, Po, Vlo, Vhi }) {
+  const T = 20e-6, Ton = D * T, Tset = n * Ton, use = D * (1 + n), N = 10, Lm = lmOf(N, 1.016e-4), Im = ((Vlo - 1) * Ton) / Lm;
+  return { pw: "one", T, h: T, Ton, Tr: T - Ton, Tset, use, ok: use <= 1 + 1e-9, rule: use <= 0.8 + 1e-9, Ip: Po / (0.8 * Vlo * D), Vms: 1.3 * Vhi * (1 + 1 / n), Dmax: 0.8 / (1 + n), n, Im, dB: ((Vlo - 1) * Ton) / (N * CORE2.Ae), Vdc: Vlo };
+}
+
+// Three ways to build a forward converter from the AC line: one transistor, two in series, or two converters taking turns.
+function ends({ Vac, Po, Vo, trans, kind }) {
+  const T = 20e-6, up = 1.1 * (1 + trans), Vhi = 1.41 * Vac * up, Vlo = (1.41 * Vac) / up, two = kind === "pair", D = 0.4;
+  const Ip = (3.13 * Po) / Vlo / (two ? 2 : 1), Vq = kind === "double" ? Vhi : 2.6 * Vhi, Vfw = Vo / (two ? 0.8 : 0.4), Ton = (D * T * Vlo) / Vhi, N = Math.max(4, Math.round((Vlo * 8e-6) / (0.16 * CORE2.Ae))), Lm = lmOf(N, 1.016e-4);
+  return { pw: kind, T, h: T, Ton, Tr: T - Ton, Tset: Ton, Vhi, Vlo, Ip, Vq, Vfw, Vfwh: (Vfw * Vhi) / Vlo, sw: (Vq * Ip * (kind === "one" ? 1 : 2)) / Po, fr: two ? 100e3 : 50e3, n: 1, Im: ((Vhi - 1) * Ton) / Lm, dB: ((Vhi - 1) * Ton) / (N * CORE2.Ae), Vdc: Vhi, ok: true, Io: Po / Vo };
+}
+
+// ---- Waveforms. g(t) returns every signal at time t; between two breakpoints each signal is a straight line.
+const trace = (T, cuts, g, k, j) => { const c = [...new Set([0, T, ...cuts.filter((t) => t > 0 && t < T)])].sort((a, b) => a - b), o = []; for (let i = 1; i < c.length; i++) { const e = (c[i] - c[i - 1]) * 1e-6; if (c[i] - c[i - 1] < T * 1e-9) continue; o.push([c[i - 1] / T, g(c[i - 1] + e)[k][j]], [c[i] / T, g(c[i] - e)[k][j]]); } o[0][0] = 0; o.at(-1)[0] = 1; return o; };
+const flat = (v) => [[0, v], [1, v]];
+function waves02(id, s, r) {
+  const T = r.T, push = r.pw === "slave" || r.pw === "walk" || r.pw === "heat", pair = r.pw === "pair", h = T / 2;
+  let g, cuts, Vdc = s.Vdc ?? r.Vdc, Vo, Io, parts, extra = [];
+  if (push) {
+    if (r.pw === "walk") Vdc = W2.Vdc; if (r.pw === "heat") Vdc = s.Vhi;
+    const t1 = r.Ton, t2 = r.pw === "walk" ? W2.ton : r.Ton, sl = r.pw === "slave";
+    Vo = 5; Io = sl ? s.Im : (r.pw === "walk" ? s.Po : s.Po) / 5;
+    const V = sl ? r.V : (Vo * h) / t1, Vt = sl ? Vo + s.Im * M2.Rm : Vo, L = sl ? s.Lm : ((r.pw === "heat" ? 2 : 0.5) * Vo * T) / Io, tf = sl ? r.a.tf : h - t1, dI = sl ? r.a.dI : (Vt * (h - t1)) / L, dry = sl && r.a.dry > 1e-12, base = dry ? 0 : Io - dI / 2;
+    const np = sl ? M2.Np / M2.Nm : 0, k = sl ? M2.Nm / M2.Np : (r.pw === "walk" ? r.If : r.Ip) / Io, Np = sl ? M2.Np : W2.N, Vsp = V + 0.5, Lm = sl ? lmOf(16) / 3 : r.pw === "walk" ? r.Lm : lmOf(5), dm = r.pw === "heat" ? 0.1 * r.Ip : ((Vdc - 1) * t1) / Lm / 2, x0 = sl ? np : Io / (k * Io);
+    const iL = (t) => { const q = t % h; return q < t1 ? base + (dI * q) / t1 : q < t1 + tf ? base + dI * (1 - (q - t1) / tf) : base; };
+    const Bw = (t) => { const q = t < h ? t : t - h, a = t < h ? r.b1 : r.b2, e = t < h ? t1 : t2; if (q >= e) { const z0 = a.at(-1)[1], z1 = t < h ? r.B2 : r.B1, w = t < h ? r.x1 : r.x2; return q - e < w ? z0 + ((z1 - z0) * (q - e)) / w : z1; } const j = Math.min(a.length - 2, Math.floor((q / e) * (a.length - 1))), z = (q - a[j][0]) / (a[j + 1][0] - a[j][0]); return a[j][1] + z * (a[j + 1][1] - a[j][1]); };
+    const Bn = (t) => { const pk = r.pw === "heat" ? 0.16 : ((Vdc - 1) * t1) / (2 * Np * (sl ? 0.6e-4 : CORE2.Ae)), q = t % h, a = q < t1 ? -pk + (2 * pk * q) / t1 : pk; return t < h ? a : -a; }, B = r.pw === "walk" ? Bw : Bn;
+    const im = (t) => (r.pw === "walk" ? magI(Bw(t), r.gap) : (Bn(t) / Bn(t1)) * dm);
+    const iLs = (t) => { const q = t % h, b = r.sdry ? 0 : s.Is - r.dIs / 2; return q < t1 ? b + (r.dIs * q) / t1 : q < t1 + r.tfs ? b + r.dIs * (1 - (q - t1) / r.tfs) : b; };
+    g = (t) => {
+      const q = t % h, first = t < h, on = q < (first ? t1 : t2), a = on && first, b = on && !first, l = iL(t), ls = sl ? iLs(t) : 0, pk = l * k + (sl ? (ls * s.Ns) / M2.Np : 0), i1 = a ? pk + im(t) : 0, i2 = b ? pk - im(t) : 0;
+      const x = Math.max(-l, Math.min(l, im(t) * x0)), dead = !on, back = r.pw === "walk" && dead && q - (first ? t1 : t2) < (first ? r.x1 : r.x2), i = { a: a ? l : dead ? (l - x) / 2 : 0, b: b ? l : dead ? (l + x) / 2 : 0 }, free = q < t1 + tf || !dry, o = {};
+      o.Q1 = [a ? 1 : b ? 2 * Vdc - 1 : Vdc, i1]; o.Q2 = [b ? 1 : a ? 2 * Vdc - 1 : Vdc, i2]; o.T1 = [a ? Vdc - 1 : b ? 1 - Vdc : 0, i1, B(t)];
+      o.D1 = [a ? 0.5 : b ? 0.5 - 2 * Vsp : free ? 0.5 : -Vt, i.a]; o.D2 = [b ? 0.5 : a ? 0.5 - 2 * Vsp : free ? 0.5 : -Vt, i.b];
+      if (back) { const u = Vdc + 1, Z = [-1, -Math.max(0, Math.abs(im(t)) - pk)], Y = [2 * Vdc + 1, 0]; o.Q1 = first ? Y : Z; o.Q2 = first ? Z : Y; o.T1 = [first ? -u : u, 0, B(t)]; o.D1 = first ? [0.5 - 2 * Vsp, 0] : [0.5, l]; o.D2 = first ? [0.5, l] : [0.5 - 2 * Vsp, 0]; o.Cin = [Vdc, Z[1] * -1]; }
+      const lon = q < t1; o.L = [lon ? V - Vt : free ? -Vt : 0, l]; o.Co = [Vo, l - Io]; if (!back) o.Cin = [Vdc, -i1 - i2];
+      if (sl) { const lf = q < t1 + r.tfs || !r.sdry; o.Ls = [lon ? r.W - r.Vx : lf ? -r.Vx : 0, ls]; o.Ds = [a ? 1 : b ? 1 - 2 * r.Vp : lf ? 1 : -r.Vx, a ? ls : b ? 0 : ls / 2]; o.Cs = [r.Vs, ls - s.Is]; }
+      return o;
+    };
+    cuts = [t1, h, h + t2, h + t1]; if (dry) cuts.push(t1 + tf, h + t1 + tf); if (sl && r.sdry) cuts.push(t1 + r.tfs, h + t1 + r.tfs);
+    if (r.pw === "walk") for (let i = 1; i < 40; i++) cuts.push((t1 * i) / 40, h + (t2 * i) / 40); if (r.pw === "walk") cuts.push(t1 + r.x1, h + t2 + r.x2);
+    parts = ["Q1", "Q2", "T1", "D1", "D2", "L", "Co"]; if (sl) extra = ["Ds", "Ls", "Cs"];
+  } else {
+    const two = r.pw === "double", ton = r.Ton, n = r.n, m = pair ? 2 : 1, H = T / m, end = pair && Math.abs(ton + r.Tset - h) < T * 1e-3 ? h : Math.min(T, ton + r.Tset), left = r.ok ? 0 : 1 - (T - ton) / r.Tset;
+    Vo = s.Vo ?? 12; Io = s.Po / Vo; const V = (Vo * H) / ton, L = pair ? (0.5 * Vo * T) / Io : (3 * Vo * T) / Io, dI = (Vo * (H - ton)) / L, Vsp = V + 0.5, k = r.Ip / Io;
+    const iL = (t) => { const q = t % H; return Io - dI / 2 + (q < ton ? (dI * q) / ton : dI * (1 - (q - ton) / (H - ton))); }, lon = (t) => t % H < ton;
+    const st = (t) => { const q = ((t % T) + T) % T; return q < ton ? "on" : q < end ? "set" : "idle"; };                    // state of one converter
+    const mag = (t) => { const q = ((t % T) + T) % T, lo = left / (1 - left || 1); const f = q < ton ? lo + q / ton : q < end ? 1 + lo - (q - ton) / r.Tset : 0; return f; };
+    const conv = (t, i) => { const z = st(t), on = z === "on", f = mag(t); return { z, v: on ? Vdc - 1 : z === "set" ? -(Vdc - 1) / n : 0, sec: on ? Vsp : z === "set" ? -Vsp / n : 0, q: on ? i * k + r.Im * f : 0, im: z === "set" ? (r.Im * f) / n : 0, B: r.dB * f }; };
+    g = (t) => {
+      const l = iL(t), on = lon(t), a = conv(t, l), b = pair ? conv(t - h, l) : null, cath = on ? V : 0, o = {};
+      if (two) { const v = a.z === "on" ? 0.5 : a.z === "set" ? Vdc : Vdc / 2, d = a.z === "on" ? 0.5 - Vdc : a.z === "set" ? 0.5 : -Vdc / 2; o.Q1 = [v, a.q]; o.Q2 = [v, a.q]; o.Da = [d, a.im]; o.Db = [d, a.im]; }
+      else { const sw = (c) => [c.z === "on" ? 1 : c.z === "set" ? Vdc + (Vdc - 1) / n : Vdc, c.q], rd = (c) => [c.z === "on" ? -Vdc - (Vdc - 1) * n : c.z === "set" ? 1 : -Vdc, c.im]; o.Q1 = sw(a); o.Da = rd(a); if (pair) { o.Q2 = sw(b); o.Db = rd(b); } }
+      o.T1 = [a.v, a.q, a.B]; o.D1 = [a.z === "on" ? 0.5 : a.sec - cath, a.z === "on" ? l : 0]; const fw = [on ? -V : 0.5, on ? 0 : l];
+      if (pair) { o.T2 = [b.v, b.q, b.B]; o.D2 = [b.z === "on" ? 0.5 : b.sec - cath, b.z === "on" ? l : 0]; o.D3 = fw; } else o.D2 = fw;
+      o.L = [on ? V - Vo : -Vo, l]; o.Co = [Vo, l - Io]; o.Cin = [Vdc, (two ? a.im : a.im + (b ? b.im : 0)) - a.q - (b ? b.q : 0)];
+      return o;
+    };
+    cuts = [ton, end]; if (pair) cuts.push(h, h + ton, (h + end) % T);
+    parts = pair ? ["Q1", "Q2", "T1", "T2", "Da", "Db", "D1", "D2", "D3", "L", "Co"] : two ? ["Q1", "Q2", "Da", "Db", "T1", "D1", "D2", "L", "Co"] : ["Q1", "Da", "T1", "D1", "D2", "L", "Co"];
+  }
+  const tr = (p, j) => trace(T, cuts, g, p, j), list = parts.map((p) => ({ part: p, v: tr(p, 0), i: tr(p, 1), ...(p[0] === "T" ? { vk: "priV", fx: tr(p, 2) } : {}) }));
+  const cin = tr("Cin", 1); let mean = 0; for (let j = 1; j < cin.length; j++) mean += ((cin[j][0] - cin[j - 1][0]) * (cin[j][1] + cin[j - 1][1])) / 2;
+  if (r.pw === "heat") {                                               // Fig. 2.9: the voltage climbs first, then the current falls
+    const e = s.Ts / T, fix = (q, z) => { const D = r.Ton / T, I = at(q.i, z + D - 1e-9), wrap = (o) => o; q.v = q.v.flatMap((p, i, a) => { if (Math.abs(p[0] - z - D) < 1e-9 && i && Math.abs(a[i - 1][0] - p[0]) < 1e-9) return [[p[0] + e, 2 * Vdc], [p[0] + 2 * e, 2 * Vdc], [p[0] + 2 * e, Vdc]]; return [p]; }); q.i = q.i.flatMap((p, i, a) => { if (Math.abs(p[0] - z - D) < 1e-9 && i && Math.abs(a[i - 1][0] - p[0]) < 1e-9) return [[p[0], I], [p[0] + e, I], [p[0] + 2 * e, 0]]; return [p]; });
+      const xs = [...new Set([...q.v.map((p) => p[0]), ...q.i.map((p) => p[0])])].sort((a, b) => a - b), side = (o, x, d) => at(o, Math.min(1, Math.max(0, x + d))); q.p = xs.flatMap((x, i) => { const v = [[x, side(q.v, x, -1e-9) * side(q.i, x, -1e-9)], [x, side(q.v, x, 1e-9) * side(q.i, x, 1e-9)]]; return i === 0 ? [v[1]] : i === xs.length - 1 ? [v[0]] : v; }); return wrap(q); };
+    if (r.fits) { fix(list[0], 0); fix(list[1], 0.5); }
+  }
+  const D = r.Ton / T, dbl = push || pair, saw = dbl ? [[0, 0], [0.5, 3], [0.5, 0], [1, 3]] : [[0, 0], [1, 3]], gate = (z, d) => (z ? [[0, 0], [z, 0], [z, 1], [z + d, 1], [z + d, 0], [1, 0]] : [[0, 1], [d, 1], [d, 0], [1, 0]]), D2 = r.pw === "walk" ? W2.ton / T : D;
+  const load = { part: "Load", v: flat(Vo), i: flat(Io) };
+  const out = [{ part: "Ctl", saw, level: dbl ? 6 * D : 3 * D, gate: gate(0, D), ...(dbl ? { gate2: gate(0.5, D2) } : {}) }, { part: "Cin", v: flat(Vdc), i: cin.map(([x, y]) => [x, y - mean]) }, ...list, load];
+  for (const p of extra) out.push({ part: p, v: tr(p, 0), i: tr(p, 1) }); if (extra.length) out.push({ part: "Lb", v: flat(r.Vs), i: flat(s.Is) });
+  return { T, on: D, on2: dbl ? [0.5, 0.5 + D2] : null, list: out };
+}
+const at = (pts, x) => { for (let j = 1; j < pts.length; j++) if (x <= pts[j][0]) { const [a, b] = [pts[j - 1], pts[j]]; return b[0] - a[0] < 1e-12 ? b[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return pts.at(-1)[1]; };
+
+return { trace, flat }; })(), libs = (() => {// Shared helpers for the newer chapters (6 onwards): waveform building and merging a chapter's text into the page's strings.
+
+const span = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+// g(t) gives { part: [volts, amps, flux?] } at a time in one cycle. Curved stretches need enough cuts.
+const pack = (T, cuts, g, names, { fx = [], pri = [], p = [] } = {}) => names.map((k) => ({
+  part: k, v: trace(T, cuts, g, k, 0), i: trace(T, cuts, g, k, 1), ...(pri.includes(k) ? { vk: "priV" } : {}), ...(fx.includes(k) ? { fx: trace(T, cuts, g, k, 2) } : {}), ...(p.includes(k) ? { p: trace(T, cuts, (t) => { const q = g(t); return { ...q, [k]: [q[k][0] * q[k][1]] }; }, k, 0) } : {}),
+}));
+const load = (V, I) => ({ part: "Load", v: flat(V), i: flat(I) });
+const mean = (q) => { let m = 0; for (let j = 1; j < q.length; j++) m += ((q[j][0] - q[j - 1][0]) * (q[j][1] + q[j - 1][1])) / 2; return m; };
+const centre = (q, k = "i") => { const m = mean(q[k]); q[k] = q[k].map(([a, b]) => [a, b - m]); return q; };
+// A drive signal that is on between a and b, both as a share of the cycle.
+const box = (a, b) => [[0, a > 0 ? 0 : 1], ...(a > 0 ? [[a, 0], [a, 1]] : []), [b, 1], ...(b < 1 ? [[b, 0], [1, 0]] : [])];
+const bisect = (f, a, b, n = 60) => { const up = f(b) > f(a); for (let i = 0; i < n; i++) { const m = (a + b) / 2; if (f(m) > 0 === up) b = m; else a = m; } return (a + b) / 2; };
+// Chapter text goes into the same strings object the older chapters use.
+function addChapter(STR, STEPS, n, t) {
+  Object.assign(STR.problems, t.problems); Object.assign(STR.pwNames, t.names); Object.assign(STR.scopePw, t.scope); Object.assign(STR.dragSet, t.drag || {}); Object.assign(STR.is, t.is || {}); Object.assign(STEPS, t.steps);
+  for (const [k, v] of Object.entries(t.parts)) STR.parts["pw" + k] = v;
+  STR.chapters[n] = t.chapter; STR.openNext[n] = `Open Chapter ${n}`;
+  for (const [k, v] of Object.entries(t.recap)) STR[k + n] = v;
+}
+
+return { span, pack, load, mean, centre, box, bisect, addChapter }; })(), MODELS = {}, PLANS = {}, CHAPTERS = [1,2,3,4,5,6,7,11,12];
+{ const { span, pack, load, mean, centre, box, bisect } = libs, own = (() => {// Chapter 6: thyristor resonant converters, the Cuk converter and the Royer oscillator. Models, boards and problems; text is in ch6.en.mjs.
+
+const c = (key, sym, unit, min, max, step, val, scale = 1, source = "book") => ({ key, sym, unit, min, max, step, val, scale, source });
+
+// ---- Half bridge with a series-resonant primary, Figs. 6.10 and 6.13. The rectified output clamps the primary at E.
+// Solved exactly for the ideal circuit: with a gap between pulses, and without one, when the next thyristor cuts the diode current short.
+const S6 = { Vo: 48, Vd: 2, tq: 6e-6 };
+function scr({ Vdc, Io, N, C, L }) {
+  const Vs = Vdc / 2, E = N * (S6.Vo + S6.Vd), Z = Math.sqrt(L / C), w = 1 / Math.sqrt(L * C), tr = (2 * Math.PI) / w, ok = E < 0.985 * Vs, e = Math.min(E, 0.985 * Vs), A = Vs - e, B = Vs + e, edge = (4 * N * C * Vs) / tr;
+  // Vp is the capacitor's peak. It is 2 Vs while there is a gap and grows once the pulses run together.
+  const geo = (Vp) => { const V0 = (e * Vp) / Vs, R1 = Vp - A, R2 = Vp - B, a = Math.PI - Math.acos(Math.max(-1, Math.min(1, (V0 + A) / R1))), b = Math.acos(Math.max(-1, Math.min(1, (V0 - B) / R2))); return { V0, R1, R2, t1: a / w, t2: b / w, I0: Math.sqrt(Math.max(0, R1 * R1 - (V0 + A) ** 2)) / Z }; };
+  const need = Io / N, gap = Io <= edge; let Vp = 2 * Vs, q = { V0: 2 * e, R1: Vs + e, R2: Vs - e, t1: tr / 2, t2: tr / 2, I0: 0 }, h = (2 * C * Vp) / need;
+  if (!gap) { Vp = bisect((v) => { const g = geo(v); return (2 * C * v) / (g.t1 + g.t2) - need; }, 2 * Vs * (1 + 1e-9), 40 * Vs, 80); q = geo(Vp); h = q.t1 + q.t2; }
+  const T = 2 * h, Ipk = q.I0 > 0 && q.t1 * w < Math.PI / 2 ? q.I0 : q.R1 / Z, Id = q.t2 * w < Math.PI / 2 ? q.I0 : q.R2 / Z, n = 400; let sq = 0; const phi = Math.PI - q.t1 * w; for (let i = 0; i < n; i++) sq += ((q.R1 / Z) * Math.sin(phi + (q.t1 * w * (i + 0.5)) / n)) ** 2;
+  const Irms = Math.sqrt((sq / n) * (q.t1 / T));
+  return { T, h, Ton: q.t1, Tr: q.t2, f: 1 / T, fr: 1 / tr, tr, E: e, Vs, Z, w, Vp, ...q, Ipk, Id, Irms, off: q.t2, spare: q.t2 - S6.tq, rest: h - q.t1 - q.t2, gap, ok, bad: !ok || q.t2 < S6.tq, waves: scrWaves };
+}
+function scrWaves(s, r) {
+  const { T, h, t1, t2, w, Z, E, Vs, R1, R2, V0 } = r, A = Vs - E, B = Vs + E, ph0 = Math.PI - t1 * w, Io = s.Io, top = Math.min(2 * Vs, Vs + V0);
+  const g = (t) => {
+    const one = t < h, x = one ? t : t - h, sg = one ? 1 : -1, a = x < t1, b = !a && x < t1 + t2, i = a ? (R1 / Z) * Math.sin(ph0 + w * x) : b ? (-R2 / Z) * Math.sin(w * (x - t1)) : 0, vc = a ? A - R1 * Math.cos(ph0 + w * x) : b ? B + R2 * Math.cos(w * (x - t1)) : V0, vp = a ? E : b ? -E : 0, vl = a ? A - vc : b ? B - vc : 0, o = {}, qv = a || b ? 0 : 2 * Vs - top, ov = a || b ? 2 * Vs : top, I = sg * i;
+    const up = [qv + (a ? 1 : b ? -1 : 0), a ? i : 0], dn = [ov, 0], du = [b ? 1 : -qv - (a ? 1 : 0), b ? -i : 0], dd = [-ov, 0];
+    o.Q1 = one ? up : dn; o.Q2 = one ? dn : up; o.D3 = one ? du : dd; o.D4 = one ? dd : du; o.L1 = [sg * vl, I]; o.C3 = [sg * vc, I]; o.T1 = [sg * vp, I];
+    o.C1 = [Vs, -I / 2]; o.C2 = [Vs, I / 2]; const p = I > 0, idle = !a && !b; o.D1 = [idle ? -S6.Vo : p ? 1 : -2 * S6.Vo, p ? I * s.N : 0]; o.D2 = [idle ? -S6.Vo : p ? -2 * S6.Vo : 1, !p ? -I * s.N : 0]; o.Co = [S6.Vo, Math.abs(I) * s.N - Io]; return o;
+  }, half = [...span(0, t1, 16), ...span(t1, t1 + t2, 12)], cuts = [...half, h, ...half.map((t) => t + h)], g1 = Math.min(1, (t1 * 0.2) / T), list = pack(T, cuts, g, ["Q1", "D3", "Q2", "D4", "C3", "L1", "T1", "C1", "C2", "D1", "D2", "Co"], { pri: ["T1"] });
+  return { T, on: t1 / T, on2: [0.5, 0.5 + t1 / T], list: [{ part: "Ctl", saw: [[0, 0], [1, 3]], level: 0, gate: box(0, g1), gate2: box(0.5, 0.5 + g1) }, ...list, load(S6.Vo, Io)] };
+}
+
+// ---- One thyristor, Figs. 6.9 and 6.15. The input choke's current recharges the capacitor through the transformer, so it also reaches the output.
+const O6 = { Vo: 48, Vd: 1, tq: 6e-6, L3: 5e-3 };
+function single({ Vdc, Io, N, C, L }) {
+  const E = N * (O6.Vo + O6.Vd), Z = Math.sqrt(L / C), w = 1 / Math.sqrt(L * C), tr = (2 * Math.PI) / w;
+  const run = (T) => {
+    let I = 0, v0 = Vdc / Math.max(0.02, 1 - tr / T) + E, o = null;
+    for (let k = 0; k < 90; k++) {
+      const zi = Z * I, Ra = Math.hypot(v0 + E, zi), va = Ra - E, a = Math.atan2(zi, v0 + E) / w, Rc = va - 3 * E; if (Rc <= zi) return { fail: true };
+      const as = Math.asin(zi / Rc), td = (Math.PI - as) / w, ton = a + Math.PI / w + td, toff = T - ton; if (toff <= 0.01 * T) return { fail: true };
+      const vm = Math.sqrt(Rc * Rc - zi * zi) - E, vb = 2 * E - va; o = { I, v0, va, vb, vm, a, td, ton, toff, Rc, free: (Math.PI - 2 * as) / w, zi, Ra };
+      const mid = (Vdc * T) / toff - E, In = (C * 2 * (mid - vm)) / toff; const nv = vm + (In * toff) / C; I = 0.5 * I + 0.5 * Math.max(0, In); v0 = 0.5 * v0 + 0.5 * nv;
+    }
+    return { ...o, Iout: (N * C * (o.v0 - o.vm + (o.va - o.v0) + 2 * (o.va - E) + (o.vm - o.vb))) / T };
+  };
+  // The loop sets the trigger rate that carries the load. Below a certain rate the diode never conducts, so search upward from there.
+  let q = null, T = 0; const f0 = Io / (4 * N * C * Vdc + Io * tr), T0 = 1 / f0, ok = (t) => { const a = run(t); return !a.fail && a.Iout >= Io * 0.999; };
+  let lo = T0; if (!ok(lo)) { lo = null; for (const m of [0.98, 0.95, 0.9, 0.85]) if (T0 * m > tr * 1.05 && ok(T0 * m)) { lo = T0 * m; break; } }
+  if (lo) { let hi = lo; for (let i = 0; i < 40 && ok(hi); i++) hi *= 1.05; T = lo; for (let i = 0; i < 50; i++) { const m = (T + hi) / 2; if (ok(m)) T = m; else hi = m; } q = run(T); if (q.fail || Math.abs(q.Iout / Io - 1) > 0.02 || Math.abs((q.I * N * Vdc) / (E * Io) - 1) > 0.02) q = null; }
+  if (!q) { const X = Vdc * (1 + (Io * tr) / (4 * N * C * Vdc)); return { T: T0, Ton: tr / 2, f: f0, tr, E, Z, w, Vmax: X + 2 * E, Ipk: X / Z, Id: 0, off: 0, spare: -O6.tq, I3: (E * Io) / (N * Vdc), bad: true, latch: true, share: tr / T0, waves: singleWaves }; }
+  return { T, Ton: q.a + Math.PI / w, f: 1 / T, tr, E, Z, w, ...q, Vmax: q.v0 + E, Ipk: (q.va - E) / Z + q.I, Id: q.Rc / Z - q.I, off: q.free, spare: q.free - O6.tq, I3: q.I, share: tr / T, latch: false, bad: q.free < O6.tq, waves: singleWaves };
+}
+function singleWaves(s, r) {
+  const { T, E, Z, w } = r, { Vo } = O6, N = s.N, Io = s.Io; let g, cuts, names = ["Q1", "D3", "L3", "C1", "L2", "T1", "D1", "D2", "Co"];
+  if (r.latch) { const half = Math.PI / w, up = (s.Vdc * T) / O6.L3; g = (t) => { const a = t < half, i = a ? r.Ipk * Math.sin(w * t) : 0, o = {}; o.Q1 = [1.5, r.I3 + (up * t) / T + i]; o.D3 = [-1.5, 0]; o.L3 = [s.Vdc, r.I3 + (up * t) / T]; o.C1 = [a ? E + r.Ipk * Z * Math.cos(w * t) : E - r.Ipk * Z, -i]; o.L2 = [a ? r.Ipk * Z * Math.cos(w * t) : 0, i]; o.T1 = [a ? E : 0, i]; o.D1 = [a ? 1 : -Vo, i * N]; o.D2 = [a ? -2 * Vo : -Vo, 0]; o.Co = [Vo, i * N - Io]; return o; }; cuts = span(0, half, 20).slice(1); }
+  else {
+    const { a, ton, toff, I, v0, va, vm, vb, Ra, Rc, zi } = r, tb = a + Math.PI / w, th0 = Math.atan2(zi, v0 + E), t0 = tb + (Math.asin(zi / Rc)) / w, t2 = ton;
+    g = (t) => {
+      let i, vc, sg; if (t < a) { const p = w * t - th0; i = (Ra / Z) * Math.sin(p); vc = Ra * Math.cos(p) - E; sg = -1; } else if (t < tb) { const p = w * (t - a); i = ((va - E) / Z) * Math.sin(p); vc = E + (va - E) * Math.cos(p); sg = 1; } else if (t < ton) { const p = w * (t - tb); i = (-Rc / Z) * Math.sin(p); vc = -E - Rc * Math.cos(p); sg = -1; } else { i = -I; vc = vm + ((v0 - vm) * (t - ton)) / toff; sg = -1; }
+      const on = t < ton, net = on ? I + i : 0, node = on ? (net > 0 ? 1.5 : -1) : vc + E, o = {}; o.Q1 = [node, Math.max(0, net)]; o.D3 = [-node, Math.max(0, -net)]; o.L3 = [s.Vdc - (on ? 0 : node), I]; o.C1 = [vc, -i]; o.L2 = [on ? vc - sg * E : 0, i]; o.T1 = [sg * E, i]; o.D1 = [sg > 0 ? 1 : -2 * Vo, sg > 0 ? i * N : 0]; o.D2 = [sg < 0 ? 1 : -2 * Vo, sg < 0 ? -i * N : 0]; o.Co = [Vo, Math.abs(i) * N - Io]; return o;
+    }; cuts = [a / 2, a, ...span(a, tb, 18), ...span(tb, ton, 18), t0, t2 - (t0 - tb)]; void vb;
+  }
+  const list = pack(T, cuts, g, names, { pri: ["T1"] });
+  return { T, on: r.Ton / T, list: [{ part: "Ctl", saw: [[0, 0], [1, 3]], level: 0, gate: box(0, Math.min(0.1, (0.1 * r.tr) / T)) }, ...list, load(Vo, Io)] };
+}
+
+// ---- Cuk converter, Figs. 6.16 and 6.17. Both chokes see the same voltage, so coupling them shifts ripple from one to the other.
+function cuk({ Vdc, D, L1, L2, k, Io, f, wind }) {
+  const T = 1 / f, Ton = D * T, Vp = Vdc / (1 - D), Vo = Vp * D, K = wind === "one" ? k : 0, M = K * Math.sqrt(L1 * L2), det = L1 * L2 - M * M, area = Vdc * Ton, d1 = (area * (L2 - M)) / det, d2 = (area * (L1 - M)) / det, Iin = (Vo * Io) / Vdc, kin = Math.sqrt(L2 / L1);
+  return { T, Ton, Tr: T - Ton, Vp, Vo, dI1: Math.abs(d1), dI2: Math.abs(d2), d1, d2, Iin, Iq: Iin + Io + Math.abs(d1 + d2) / 2, sum: Math.abs(d1 + d2), kin: Math.min(1, kin), M, Po: Vo * Io, bad: Iin + Io < Math.abs(d1 + d2) / 2, waves: cukWaves };
+}
+function cukWaves(s, r) {
+  const { T, Ton, Vp, Vo, d1, d2, Iin } = r, Io = s.Io, g = (t) => {
+    const on = t < Ton, x = on ? t / Ton - 0.5 : 0.5 - (t - Ton) / (T - Ton), a = Iin + d1 * x, b = Io + d2 * x, o = {};
+    o.L1 = [on ? s.Vdc : s.Vdc - Vp, a]; o.L2 = [on ? Vp - Vo : -Vo, b]; o.Q1 = [on ? 0 : Vp, on ? a + b : 0]; o.D1 = [on ? -Vp : 0, on ? 0 : a + b]; o.C1 = [Vp, on ? -b : a]; o.Co = [Vo, b - Io]; o.Cin = [s.Vdc, Iin - a]; return o;
+  }, list = pack(T, [Ton], g, ["L1", "Q1", "C1", "D1", "L2", "Co", "Cin"]);
+  return { T, on: Ton / T, list: [{ part: "Ctl", saw: [[0, 0], [1, 3]], level: 3 * s.D, gate: box(0, s.D) }, ...list, load(Vo, Io)] };
+}
+
+// ---- Royer oscillator, Figs. 6.22 to 6.25. Core and turns from Fig. 6.23: 1100 maxwells end to end, 54 and 18 turns, 28 ohms in each emitter.
+const R6 = { flux: 1.1e-5, n: 3, Re: 28, Rx: 1950, over: 5 };
+function royer({ Vdc, Np, ts, Ro, fed }) {
+  const { flux, n, Re, Rx, over } = R6, cur = fed === "cur", h = cur ? Math.max((Np * flux) / Vdc, ts * 1.02) : (Np * flux) / (Vdc - 1) + ts, t1 = h - ts, T = 2 * h, Vct = cur ? (Vdc * h) / t1 : Vdc, Ix = Vdc / Rx; let Vo = Vdc / n, I = 0;
+  for (let k = 0; k < 200; k++) { I = ((Vo / Ro / n) * h) / t1 + Ix; Vo = 0.6 * Vo + 0.4 * Math.max(0.2, (Vct - 1 - Re * I) / n - 1); }
+  const Isp = cur ? I : over * I, Iin = cur ? I : (I * t1 + Isp * ts) / h, Io = Vo / Ro, Po = Vo * Io, Pin = Vdc * Iin, Psp = cur ? 0 : (Vdc * Isp * ts) / T, Pq = Psp + (I * 1 * t1) / T;
+  return { T, h, Ton: h, Tr: 0, t1, f: 1 / T, Vct, Vo, Io, Po, Pin, Iin, eff: Po / Pin, Isp, I, Psp, Pq, Vq: 2 * Vct - 1 - Re * I, cur, bad: !cur && Psp > 0.3, waves: royerWaves };
+}
+function royerWaves(s, r) {
+  const { T, h, t1, I, Isp, Vct, Vo, Io, cur, Vq } = r, { n, Re } = R6, Ip = (Io * h) / t1 / n, g = (t) => {
+    const one = t < h, x = one ? t : t - h, run = x < t1, sg = one ? 1 : -1, o = {}, V = Vct - 1 - Re * I, end = !run;
+    const on = run ? [1, I] : cur ? [0, I / 2] : [s.Vdc, Isp], no = run ? [Vq, 0] : cur ? [0, I / 2] : [s.Vdc, 0]; o.Q1 = one ? on : no; o.Q2 = one ? no : on;
+    o.L1 = [s.Vdc - (run ? Vct : 0), I]; const fl = run ? (x / t1) * 2 - 1 : 1; o.T1 = [run ? sg * V : 0, run ? sg * I : end && !cur ? sg * Isp : 0, (sg * fl * 0.6)];
+    const d = [run ? 1 : -Vo, run ? Ip * n : 0], f = [run ? -2 * Vo - 1 : -Vo, 0]; o.D1 = one ? d : f; o.D2 = one ? f : d; o.Co = [Vo, (run ? Ip * n : 0) - Io]; o.Cin = [s.Vdc, 0]; return o;
+  }, list = pack(T, [t1, h, h + t1], g, [...(cur ? ["L1"] : []), "Q1", "Q2", "T1", "D1", "D2", "Co"], { pri: ["T1"], fx: ["T1"], p: ["Q1"] });
+  return { T, on: 0.5, on2: [0.5, 1], list: [...list, load(Vo, Io)] };
+}
+const MODEL = { scr, single, cuk, royer };
+
+// ---- Boards
+const sec = [[11, 19, -40, 146, -40], [11, 19, 46, 146, 46], [9, 104, -40, 104, 46], [9, 134, -40, 134, 46], [9, 24, -40, 24, 46]];
+const priBr = [[11, -146, -69, -99, -69], [11, -146, -4, -10, -4], [9, -138, -69, -138, -4], [8, -105, -35, -15, -35], [9, -15, -35, -15, -4], [8, -142, -21, -36, -21]];
+const secLoops = [["D1", 1, [[24, -40], [134, -40], [134, 46], [24, 46]]], ["D2", 1, [[24, 46], [24, -40], [134, -40], [134, 46], [24, 46]]]];
+const PLAN = {
+  scr: {
+    cu: [...priBr, ...sec], via: [[[-56, -54], [-56, -64], [12, -64], [12, -46]], [[-50, -30], [-50, 16], [12, 16]], [[-60, 26], [-86, 26], [-99, 8], [-99, -34]], [[-46, 28], [-30, 28], [-26, 8], [-26, -34]]],
+    parts: [{ id: "_in", t: "term", x: -138, y: -68, lab: ["In", -126, 13, 9] }, { id: "C1", t: "can", x: -138, y: -47, s: 0.84 }, { id: "C2", t: "can", x: -138, y: -25, s: 0.84, lab: ["C1, C2", -122, 30, 7] }, { id: "_ret", t: "term", x: -138, y: -3 },
+      { id: "Q1", t: "sink", x: -104, y: -40, lab: ["Q1", -100, 13, 10], at: [0, 0] }, { id: "L1", t: "drum", x: -115, y: -18, s: 0.85, lab: ["L1", -114, 13, 8], at: [14, 1] }, { id: "D3", t: "small", x: -88, y: -21, lab: ["D3", -84, 13, 8] }, { id: "T1", t: "xfmr", x: -62, y: -42, lab: ["T1", -62, 13, 10], at: [1, 0] }, { id: "C3", t: "film", x: -42, y: -14, s: 0.72, lab: ["C3", -40, 13, 8], at: [172, 1] }, { id: "Q2", t: "sink", x: -20, y: -40, lab: ["Q2", -16, 13, 10], at: [2, 0] }, { id: "D4", t: "small", x: 4, y: -21, lab: ["D4", 6, 4, 8] },
+      { id: "Ctl", t: "chip", x: -64, y: 32, lab: ["Driver", -64, 57, 8] }, { id: "D1", t: "diode", x: 24, y: -40, lab: ["D1", 48, -20, 9], at: [3, 0] }, { id: "D2", t: "diode", x: 24, y: 12, lab: ["D2", 24, 64, 10], at: [4, 0] }, { id: "Co", t: "can", x: 104, y: 2, lab: ["Co", 98, 64, 10], at: [606, 1] }, { id: "Load", t: "load", x: 134, y: 4, lab: ["Load", 132, 64, 9] }],
+    loops: [["Q1", 1, [[-138, -47], [-138, -69], [-104, -69], [-104, -35], [-42, -35], [-42, -21], [-138, -21]]], ["D3", 1, [[-138, -21], [-42, -21], [-42, -35], [-88, -35], [-88, -69], [-138, -69], [-138, -47]]], ["Q2", 1, [[-138, -36], [-138, -21], [-42, -21], [-42, -35], [-20, -35], [-15, -35], [-15, -4], [-138, -4]]], ["D4", 1, [[-138, -4], [4, -4], [4, -35], [-42, -35], [-42, -21], [-138, -21]]], ...secLoops],
+  },
+  single: {
+    cu: [[11, -146, -40, -120, -40], [11, -98, -40, 26, -40], [11, -146, 46, 36, 46], [9, -76, -40, -76, 46], [9, -46, -40, -46, 46], [9, 28, -40, 28, 46], [11, 56, -40, 146, -40], [11, 56, 46, 146, 46], [9, 62, -40, 62, 46], [9, 102, -40, 102, 46], [9, 134, -40, 134, 46]], via: [[[36, -54], [36, -64], [50, -64], [50, -46]], [[42, -34], [42, 16], [50, 16]], [[-104, 30], [-90, 30], [-82, 20]]],
+    parts: [{ id: "_in", t: "term", x: -140, y: -40, lab: ["In", -141, -14, 9] }, { id: "L3", t: "choke", x: -108, y: -40, s: 0.62, lab: ["L3", -108, -14, 9], at: [0, 0] }, { id: "Q1", t: "sink", x: -76, y: 10, lab: ["Q1", -78, 64, 10], at: [14, 1] }, { id: "D3", t: "small", x: -46, y: 10, lab: ["D3", -46, 64, 9], at: [172, 1] }, { id: "C1", t: "film", x: -54, y: -42, s: 0.8, lab: ["C1", -60, -14, 9], at: [1, 0] }, { id: "L2", t: "drum", x: -20, y: -40, s: 1.05, lab: ["L2", -18, -14, 9], at: [2, 0] }, { id: "T1", t: "xfmr", x: 24, y: -40, s: 0.78, lab: ["T1", 8, 12, 10], at: [3, 0] },
+      { id: "Ctl", t: "chip", x: -118, y: 26, lab: ["Trigger", -117, 64, 8] }, { id: "_ret", t: "term", x: -140, y: 46 }, { id: "D1", t: "diode", x: 64, y: -40, lab: ["D1", 88, -20, 9], at: [4, 0] }, { id: "D2", t: "diode", x: 64, y: 12, lab: ["D2", 62, 64, 10] }, { id: "Co", t: "can", x: 102, y: 2, lab: ["Co", 98, 64, 10], at: [606, 1] }, { id: "Load", t: "load", x: 134, y: 4, lab: ["Load", 132, 64, 9] }],
+    loops: [["Q1", 1, [[-54, -40], [-76, -40], [-76, 46], [28, 46], [28, -40], [-46, -40]]], ["D3", 1, [[-46, 46], [-46, -40], [28, -40], [28, 46], [-46, 46]]], ["L3", 1, [[-140, -40], [-76, -40]]], ["D1", 1, [[62, -40], [134, -40], [134, 46], [62, 46]]], ["D2", 1, [[62, 46], [62, -40], [134, -40], [134, 46], [62, 46]]]],
+  },
+  cuk: {
+    cu: [[11, -146, -40, -96, -40], [11, -74, -40, -28, -40], [11, -18, -40, 34, -40], [11, 56, -40, 146, -40], [11, -146, 46, 146, 46], [9, -116, -40, -116, 46], [9, -48, -40, -48, 46], [9, 6, -40, 6, 46], [9, 92, -40, 92, 46], [9, 128, -40, 128, 46]], via: [[[-72, 24], [-62, 24], [-54, 20]]],
+    parts: [{ id: "_in", t: "term", x: -140, y: -40, lab: ["In", -136, 64, 9] }, { id: "Cin", t: "can", x: -116, y: 6, s: 0.9, lab: ["Cin", -114, 64, 9] }, { id: "L1", t: "choke", x: -84, y: -40, s: 0.7, lab: ["L1", -78, -13, 10], at: [0, 0] }, { id: "Q1", t: "sink", x: -48, y: 10, lab: ["Q1", -48, 64, 10], at: [172, 1] }, { id: "C1", t: "film", x: -23, y: -40, s: 0.95, lab: ["C1", -16, -13, 10], at: [1, 0] }, { id: "D1", t: "diode", x: 6, y: 10, lab: ["D1", 6, 64, 10], at: [2, 0] }, { id: "L2", t: "choke", x: 45, y: -40, s: 0.7, lab: ["L2", 52, -13, 10], at: [3, 0] }, { id: "Core", t: "bar", x: -19, y: -40, o: { w: 134, d: 8, z: 24.6, h: 5, dz: 1 } },
+      { id: "Ctl", t: "chip", x: -84, y: 24, lab: ["PWM", -82, 64, 8], at: [14, 1] }, { id: "_ret", t: "term", x: -140, y: 46 }, { id: "Co", t: "can", x: 92, y: 4, lab: ["Co", 90, 64, 10], at: [606, 1] }, { id: "Load", t: "load", x: 128, y: 4, lab: ["Load", 126, 64, 9], at: [4, 0] }],
+    loops: [["Q1", 1, [[-140, -40], [-48, -40], [-48, 46], [-140, 46]]], ["Q1", 1, [[6, -40], [-48, -40], [-48, 46], [128, 46], [128, -40], [6, -40]]], ["D1", 1, [[-140, -40], [6, -40], [6, 46], [-140, 46]]], ["D1", 1, [[6, -40], [6, 46], [128, 46], [128, -40], [6, -40]]]],
+  },
+  royer: {
+    cu: [[11, -146, -69, -57, -69], [11, -146, -4, -4, -4], [9, -138, -69, -138, -4], [8, -104, -35, -70, -35], [9, -107, -35, -107, -4], [8, -54, -35, -20, -35], [9, -15, -35, -15, -4], ...sec], via: [[[-56, -54], [-56, -64], [12, -64], [12, -46]], [[-50, -30], [-50, 16], [12, 16]], [[-74, 26], [-92, 26], [-99, 8], [-99, -34]], [[-46, 26], [-30, 26], [-26, 8], [-26, -34]]],
+    parts: [{ id: "_in", t: "term", x: -138, y: -68, lab: ["In", -126, 13, 9] }, { id: "L1", t: "choke", x: -138, y: -37, s: 0.55, lab: ["L1", -122, -14, 9], pad: [20, 12], keep: true, at: [14, 1] }, { id: "_ret", t: "term", x: -138, y: -3 }, { id: "Q1", t: "sink", x: -104, y: -40, lab: ["Q1", -98, 13, 10], at: [0, 0] }, { id: "T1", t: "xfmr", x: -62, y: -42, lab: ["T1", -62, -14, 10], at: [1, 0] }, { id: "Q2", t: "sink", x: -20, y: -40, lab: ["Q2", -8, 13, 10], at: [2, 0] },
+      { id: "_r1", t: "chipR", x: -74, y: 26, lab: ["R1", -74, 44, 8] }, { id: "_r2", t: "chipR", x: -46, y: 26, lab: ["R2", -46, 44, 8] }, { id: "_r3", t: "chipR", x: -60, y: 50, lab: ["R3", -60, 68, 8] }, { id: "D1", t: "diode", x: 24, y: -40, lab: ["D2", 48, -20, 9], at: [3, 0] }, { id: "D2", t: "diode", x: 24, y: 12, lab: ["D3", 24, 64, 10], at: [4, 0] }, { id: "Co", t: "can", x: 104, y: 2, lab: ["Co", 98, 64, 10], at: [606, 1] }, { id: "Load", t: "load", x: 134, y: 4, lab: ["Load", 132, 64, 9] }],
+    loops: [["Q1", 1, [[-138, -69], [-67, -69], [-67, -35], [-104, -35], [-107, -4], [-138, -4]]], ["Q2", 1, [[-138, -69], [-57, -69], [-57, -35], [-20, -35], [-15, -4], [-138, -4]]], ...secLoops],
+  },
+};
+
+const PROBLEMS = [
+  { id: "scr", ch: 6, controls: [c("Io", "I<sub>o</sub>", "A", 5, 80, 0.1, 41.7), c("Vdc", "V<sub>dc</sub>", "V", 200, 400, 5, 270), c("N", "N<sub>p</sub>/N<sub>s</sub>", "", 1, 2.4, 0.02, 1.62), c("C", "C3", "µF", 0.3, 2, 0.05, 0.95, 1e-6), c("L", "L1", "µH", 4, 30, 0.2, 10.6, 1e-6)] },
+  { id: "single", ch: 6, controls: [c("N", "N<sub>p</sub>/N<sub>s</sub>", "", 1, 10, 0.1, 1.3, 1, "added"), c("C", "C1", "µF", 0.02, 0.5, 0.01, 0.3, 1e-6, "added"), c("L", "L2", "µH", 10, 300, 1, 22, 1e-6, "added"), c("Io", "I<sub>o</sub>", "A", 4, 25, 0.2, 20.8), c("Vdc", "V<sub>dc</sub>", "V", 120, 200, 1, 138)] },
+  { id: "cuk", ch: 6, controls: [c("k", "k", "", 0, 0.98, 0.01, 0.8, 1, "added"), c("L2", "L2", "µH", 40, 400, 4, 200, 1e-6, "added"), c("L1", "L1", "µH", 40, 400, 4, 200, 1e-6, "added"), c("D", "D", "", 0.1, 0.8, 0.01, 0.5, 1, "added"), c("Vdc", "V<sub>dc</sub>", "V", 5, 40, 1, 12, 1, "added"), c("Io", "I<sub>o</sub>", "A", 0.5, 5, 0.1, 2, 1, "added")], toggle: { key: "wind", options: ["two", "one"], val: "two" }, fixed: { f: 50e3 } },
+  { id: "royer", ch: 6, controls: [c("ts", "t<sub>s</sub>", "µs", 0.1, 2, 0.1, 1, 1e-6, "added"), c("Vdc", "V<sub>dc</sub>", "V", 30, 60, 0.2, 38.6), c("Np", "N<sub>p</sub>", "", 36, 120, 3, 54), c("Ro", "R<sub>o</sub>", "Ω", 15, 200, 1, 50)], toggle: { key: "fed", options: ["volt", "cur"], val: "volt" } },
+];
+const CHALLENGE = {
+  scr: [
+    { keep: { Io: 70, Vdc: 270 }, need: [["off", ">=", 7e-6]], sol: { C: 1.5, L: 10.6 } },
+    { keep: { Io: 41.7, Vdc: 370 }, need: [["f", ">=", 25e3], ["Ipk", "<=", 65]], sol: { C: 0.65, L: 13 } },
+    { keep: { Io: 41.7, Vdc: 270 }, need: [["Irms", "<=", 18], ["off", ">=", 6e-6]], sol: { N: 2.3, C: 0.6, L: 28 } }],
+  single: [
+    { keep: { Io: 20.8, Vdc: 138 }, need: [["Vmax", "<=", 430], ["off", ">=", 6e-6]], sol: { N: 1.2, C: 0.42, L: 14 } },
+    { keep: { Io: 20.8, Vdc: 138 }, need: [["Ipk", "<=", 41], ["off", ">=", 6e-6]], sol: { N: 1.6, C: 0.27, L: 28 } },
+    { keep: { N: 2, Io: 20.8, Vdc: 138 }, need: [["off", ">=", 6e-6]], sol: { C: 0.14, L: 76 } }],
+  cuk: [
+    { keep: { Vdc: 12, D: 0.5, Io: 2, L1: 200 }, need: [["dI1", "<=", 0.01], ["dI2", "<=", 1.5]], sol: { wind: "one", k: 0.8, L2: 128 } },
+    { keep: { Vdc: 12, D: 0.5, Io: 2, L2: 200 }, need: [["dI2", "<=", 0.01], ["dI1", "<=", 1.5]], sol: { wind: "one", k: 0.8, L1: 128 } },
+    { keep: { Io: 1, L1: 200, L2: 200, wind: "two" }, need: [["Vo", ">=", 24], ["Vp", "<=", 40]], sol: { Vdc: 14, D: 0.64 } }],
+  royer: [
+    { keep: { Vdc: 38.6, Np: 54, Ro: 50, ts: 1 }, need: [["eff", ">=", 0.65]], sol: { fed: "cur" } },
+    { keep: { Vdc: 38.6, Ro: 50, ts: 1, fed: "volt" }, need: [["eff", ">=", 0.56]], sol: { Np: 111 } },
+    { keep: { Vdc: 60, ts: 1, fed: "cur" }, need: [["f", ">=", 60e3], ["Vq", "<=", 145]], sol: { Np: 45, Ro: 50 } }],
+};
+
+return { MODEL, PLAN, PROBLEMS, CHALLENGE }; })(), text = (() => {// Chapter 6 text and worked steps.
+
+const { Vo, Io, Vdc, Ro, fr } = sym; const sb = (a, b) => `${a}<sub>${b}</sub>`;
+const TEXT = {
+  chapter: "Chapter 6: special circuits",
+  names: {
+    scr: { Q1: ["Q1, a thyristor", "Q1"], Q2: ["Q2, the other thyristor", "Q2"], D3: ["D3, the diode across Q1", "D3"], D4: ["D4, the diode across Q2", "D4"], C3: ["C3, the resonant capacitor", "C3"], L1: ["L1, the resonant inductance", "L1"], C1: ["C1, the upper input capacitor", "C1"], C2: ["C2, the lower input capacitor", "C2"], Ctl: ["The gate driver", "Driver"] },
+    single: { Q1: ["Q1, the thyristor", "Q1"], D3: ["D3, the diode across Q1", "D3"], L3: ["L3, the input choke", "L3"], C1: ["C1, the resonant capacitor", "C1"], L2: ["L2, the resonant inductance", "L2"], Ctl: ["The trigger circuit", "Trigger"] },
+    cuk: { Q1: ["Q1, the transistor", "Q1"], D1: ["D1, the diode", "D1"], C1: ["C1, the capacitor that carries the power", "C1"], L1: ["L1, the input choke", "L1"], L2: ["L2, the output choke", "L2"] },
+    royer: { T1: ["T1, on a square-loop core", "T1"], L1: ["L1, the feed choke", "L1"], D1: ["D2, a rectifier", "D2"], D2: ["D3, the other rectifier", "D3"] },
+  },
+  parts: {
+    scr: { Q1: "A narrow gate pulse turns it on. Nothing at the gate can turn it off again.", Q2: "Does the same for the other half cycle.", D3: "Carries the returning half-wave. While it conducts, Q1 has no current and can recover.", D4: "Does the same for Q2.", C3: "Swings with L1. Its voltage is what turns the current around.", L1: "Shapes the current into a half-wave together with C3. Part of it is T1's own leakage.", T1: "The rectifier and output capacitor hold its voltage flat, whichever way the current flows.", C1: "Carries half of the primary current.", C2: "Carries the other half.", D1: "Passes the positive half-waves to the output.", D2: "Passes the negative ones.", Co: "Averages the pulses. No output choke is needed.", Load: "Takes a steady current. The trigger rate follows it." },
+    single: { Q1: "Carries the first half-wave and the input choke's current on top.", D3: "Conducts only if the returning half-wave is larger than the choke's current. That is when Q1 recovers.", L3: "Large, so its current is almost steady. It recharges C1 between pulses.", C1: "Holds the energy of each pulse.", L2: "Sets the width of the half-waves together with C1.", T1: "Reflects the output into the ringing circuit, always against the current.", D1: "Conducts during the first half-wave.", D2: "Conducts during the returning half-wave and while C1 recharges.", Co: "Averages the pulses into a steady output.", Load: "The trigger rate rises until it gets its current." },
+    cuk: { L1: "Its current comes straight from the input and never stops.", L2: "Its current goes straight to the output and never stops.", Q1: "Carries both chokes' currents while on.", D1: "Carries both chokes' currents while Q1 is off.", C1: "Charges from L1 while Q1 is off and discharges through L2 while it is on. All of the power passes through it.", Co: "Has little to do: it only takes L2's ripple.", Cin: "Only takes L1's ripple.", Load: "Its voltage is negative against the common rail." },
+    royer: { Q1: "On until the core saturates. Then it has to let go by itself.", Q2: "Takes over for the other half cycle.", T1: "Decides the timing. When its flux hits the end of the loop, the drive to the bases disappears.", L1: "Keeps the current steady, so nothing can spike while both transistors are on.", D1: "Rectifies one half cycle.", D2: "Rectifies the other.", Co: "Bridges the short gaps while the transistors change places.", Load: "A PWM chip and its helpers, in a real supply." },
+  },
+  scope: { scr: "The gate pulses are drawn wider than they are. The thyristors' slow voltage fall, about 2.5 µs, is not drawn.", single: "The choke's current is drawn without ripple. If Q1 fails to release, the scope shows the first pulse and the current that keeps climbing.", cuk: "Losses are not included.", royer: "The time while the transistors change places is 1 µs at the start value." },
+  drag: { scr: "Drag along the curve to change the load.", single: "Drag along the curve to change the turns ratio.", cuk: "Drag along the plot to change the coupling. It acts only with both windings on one core.", royer: "Drag along the curve to change the storage time. The other circuit is the dashed line." },
+  problems: {
+    scr: {
+      nav: "Thyristor half bridge", title: "A switch that only the circuit can turn off", ref: "Sections 6.2 to 6.4.3, pp. 231–248, Figs. 6.10 and 6.13, Eqs. 6.1 to 6.8",
+      problem: `<p>A thyristor handles more current and voltage than a transistor of the same price, but its gate can only turn it on. This half bridge makes 2000 W, 48 V at 41.7 A, from 270 V with two thyristors. An inductance L1 and a capacitor C3 sit in series with the transformer, so the current rings: it rises, falls to zero and turns back through the diode. The thyristor needs 6 µs without current before it can block again. Does it get them?</p>`,
+      predict: { q: "You draw 80 A instead of 41.7 A. What happens to the time Q1 has to recover?", options: ["It stays at half a ringing period", "It shrinks, because the next thyristor fires sooner", "It grows with the current"], a: 1, why: "The loop has to trigger more often to deliver the current. Above the design load the next pulse begins before the diode's half-wave is over, and the recovery time drops from 10 µs to about 5 µs. Q1 would still be conducting when Q2 turns on.", apply: { Io: 80 } },
+      controls: { Io: "Load current", Vdc: "Input voltage", N: "Turns ratio", C: "Resonant capacitor", L: "Resonant inductance" }, more: { Vp: "Peak voltage on C3", Z: "Impedance of L1 and C3" },
+      outs: { f: "Trigger rate", Ipk: "Peak current in a thyristor", Id: "Peak current in its diode", off: "Time to recover", Irms: "RMS current, each thyristor", E: "Output voltage seen by the primary" },
+      plot: "Time to recover against load", plotX: "load current, A", plotY: "recovery time, µs", plotLabels: { lim: "needed: 6 µs" },
+      lowMode: "The primary voltage is as large as half the input. The current cannot ring back.", badMode: "Too short. Q1 is still conducting when the other thyristor fires, and the input is shorted.", gapMode: "There is a gap between the pulses. The recovery time is a full half-wave.", okMode: "The pulses run together, and Q1 still has time to recover.",
+      cap: "Watch D3: its half-wave is Q1's recovery time.",
+      theory: `<p>When Q1 fires, L1 and C3 see a voltage step and the current rings with the period</p><div class="eq">${sb("t", "r")} = 2π√(L1 · C3)</div>
+      <p>The output capacitor holds the primary at a fixed voltage, E, that always opposes the current. During the first half-wave the step is half the input plus E, and during the second it is half the input minus E:</p>
+      <div class="eq">${sb("I", "Q")} = ${fr(`½${Vdc} + E`, "√(L1 ÷ C3)")}, ${sb("I", "D")} = ${fr(`½${Vdc} − E`, "√(L1 ÷ C3)")}</div>
+      <p>The book chooses E as 60% of half the input. That makes the diode's peak exactly a quarter of the thyristor's. A larger E lowers the current but leaves less for the diode.</p>
+      <p>While there is a gap between pulses, the average output current depends only on how often they come: ${Io} = 4 · N · C3 · ${Vdc} · f. The loop therefore controls the output with the trigger rate. When the gap is gone, each new pulse cuts the diode's half-wave short.</p>`,
+      note: "The book assumes that the diode's peak is a quarter of the thyristor's and calls it an approximation. With a clamped output it is exact for a 60% primary voltage. Two misprints: (L3 + L1) · C3 is given as 3.18 · 10⁻⁶, which is the square root of the product, and the diode peak is written as 34.7 ÷ 4 where 64.7 ÷ 4 is meant. The results, 0.95 µF, 10.6 µH and 16.2 A, are right.",
+      check: { q: "The output is shorted while this converter runs. What happens to the current?", options: ["It rises without limit", "It is still limited by L1 and C3", "It stops at once"], a: 1, why: ["The load is in series with L1 and C3, so they still set the size of each pulse.", "With E at zero the peak is half the input divided by the impedance, even less than before. The book lists this as an advantage of the series-loaded circuit.", "Each trigger still gives a pulse."] },
+      goals: [{ t: "Carry 70 A safely", why: "A larger C3 moves more charge per pulse, so the pulses can come less often. The thyristors pay with higher current." }, { t: "Stay above 25 kHz at high line", why: "At 370 V each pulse carries more, so the rate falls. Smaller parts keep it out of the audible range." }, { t: "Get the RMS current below 18 A", why: "A higher turns ratio raises the primary voltage and lowers its current. The diode's share shrinks, but there is still enough time." }],
+      recap: "A thyristor in a ringing circuit turns itself off, if the returning half-wave lasts long enough.",
+    },
+    single: {
+      nav: "One thyristor", title: "One thyristor, one kilowatt", ref: "Sections 6.3 and 6.4.5, pp. 235–254, Figs. 6.8 and 6.15, Eqs. 6.9 to 6.15, Table 6.1",
+      problem: `<p>One thyristor can do the job too. An input choke, L3, charges C1 above the input voltage. When Q1 fires, C1 rings through L2 and the transformer. The target is 48 V at 20.8 A from 138 V. The book works out parts for it and warns that its method is not accurate enough for a real design. The sliders start at a set of values that works. Try the book's own values from the question below.</p>`,
+      predict: { q: "The book arrives at a turns ratio of 8.4, with 0.024 µF and 275 µH. What happens when Q1 fires?", options: ["It works, with less current", "It turns off, but too late", "Q1 never turns off"], a: 2, why: "At that turns ratio the output looks like 414 V to the primary. The capacitor cannot swing back against it, so no current returns through D3. The choke's current keeps Q1 on, and the input is shorted through L3.", apply: { N: 8.4, C: 0.02e-6, L: 275e-6 } },
+      controls: { N: "Turns ratio", C: "Resonant capacitor", L: "Resonant inductance", Io: "Load current", Vdc: "Input voltage" }, more: { E: "Output voltage seen by the primary", Z: "Impedance of L2 and C1" },
+      outs: { off: "Time to recover", Vmax: "Peak voltage on Q1", Ipk: "Peak current in Q1", Id: "Peak current in D3", I3: "Input current through L3", f: "Trigger rate" },
+      plot: "Time to recover against turns ratio", plotX: "turns ratio", plotY: "recovery time, µs", plotLabels: { lim: "needed: 6 µs" },
+      latchMode: "Q1 latches. No current returns through D3, so nothing turns it off.", badMode: "D3 conducts, but not long enough for Q1 to recover.", okMode: "D3 carries current long enough for Q1 to recover.",
+      cap: "L3's current flows through Q1 as well. The returning half-wave has to be larger than that.",
+      theory: `<p>L3 cannot hold a steady voltage, so the voltage on Q1 averages ${Vdc} over a cycle. It is zero while the circuit rings and has to be higher during the rest:</p><div class="eq">${sb("V", "avg")} = ${fr(Vdc, `1 − ${sb("t", "r")} ÷ ${sb("t", "t")}`)}</div>
+      <p>During that time it climbs in a straight line. The slope is centered on this average, and it reaches from about 2E below it to 2E above it, where E is the output seen through the transformer. That gives the limit. If 2E is larger than the average, C1 is empty before the current can turn around, and Q1 stays on.</p>
+      <p>At light load the pulses are far apart and the average is close to ${Vdc} itself. To work at every load, a design needs 2E below the input voltage. Here that means a turns ratio under 1.4.</p>`,
+      note: "The book takes the primary voltage as 60% of the peak on Q1, as in the half bridge. In this circuit it can be at most a quarter: at full load its own Fig. 6.15d has C1 running empty, which is the point where 2E equals the average. With C1 at 0.024 µF and 690 V, each pulse carries 5.7 mJ. At 37.5 kHz that is 214 W, not the 1000 W asked for. Table 6.1 agrees with Eq. 6.10 within rounding. The calculation here is exact for ideal parts and a large L3.",
+      check: { q: "Your design works at full load but latches at light load. What do you change?", options: ["Raise the turns ratio", "Lower the turns ratio", "Fire Q1 more often"], a: 1, why: ["That raises the voltage that opposes the ringing.", "A lower ratio reflects less output voltage into the ringing circuit, so the current can turn around even when C1 is charged less.", "At light load the loop has to fire less often, or the output voltage climbs."] },
+      goals: [{ t: "Keep Q1 under 430 V", why: "A lower turns ratio and a larger C1 bring the peak down. The current rises to well over 60 A." }, { t: "Bring the peak current down to 41 A", why: "The higher turns ratio does it, and the voltage goes up. This design latches at a light load." }, { t: "Make a turns ratio of 2 work", why: "At full load it can be done with a small C1, which charges higher. At light load it will still fail." }],
+      recap: "The voltage reflected from the output must leave enough for the current to turn around, at every load.",
+    },
+    cuk: {
+      nav: "Cuk converter", title: "Moving the ripple where you want it", ref: "Section 6.5, pp. 254–259, Figs. 6.16 and 6.17, Eqs. 6.16 to 6.19. Values chosen for this lesson",
+      problem: `<p>A buck regulator draws its input current in pulses, and a boost regulator delivers its output current in pulses. The Cuk converter has a choke at both ends, so both currents flow all the time. All of the power crosses in the middle, through a capacitor. The output is negative and can be higher or lower than the input. Then comes the clever part: wind both chokes on one core.</p>`,
+      predict: { q: "Two equal chokes have 0.6 A of ripple each. You wind them on one core, almost perfectly coupled. What happens to the ripple?", options: ["It disappears at both ends", "It drops to about half at both ends", "It doubles"], a: 1, why: "Equal windings share the job equally. Together they still need the same total, so each keeps about half. To make the ripple vanish at one end, the inductances must differ.", apply: { wind: "one", k: 0.98 } },
+      controls: { k: "Coupling", L2: "Output choke", L1: "Input choke", D: "On-time, share of the cycle", Vdc: "Input voltage", Io: "Load current" }, more: { sum: "Both ripples together", kin: "Coupling that empties the input ripple", Po: "Output power" },
+      toggle: { label: "Chokes", options: ["On two separate cores", "On one core"], name: "Chokes" },
+      outs: { dI1: "Input ripple", dI2: "Output ripple", Vo: "Output voltage, negative", Vp: "Voltage on C1, Q1 and D1", Iin: "Input current", Iq: "Peak current in Q1" },
+      plot: "Ripple against coupling", plotX: "coupling", plotY: "ripple, A", plotLabels: { a: "input ripple", b: "output ripple" },
+      twoMode: "Separate cores. The coupling has no effect.", oneMode: "One core. The two currents share the ripple.", nullIn: "The input ripple is gone. The output side carries it.", nullOut: "The output ripple is gone. The input side carries it.",
+      cap: "Switch to one core, then move the coupling and L2.",
+      theory: `<p>Neither choke can hold a steady voltage. That fixes the voltage on C1 and the output:</p><div class="eq">${sb("V", "p")} = ${fr(Vdc, "1 − D")}, ${Vo} = ${Vdc} · ${fr("D", "1 − D")}</div>
+      <p>It also leads to something odd. While Q1 is on, L1 sees ${Vdc}. L2 sees ${sb("V", "p")} − ${Vo}, which is ${Vdc} again. The two chokes always see the same voltage, so they can be two windings on one core.</p>
+      <p>With coupling k, the mutual inductance is M = k√(L1 · L2), and the input ripple becomes</p><div class="eq">ΔI<sub>1</sub> = ${Vdc} · D · T · ${fr("L2 − M", "L1 · L2 − M²")}</div>
+      <p>It is zero when M equals L2, that is when k = √(L2 ÷ L1). The voltage that L2 feeds into L1 then matches the voltage already there, and nothing is left to push ripple through it. Make M equal to L1 and the output ripple vanishes instead.</p>`,
+      note: "The book has no numbers for this circuit, so all values here are added. It argues that equal chokes with 100% coupling leave no ripple at either end. The equations above say otherwise: equal, tightly coupled chokes each keep half. Zero ripple needs unequal inductances, and it happens at one end at a time. In practice the leakage is trimmed to hit the point.",
+      check: { q: "L1 is 200 µH, L2 is 50 µH. Which coupling removes the input ripple?", options: ["0.25", "0.5", "1"], a: 1, why: ["That is L2 ÷ L1. The square root is missing.", "√(50 ÷ 200) = 0.5.", "Perfect coupling would overshoot: the input ripple would flow the other way."] },
+      goals: [{ t: "Remove the ripple from the input", why: "With a coupling of 0.8, L2 has to be 0.64 times L1. All of the ripple now flows at the output, where Co catches it." }, { t: "Remove it from the output", why: "The mirror image, with L1 the smaller one. Useful when the load is sensitive and the input is not." }, { t: "Make 24 V from less", why: "The output is higher than the input whenever the on-time is over half the cycle. C1, Q1 and D1 see both voltages added." }],
+      recap: "Two chokes that see the same voltage can share a core, and the right coupling moves all of the ripple to one of them.",
+    },
+    royer: {
+      nav: "Royer oscillator", title: "One choke cures an oscillator from 1955", ref: "Sections 6.6.4 to 6.6.4.2, pp. 266–273, Figs. 6.22 to 6.25, Eq. 6.22, Table 6.2",
+      problem: `<p>Every power supply needs a small one of its own, to run the control chip. The Royer oscillator does it with two transistors and one transformer, and no controller. A transistor stays on until the core saturates, then the drive disappears and the other one takes over. The book measured one from 38.6 V: it made 11 V at 2.4 W, but its efficiency was only 50.6%. Where does the rest go?</p>`,
+      predict: { q: "You put a choke between the input and the transformer's center tap. What does it change?", options: ["Nothing, it only filters", "The current spikes disappear", "The oscillator stops"], a: 1, why: "When the core saturates, the current wants to jump. A choke does not allow that. The center tap drops to zero volts instead, and the transistors change places with no voltage across them. The book measured about 70% that way.", apply: { fed: "cur" } },
+      controls: { ts: "Time the transistor hangs on", Vdc: "Input voltage", Np: "Primary turns", Ro: "Load resistance" }, more: { Vct: "Voltage at the center tap", Pin: "Input power", Po: "Output power", Psp: "Heat from the spikes, each transistor" },
+      toggle: { label: "Center tap", options: ["Straight to the input", "Through a choke"], name: "Center tap" },
+      outs: { eff: "Efficiency", Isp: "Highest transistor current", Pq: "Heat in each transistor", f: "Frequency", Vo: "Output voltage", Vq: "Voltage on an off transistor" },
+      plot: "Efficiency against hanging time", plotX: "time the transistor hangs on, µs", plotY: "efficiency, %",
+      badMode: "The core has saturated, the transistor is still on, and the input is across it.", okMode: "The choke holds the current, and the tap drops to zero during the change.",
+      cap: "The third channel of T1 shows the flux as a share of its full swing.",
+      theory: `<p>The core sets the time. Its flux has to travel from one end of the loop to the other, and the voltage decides how fast:</p><div class="eq">f = ${fr(`${Vdc}`, `4 · ${sb("B", "s")} · ${sb("N", "p")} · ${sb("A", "e")}`)}</div>
+      <p>At the end the transformer stops being one. The drive to the base goes away, but the transistor hangs on for its storage time. With the input connected directly, it then has the full voltage across it and three to five times its normal current. That can also destroy it: the spike may leave the safe operating area even when the average heat is low.</p>
+      <p>With the choke in front, the current cannot rise. Both transistors conduct for a moment, the tap sits at zero, and the change happens without loss.</p>
+      <p>The frequency follows the input voltage in both circuits, so its noise is spread over a range. A buck regulator in front keeps both the frequency and the output steady.</p>`,
+      note: "Core and turns come from the book's Fig. 6.23. The spike is taken as five times the normal current for 1 µs, within the ranges the book gives, and the drive and core loss as a steady current that fits Table 6.2. The efficiency then comes out within 3 points of all four measurements, and the output voltage within 7%. A real spike varies a lot from one transistor to the next. One warning from the book's second author: some very square amorphous cores stay saturated, and the circuit then does not oscillate at all.",
+      check: { q: "The input rises from 38 V to 60 V. What happens to the frequency?", options: ["It stays the same", "It rises by about half", "It falls by about a third"], a: 1, why: ["Only a separate clock would do that.", "The flux travels faster at a higher voltage. 60 ÷ 38 is about 1.6.", "More voltage fills the core sooner, not later."] },
+      goals: [{ t: "Reach 65% without touching anything else", why: "The choke does it alone." }, { t: "Improve the first circuit instead", why: "More turns lower the frequency, so there are fewer spikes per second. It helps, but the core loss and drive remain." }, { t: "Run at 60 kHz from 60 V", why: "Fewer turns speed it up. The hanging time takes a larger share of each cycle, so the tap has to rise higher in between." }],
+      recap: "A choke in front of the center tap turns the Royer's worst moment into its easiest one.",
+    },
+  },
+  steps: {
+    scr: (s, r, u) => [["Ringing period", `2π · √(${u.n(s.L * 1e6)} µH · ${u.n(s.C * 1e6)} µF) = <b>${u.us(r.tr)}</b>`], ["Output seen by the primary", `${u.n(s.N)} · (48 + 2) = <b>${u.V(r.E)}</b>`], ["Impedance of L1 and C3", `√(${u.n(s.L * 1e6)} ÷ ${u.n(s.C * 1e6)}) = <b>${u.n(r.Z)} Ω</b>`], r.gap ? ["Peak current", `${fr(`${u.n(s.Vdc / 2)} + ${u.n(r.E)}`, u.n(r.Z))} = <b>${u.A(r.Ipk)}</b>`] : ["Peak current, with the pulses run together", `<b>${u.A(r.Ipk)}</b>`], ["Trigger rate", r.gap ? `${fr(u.n(s.Io), `4 · ${u.n(s.N)} · ${u.n(s.C * 1e6)} µF · ${u.n(s.Vdc)}`)} = <b>${u.n(r.f / 1e3)} kHz</b>` : `<b>${u.n(r.f / 1e3)} kHz</b>, found by stepping the circuit`], ["Time to recover", `${u.us(r.off)}, ${r.off < 6e-6 ? "less than" : "more than"} the 6 µs needed`]],
+    single: (s, r, u) => [["Ringing period", `2π · √(${u.n(s.L * 1e6)} µH · ${u.n(s.C * 1e6)} µF) = <b>${u.us(r.tr)}</b>`], ["Output seen by the primary", `${u.n(s.N)} · (48 + 1) = <b>${u.V(r.E)}</b>`], ["Average on Q1 between pulses", `${fr(u.n(s.Vdc), `1 − ${u.n(r.share)}`)} = <b>${u.V(s.Vdc / (1 - r.share))}</b>, nearly`], ["Twice the reflected voltage", `<b>${u.V(2 * r.E)}</b>, ${2 * r.E < s.Vdc / (1 - r.share) ? "below" : "above"} that average`], ["Input current through L3", `${fr(`49 · ${u.n(s.Io)}`, u.n(s.Vdc))} = <b>${u.A(r.I3)}</b>`], ["Current left for D3", r.latch ? "<b>none</b>, so Q1 stays on" : `<b>${u.A(r.Id)}</b> at the peak`]],
+    cuk: (s, r, u) => [["Voltage on C1", `${fr(u.n(s.Vdc), `1 − ${u.n(s.D)}`)} = <b>${u.V(r.Vp)}</b>`], ["Output", `${u.n(r.Vp)} · ${u.n(s.D)} = <b>${u.V(r.Vo)}</b>, negative`], ["Mutual inductance", s.wind === "one" ? `${u.n(s.k)} · √(${u.n(s.L1 * 1e6)} · ${u.n(s.L2 * 1e6)}) = <b>${u.uH(r.M)}</b>` : "<b>0</b>, on separate cores"], ["Input ripple", `${u.n(s.Vdc)} · ${u.us(r.Ton)} · ${fr(`${u.n(s.L2 * 1e6)} − ${u.n(r.M * 1e6)}`, `${u.n(s.L1 * 1e6)} · ${u.n(s.L2 * 1e6)} − ${u.n(r.M * 1e6)}²`)} = <b>${u.A(r.dI1)}</b>`], ["Input current", `${fr(`${u.n(r.Vo)} · ${u.n(s.Io)}`, u.n(s.Vdc))} = <b>${u.A(r.Iin)}</b>`]],
+    royer: (s, r, u) => [["Time to cross the loop", `${fr(`${u.n(s.Np)} · 11 µWb`, r.cur ? u.n(r.Vct) : `${u.n(s.Vdc)} − 1`)} = <b>${u.us(r.t1)}</b>`], ["Half a cycle", `${u.us(r.t1)} + ${u.us(s.ts)} = <b>${u.us(r.h)}</b>`], ["Normal current", `${fr(u.n(r.Io), "3")} · ${fr(u.n(r.h * 1e6), u.n(r.t1 * 1e6))} + ${u.n((s.Vdc / 1950) * 1e3)} mA = <b>${u.A(r.I)}</b>`], ["Heat from the spike", r.cur ? "<b>none</b>, there is no voltage during the change" : `${fr(`${u.n(s.Vdc)} · ${u.n(r.Isp)} · ${u.n(s.ts * 1e6)}`, u.n(r.T * 1e6))} = <b>${u.W(r.Psp)}</b> in each transistor`], ["Efficiency", `${fr(u.n(r.Po), u.n(r.Pin))} = <b>${u.pc(r.eff)}</b>`]],
+  },
+  recap: {
+    recapTitle: "Four circuits for special jobs", recapIntro: "Each of these does one thing better than the usual converters, and asks for something in return.",
+    recapHead: ["Circuit", "What it is good at", "What it needs"],
+    recapRows: [["Thyristor half bridge", "Kilowatts from two cheap switches", "A returning half-wave of at least 6 µs"], ["Single thyristor", "A kilowatt from one switch", "Reflected voltage under half the input"], ["Cuk converter", "Smooth current at both ends", "A capacitor that carries all the power"], ["Current-fed Royer", "A few watts from very few parts", "A square-loop core and a choke"]],
+    nextTitle: "Next: Chapter 7, transformers and chokes", nextText: "The circuits of these chapters all came back to their cores: how much energy they hold, how much current they survive and how their windings heat up. Chapter 7 designs those parts properly.",
+  },
+};
+
+return TEXT; })();
+Object.assign(MODELS, own.MODEL); Object.assign(PLANS, own.PLAN); PROBLEMS.push(...own.PROBLEMS); Object.assign(CHALLENGES, own.CHALLENGE); libs.addChapter(STR, STEPS, 6, text); }
 (() => {// Page logic: state, controls, board, plots, questions. No physics here and no visible text.
 const kit = { iso, segment, radialTicks, slabOf, cylinder, haloOf, corners, depthOf, planOutline, insetPlan, ring, sideSeam, sideArc, sideRing, lineOnTop, onTop, topTicks, topMatrix, faceTextSvg, fitProjection, boxCorners, solidSvg, lineSvg, dotsSvg };
-const B = boardKit(kit), still = matchMedia("(prefers-reduced-motion: reduce)");
+const B = boardKit(kit, PLANS), still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const num = (v) => { if (!isFinite(v)) return "–"; const a = Math.abs(v); if (a < 1e-9) return "0"; return String(+v.toFixed(a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3)); };
@@ -3503,6 +3945,21 @@ const flows = (id, st, s, r) => {
 };
 const MORE = { turnon: { Ldes: u.uH }, feed: { Ipk: u.A, Vb: u.V, cmil: num }, bridge: { va: num, Vlo: u.V }, walk: { Lm: u.uH, Ims: u.A }, reset: { Tset: u.us }, ends: { Vfwh: u.V }, loss: { balance: (v) => num(v) + " : 1" }, choke: { margin: (v) => num(v) + " : 1" }, cap: { share: (v) => num(v) + " : 1" }, boost: { dead: u.pc }, invert: { dead: u.pc, Po: u.W }, dcm: { dead: u.pc, Vms: u.V }, fcap: { Is: u.A, ripBook: u.A }, ccm: { dead: u.pc, mid: u.A, midS: u.A }, core: { H: (v) => num(v) }, layers: { over: (v) => "× " + num(v) }, gap: { Bac: un(1e3, "mT") }, powder: { ratio: (v) => num(v) + " : 1" }, swing: { ratio: (v) => num(v) + " : 1" }, rcd: { Pq0: u.W, Ix: u.A, book: u.V }, spike: { book: u.V, over: u.V }, lossless: { full: u.us }, clamp: { over: u.V }, lcf: { Q: times }, type2: { pmBook: degr }, type3: { pmBook: degr } };
 const family = { linear: "linear", loss: "buck", choke: "buck", cap: "buck", boost: "boost", invert: "invert", stress: "fly", dcm: "fly", fcap: "fly", ccm: "fly", core: "fly", xcore: "", layers: "", gap: "buck", kool: "buck", powder: "boost", swing: "buck", off: "snub", rcd: "snub", spike: "snub", lossless: "snub", clamp: "snub", master: "pw", walk: "pw", pheat: "pw", reset: "pw", ends: "pw", mains: "pw", block: "pw", shoot: "pw", bridge: "pw", peak: "pw", turnon: "pw", overlap: "pw", feed: "pw", lcf: "loop", type2: "loop", type3: "loop", cond: "loop", flyloop: "loop" };
+// Chapter 6 on the page: readouts, part sizes and plots.
+{ const M = MODELS, PL = { ...PWR, plan: true, mag: "" }, kHz = un(1e-3, "kHz"), uF3 = (C, ref, s = 0.72) => clamp(s * Math.cbrt(C / ref), 0.42, 0.95), Zohm = un(1, "Ω");
+Object.assign(SPEC, {
+  scr: { ...PL, fn: M.scr, px: "Io", cfg: { pw: "scr", lit: "Q1" }, pick: "Q1", sy: "off", sx: "C", ids: ["Q1", "D3", "Q2", "D4", "C3", "L1", "T1", "C1", "C2", "D1", "D2", "Co", "Load", "Ctl"], outs: { f: kHz, Ipk: u.A, Id: u.A, off: u.us, Irms: u.A, E: u.V }, size: (s, r) => ({ Q1: sinkH(r.Irms, 0.9), Q2: sinkH(r.Irms, 0.9), D1: 30, D2: 30, L1: clamp(0.85 * Math.cbrt(s.L / 1.06e-5), 0.6, 1.1), C3: uF3(s.C, 0.95e-6) }), alarm: (s, r) => (r.bad ? "Q1" : ""),
+    draw: (q) => ({ ...versus(q, M.scr, "Io", "off", { k: 1e6, top: 1.3e6 * q.r.tr / 2, lim: [{ v: 6, t: q.L.lim }], bad: q.r.bad && 1, fmt: u.us }), mode: say(!q.r.ok ? q.X.lowMode : q.r.bad ? q.X.badMode : q.r.gap ? q.X.gapMode : q.X.okMode, q.r.bad) }) },
+  single: { ...PL, added: true, fn: M.single, px: "N", cfg: { pw: "single", lit: "Q1" }, pick: "Q1", sy: "off", sx: "Io", ids: ["Q1", "D3", "L3", "C1", "L2", "T1", "D1", "D2", "Co", "Load", "Ctl"], outs: { off: u.us, Vmax: u.V, Ipk: u.A, Id: u.A, I3: u.A, f: kHz }, size: (s, r) => ({ Q1: sinkH(r.Ipk, 0.45), L2: clamp(1.05 * Math.cbrt(s.L / 2.2e-5), 0.8, 1.4), C1: uF3(s.C, 0.3e-6, 0.8) }), alarm: (s, r) => (r.bad ? "Q1" : ""),
+    draw: (q) => ({ ...versus(q, M.single, "N", "off", { k: 1e6, n: 180, top: 1.3e6 * q.r.tr / 2, lim: [{ v: 6, t: q.L.lim }], bad: q.r.bad && 1, fmt: u.us }), mode: say(q.r.latch ? q.X.latchMode : q.r.bad ? q.X.badMode : q.X.okMode, q.r.bad) }) },
+  cuk: { ...PL, added: true, fn: M.cuk, px: "k", cfg: { pw: "cuk", lit: "C1" }, pick: "L1", sy: "dI1", sx: "L2", ids: ["L1", "Q1", "C1", "D1", "L2", "Co", "Cin", "Load", "Ctl"], outs: { dI1: u.A, dI2: u.A, Vo: u.V, Vp: u.V, Iin: u.A, Iq: u.A }, size: (s, r) => ({ L1: clamp(0.7 * Math.cbrt(s.L1 / 2e-4), 0.62, 0.8), L2: clamp(0.7 * Math.cbrt(s.L2 / 2e-4), 0.62, 0.8), Q1: sinkH(r.Iq, 2.2), hide: s.wind === "one" ? [] : ["Core"] }),
+    draw: (q) => { const one = { ...q, S: { ...q.S, wind: "one" }, base: { ...q.S, wind: "one" } }, two = versus(one, M.cuk, "k", "dI2", {}), a = versus(one, M.cuk, "k", "dI1", {}), hi = Math.max(0.01, 1.7 * Math.max(M.cuk({ ...q.S, wind: "two" }).dI1, M.cuk({ ...q.S, wind: "two" }).dI2)), cut = (o) => o.filter((z) => z[1] <= hi), on = q.S.wind === "one", x = on ? q.S.k : 0; return { x: a.x, y: [0, hi], series: [{ cls: "volt", pts: cut(two.series.at(-1).pts) }, { cls: "main", pts: cut(a.series.at(-1).pts) }], dots: [{ cls: "dot0", x, y: Math.min(hi, q.r.dI2) }, { cls: "dot", x, y: Math.min(hi, q.r.dI1) }], texts: [], mode: keyed({ main: q.L.a, volt: q.L.b }) + say(!on ? q.X.twoMode : q.r.dI1 < 0.02 * q.r.sum ? q.X.nullIn : q.r.dI2 < 0.02 * q.r.sum ? q.X.nullOut : q.X.oneMode) }; } },
+  royer: { ...PL, mag: "", fn: M.royer, px: "ts", cfg: { pw: "royer", lit: "Q1" }, pick: "Q1", sy: "eff", sx: "Np", ids: ["Q1", "Q2", "T1", "L1", "D1", "D2", "Co", "Load"], outs: { eff: u.pc, Isp: u.A, Pq: u.W, f: kHz, Vo: u.V, Vq: u.V }, size: (s, r) => ({ Q1: sinkH(r.Pq, 28), Q2: sinkH(r.Pq, 28), D1: 18, D2: 18, T1: clamp(0.7 * Math.cbrt(s.Np / 54), 0.62, 0.86), hide: s.fed === "cur" ? [] : ["L1"] }), heat: (k, r) => (k[0] === "Q" ? r.Pq : null), alarm: (s, r) => (r.bad ? "Q1" : ""),
+    draw: (q) => { const other = q.S.fed === "cur" ? "volt" : "cur", v = versus({ ...q, base: q.S }, M.royer, "ts", (r) => r.eff, { k: 100, top: 100, bad: q.r.bad && 1, fmt: u.pc, more: [{ cls: "ghost", get: () => 0 }] }); v.series[0].pts = Array.from({ length: 60 }, (_, i) => { const t = 0.1 + (1.9 * i) / 59; return [t, 100 * M.royer({ ...q.S, ts: t * 1e-6, fed: other }).eff]; }); return { ...v, mode: say(q.r.cur ? q.X.okMode : q.X.badMode, q.r.bad) }; } },
+});
+Object.assign(MORE, { scr: { Vp: u.V, Z: Zohm }, single: { E: u.V, Z: Zohm }, cuk: { sum: u.A, kin: num, Po: u.W }, royer: { Vct: u.V, Pin: u.W, Po: u.W, Psp: u.W } });
+Object.assign(family, { scr: "pw", single: "pw", cuk: "pw", royer: "pw" }); }
+
 
 // ---------- plots ----------
 function plot(el, { x, y, xl, yl, series = [], areas = [], hlines = [], vlines = [], dots = [], texts = [], cursor = false, label, xt }) {
@@ -3532,12 +3989,20 @@ const wave = (r, winUs) => {
 };
 
 const plain = (t) => t.replace(/<[^>]+>/g, "");
+// A curve of one output against one slider, with the dot on it, the start values drawn pale, and optional limits.
+const versus = ({ S, base, cOf, sm }, fn, key, out, { k = 1, n = 90, top, low = 0, lim = [], more = [], bad = false, fmt, clip = true } = {}) => {
+  const c = cOf(key), at = (s, f) => Array.from({ length: n }, (_, i) => { const v = c.min + ((c.max - c.min) * i) / (n - 1); return [v, k * f(fn({ ...s, [key]: v * c.scale }))]; }).filter((q) => isFinite(q[1])), get = typeof out === "function" ? out : (r) => r[out], a = at(S, get), g = at(base, get), mv = Object.keys(base).some((q) => q !== key && S[q] !== base[q]), x = S[key] / c.scale, y = k * get(fn(S)), ex = more.map((m) => ({ cls: m.cls, pts: at(S, m.get) }));
+  const hi = top ?? 1.12 * Math.max(...a.map((q) => q[1]), y, ...lim.map((l) => l.v)), lo = low, cut = (o) => (clip ? o.map((q) => [q[0], clamp(q[1], lo, hi)]) : o), rt = x > c.min + (c.max - c.min) * 0.72;
+  return { x: [c.min, c.max], y: [lo, hi], hlines: lim.map((l) => ({ cls: "limit", v: l.v })), series: [...(mv ? [{ cls: "ghost", pts: cut(g) }] : []), ...ex.map((e) => ({ ...e, pts: cut(e.pts) })), { cls: bad === 2 ? "hot" : "main", pts: cut(a) }], dots: [{ cls: bad ? "dot bad" : "dot", x, y: clamp(y, lo, hi) }], texts: [...lim.filter((l) => l.t).map((l) => ({ x: l.left ? c.min : c.max, y: l.v, dx: l.left ? 4 : 0, dy: l.dy ?? -6, a: l.left ? "start" : "end", cls: "lim", t: l.t })), { x, y: clamp(y, lo, hi), dx: rt ? -9 : 9, dy: y > lo + (hi - lo) * 0.85 ? 18 : -10, a: rt ? "end" : "start", t: fmt ? fmt(y / k) : num(y) }] };
+};
+const say = (t, bad) => (t ? `<b class="${bad ? "warn" : ""}">${t}</b>` : ""), keyed = (o) => Object.entries(o).map(([c, t]) => `<span class="key ${c}">${t}</span>`).join("");
+const planFlow = (kind, i) => B.loops(kind).map(([name, part, sign]) => [name, sign ? sign * i(part) : Math.abs(i(part))]).filter((z) => z[1] > 0.02);
 // ---------- one problem ----------
 const labs = [];
 function mount(p, index) {
-  const X = STR.problems[p.id], Z = SPEC[p.id], root = $("#" + p.id), added = p.id === "boost" || p.id === "invert" || p.id === "layers" || p.id === "master" || p.id === "walk" || p.id === "shoot" || p.id === "peak", fly = p.ch === 4;
+  const X = STR.problems[p.id], Z = SPEC[p.id], root = $("#" + p.id), added = p.id === "boost" || p.id === "invert" || p.id === "layers" || p.id === "master" || p.id === "walk" || p.id === "shoot" || p.id === "peak" || !!Z.added, fly = p.ch === 4;
   const base = initial(p), r0 = Z.fn(base), S = { ...base };
-  const own = Z.bench || Z.snub || Z.loop || Z.pw, cfg_ = () => (S.kind ? { ...Z.cfg, pw: S.kind } : Z.cfg); let phase = Z.loop ? 0.13 : 0, mode = Z.cycle ? (still.matches ? (own ? "scrub" : "on") : "run") : null, shown = "", xOf = null, drawn = "", pick = { linear: "Q1", loss: "Q1", choke: "L", cap: "Co", boost: "L", invert: "L", stress: "Q1", dcm: "L", fcap: "Co", ccm: "L", core: "L", rcd: "C1", spike: "Q1", off: "Q1", lossless: "L1", clamp: "Tc", type2: "Co", type3: "Co", cond: "Co", flyloop: "Co", lcf: "Co", walk: "T1", pheat: "Q1", reset: "T1", ends: "Q1", mains: "C1", block: "Cb", shoot: "Q1", bridge: "Q1", turnon: "Q1", overlap: "Q1", feed: "T2" }[p.id] || "L", goal = null; const solved = new Set(), runs = [];
+  const own = Z.bench || Z.snub || Z.loop || Z.pw, cfg_ = () => (S.kind ? { ...Z.cfg, pw: S.kind } : Z.cfg); let phase = Z.loop ? 0.13 : 0, mode = Z.cycle ? (still.matches ? (own ? "scrub" : "on") : "run") : null, shown = "", xOf = null, drawn = "", pick = Z.pick || { linear: "Q1", loss: "Q1", choke: "L", cap: "Co", boost: "L", invert: "L", stress: "Q1", dcm: "L", fcap: "Co", ccm: "L", core: "L", rcd: "C1", spike: "Q1", off: "Q1", lossless: "L1", clamp: "Tc", type2: "Co", type3: "Co", cond: "Co", flyloop: "Co", lcf: "Co", walk: "T1", pheat: "Q1", reset: "T1", ends: "Q1", mains: "C1", block: "Cb", shoot: "Q1", bridge: "Q1", turnon: "Q1", overlap: "Q1", feed: "T2" }[p.id] || "L", goal = null; const solved = new Set(), runs = [];
   let view = Z.view; const pwN = (k, i) => ((STR.pwNames[cfg_().pw] || {})[k] || STR.pwNames.all[k] || [STR.partNames[k], STR.partShort[k]])[i], nm = (k) => (Z.pw ? pwN(k, 0) : Z.loop ? (p.id === "flyloop" && k === "L" ? STR.flySec : p.id === "lcf" && k === "D1" ? STR.probe : STR.loopNames[k] || STR.partNames[k]) : Z.snub ? STR.snubNames[k] || STR.partNames[k] : Z.bench ? "T1" : fly && k === "L" ? STR.flyName : STR.partNames[k]), sh = (k) => (Z.pw ? pwN(k, 1) : Z.loop ? (p.id === "flyloop" && k === "L" ? STR.flySecS : p.id === "lcf" && k === "D1" ? STR.probeS : STR.loopShort[k] || STR.partShort[k]) : Z.snub ? STR.snubShort[k] || STR.partShort[k] : Z.bench ? "T1" : fly && k === "L" ? STR.flyShort : STR.partShort[k]);
   const partIds = Z.ids ? Z.ids : p.id === "core" || Z.bench ? [] : [...new Set([Z.cfg.s1, Z.cfg.mid, Z.cfg.s2, "Co", "Load", "Cin", "Ctl"].filter(Boolean))], fmtOf = (k) => Z.outs[k] || (MORE[p.id] || {})[k], nameOf = (k) => X.outs[k] || (X.more || {})[k] || X.controls[k], cOf = (k) => p.controls.find((c) => c.key === k), unit = (c) => c.unit.replace("µΩF", "Ω·µF"), shown_ = (c, v) => num(v / c.scale) + (c.unit ? N + unit(c) : "");
   root.innerHTML = `
@@ -3549,7 +4014,7 @@ function mount(p, index) {
       ${p.id === "core" || p.id === "layers" ? "" : `<label class="ck"><input type="checkbox" id="${p.id}-mini" checked> ${STR.onBoard}</label>`}
       ${Z.snub ? `<p class="ih zl" id="${p.id}-zl">${STR.viewLabel}</p><div class="zm" role="group" aria-labelledby="${p.id}-zl">${Object.entries(STR.views).filter(([k]) => p.id !== "off" || k !== "on").map(([k, t]) => `<button type="button" data-z="${k}">${t}</button>`).join("")}</div>` : ""}
       ${Z.cycle ? `<div class="seg" role="group" aria-label="${STR.stateLabel}">${Object.entries(own ? { run: STR.states.run, scrub: STR.pause } : STR.states).filter(([k]) => k !== "dead" || (p.id !== "loss" && p.id !== "cap")).map(([k, t]) => `<button type="button" data-st="${k}">${t}</button>`).join("")}</div>
-      <div class="ctl scrub"><label for="${p.id}-time">${Z.loop ? (p.id === "lcf" ? STR.timeSine : STR.timeStep) : p.id === "mains" ? STR.timeLine : STR.time_}</label><output for="${p.id}-time"></output><input type="range" id="${p.id}-time" min="0" max="0.999" step="0.001" value="0"></div>` : ""}
+      <div class="ctl scrub"><label for="${p.id}-time">${Z.loop ? (p.id === "lcf" ? STR.timeSine : STR.timeStep) : p.id === "mains" || Z.ms ? STR.timeLine : STR.time_}</label><output for="${p.id}-time"></output><input type="range" id="${p.id}-time" min="0" max="0.999" step="0.001" value="0"></div>` : ""}
       <div class="inspect" ${partIds.length ? "" : "hidden"}><p class="ih" id="${p.id}-ih">${STR.inspect}</p><div class="chips" role="group" aria-labelledby="${p.id}-ih">${partIds.map((k) => `<button type="button" data-part="${k}">${sh(k)}</button>`).join("")}</div><div class="read"></div></div>
       <p class="small cap">${Z.bench || Z.loop ? "" : fly ? STR.figHintFly : STR.figHint} ${X.cap}</p></div>
     ${p.id === "core" ? "" : `<div class="scope"><h3>${STR.scope}</h3><div class="lanes"></div><p class="small">${Z.loop ? `${STR.scopeHint} ${STR.scopeLoop[p.id] || STR.scopeLoop.step}` : p.id === "linear" ? STR.scopeLinear : `${STR.scopeHint} ${{ loss: STR.scopeLoss, xcore: STR.scopeCore, layers: STR.scopeLayers }[p.id] || (Z.pw ? STR.scopePw[p.id] : Z.snub ? STR.scopeSnub + " " + STR.scopeOwn[p.id] : STR.scopeIdeal)}`}${p.id === "linear" || (own && !Z.pw) ? "" : " " + STR.polarity}${Z.mag && !Z.pw ? " " + STR.scopeFlux : ""}</p></div>`}
@@ -3569,7 +4034,7 @@ function mount(p, index) {
     <div class="work"><h3>${STR.work}</h3><ol></ol>${X.note ? `<p class="note">${X.note}</p>` : ""}</div>
     <fieldset class="quiz check"><legend>${STR.check}</legend><p>${X.check.q}</p><div class="opts">${X.check.options.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></fieldset></div>`;
   const el = { svg: $(".board svg", root), under: $(".under", root), flow: $(".flow", root), over: $(".over", root), pl: $(".pl", root), pl2: $(".pl2", root), mode: $(".mode", root), cause: $(".cause", root), ol: $(".work ol", root), track: $(".track", root), read: $(".read", root), time: $(`#${p.id}-time`), goal: $(".goal", root), minis: $(".minis", root), lanes: $(".lanes", root), mini: $(`#${p.id}-mini`), sw: $(".sw", root), sx: $(`#${p.id}-sx`), sy: $(`#${p.id}-sy`), rt: $(".rt", root), save: $(".save", root) };
-  el.sy.value = { peak: "hunt", turnon: "Vq", overlap: "Pq", feed: "Irms", mains: "Vlo", block: "droop", shoot: "Ish", bridge: "Ip", master: "Vs", walk: "I1", pheat: "P", reset: "Vms", ends: "Vq", linear: "eff", loss: "eff", choke: "Icrit", cap: "total", boost: "Tdead", invert: "Ipk", stress: "Ipk", dcm: "Tdead", fcap: "spike", ccm: "Is", core: "Lnow", xcore: "Po", layers: "Rac", gap: "Bpk", kool: "L", powder: "total", swing: "dI", off: "P", rcd: "Pq", spike: "peak", lossless: "I1", clamp: "peak", lcf: "lag", type2: "pm", type3: "pm", cond: "slack", flyloop: "Fc" }[p.id]; el.sx.value = { peak: "comp", turnon: "Rc", overlap: "tf", feed: "Vdc", mains: "C", block: "f", shoot: "f", bridge: "Po", master: "Is", walk: "Rx", pheat: "f", reset: "n", ends: "Vac", linear: "Vo", loss: "f", choke: "L", cap: "C", boost: "Vdc", invert: "L", stress: "n", dcm: "L", fcap: "C", ccm: "L", core: "N", xcore: "f", layers: "h", gap: "N", kool: "N", powder: "Idc", swing: "Io", off: "f", rcd: "R", spike: "L", lossless: "L1", clamp: "L", lcf: "f", type2: "RC", type3: "K", cond: "K", flyloop: "Io" }[p.id];
+  el.sy.value = Z.sy || { peak: "hunt", turnon: "Vq", overlap: "Pq", feed: "Irms", mains: "Vlo", block: "droop", shoot: "Ish", bridge: "Ip", master: "Vs", walk: "I1", pheat: "P", reset: "Vms", ends: "Vq", linear: "eff", loss: "eff", choke: "Icrit", cap: "total", boost: "Tdead", invert: "Ipk", stress: "Ipk", dcm: "Tdead", fcap: "spike", ccm: "Is", core: "Lnow", xcore: "Po", layers: "Rac", gap: "Bpk", kool: "L", powder: "total", swing: "dI", off: "P", rcd: "Pq", spike: "peak", lossless: "I1", clamp: "peak", lcf: "lag", type2: "pm", type3: "pm", cond: "slack", flyloop: "Fc" }[p.id]; el.sx.value = Z.sx || { peak: "comp", turnon: "Rc", overlap: "tf", feed: "Vdc", mains: "C", block: "f", shoot: "f", bridge: "Po", master: "Is", walk: "Rx", pheat: "f", reset: "n", ends: "Vac", linear: "Vo", loss: "f", choke: "L", cap: "C", boost: "Vdc", invert: "L", stress: "n", dcm: "L", fcap: "C", ccm: "L", core: "N", xcore: "f", layers: "h", gap: "N", kool: "N", powder: "Idc", swing: "Io", off: "f", rcd: "R", spike: "L", lossless: "L1", clamp: "L", lcf: "f", type2: "RC", type3: "K", cond: "K", flyloop: "Io" }[p.id];
   let r = r0, swX = null, goalSig = "", readSig = "";
   const phNow = () => mode === "on" ? r.Ton / r.T / 2 : mode === "off" ? (r.Ton + (r.Tr ?? r.Tfall ?? r.T - r.Ton) / 2) / r.T : mode === "dead" ? 1 - r.Tdead / r.T / 2 : phase;
   // Chapter 11 can look at the whole cycle, the on time or just the turn-off edge. span: the part of the period on show.
@@ -3616,7 +4081,7 @@ function mount(p, index) {
         <line class="mz" x1="${m.l}" x2="${w - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>${c.tr.map(([q, cls]) => `<path class="tr ${cls}" d="M${(cls === "pw" ? [[za, 0], ...reps(q), [zb, 0]] : reps(q)).map(([t, v]) => X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("L")}"/>`).join("")}<text class="rd" x="${w}" y="${y + lh / 2 + 5}" text-anchor="end"></text></g>`);
       laneOut.push((ph) => { const v = at01(c.rd, ph); return c.sw ? (v > 0.5 ? STR.onW : STR.offW) : fv(v) + N + c.un; });
     });
-    const unit_ = p.id === "linear" || p.id === "mains" ? ["ms", W.T * 1e3] : ["µs", per]; if (zoomed()) { const z = t0(), a = (za - z) * per, b = (zb - z) * per, st = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find((q) => (b - a) / q <= (sm ? 5 : 9)) || 5000; for (let t = Math.ceil(a / st) * st; t <= b + 1e-9; t += st) o.push(`<text class="tick" x="${X(t / per + z)}" y="${H - 8}" text-anchor="middle">${num(Math.abs(t) < 1e-9 ? 0 : t)}</text>`); } else for (let k = 0; k <= 4; k++) o.push(`<text class="tick" x="${X((win * k) / 4)}" y="${H - 8}" text-anchor="middle">${num((win * k * unit_[1]) / 4)}${k === 4 ? "" : ""}</text>`);
+    const unit_ = p.id === "linear" || p.id === "mains" || Z.ms ? ["ms", W.T * 1e3] : ["µs", per]; if (zoomed()) { const z = t0(), a = (za - z) * per, b = (zb - z) * per, st = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find((q) => (b - a) / q <= (sm ? 5 : 9)) || 5000; for (let t = Math.ceil(a / st) * st; t <= b + 1e-9; t += st) o.push(`<text class="tick" x="${X(t / per + z)}" y="${H - 8}" text-anchor="middle">${num(Math.abs(t) < 1e-9 ? 0 : t)}</text>`); } else for (let k = 0; k <= 4; k++) o.push(`<text class="tick" x="${X((win * k) / 4)}" y="${H - 8}" text-anchor="middle">${num((win * k * unit_[1]) / 4)}${k === 4 ? "" : ""}</text>`);
     o.push(`<text class="tick" x="${w}" y="${H - 8}" text-anchor="end">${unit_[0]}</text>`, `<line class="cursor" y1="4" y2="${bot}" x1="-9" x2="-9"/>`);
     el.lanes.innerHTML = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${STR.scope}">${o.join("")}</svg>`;
     laneX = X; X.inv = (px) => clamp(za + ((px - m.l) / (w - m.l - m.r)) * (zb - za), za, zb - 1e-6); rds = $$(".rd", el.lanes); laneCur = $(".cursor", el.lanes);
@@ -3630,7 +4095,7 @@ function mount(p, index) {
   function readView() {
     if (!partIds.length) return;
     const q = now_(Z.cycle ? phNow() : 0), v = (() => { if (!W || !q[pick]) return q[pick]; const c = W.list.filter((z) => z.part === pick), z = c[1] && q.side !== "pri" ? c[1] : c[0]; if (!z) return q[pick]; const ph = Z.cycle ? phNow() : linPh % 1; return [z.ripple || z.dev ? q[pick][0] : at01(z.v, ph), at01(z.i, ph)]; })(), cap = pick === "Co" || pick === "Cin" || pick === "Cs" || /^C\d/.test(pick), semi = !Z.loop && (Z.pw ? /^[QD]/.test(pick) : pick === "Q1" || pick === "D1"), mic = Z.loop && !!W && W.list.some((z) => z.part === pick && z.micro);
-    const heat = Z.snub ? (pick === "Q1" ? r.Pq ?? r.P : null) : p.id === "linear" && pick === "Q1" ? r.Pq : (p.id === "loss" && pick === "Q1") ? r.Pq : p.id === "pheat" && pick[0] === "Q" ? r.P : p.id === "loss" && pick === "D1" ? r.Pd : null;
+    const heat = Z.heat ? Z.heat(pick, r) ?? null : Z.snub ? (pick === "Q1" ? r.Pq ?? r.P : null) : p.id === "linear" && pick === "Q1" ? r.Pq : (p.id === "loss" && pick === "Q1") ? r.Pq : p.id === "pheat" && pick[0] === "Q" ? r.P : p.id === "loss" && pick === "D1" ? r.Pd : null;
     const amps = v && Math.abs(v[1]) < (mic ? 5e-9 : 5e-4) ? 0 : v && v[1], word = !v || p.id === "linear" || p.id === "lcf" ? "" : cap ? (amps > 0 ? STR.charging : amps < 0 ? STR.feeding : STR.idle) : semi ? (amps > 0 || (!Z.pw && (pick === "Q1" ? q.st === "on" : q.st === "off")) ? STR.conducting : STR.blocking) : fly && pick === "L" && q.side ? STR[q.side] : "";
     if (readSig !== pick + !!v + S.kind) { readSig = pick + !!v + S.kind; el.read.innerHTML = `<p><b>${nm(pick)}.</b> ${Z.pw ? (STR.parts["pw" + cfg_().pw] || {})[pick] || STR.parts.pw[pick] : STR.parts[family[p.id]][pick]}</p>${v ? `<dl><div><dt>${STR.across}</dt><dd class="v"></dd></div><div><dt>${STR.through}</dt><dd class="i"></dd></div>${heat !== null ? `<div><dt>${STR.heatAvg}</dt><dd class="h"></dd></div>` : ""}</dl>` : ""}`; }
     if (v) { const f = (x) => (Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2)); $(".v", el.read).textContent = (p.id === "lcf" ? num(v[0] * 1e3) : Z.loop ? v[0].toFixed(pick === "Co" || pick === "Load" ? 3 : 2) : f(Math.abs(v[0]))) + N + (p.id === "lcf" ? "mV" : "V"); $(".i", el.read).textContent = (p.id === "lcf" ? num(v[1] * 1e3) : mic ? f(Math.abs(amps) * 1e6) : f(Math.abs(amps))) + N + (mic ? "µA" : p.id === "lcf" ? "mA" : "A") + (word ? ", " + word : ""); if (heat !== null) $(".h", el.read).textContent = u.W(heat); }
@@ -3663,7 +4128,8 @@ function mount(p, index) {
 
   function drawPlot() {
     const gh = Object.keys(base).some((k) => S[k] !== base[k]), ghostTxt = added ? STR.ghostStart : STR.ghost, L = X.plotLabels;
-    if (p.id === "linear") {
+    if (Z.draw) { const q = Z.draw({ S, r, r0, base, X, L, gh, ghostTxt, cOf, W, sm: (el.pl.clientWidth || 600) < 480 }); xOf = plot(el.pl, { xl: X.plotX, yl: X.plotY, label: X.plot, ...q }); el.mode.innerHTML = q.mode || ""; }
+    else if (p.id === "linear") {
       const cur = (q) => Array.from({ length: 55 }, (_, i) => { const v = 3 + i * 0.5; return [v, 100 * linear({ ...q, Vo: v }).eff]; }), ser = [{ cls: "main", pts: cur(S) }];
       if (S.T !== base.T || S.Vr !== base.Vr || S.head !== base.head) ser.unshift({ cls: "ghost", pts: cur(base) });
       xOf = plot(el.pl, { x: [3, 30], y: [0, 100], xl: X.plotX, yl: X.plotY, series: ser, dots: [{ cls: "dot0", x: base.Vo, y: 100 * r0.eff }, { cls: "dot", x: S.Vo, y: 100 * r.eff }], texts: [{ x: S.Vo, y: 100 * r.eff, dx: S.Vo > 22 ? -4 : 6, dy: 24, a: S.Vo > 22 ? "end" : "start", t: u.pc(r.eff) }], label: X.plot });
@@ -3823,7 +4289,7 @@ function mount(p, index) {
   let paintJ = null, snKey = "";
   function benchFrame(ph) {
     $$(".seg button", root).forEach((b) => { const on = String(b.dataset.st === mode); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); });
-    const [za, zb] = span(); el.time.value = (ph - za) / (zb - za); let t = ((ph - t0()) * r.T * 1e6).toFixed(2).replace("-0.00", "0.00") + N + "µs"; if (p.id === "mains") t = (ph * r.T * 1e3).toFixed(2) + N + "ms"; $(".scrub output", root).textContent = t; el.time.setAttribute("aria-valuetext", t);
+    const [za, zb] = span(); el.time.value = (ph - za) / (zb - za); let t = ((ph - t0()) * r.T * 1e6).toFixed(2).replace("-0.00", "0.00") + N + "µs"; if (p.id === "mains" || Z.ms) t = (ph * r.T * 1e3).toFixed(2) + N + "ms"; $(".scrub output", root).textContent = t; el.time.setAttribute("aria-valuetext", t);
     if (p.id === "layers") {
       const c = Math.cos(2 * Math.PI * ph), s = Math.sin(2 * Math.PI * ph), q = $$(".jq", el.over), jf = $$(".jf", el.over), M = B.STRIPS, top = Math.hypot(...layerJ(r.X, S.p, 1));
       for (let m = 0; m < S.p; m++) for (let i = 0; i <= M; i++) { const [a, b] = layerJ(r.X, m + 1, i === M ? 1 : (i + 0.5) / M), v = a * c - b * s, f = Math.min(1, Math.abs(v) / top) ** 0.75; for (const e of i === M ? [jf[m]] : [q[2 * (m * M + i)], q[2 * (m * M + i) + 1]]) { e.style.fill = v < 0 ? "var(--volt)" : "var(--amp)"; e.style.fillOpacity = f.toFixed(3); } }
@@ -3835,9 +4301,9 @@ function mount(p, index) {
       readView();
     }
     if (Z.pw) {
-      const q = now_(ph), kind = cfg_().pw, i = (k) => (q[k] ? q[k][1] : 0), hb = kind === "half" ? "h-" : kind === "full" || kind === "cfed" ? "f-" : "", a = kind === "mains" ? [[(r.dbl ? "m-" : "m-f") + (q.Line[1] > 0 ? "up" : "dn"), Math.abs(q.Line[1])], ["m-load", q.Load[1]]].filter((z) => z[1] > 0.02) : kind === "buck" ? [["in-s1-s2-load", i("Q1")], ["buck-off", i("D1")]].filter((z) => z[1] > 0.02) : [[hb ? hb + "q1" : kind === "double" ? "pw-both" : "pw-q1", i("Q1")], [hb ? hb + "q2" : kind === "pair" ? "pw-pair" : "pw-q2", kind === "double" ? 0 : i("Q2")], ["pw-d1", i("D1") + (kind === "slave" ? i("D2") : 0)], ["pw-d2", kind === "slave" ? 0 : i("D2")], ["pw-d3", i("D3")]].filter((z) => z[1] > 0.02); if (!a.length) a.push([kind === "buck" ? "co-load" : "pw-co", q.Load[1]]); const key = a.map((z) => z[0]).join();
+      const q = now_(ph), kind = cfg_().pw, ms = Z.ms || p.id === "mains", i = (k) => (q[k] ? q[k][1] : 0), hb = kind === "half" ? "h-" : kind === "full" || kind === "cfed" ? "f-" : "", a = Z.plan ? planFlow(kind, i) : kind === "mains" ? [[(r.dbl ? "m-" : "m-f") + (q.Line[1] > 0 ? "up" : "dn"), Math.abs(q.Line[1])], ["m-load", q.Load[1]]].filter((z) => z[1] > 0.02) : kind === "buck" ? [["in-s1-s2-load", i("Q1")], ["buck-off", i("D1")]].filter((z) => z[1] > 0.02) : [[hb ? hb + "q1" : kind === "double" ? "pw-both" : "pw-q1", i("Q1")], [hb ? hb + "q2" : kind === "pair" ? "pw-pair" : "pw-q2", kind === "double" ? 0 : i("Q2")], ["pw-d1", i("D1") + (kind === "slave" ? i("D2") : 0)], ["pw-d2", kind === "slave" ? 0 : i("D2")], ["pw-d3", i("D3")]].filter((z) => z[1] > 0.02); if (!a.length && !Z.plan) a.push([kind === "buck" ? "co-load" : "pw-co", q.Load[1]]); const key = a.map((z) => z[0]).join();
       if (key !== snKey || !el.flow.firstChild) { snKey = key; el.flow.innerHTML = B.flow(a.map((z) => z[0]), a.map((z) => z[1])); } else { const w1 = $$(".amp", el.flow), w2 = $$(".amp-dash", el.flow); a.forEach((z, j) => { const w = B.ampWidth(z[1]); w1[j].style.strokeWidth = w.toFixed(2); w2[j].style.strokeWidth = Math.max(1.2, w * 0.42).toFixed(2); }); }
-      const c = $(".cursor", el.pl); if (c && xOf && !Z.px) { const x = xOf(ph * r.T * (p.id === "mains" ? 1e3 : 1e6)); c.setAttribute("x1", x); c.setAttribute("x2", x); } readView();
+      const c = $(".cursor", el.pl); if (c && xOf && !Z.px) { const x = xOf(ph * r.T * (ms ? 1e3 : 1e6)); c.setAttribute("x1", x); c.setAttribute("x2", x); } readView();
     }
     if (Z.snub) {
       const q = now_(ph), ll = p.id === "lossless", a = [["sn-src", q.L[1]], ["sn-q", q.Q1[1]], [ll ? "sn-back" : "sn-cap", q.D1 ? q.D1[1] : 0], ["sn-dis", q.R1 ? q.R1[1] : q.L1 ? q.L1[1] : 0], ["sn-clamp", q.Tc ? q.Tc[1] : 0]].filter((z) => z[1] > 0.02), key = a.map((z) => z[0]).join();
@@ -3876,7 +4342,7 @@ function mount(p, index) {
     el.ol.innerHTML = STEPS[p.id](S, r, u).map(([a, b]) => `<li><span>${a}</span><div>${b}</div></li>`).join("");
     const db = own ? null : $('[data-st="dead"]', root); if (db) { db.disabled = r.Tdead < 1e-9; if (db.disabled && mode === "dead") mode = "off"; }
     el.svg.setAttribute("aria-label", `${X.title}. ` + Object.keys(Z.outs).map((k) => `${X.outs[k].replace(/<[^>]+>/g, "")}: ${Z.outs[k](r[k])}`).join("; "));
-    if (p.id !== "core") { W = waves(p.id, S, r); if (S.kind || S.fit) { const has = (k) => W.list.some((q) => q.part === k); if (!has(pick)) pick = "Q1"; $$("[data-part]", root).forEach((b) => { b.hidden = !has(b.dataset.part); b.textContent = has(b.dataset.part) ? sh(b.dataset.part) : ""; b.setAttribute("aria-pressed", String(b.dataset.part === pick)); }); $$(".part", el.over).forEach((g) => g.classList.toggle("sel", g.dataset.p === pick)); } minis(); lanes(); }
+    if (p.id !== "core") { W = waves(p.id, S, r); if (S.kind || S.fit || Z.plan) { const has = (k) => W.list.some((q) => q.part === k); if (!has(pick)) pick = has("Q1") ? "Q1" : W.list.find((q) => !q.saw).part; $$("[data-part]", root).forEach((b) => { b.hidden = !has(b.dataset.part); b.textContent = has(b.dataset.part) ? sh(b.dataset.part) : ""; b.setAttribute("aria-pressed", String(b.dataset.part === pick)); }); $$(".part", el.over).forEach((g) => g.classList.toggle("sel", g.dataset.p === pick)); } minis(); lanes(); }
     if (Z.snub) { const [a, b] = span(); if (phase <= a || phase >= b) phase = a + (view === "on" ? 0.25 : 0.45) * (b - a); }
     drawPlot(); drawFlow(true);
   }
@@ -3889,7 +4355,7 @@ function mount(p, index) {
   $$("[data-z]", root).forEach((b) => b.addEventListener("click", () => { view = b.dataset.z; const [a, z] = span(); phase = a + (view === "on" ? 0.25 : 0.45) * (z - a); minis(); lanes(); drawFlow(true); }));
   const drag = (box, act) => { box.addEventListener("pointerdown", (e) => { if (e.button) return; const sv = $("svg", box), go = (ev) => act(ev.clientX - box.getBoundingClientRect().left); if (!sv) return; try { box.setPointerCapture(e.pointerId); } catch {} go(e); const mv = (ev) => go(ev), end = () => { box.removeEventListener("pointermove", mv); box.removeEventListener("pointerup", end); box.removeEventListener("pointercancel", end); }; box.addEventListener("pointermove", mv); box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end); }); };
   const setTo = (c, v) => { const d = +(c.min + Math.round((v - c.min) / c.step) * c.step).toFixed(4); S[c.key] = d === c.val ? base[c.key] : clamp(d, c.min, c.max) * c.scale; update(); };
-  if (p.id !== "loss" && p.id !== "core" && p.id !== "layers" && p.id !== "spike" && !Z.noDrag) { el.pl.classList.add("drag"); drag(el.pl, (px) => { const v = xOf.inv(px); if (Z.loop) { const c = cOf(Z.px); setTo(c, clamp(10 ** v / c.scale, c.min, c.max)); } else if (Z.px) setTo(cOf(Z.px), v); else scrub((v * (p.id === "mains" ? 1e-3 : 1e-6) / r.T) % 1); }); }
+  if (p.id !== "loss" && p.id !== "core" && p.id !== "layers" && p.id !== "spike" && !Z.noDrag) { el.pl.classList.add("drag"); drag(el.pl, (px) => { const v = xOf.inv(px); if (Z.loop) { const c = cOf(Z.px); setTo(c, clamp(10 ** v / c.scale, c.min, c.max)); } else if (Z.px) setTo(cOf(Z.px), v); else scrub((v * (p.id === "mains" || Z.ms ? 1e-3 : 1e-6) / r.T) % 1); }); }
   el.sw.classList.add("drag"); drag(el.sw, (px) => setTo(cOf(el.sx.value), swX.inv(px)));
   el.sx.addEventListener("change", sweepView); el.sy.addEventListener("change", sweepView);
   if (el.lanes) { el.lanes.classList.add("drag"); drag(el.lanes, (px) => { if (!laneX) return; const x = laneX.inv(px); if (Z.cycle) scrub(x % 1); else { linPh = x; scopeCursor(x); } }); }
@@ -3914,7 +4380,7 @@ function mount(p, index) {
   let lastW = 0; const ro = new ResizeObserver(() => { const w = el.pl.clientWidth; if (w && w !== lastW) { lastW = w; lab.resize(); } }); ro.observe(el.pl);
   runsView(); update(); if (partIds.length) choose(pick); labs.push(lab);
 }
-for (const ch of [1, 2, 3, 4, 5, 7, 11, 12]) PROBLEMS.filter((p) => (p.ch || 1) === ch).forEach(mount);
+for (const ch of CHAPTERS) PROBLEMS.filter((p) => (p.ch || 1) === ch).forEach(mount);
 { const c = SPEC.loss.cfg, sc = B.scene({ ...c, lit: "s2" }, { Q1: 30, D1: 24, L: 1.05, C: 1 }); $(".hero").innerHTML = sc.under + B.flow(["in-s1-s2-load"], [5]) + sc.over; }
 let last = 0;
 requestAnimationFrame(function tick(t) { const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; for (const l of labs) if (l.visible) l.step(dt); requestAnimationFrame(tick); });

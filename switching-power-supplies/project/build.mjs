@@ -1,7 +1,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ISO_CSS } from "./kit/iso-kit.mjs";
+import { addChapter } from "./src/lib.mjs"; import { STEPS } from "./src/steps.en.mjs";
 import { STR } from "./src/strings.en.mjs"; import { PROBLEMS } from "./src/problems.mjs";
+// Chapters 6 onwards keep everything in their own files: chN.mjs (models, boards, problems), chN.en.mjs (text), chN.ui.js (page wiring).
+const NEW = [6], own = {}; for (const n of NEW) { const [m, t] = await Promise.all([import(`./src/ch${n}.mjs`), import(`./src/ch${n}.en.mjs`)]); own[n] = m; PROBLEMS.push(...m.PROBLEMS); addChapter(STR, STEPS, n, t.TEXT); }
+const CH = [1, 2, 3, 4, 5, 7, 11, 12, ...NEW].sort((a, b) => a - b);
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const rd = (f) => readFileSync(f, "utf8"), strip = (f) => rd("src/" + f).replace(/^import .*$/gm, "").replace(/^export /gm, "");
 const used = (css) => css.split("\n").filter((l) => !/iso-(plate|legend|key|swatch|figure|wire|dots circle\[data-pulse|pulse)/.test(l) || l.startsWith("@media")).join("\n").replace(/@media \(max-width:560px\)\{.*\}\}/, "");
@@ -14,10 +18,13 @@ const js = [rd("kit/iso-kit.mjs").replace(/^export /gm, "").replace(/(?:const|le
   `const { sym, STR } = (() => {${strip("strings.en.mjs")}\nreturn { sym, STR }; })();`,
   `const { STEPS } = (() => {${strip("steps.en.mjs")}\nreturn { STEPS }; })();`,
   `const { boardKit } = (() => {${strip("board.mjs")}\nreturn { boardKit }; })();`,
-  `(() => {${rd("src/app.js")}
+  `const { trace, flat } = (() => {${strip("ch2.mjs")}\nreturn { trace, flat }; })(), libs = (() => {${strip("lib.mjs")}\nreturn { span, pack, load, mean, centre, box, bisect, addChapter }; })(), MODELS = {}, PLANS = {}, CHAPTERS = ${JSON.stringify(CH)};`,
+  ...NEW.map((n) => `{ const { span, pack, load, mean, centre, box, bisect } = libs, own = (() => {${strip(`ch${n}.mjs`)}\nreturn { MODEL, PLAN, PROBLEMS, CHALLENGE }; })(), text = (() => {${strip(`ch${n}.en.mjs`)}\nreturn TEXT; })();
+Object.assign(MODELS, own.MODEL); Object.assign(PLANS, own.PLAN); PROBLEMS.push(...own.PROBLEMS); Object.assign(CHALLENGES, own.CHALLENGE); libs.addChapter(STR, STEPS, ${n}, text); }`),
+  `(() => {${rd("src/app.js").replace("/*CHAPTERS*/", () => NEW.map((n) => rd(`src/ch${n}.ui.js`)).join("\n"))}
 })();`].join("\n");
 const P = STR.problems;
-const CH = [1, 2, 3, 4, 5, 7, 11, 12], RID = { 1: "recap", 2: "recap-forward", 3: "recap-bridge", 5: "recap-current", 4: "recap-flyback", 7: "recap-magnetics", 11: "recap-snubbers", 12: "recap-loop" }, NEXT = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 7, 7: 11, 11: 12 };
+const RID = { ...Object.fromEntries(NEW.map((n) => [n, "recap-" + n])), 1: "recap", 2: "recap-forward", 3: "recap-bridge", 5: "recap-current", 4: "recap-flyback", 7: "recap-magnetics", 11: "recap-snubbers", 12: "recap-loop" }, NEXT = Object.fromEntries(CH.slice(0, -1).map((c, i) => [c, CH[i + 1]]));
 const recap = (c) => { const x = c === 1 ? "" : String(c), H = STR["recapHead" + x]; return `<section class="recap" id="${RID[c]}" data-c="${c}"><h2>${STR["recapTitle" + x]}</h2><p>${STR["recapIntro" + x]}</p>
 <table><thead><tr>${H.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${STR["recapRows" + x].map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((q, i) => `<td data-l="${H[i + 1]}">${q}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <ol>${PROBLEMS.filter((p) => (p.ch || 1) === c).map((p) => `<li>${P[p.id].recap}</li>`).join("")}</ol><h2 class="nx">${STR["nextTitle" + x]}</h2><p>${STR["nextText" + x]}</p>${NEXT[c] ? `<button type="button" class="try" data-goto="${NEXT[c]}">${STR.openNext[NEXT[c]]}</button>` : ""}</section>`; };
