@@ -4,7 +4,7 @@ I've been studying signals and systems, so I put together a free lesson for comp
 
 ⚙️ Four drawn machines you can run, including a car suspension to fix and a rod to balance by hand
 🔊 Sound you can switch on, so you hear a filter work
-🧪 91 problems. In 75 of them you can change every number, and test yourself with new ones
+🧪 131 problems. In 115 of them you can change every number, and test yourself with new ones
 🌎 English, Español, Português and Tagalog
 📴 Works offline once you download it
 

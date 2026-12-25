@@ -57,9 +57,9 @@ Download [signals-and-systems.html](signals-and-systems.html) and open it in a b
 | Wavelets | The Haar transform, compression and compressed sensing |
 | What next | Which Fourier tool to use, a table from book chapters to steps, and the symbols |
 
-There are 91 problems in all:
+There are 131 problems in all:
 
-- **75 live problems**, most with numbers from Ulaby and Yagle and a few from Sundararajan. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, or press **Test me** for fresh numbers.
+- **115 live problems**, most with numbers from Ulaby and Yagle and a few from Sundararajan. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, press **Test me** for fresh numbers, or press **Match it** to find the hidden numbers behind a dashed curve. Six problems have no curve that changes, so they skip Match it.
 - **16 practice problems** with hints and full working.
 
 Each step also has goals to reach with the controls ("Find it yourself") and a quick check. Your progress is saved in your browser only.
@@ -87,7 +87,7 @@ node test-live.mjs
 | `chapters.mjs` | The words and layout of the 12 steps from Laplace to wavelets |
 | `labs2.js` | Everything that moves in those 12 steps, and their missions |
 | `rigs2.mjs` | The two water tanks |
-| `live.js`, `live2.js` | The 75 live problems: one entry each, with the model, plot, working and the book's printed answer |
+| `live.js`, `live2.js`, `live3.js` | The 115 live problems: one entry each, with the model, plot, working and the book's printed answer |
 | `labs.js` | The car ride, balance, filter design, radio and spectrum steps, and the missions |
 | `finish.js` | Quick checks, score and start-up |
 | `test-live.mjs` | Checks every live problem against the book, every slider at both ends, and that every mission can be reached |
@@ -107,6 +107,6 @@ The lesson follows D. Sundararajan, *A Practical Approach to Signals and Systems
 
 The live problems, and the steps from Laplace to wavelets, follow F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications*, 2nd edition (Michigan Publishing, 2024). Each problem names its exercise and page, or says that its numbers are ours. The colours follow that book too.
 
-One printed result there doesn't hold up. In Examples 2-17(c) and 2-18(b), the underdamped car responses don't satisfy the book's own equation 2.158. The lesson uses the corrected response and says so on that problem.
+Two printed results there don't hold up. In Examples 2-17(c) and 2-18(b), the underdamped car responses don't satisfy the book's own equation 2.158. The lesson uses the corrected response and says so on that problem. Exercise 5-9(c) prints an angle of −36.9°, but part (b) of the same exercise gives a circuit whose angle is −53.1°.
 
 The drawing kit in `project/kit` and the browser tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.
