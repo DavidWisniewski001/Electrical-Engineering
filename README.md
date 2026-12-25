@@ -7,7 +7,7 @@
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with seven drawn machines built from textbook problems, in four languages |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
-| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, with four drawn machines, sound and 54 problems, in four languages |
+| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
 
 ## Circuit analysis
 
