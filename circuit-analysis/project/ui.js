@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- numbers ---------- */
-const PFX=[[1e12,'T'],[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']],ENG=new Set(['V','A','W','Ω','F','H','J','s','S','Hz','VA','VAR','rad/s','V/s','A/s','1/s','eV/s']);
+const PFX=[[1e12,'T'],[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']],ENG=new Set(['V','A','W','Ω','F','H','J','s','S','Hz','VA','VAR','rad/s','V/s','A/s','s⁻¹','eV/s']);
 const sup=n=>String(n).replace(/[-\d]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
 const sig=(v,n=4)=>{if(v===0)return'0';let t=+v.toPrecision(n);return String(t).replace('-','−')};
 const pfx=(v,u)=>{if(!ENG.has(u))return[1,''];const a=Math.abs(v);if(!a||((u==='Ω'||u==='S')&&a<1&&a>=.01))return[1,''];for(const p of PFX)if(a>=p[0]*.99995)return p;return PFX[8]};
@@ -59,7 +59,7 @@ function schematic(net,L={},o={}){
  for(const m of L.marks||[]){const x=m[1]*U,y=m[2]*U;s+=`<circle class="tm" cx="${x}" cy="${y}" r="4.5"/>`;lab+=text(x+(m[3]?9:-9),y+(m[3]?5:-8),m[0],m[3]?'start':'end','mk');ext(x,y-8,24,14)}
  if(o.box)[x0,y0,x1,y1]=o.box;else{x0-=14;y0-=12;x1+=14;y1+=14}
  const w=x1-x0,h=y1-y0;return{svg:`<svg class="sch" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" style="max-width:${Math.round(w*1.12)}px;min-width:${Math.min(Math.round(w*.72),560)}px" role="group" aria-label="${tr('Circuit diagram')}">${o.pre||''}${s}${lab}${o.post||''}</svg>`,w,h}}
-const elVal=(e,v)=>{if(e.t==='XL')return'j'+F(v,'Ω');if(e.t==='XC')return'−j'+F(v,'Ω');if(e.t==='XM')return'j'+F(v,'Ω');if(e.t==='E'||e.t==='F')return sig(v)+(Math.abs(e.a[0]-e.b[0])>Math.abs(e.a[1]-e.b[1])?' × '+e.ctl[0]+' '+tr(e.ctl[0]==='i'?'in':'on')+' '+e.ctl[1]:'');return F(v,UNIT[e.t])};
+const elVal=(e,v)=>{if(v!==v)return'';if(e.t==='XL')return'j'+F(v,'Ω');if(e.t==='XC')return'−j'+F(v,'Ω');if(e.t==='XM')return'j'+F(v,'Ω');if(e.t==='E'||e.t==='F')return sig(v)+(Math.abs(e.a[0]-e.b[0])>Math.abs(e.a[1]-e.b[1])?' × '+e.ctl[0]+' '+tr(e.ctl[0]==='i'?'in':'on')+' '+e.ctl[1]:'');return F(v,UNIT[e.t])};
 function paintVals(root,net,val,swf){for(const t of $$('[data-val]',root)){const e=net.by[t.dataset.val];t.textContent=elVal(e,val(e.n))}for(const b of $$('[data-sw]',root))b.setAttribute('d',swf(b.dataset.sw)?'M-11 0H11':'M-11.5 -1.6L10 -13')}
 /* ---------- plot ---------- */
 const nice=(a,b,n=5)=>{if(!(b>a)){const m=Math.abs(a)||1;a-=m*.5;b+=m*.5}const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),q=s/p,st=(q<1.5?1:q<3.5?2:q<7.5?5:10)*p,lo=Math.floor(a/st+1e-9)*st,hi=Math.ceil(b/st-1e-9)*st,t=[];for(let v=lo;v<=hi+st*.01;v+=st)t.push(Math.abs(v)<st*1e-6?0:v);return{lo,hi,t}};
@@ -93,7 +93,7 @@ function makeLab(L,host,srcName){
  const net=L.c?parse(L.c):null,val=net&&valOf(L,x),keys=Object.keys(VR);
  const S={sel:Math.min(L.so||0,L.o.length-1),sw:L.sweep||keys.find(k=>x[k]!==undefined&&!VR[k].sw&&(VR[k].log||VR[k].t==='R'))||keys.find(k=>!VR[k].sw),view:L.view||(L.tr||L.pl||L.mf?'time':'sweep'),tq:L.tr?null:0,el:null};
  if(L.ac&&!L.view&&x.w!==undefined&&VR.w.log&&!L.sweep)S.sw='w';if(L.ac&&!L.view&&x.f!==undefined&&!L.sweep&&!L.mf)S.sw='f';
- const bk=srcName!=='P',uid='L'+L.id.replace(/\W+/g,'_')+srcName;
+ const bk=srcName!=='P'&&L.id[0]!=='§',uid='L'+L.id.replace(/\W+/g,'_')+srcName;
  host.innerHTML=`<div class="lh"><span class="no">${srcName==='K'?'Karris':srcName==='A'?'A&amp;S':tr('Panel')} ${esc(L.id)}</span><h3>${esc(tr(L.t))}</h3></div><div class="two"><div class="lft"><p class="q">${rich(tr(L.q))}</p>${net?`<div class="scroll fig">${schematic(net,L).svg}</div><p class="mt" aria-live="polite">${tr('Tap any part to read its voltage, current and power.')}</p>`:''}<div class="pc"><div class="tabs"></div><div class="pl"></div></div></div>
  <div class="rgt"><div class="vars"></div><div class="btns"><button type="button" class="b rs">${tr(bk?'Book values':'Starting values')}</button><button type="button" class="b nw">${tr('New numbers')}</button>${(L.pr||[]).map((p,i)=>`<button type="button" class="b pr" data-i="${i}">${esc(tr(p[0]))}</button>`).join('')}${net?'<button type="button" class="b ed">'+tr('Open in builder')+'</button>':''}</div><div class="outs"></div>${L.note?`<p class="note"><b>${tr('Differs from the book.')}</b> ${rich(tr(L.note))}</p>`:''}<details class="how" open><summary>${tr('Method')}</summary><p></p></details></div></div>`;
  const vb=$('.vars',host);
@@ -120,13 +120,13 @@ function makeLab(L,host,srcName){
  function tabs(){const el=$('.tabs',host);const opt=keys.filter(k=>!VR[k].sw).map(k=>`<option value="${k}"${k===S.sw?' selected':''}>${esc(tr(VR[k].lab||(k==='w'?'ω':k)))}</option>`).join('');
   const b=(v,t)=>`<button type="button" data-v="${v}" aria-pressed="${S.view===v}">${t}</button>`;
   if(L.tr||L.mf){el.innerHTML=`<span class="sm">${tr(bk?'Solid: your values. Dashed: book values.':'Solid: your values. Dashed: starting values.')}</span>`;return}
-  el.innerHTML=(L.pl?b('time',tr('Waveform')):'')+b('sweep',tr('Sweep'))+(L.ac?b('db',tr('Decibels'))+b('time',tr('Waveform'))+b('ph',tr('Phasors')):'')+((S.view==='sweep'||S.view==='db')?` <label class="ag">${tr('against')} <select id="${uid}sw">${opt}</select></label>`:'')}
+  el.innerHTML=(L.pl?b('time',tr('Graph')):'')+b('sweep',tr('Sweep'))+(L.ac?b('db',tr('Decibels'))+b('time',tr('Waveform'))+b('ph',tr('Phasors')):'')+((S.view==='sweep'||S.view==='db')?` <label class="ag">${tr('against')} <select id="${uid}sw">${opt}</select></label>`:'')}
  function draw(){const el=$('.pl',host);if(STATE.test){el.innerHTML=`<p class="sm">${tr('The graph is hidden in test mode.')}</p>`;return}if(!sol){el.innerHTML='';return}
   const o=L.o[S.sel];
   if(L.tr){const same=L.o.filter(q=>q[1]===o[1]),X=sol.ts,ser=q=>sol.rd.map((r,i)=>q[2](r,sol.ts[i])),t=S.tq*sol.T;const order=[o,...same.filter(q=>q!==o)];const SS=order.map((q,i)=>({y:ser(q),c:oc(q),d:i>0}));if(ghost&&ghost.T){const g=X.map(tt=>tt<=ghost.T?ghost.at(tt,(r,w)=>o[2](r,w)):NaN);if(moved())SS.push({y:g,c:oc(o),ghost:1})}
    plot(el,{X,xu:'s',xl:'time',yu:o[1],S:SS,cur:t,curY:order.map(q=>ev(q,sol,t))});if(same.length>1)el.insertAdjacentHTML('beforeend',`<p class="sm">${T`Heavy line: ${nm(tr(o[0]))}. Light: ${order.slice(1).map(q=>nm(tr(q[0]))).join(', ')}.`}</p>`);return}
   if(L.mf){const w=Math.min(...sol.parts.filter(p=>p.w>0).map(p=>p.w)),X=lin(0,4*Math.PI/w,360),f=(s)=>X.map(t=>s.parts.reduce((a,p)=>{const v=o[2](p.s);return a+(v.re!==undefined?v.abs*Math.cos(p.w*t+v.deg/R2D):v)},0));const SS=[{y:f(sol),c:oc(o)}];if(moved()&&ghost)SS.push({y:f(ghost),c:oc(o),ghost:1});plot(el,{X,xu:'s',xl:'time',yu:o[1],S:SS});return}
-  if(S.view==='time'&&L.pl){const q=L.pl(x),yu=q.Y[0][2];plot(el,{X:q.X,xu:q.xu,xl:q.xu==='rad'?'angle':q.xu==='T'?'periods':'time',yu,S:q.Y.map((r,i)=>({y:r[1],c:i?'n':colOf(yu),d:i>0})),cur:q.cur,curY:q.cur!=null?q.Y.map(r=>{const i=q.X.findIndex(v=>v>=q.cur);return i<0?NaN:r[1][i]}):[]});return}
+  if(S.view==='time'&&L.pl){const q=L.pl(x),yu=q.Y[0][2];plot(el,{X:q.X,xu:q.xu,xl:q.xl||(q.xu==='rad'?'angle':q.xu==='T'?'periods':'time'),log:q.log,raw:q.raw,yu,S:q.Y.map((r,i)=>({y:r[1],c:i?'n':colOf(yu),d:i>0})),cur:q.cur,curY:q.cur!=null?q.Y.map(r=>{const i=q.X.findIndex(v=>v>=q.cur);return i<0?NaN:r[1][i]}):[]});if(q.Y.length>1)el.insertAdjacentHTML('beforeend',`<p class="sm">${T`Heavy line: ${nm(tr(q.Y[0][0]))}. Light: ${q.Y.slice(1).map(r=>nm(tr(r[0]))).join(', ')}.`}</p>`);return}
   if(S.view==='ph'){phasors(el,L.o.map(q=>({n:q[0],u:q[1],c:oc(q),v:q[2](sol)})).filter(q=>q.v&&q.v.re!==undefined));return}
   if(S.view==='time'){const w=sol.w||1,X=lin(0,4*Math.PI/w,240);const same=L.o.filter(q=>q[1]===o[1]&&q[2](sol)?.re!==undefined).slice(0,4);const lst=same.length?same:L.o.filter(q=>q[2](sol)?.re!==undefined).slice(0,1);if(!lst.length){el.innerHTML=`<p class="sm">${tr('This result is a single number, not a wave.')}</p>`;return}plot(el,{X,xu:'s',xl:'time',yu:lst[0][1],S:lst.map((q,i)=>{const v=q[2](sol);return{y:X.map(t=>v.abs*Math.cos(w*t+v.deg/R2D)),c:oc(q),d:q!==o&&i>0}})});if(lst.length>1)el.insertAdjacentHTML('beforeend',`<p class="sm">${T`Shown: ${lst.map(q=>nm(tr(q[0]))).join(', ')}.`}</p>`);return}
   /* sweep */
@@ -145,12 +145,12 @@ function makeLab(L,host,srcName){
   if(L.tr&&sol){const e=document.getElementById(uid+'_t');e.value=Math.round(S.tq*1000);$('.tr',host).textContent=F(S.tq*sol.T,'s')}
   outs();draw();meter();const hp=$('.how p',host);hp.innerHTML=STATE.test?tr('Hidden in test mode.'):sol?(()=>{try{return rich(tr(L.h(sol,F))).replace(/-?Infinity/g,'∞').replace(/NaN/g,'—')+(!L.h.length&&moved()?` <span class="sm">${tr(bk?'Numbers quoted here are for the book’s values.':'Numbers quoted here are for the starting values.')}</span>`:'')}catch(e){return''}})():'';
   if(moved())STATE.x[L.key]={...x};else delete STATE.x[L.key]}
- vb.addEventListener('input',e=>{const d=e.target.dataset;if(d.k){x[d.k]=VR[d.k].sw?+e.target.checked:VR[d.k].int?Math.round(s2v(d.k,+e.target.value)):s2v(d.k,+e.target.value);if(!VR[d.k].sw&&!L.sweep&&!(L.ac&&(S.sw==='w'||S.sw==='f'))&&!L.view&&S.sw!==d.k){S.sw=d.k;tabs()}}else if(d.n){const v=+e.target.value*unitOf(d.n)[0];if(e.target.value===''||!isFinite(v))return;const q=VR[d.n];if(q.lo>=0&&v<0&&!q.sg)return;if((q.log||q.t==='C'||q.t==='L'||q.t==='Y')&&v<=0)return;x[d.n]=q.int?Math.max(1,Math.min(40,Math.round(v))):v}else if(d.t)S.tq=+e.target.value/1000;later()});
+ vb.addEventListener('input',e=>{const d=e.target.dataset;if(d.k){x[d.k]=VR[d.k].sw?+e.target.checked:VR[d.k].int?Math.round(s2v(d.k,+e.target.value)):s2v(d.k,+e.target.value);if(!VR[d.k].sw&&!L.sweep&&!(L.ac&&(S.sw==='w'||S.sw==='f'))&&!L.view&&S.sw!==d.k){S.sw=d.k;tabs()}}else if(d.n){const v=+e.target.value*unitOf(d.n)[0];if(e.target.value===''||!isFinite(v))return;const q=VR[d.n];if(q.lo>=0&&v<0&&!q.sg)return;if((q.log||q.t==='C'||q.t==='L'||q.t==='Y')&&v<=0)return;x[d.n]=q.int?Math.max(q.lo,Math.min(q.hi,Math.round(v))):v}else if(d.t)S.tq=+e.target.value/1000;later()});
  host.addEventListener('click',e=>{const t=e.target.closest('button');const g=e.target.closest('.el');if(g){S.el=g.dataset.e;meter();return}if(!t)return;
   if(t.classList.contains('rs')){for(const k of keys)x[k]=book[k];later()}
   else if(t.classList.contains('pr')){Object.assign(x,book,L.pr[+t.dataset.i][1]);later()}
   else if(t.classList.contains('nw')){for(let n=0;n<12;n++){for(const k of keys){const q=VR[k];if(q.sw||q.log||k==='t'||q.int)continue;let v=book[k]*(.5+1.3*Math.random());v=Math.round(v/q.st)*q.st;x[k]=+Math.min(q.hi,Math.max(q.lo,v||q.v)).toPrecision(6)}const s=solveAt(x);if(s&&L.o.every(o=>L.tr||L.mf||typeof o[2](s)==='string'||isFinite(mag(o[2](s)))))break}later()}
-  else if(t.classList.contains('ed'))toBuilder(L,x,val);
+  else if(t.classList.contains('ed'))toBuilder(L,x,n=>{const v=val(n);return v===v?v:1});
   else if(t.dataset.v){S.view=t.dataset.v;tabs();draw()}
   else if(t.classList.contains('on1')){S.sel=+t.parentNode.dataset.i;outs();draw()}});
  host.addEventListener('change',e=>{if(e.target.id===uid+'sw'){S.sw=e.target.value;draw()}else if(e.target.dataset.n)readX()});

@@ -14,7 +14,7 @@ with sync_playwright() as p:
     print(pg.input_value('#btext') if pg.locator('details.nt[open]').count() else pg.evaluate("document.querySelector('#btext').value"));print(pg.inner_text('.res')[:400])
     pg.click('tr[data-e=R1]');pg.fill('#bval','3k');pg.keyboard.press('Tab');print(pg.inner_text('.res table').split('\n')[2:4])
     bad=[]
-    for c in range(1,18):
+    for c in range(1,21):
         ids=None;pg.goto(PAGE+'#ch-%d'%c);pg.wait_for_timeout(120);n=pg.locator('.lab').count()
         for i in range(n):
             pg.goto(PAGE+'#ch-%d'%c);pg.wait_for_timeout(60);pg.evaluate("i=>document.querySelectorAll('.lab')[i].scrollIntoView()",i);pg.wait_for_timeout(90)

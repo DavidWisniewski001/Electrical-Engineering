@@ -1,7 +1,7 @@
 // Draws any moment of the reel or feed video, or any of the pictures. seek(t) and picture(n) are called by make.mjs.
 // The numbers come from the lesson's own solver and problems.
 const FPS=30,mix=(a,b,x)=>a+(b-a)*x,ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},ramp=(t,a,b)=>ease((t-a)/(b-a));
-const LAB=id=>CH[16].labs.find(l=>l.id===id),solveLab=(id,y={})=>{const L=LAB(id);return run(L,{...bookX(L),...y})};
+const LAB=id=>CH.find(c=>c.src==='P').labs.find(l=>l.id===id),solveLab=(id,y={})=>{const L=LAB(id);return run(L,{...bookX(L),...y})};
 const REEL={bench:[0,7],neutral:[7,14.6],coil:[14.6,20.6],arms:[20.6,26.4],end:[26.4,30.4],len:30.4},FEED={cut:0,touch:3.6,why:8,load:12.6,end:17.6,len:21.6};
 const show=(e,o,dy=0)=>{e.style.opacity=o;e.style.visibility=o>.002?'visible':'hidden';e.style.translate=`0 ${dy}px`},put=(id,h)=>{const e=$(id);if(e.__h!==h){e.innerHTML=h;e.__h=h}};
 const hide=()=>{for(const e of $$('#stage>*'))show(e,0)},live=(t,[a,b])=>Math.min(a?ramp(t,a,a+.35):1,1-ramp(t,b-.3,b));

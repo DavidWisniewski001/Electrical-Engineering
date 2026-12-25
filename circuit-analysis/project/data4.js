@@ -8,25 +8,25 @@ CH.push({n:11,name:'Second-order RLC',src:'A',ideas:[
 labs:[
 {id:'8.7',t:'Series RLC: which kind of damping?',q:'The capacitor starts at 10 V and the loop is closed at t = 0. Classify the damping, then find a value of R that makes it ring.',
 c:'C C 0,0 0,2 5u <;R R 0,0 2,0 20k;L L 2,0 2,2 .2m;w 0,2 2,2',x:{v0:[10,'V',1,50,'v_C at t = 0']},tr:{T:x=>{const q=rlc(x.R,x.L,x.C);return q.a>q.w?Math.min(5*x.R*x.C,60/q.w*q.a/q.w):12/Math.max(q.a,q.w/8)},init:x=>({C:x.v0})},rg:{R:[0,30e3],L:'log'},
-o:[['v_C','V',s=>s.v('C')],['i','A',s=>-s.i('C')]],k:[['α','1/s',x=>rlc(x.R,x.L,x.C).a,5e7],['ω₀','rad/s',x=>rlc(x.R,x.L,x.C).w,31623],['kind','',x=>rlc(x.R,x.L,x.C).k],['R for critical','Ω',x=>2*Math.sqrt(x.L/x.C),12.65]],pr:[['ring: 2 Ω',{R:2}],['critical: 12.65 Ω',{R:12.649}]],
+o:[['v_C','V',s=>s.v('C')],['i','A',s=>-s.i('C')]],k:[['α','s⁻¹',x=>rlc(x.R,x.L,x.C).a,5e7],['ω₀','rad/s',x=>rlc(x.R,x.L,x.C).w,31623],['kind','',x=>rlc(x.R,x.L,x.C).k],['R for critical','Ω',x=>2*Math.sqrt(x.L/x.C),12.65]],pr:[['ring: 2 Ω',{R:2}],['critical: 12.65 Ω',{R:12.649}]],
 h:()=>'Compare α = R/2L with ω₀ = 1/√(LC). Here α is far larger, so it is heavily overdamped. The changeover is at R = 2√(L/C), only 12.6 Ω.'},
 {id:'8.13',t:'Resistor for critical damping',q:'A series circuit has R in parallel with 60 Ω, then 0.01 F and 4 H. What R gives critical damping?',
 c:'C C 0,0 0,2 .01 <;R R 0,0 2,0 120;w 0,0 0,-1;R Rp 0,-1 2,-1 60;w 2,-1 2,0;L L 2,0 4,0 4;w 4,0 4,2 0,2',x:{v0:[10,'V',1,50,'v_C at t = 0']},tr:{T:3,init:x=>({C:x.v0})},
 o:[['v_C','V',s=>s.v('C'),t=>10*(1+5*t)*Math.exp(-5*t)]],k:[['R for critical','Ω',x=>{const t=2*Math.sqrt(x.L/x.C);return t<x.Rp?1/(1/t-1/x.Rp):NaN},120],['kind','',x=>rlc(1/(1/x.R+1/x.Rp),x.L,x.C).k]],h:()=>'Critical damping needs a total of 2√(L/C) = 40 Ω. R∥60 = 40 gives R = 120 Ω.'},
 {id:'8.17',t:'Switch from source to discharge',q:'The switch moves from A to B at t = 0. Find v(t) across the capacitor.',
 c:'I is 0,2.6 0,0 5 <;R Ra 1.5,0 1.5,2.6 4 <;w 0,0 1.5,0;S SA 1.5,0 3,0 1 0;S SB 3,0 3,1.2 0 1 <;R Rb 3,1.2 3,2.6 10 <;L L 3,0 5,0 .25;C C 5,0 5,2.6 .04;w 0,2.6 5,2.6',tr:{T:2},
-o:[['v','V',s=>s.v('C'),t=>21.552*Math.exp(-2.6795*t)-1.547*Math.exp(-37.32*t)]],k:[['α','1/s',x=>x.Rb/2/x.L,20],['ω₀','rad/s',x=>1/Math.sqrt(x.L*x.C),10]],h:()=>'Before: 5 A × 4 Ω = 20 V on C and no current in L. After: a series circuit with R = 10 Ω, so α = 20, ω₀ = 10 and the roots are −2.68 and −37.3.'},
+o:[['v','V',s=>s.v('C'),t=>21.552*Math.exp(-2.6795*t)-1.547*Math.exp(-37.32*t)]],k:[['α','s⁻¹',x=>x.Rb/2/x.L,20],['ω₀','rad/s',x=>1/Math.sqrt(x.L*x.C),10]],h:()=>'Before: 5 A × 4 Ω = 20 V on C and no current in L. After: a series circuit with R = 10 Ω, so α = 20, ω₀ = 10 and the roots are −2.68 and −37.3.'},
 {id:'8.19',t:'Lossless ringing',q:'The switch opens at t = 0, leaving only L and C. Find v(t).',
 c:'V vs 0,0 0,2 120 <;R R 0,0 1.6,0 10;S S 1.6,0 3,0 1 0;L L 3,0 3,2 4;C C 5,2 5,0 1;w 3,0 5,0;w 0,2 5,2',tr:{T:30},o:[['v','V',s=>s.v('C'),t=>24*Math.sin(.5*t)],['i_L','A',s=>s.i('L'),t=>12*Math.cos(.5*t)]],k:[['ω₀','rad/s',x=>1/Math.sqrt(x.L*x.C),.5],['peak v','V',x=>x.vs/x.R*Math.sqrt(x.L/x.C),24]],h:()=>'Before: 120/10 = 12 A in the coil. After: ½LI² = ½CV² gives the peak, 12√(L/C) = 24 V, at ω₀ = 0.5 rad/s, for ever.'},
 {id:'8.21',t:'Series RLC inside a larger network',q:'The switch opens at t = 0. Find the capacitor voltage.',
 c:'V vs 0,1 0,3.6 24 <;R Ra 0,1 1.6,1 12;S S 1.6,1 3,1 1 0;R Rb 3,1 3,3.6 60 <;R Rc 3,1 4.6,1 6;L L 4.6,1 4.6,2.3 3;C C 4.6,2.3 4.6,3.6 37.037m;w 3,1 3,0;R Rd 3,0 6.4,0 15;R Re 6.4,0 6.4,3.6 25;w 0,3.6 6.4,3.6',tr:{T:5},
-o:[['v','V',s=>s.v('C'),t=>18*Math.exp(-t)-2*Math.exp(-9*t)]],k:[['α','1/s',x=>(x.Rc+1/(1/x.Rb+1/(x.Rd+x.Re)))/2/x.L,5],['ω₀','rad/s',x=>1/Math.sqrt(x.L*x.C),3]],h:()=>'Before: 24 V divides between 12 Ω and 60∥40 = 24 Ω, so v = 16 V. After: L sees 6 + 24 = 30 Ω. α = 5, ω₀ = 3, roots −1 and −9.'},
+o:[['v','V',s=>s.v('C'),t=>18*Math.exp(-t)-2*Math.exp(-9*t)]],k:[['α','s⁻¹',x=>(x.Rc+1/(1/x.Rb+1/(x.Rd+x.Re)))/2/x.L,5],['ω₀','rad/s',x=>1/Math.sqrt(x.L*x.C),3]],h:()=>'Before: 24 V divides between 12 Ω and 60∥40 = 24 Ω, so v = 16 V. After: L sees 6 + 24 = 30 Ω. α = 5, ω₀ = 3, roots −1 and −9.'},
 {id:'8.5',t:'Step of current into a parallel network',q:'A 4 A source turns on at t = 0. Find the starting and final values, and the shape between them.',
 c:'I is 0,2 0,0 4 <;R Ra 1.6,0 1.6,2 4;C C 3.2,0 3.2,2 .25;L L 3.2,0 5.1,0 1;R Rb 5.1,0 5.1,2 6;w 0,0 3.2,0;w 0,2 5.1,2',tr:{T:3,zero:1,src:{is:(t,x)=>t<0?0:x.is}},
 o:[['i in 4 Ω','A',s=>s.i('Ra')],['v on 6 Ω','V',s=>s.v('Rb')]],k:[['final i','A',x=>x.is*x.Rb/(x.Ra+x.Rb),2.4],['final v','V',x=>x.is*x.Ra*x.Rb/(x.Ra+x.Rb),9.6]],h:()=>'At 0⁺ the capacitor holds 0 V, so both start at zero. di/dt = (4 A/0.25 F)/4 Ω = 4 A/s. At the end L is a short and C is open: a current divider.'},
 {id:'8.23',t:'Capacitor for a chosen damping',q:'A parallel circuit has 10 Ω, 20 mH, 10 mF and an unknown C. What C gives α = 1?',
 c:'R R 0,0 0,2 10 <;L L 1.7,0 1.7,2 20m;C C 3.2,0 3.2,2 40m;C Cf 4.8,0 4.8,2 10m;w 0,0 4.8,0;w 0,2 4.8,2',x:{v0:[10,'V',1,50,'Starting voltage']},tr:{T:4,init:x=>({C:x.v0,Cf:x.v0})},
-o:[['v','V',s=>s.v('R')]],k:[['α','1/s',x=>1/2/x.R/(x.C+x.Cf),1],['C for α = 1','F',x=>1/2/x.R-x.Cf,40e-3],['ω₀','rad/s',x=>1/Math.sqrt(x.L*(x.C+x.Cf)),31.62]],h:()=>'α = 1/(2RC_total) = 1 needs C_total = 50 mF, so C = 40 mF. ω₀ = 31.6 is far above α, so it rings.'},
+o:[['v','V',s=>s.v('R')]],k:[['α','s⁻¹',x=>1/2/x.R/(x.C+x.Cf),1],['C for α = 1','F',x=>1/2/x.R-x.Cf,40e-3],['ω₀','rad/s',x=>1/Math.sqrt(x.L*(x.C+x.Cf)),31.62]],h:()=>'α = 1/(2RC_total) = 1 needs C_total = 50 mF, so C = 40 mF. ω₀ = 31.6 is far above α, so it rings.'},
 {id:'8.79',t:'Smoothing a motor-like load',q:'A load is 12 Ω in parallel with 100 mH. What capacitor makes the combination critically damped?',
 c:'R R 0,0 0,2 12 <;L L 1.7,0 1.7,2 100m;C C 3.4,0 3.4,2 173.61u;w 0,0 3.4,0;w 0,2 3.4,2',x:{v0:[10,'V',1,50,'Starting voltage']},tr:{T:.03,init:x=>({C:x.v0})},o:[['v','V',s=>s.v('R')]],k:[['C for critical','F',x=>x.L/4/x.R**2,173.61e-6],['kind','',x=>rlc(x.R,x.L,x.C,1).k]],h:()=>'1/(2RC) = 1/√(LC) gives C = L/(4R²).'}],
 quiz:[['α is less than ω₀. The response…',['rings','creeps','is critically damped'],0,'Underdamped: a sine inside a falling envelope.'],
@@ -112,7 +112,7 @@ quiz:[['−20 dB means the voltage ratio is…',['0.1','0.01','0.5'],0,'20·log(
 const four=(f,T,N,n=2400)=>{const a=Array(N+1).fill(0),b=Array(N+1).fill(0);for(let i=0;i<n;i++){const t=(i+.5)*T/n,v=f(t);for(let k=0;k<=N;k++){a[k]+=v*Math.cos(2*PI*k*t/T)*2/n;b[k]+=v*Math.sin(2*PI*k*t/T)*2/n}}a[0]/=2;return{a,b}};
 const fseries=(id,t,q,x,wave,T,o,h,xu,extra)=>({id,t,q,x:{N:[5,'',1,40,'Harmonics used','int'],...x},pre(s){s.c=four(u=>wave(u,s.x),T(s.x),Math.max(8,Math.round(s.x.N)))},o,h,...extra,
 pl:x=>{const P=T(x),N=Math.round(x.N),c=four(u=>wave(u,x),P,N),X=lin(-P*.5,P*1.5,500);return{X,xu,Y:[['sum of harmonics',X.map(u=>{let v=c.a[0];for(let k=1;k<=N;k++)v+=c.a[k]*Math.cos(2*PI*k*u/P)+c.b[k]*Math.sin(2*PI*k*u/P);return v}),x.u||''],['original',X.map(u=>wave(((u%P)+P)%P,x)),'']]}}});
-CH.push({n:15,name:'Fourier series',src:'A',ideas:[
+CH.push({n:17,name:'Fourier series',src:'A',ideas:[
 ['Any periodic wave','is a constant plus sines at whole multiples of its frequency.','f = a₀ + Σ(aₙcos nω₀t + bₙsin nω₀t)'],
 ['Why it matters','You already know how a circuit treats one sine. Do each harmonic and add.','superposition'],
 ['Symmetry','Even waves have only cosines. Odd waves have only sines.','bₙ = 0 or aₙ = 0']],
@@ -124,7 +124,7 @@ fseries('17.4','Falling sawtooth','The wave drops from 10 to 0 over 2 s, then ju
 quiz:[['f(t) = 10 + 8cos t + 4cos 3t. The DC part is…',['10','8','22'],0,'It is the constant term.'],
 ['An odd-symmetric wave contains only…',['sines','cosines','even harmonics'],0,'Sine is odd, cosine is even.']]});
 
-CH.push({n:16,name:'Two-port networks',src:'A',ideas:[
+CH.push({n:19,name:'Two-port networks',src:'A',ideas:[
 ['Four numbers','describe any linear box with an input pair and an output pair.','V₁ = z₁₁I₁ + z₁₂I₂'],
 ['Measuring z','Leave one port open, drive the other, and read both voltages.','z₂₁ = V₂/I₁, I₂ = 0'],
 ['Other sets','y, h and ABCD hold the same information in other forms.','[y] = [z]⁻¹'],

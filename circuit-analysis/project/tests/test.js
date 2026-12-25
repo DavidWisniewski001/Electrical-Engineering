@@ -2,7 +2,7 @@
 process.chdir(require('path').join(__dirname,'..'));
 const fs=require('fs'),vm=require('vm');const E=require('../engine.js');
 const ctx=vm.createContext({...E,Math,console,Float64Array,Array,Object,Number});
-const files=['i18n.js',...['es','pt','tl'].map(l=>`lang/${l}.js`).filter(f=>fs.existsSync(f)),...(process.argv[2]?process.argv.slice(2):[1,2,3,4,5].map(i=>`data${i}.js`))];let src=files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;CH';
+const files=['i18n.js',...['es','pt','tl'].map(l=>`lang/${l}.js`).filter(f=>fs.existsSync(f)),...(process.argv[2]?process.argv.slice(2):[1,2,3,4,5,6].map(i=>`data${i}.js`))];let src=files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;CH';
 const CH=vm.runInContext(src,ctx);{const all=CH.flatMap(c=>c.labs.map(l=>l.id)),dup=all.filter((q,i)=>all.indexOf(q)<i);if(dup.length)console.log('same number in both books:',dup.join(', '))}let n=0,bad=0,ids=[];
 const F=(v,u)=>v&&v.re!==undefined?v.abs.toPrecision(4)+'∠'+v.deg.toFixed(1)+u:(+v).toPrecision(4)+u;
 for(const c of CH)for(const L of c.labs){ids.push(L.id);const x=E.bookX(L);let s;try{s=E.run(L,x);if(!s){console.log('SINGULAR',L.id);bad++;continue}

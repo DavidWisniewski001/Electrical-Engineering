@@ -9,7 +9,7 @@ const FONTS=[400,500,600,700].map(w=>face('barlow','Barlow',w)).join('')+face('s
 const kit=`const K=(()=>{${src('kit/iso-kit.mjs').replace(/^export /gm,'')}\nreturn{extrude,solidSvg,lineOnTop,iso,axisVector,translateAlong,segment,sideMatrix}})();`,f=JSON.parse(src('figs.json')),app=src('app.js');
 /* the two machines, without the page around them; make.mjs owns their clock */
 const machines=app.slice(app.indexOf('/* ---------- figure 1'),app.indexOf('/* ---------- pages'));
-const js=[src('engine.js').replace(/if\(typeof module[^\n]*\n?/,''),src('i18n.js'),...[1,2,3,4,5].map(i=>src(`data${i}.js`)),kit,`const FIG1=${JSON.stringify(f.fig1)},FIG2=${JSON.stringify(f.fig2)},FIGM=${JSON.stringify(f.m)};`,src('ui.js'),machines,'let STEP=null;function onSeen(el,cb){STEP=cb;return()=>{}}'].join('\n');
+const js=[src('engine.js').replace(/if\(typeof module[^\n]*\n?/,''),src('i18n.js'),...[1,2,3,4,5,6].map(i=>src(`data${i}.js`)),kit,`const FIG1=${JSON.stringify(f.fig1)},FIG2=${JSON.stringify(f.fig2)},FIGM=${JSON.stringify(f.m)};`,src('ui.js'),machines,'let STEP=null;function onSeen(el,cb){STEP=cb;return()=>{}}'].join('\n');
 const bodyCss=[...src('body.html').matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1].replace(/\/\*(ISO|CSS)\*\//g,'')).join('\n');
 const size={reel:[1080,1920],feed:[1080,1350],pictures:[1080,1350]};
 const page=(mode,shots=[])=>`<!DOCTYPE html><meta charset="utf-8"><style>${ISO_CSS}${src('style.css')}${bodyCss}${FONTS}
@@ -24,7 +24,7 @@ const page=(mode,shots=[])=>`<!DOCTYPE html><meta charset="utf-8"><style>${ISO_C
 .feed #title{top:70px;font-size:88px}.feed #card{top:300px}.feed #foot{top:1130px}
 .pic #title{top:70px}.pic .fig{left:10px;width:1060px;top:380px}.pic #card{top:330px}.pic #foot{top:1190px}.p2 #stat{top:1140px}.p3 #title{font-size:88px}.p3 #card{top:430px}.p4 #foot{top:1160px}.p5 #title{font-size:104px}.p5 #langs4{top:330px}
 </style><body class="${mode}"><div id="stage"><div id="figA" class="fig"></div><div id="figB" class="fig"></div><div id="card"></div><div id="title"></div><div id="stat"></div><div id="foot"></div><div id="langs4">${shots.map(s=>`<img src="${s}">`).join('')}</div>
-<div id="end"><h1>Circuit analysis,<br>live</h1><p>153 problems you can change and<br>solve. Free, and it works offline.</p><div class="l"><span>English</span><span>Español</span><span>Português</span><span>Tagalog</span></div><div class="u">github.com/DavidWisniewski001/<br>Electrical-Engineering</div></div></div>
+<div id="end"><h1>Circuit analysis,<br>live</h1><p>226 problems you can change and<br>solve. Free, and it works offline.</p><div class="l"><span>English</span><span>Español</span><span>Português</span><span>Tagalog</span></div><div class="u">github.com/DavidWisniewski001/<br>Electrical-Engineering</div></div></div>
 <script>${js.replace(/<\/script/gi,'<\\/script')}
 {const MODE="${mode}";
 ${readFileSync(new URL('film.js',import.meta.url),'utf8')}}</script>`;

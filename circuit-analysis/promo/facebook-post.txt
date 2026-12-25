@@ -4,7 +4,7 @@ It isn't magic. The live wire running beside it leaks a tiny current across the 
 
 I've been going back through circuit analysis, so I put together a free lesson you can play with. Every circuit is solved as you change it. Drag a resistor and the voltages, currents, graph and method all follow.
 
-🔧 153 problems, including 14 from control panel work: lost neutrals, coil spikes, voltage drop, 4–20 mA loops
+🔧 226 problems, including 14 from control panel work: lost neutrals, coil spikes, voltage drop, 4–20 mA loops
 ✏️ A circuit builder, so you can draw your own and solve it
 🧪 A test mode that hides the answers and checks yours
 🌎 English, Español, Português and Tagalog

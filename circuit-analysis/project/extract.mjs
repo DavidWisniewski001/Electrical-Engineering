@@ -1,7 +1,7 @@
 /* Lists every English string the lesson can show. `node extract.mjs` prints a report on the dictionaries. */
 import {readFileSync as r,existsSync as ex} from 'node:fs';import vm from 'node:vm';import {createRequire} from 'node:module';
 const rq=createRequire(import.meta.url);const {parse}=rq('acorn'),walk=rq('acorn-walk');const E=rq('./engine.js');
-const DATA=[1,2,3,4,5].map(i=>`data${i}.js`),SRC=[...DATA,'ui.js','app.js'];
+const DATA=[1,2,3,4,5,6].map(i=>`data${i}.js`),SRC=[...DATA,'ui.js','app.js'];
 const ctx=vm.createContext({...E,console});const CH=vm.runInContext([r('i18n.js','utf8'),...DATA.map(f=>r(f,'utf8'))].join('\n')+';CH',ctx);
 export const keys=new Map();const add=(k,w)=>{if(typeof k==='string'&&k&&!keys.has(k))keys.set(k,w)};
 const lits=new Set();
@@ -12,8 +12,9 @@ for(const f of SRC){const ast=parse(r(f,'utf8'),{ecmaVersion:2023});
   if(n.type==='Property'&&n.key.name==='h'&&n.value.type==='ArrowFunctionExpression'&&n.value.body.type!=='BlockStatement')strs(n.value.body).forEach(k=>add(k,f));
   if(n.type==='Literal'&&typeof n.value==='string')lits.add(n.value);
   if(n.type==='TemplateElement'&&/[a-z]{3,} [a-z]{2,}/i.test(n.value.cooked.replace(/<[^>]*>/g,'').replace(/<[^>]*$/,'')))lits.add('`'+n.value.cooked)})}
+['black','brown','red','orange','yellow','green','blue','violet','grey','white'].forEach(k=>add(k,'colours'));
 for(const c of CH){const w='ch'+c.n;add(c.name,w);add(c.warn,w);c.ideas.flat().forEach(k=>add(k,w));c.quiz.forEach(q=>{add(q[0],w);q[1].forEach(o=>add(o,w));add(q[3],w)});
- for(const l of c.labs){add(l.t,w);add(l.q,w);add(l.note,w);if(!l.h.length)add(l.h(),w);for(const o of l.o)add(o[0],w);for(const k of l.k||[])add(k[0],w);for(const p of l.pr||[])add(p[0],w);for(const k in l.x||{})add(l.x[k][4],w)}}
+ for(const l of c.labs){add(l.t,w);if(l.pl)try{l.pl(E.bookX(l)).Y.forEach(y=>add(y[0],w))}catch(e){console.log('pl',l.id,e.message)};const PX=l.pl&&l.pl(E.bookX(l)).xl;add(PX,w);add(l.q,w);add(l.note,w);if(!l.h.length)add(l.h(),w);for(const o of l.o)add(o[0],w);for(const k of l.k||[])add(k[0],w);for(const p of l.pr||[])add(p[0],w);for(const k in l.x||{})add(l.x[k][4],w)}}
 {const b=r('body.html','utf8'),s=b.slice(b.indexOf('<div id="start">'),b.indexOf('<main'));for(const m of s.matchAll(/<(h1|h2|h3|p)\b[^>]*>([\s\S]*?)<\/\1>/g))add(m[2].trim(),'body')}
 for(const k of['critically damped','overdamped','underdamped','sum of harmonics','original','Wire','Select','Resistor','Voltage source','Current source','Capacitor','Inductor','Switch','Op amp','Ground','Dependent V','Dependent I','Supply voltage','Resistor R₁','Resistor R₂','Resistance R','Frequency f','Inductance L','Capacitance C','time','angle','periods','Language','Chapters','Circuit analysis, live','in','on'])add(k,'ui');
 /* symbols, formulas and names that read the same in every language */

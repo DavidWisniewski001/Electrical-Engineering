@@ -1,5 +1,5 @@
 /* More problems from Alexander & Sadiku for chapters 3, 7, 9 and 10. */
-const more=(n,labs)=>labs.forEach(l=>{l.src='A';CH[n-1].labs.push(l)});
+const more=(n,labs)=>labs.forEach(l=>{l.src=l.src||'A';CH[n-1].labs.push(l)});
 more(3,[
 {id:'4.59',t:'Thévenin across a bridge',q:'Two series pairs share an 8 A source. Find the Thévenin equivalent between their midpoints, then the load that takes the most power.',
 c:'I is 0,2.6 0,0 8 <;R R1 1.6,0 1.6,1.3 10 <;R R2 1.6,1.3 1.6,2.6 50 <;R RL 1.6,1.3 4.4,1.3 22.5;R R3 4.4,0 4.4,1.3 20;R R4 4.4,1.3 4.4,2.6 40;w 0,0 4.4,0;w 0,2.6 4.4,2.6',marks:[['a',1.6,1.3],['b',4.4,1.3]],
@@ -53,7 +53,7 @@ c:'V vs 0,1 0,3 10 <;R R1 0,1 1.8,1 100k;O o1 1.8,1;w 1.8,2 1.8,3;w 1.8,1 1.8,0;
 o:[['v','V',s=>s.v('C'),t=>-5+5*Math.exp(-t)]],k:[['τ','s',x=>x.C/(1/x.Ra+1/x.Rb),1]],h:()=>'The op amp output jumps to −10 V. The divider halves it, and the capacitor sees 20k∥20k = 10 kΩ.'}]);
 
 /* Control-panel circuits: original problems. */
-CH.push({n:17,name:'Control panel circuits',src:'P',ideas:[
+CH.push({n:20,name:'Control panel circuits',src:'P',ideas:[
 ['Wire is a resistor','A long run drops voltage both ways: out and back.','drop = 2·I·R'],
 ['Shared returns','Two circuits on one return wire can hear each other.','error = I·R of the shared wire'],
 ['Coils and capacitors','A coil fights a stop. An empty capacitor looks like a short.','i_L and v_C cannot jump'],

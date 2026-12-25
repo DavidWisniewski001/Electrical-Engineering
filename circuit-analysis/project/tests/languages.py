@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.route('**/*googleapis*/**',lambda r:r.abort())
     for l in ('es','pt','tl'):
         pg.goto(PAGE+'#start');pg.wait_for_timeout(300);pg.select_option('#lang',l);bad=[]
-        for h in ['start','builder']+['ch-%d'%i for i in range(1,18)]:
+        for h in ['start','builder']+['ch-%d'%i for i in range(1,21)]:
             pg.evaluate("h=>{location.hash=h}",h);pg.wait_for_timeout(150)
             r=pg.evaluate("""async(tl)=>{const out=[],sl=t=>new Promise(r=>setTimeout(r,t));for(const q of document.querySelectorAll('.lab')){q.scrollIntoView();await sl(35)}
               const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,i,select'))continue;const s=n.nodeValue;if(/(^|[^\\p{L}])(the|of|with|and|find|each|from|then)(?=[^\\p{L}]|$)/iu.test(s.replace('end-of-chapter','')))out.push('EN: '+s.trim().slice(0,70))}

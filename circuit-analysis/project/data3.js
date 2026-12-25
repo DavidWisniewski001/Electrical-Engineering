@@ -57,7 +57,7 @@ h:(s,F)=>T`Before: Thévenin gives 10 V behind 10 Ω, so i_L(0) = ${F(s.i0.find(
 c:'V v1 0,0 0,2.6 24 <;R Ra 0,0 1.4,0 16;S S1 1.4,0 2.5,0 1 0;w 2.5,0 2.5,-1.1;V v2 2.5,-1.1 3.9,-1.1 12;R Rb 3.9,-1.1 5.3,-1.1 2;S S2 5.3,-1.1 6.7,-1.1 1 0;w 6.7,-1.1 6.7,0;R Rc 2.5,0 2.5,2.6 4 <;R Rd 2.5,0 4.6,0 6;R Re 4.6,0 6.7,0 8;L L 4.6,0 4.6,1.3 3.3333m;R Rf 4.6,1.3 4.6,2.6 10;R Rg 6.7,0 6.7,2.6 12;w 0,2.6 6.7,2.6',tr:{T:1e-3},
 o:[['i_L','A',s=>s.i('L'),ex(.10158,5000)]],h:(s,F)=>T`Before: four mesh equations give i_L(0) = 0.102 A. After: the coil sees 10 + (6+4)∥(8+12) = 16.67 Ω, so 1/τ = 5,000 per second.`},
 {id:'9.3',t:'Find R and L from a decay',q:'In a source-free RL circuit the voltage decays as V₀e^(−at) and the starting current is known. What are R and L?',
-x:{V0:[.2,'V',.02,2],a:[2000,'1/s',200,1e4],I0:[10e-3,'A',1e-3,.1]},o:[['R','Ω',s=>s.x.V0/s.x.I0,20],['L','H',s=>s.x.V0/s.x.I0/s.x.a,10e-3]],
+x:{V0:[.2,'V',.02,2],a:[2000,'s⁻¹',200,1e4],I0:[10e-3,'A',1e-3,.1]},o:[['R','Ω',s=>s.x.V0/s.x.I0,20],['L','H',s=>s.x.V0/s.x.I0/s.x.a,10e-3]],
 pl:x=>{const X=lin(0,5/x.a,160);return{X,xu:'s',Y:[['i_L',X.map(t=>x.I0*Math.exp(-x.a*t)),'A']]}},h:()=>'R = V₀/I₀ from the first instant. The rate is R/L, so L = R/a.'},
 {id:'9.4',t:'Coil on an op-amp output',q:'S₁ and S₂ connect two inputs; at t = 0 they open and S₃ closes. Find the coil current.',
 c:'R R1 1.4,0 1.4,1 1k <;V vin1 1.4,1 1.4,2 10m <;S S1 1.4,2 1.4,3.2 1 0 <;R R2 3,0 3,1 2k;V vin2 3,1 3,2 20m;S S2 3,2 3,3.2 1 0;w 1.4,0 4.2,0;O o1 4.2,0;w 4.2,1 4.2,3.2;w 4.2,0 4.2,-1;R Rf 4.2,-1 5.7,-1 10k;w 5.7,-1 5.7,.5;S S3 5.7,.5 5.7,1.7 0 1;R R3 5.7,1.7 5.7,3.2 10k;L L 5.7,.5 7.6,.5 3m;R RL 7.6,.5 7.6,3.2 5k;w 1.4,3.2 7.6,3.2;G 4.2,3.2',tr:{T:3e-6},
