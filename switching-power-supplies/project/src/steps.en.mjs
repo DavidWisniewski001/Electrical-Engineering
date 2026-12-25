@@ -2,6 +2,38 @@
 import { sym } from "./strings.en.mjs";
 const { Vo, Io, Vdc, Vr, Ts, Ton, Tr, Lo, Co, Ro, Ip, Rl, fr } = sym;
 export const STEPS = {
+  peak: (s, r, u) => [
+    ["Up-slope", `(${u.n(s.Vdc)} − 12) V ÷ ${u.n(s.L * 1e6)} µH = <b>${u.n(r.m1 / 1e6)} A/µs</b>`],
+    ["Down-slope", `12 V ÷ ${u.n(s.L * 1e6)} µH = <b>${u.n(r.m2 / 1e6)} A/µs</b>`],
+    ["Compensation", `${u.n(s.comp)} · ${u.n(r.m2 / 1e6)} = <b>${u.n(r.mc / 1e6)} A/µs</b>`],
+    ["Error left after one pulse", `${fr(`|${u.n(r.m2 / 1e6)} − ${u.n(r.mc / 1e6)}|`, `${u.n(r.m1 / 1e6)} + ${u.n(r.mc / 1e6)}`)} = <b>${u.pc(r.left)}</b>${r.bad ? ", so it grows" : ""}`],
+    ["Average current", `<b>${u.A(r.Iav)}</b> at the control level that gave 10 A from 30 V${r.bad ? ", from stepping through the pulses" : ""}`],
+  ],
+  turnon: (s, r, u) => [
+    ["Heat without a snubber, Eq. 5.10", `${u.n(s.V1)} · ${fr(u.n(s.IL), "2")} · ${fr(`${u.n(s.tr * 1e6)} µs`, `${u.n(r.T * 1e6)} µs`)} = <b>${u.W((s.V1 * s.IL * s.tr) / 2 / r.T)}</b>`],
+    ["L2 that takes all of V1, Eq. 5.11", `${fr(`${u.n(s.V1)} · ${u.n(s.tr * 1e6)} µs`, u.n(s.IL))} = <b>${u.uH(r.Ldes)}</b>`],
+    ["Voltage on Q1 at turn-off, Eq. 5.12", r.on ? `${u.n(s.V1)} + ${u.n(s.Rc)} · ${u.n(s.IL)} = <b>${u.V(r.Vq)}</b>` : `V1 alone, <b>${u.V(r.Vq)}</b>`],
+    ["Heat in Rc", r.on ? `½ · ${u.n(s.L2 * 1e6)} µH · ${u.n(s.IL)}² ÷ ${u.n(r.T * 1e6)} µs = <b>${u.W((s.L2 * s.IL ** 2) / 2 / r.T)}</b>${r.chg < 0.95 ? `, less because L2 is not fully charged: ${u.W(r.Pr)}` : ""}` : "None"],
+    ["Charging L2", r.on ? `3 · L2/R<sub>c</sub> = <b>${u.us(r.t95)}</b>, and Q1 is off for ${u.us(r.toff)}` : "None"],
+  ],
+  overlap: (s, r, u) => (r.cf ? [
+    ["Voltage at the bridge", `0.75 · 0.9 · 336 = <b>${u.V(r.V2)}</b>`],
+    ["Current in L1", `${fr(`${u.n(s.Po)} ÷ 0.8`, `${u.n(r.V2)} · ${u.n(1 - (r.d + r.ov) / r.h)}`)} = <b>${u.A(r.IL)}</b>`],
+    ["Turn-off heat, two transistors", `2 · ${u.n(r.Vc)} · ${fr(u.n(r.IL), "2")} · ${fr(`${u.n(s.tf * 1e6)} µs`, "20 µs")} = <b>${u.W(r.Pq)}</b>`],
+    ["Heat in the clamp", r.d ? `2 · ${u.n(r.Vc)} · ${u.n(r.IL)} · ${fr(`${u.n(r.d * 1e6)} µs`, "20 µs")} = <b>${u.W(r.Pz)}</b>` : "None. L1 always has a path"],
+  ] : [
+    ["Current per transistor, Eq. 3.7", `1.56 · ${fr(u.n(s.Po), "302")} = <b>${u.A(r.Ip)}</b>`],
+    ["Turn-off heat in one, Eq. 5.9", `${u.n(r.Vtop)} · ${fr(u.n(r.Ip), "2")} · ${fr(`${u.n(s.tf * 1e6)} µs`, "20 µs")} = <b>${u.W(r.Pe)}</b>`],
+    ["In all four", `4 · ${u.n(r.Pe)} = <b>${u.W(r.Pq)}</b>`],
+    ["Current from an overlap", r.ov ? `${fr(`${u.n(r.Vtop)} V · ${u.n(r.ov * 1e6)} µs`, "200 nH")} = <b>${u.A(r.Ish)}</b>` : "None. The pairs never conduct together"],
+  ]),
+  feed: (s, r, u) => [
+    ["Center tap while one is on", `${u.n(r.N1)} · 49 = <b>${u.V(r.Vct)}</b>, ${r.over ? "above" : "not above"} the input`],
+    ["Share of the cycle", r.over ? `1 − ${fr(u.n(s.Vdc), `2 · ${u.n(r.Vct)}`)} = <b>${u.n(r.D)}</b>` : `${fr(`0.5 · ${u.n(r.N2)} · 49`, `${u.n(s.Vdc)} − ${u.n(r.N1 - r.N2)} · 49`)} = <b>${u.n(r.D)}</b>`],
+    ["On-time", `${u.n(r.D)} · 20 µs = <b>${u.us(r.Ton)}</b>`],
+    ["Current into the center tap", r.over ? `${fr(`${u.n(s.Po)} ÷ 0.8`, `${u.n(r.Vct)} · 2 · ${u.n(1 - r.D)}`)} = <b>${u.A(r.I)}</b>` : `${fr(`${u.n(s.Po)} ÷ 0.8`, `${u.n(s.Vdc)} · 2 · ${u.n(r.D)}`)} = <b>${u.A(r.I)}</b>`],
+    ["RMS current per transistor", r.over ? `${u.n(r.I)} · √(${u.n(1 - r.D)} + ${u.n(2 * r.D - 1)}/4) = <b>${u.A(r.Irms)}</b>` : `${u.n(r.I)} · √${u.n(r.D)} = <b>${u.A(r.Irms)}</b>`],
+  ],
   mains: (s, r, u) => [
     ["Peak of the line", `1.41 · ${u.n(s.Vac)} = <b>${u.V(1.41 * s.Vac)}</b>`],
     ["DC voltage without load", r.dbl ? `2 · (${u.n(1.41 * s.Vac)} − 1) = <b>${u.V(r.Vpk)}</b>` : `${u.n(1.41 * s.Vac)} − 2 = <b>${u.V(r.Vpk)}</b>`],

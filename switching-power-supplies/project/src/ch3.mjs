@@ -50,7 +50,7 @@ export function waves03(id, s, r) {
     list.push(part("S1", (q) => (d ? 0 : (q.v >= 0 ? -1 : 1) * Math.min(Math.abs(q.v), (q.a + q.b)) / 2), (q) => (d ? q.dA - q.dB : 0)), part("C1", (q) => q.a, (q) => q.ca), part("C2", (q) => q.b, (q) => q.cb), part("Load", (q) => q.a + q.b, (q) => q.il));
     return { T: r.T, on: 0, list };
   }
-  const { T, h, Ton, Ip, half, bus, dV } = r, full = r.hb === "full", Vo = 12, Io = (s.Po ?? 300) / Vo, V = (Vo * h) / Ton, Vsp = V + 0.5, L = (0.5 * Vo * T) / Io, dI = (Vo * (h - Ton)) / L, k = Ip / Io, e = r.ov, x = r.Vcb, jo = r.jo ?? 0;
+  const { T, h, Ton, Ip, half, bus, dV } = r, full = r.hb === "full", Vo = r.Vo ?? 12, Io = (s.Po ?? 300) / Vo, V = (Vo * h) / Ton, Vsp = V + 0.5, L = (0.5 * Vo * T) / Io, dI = (Vo * (h - Ton)) / L, k = Ip / Io, e = r.ov, x = r.Vcb, jo = r.jo ?? 0;
   const iL = (t) => { const q = t % h; return Io - dI / 2 + (q < Ton ? (dI * q) / Ton : dI * (1 - (q - Ton) / (h - Ton))); }, cb = (t) => { const q = t % h, z = q < Ton ? -dV / 2 + (dV * q) / Ton : dV / 2; return x + (t < h ? z : -z); }, Bp = 0.16, B = (t) => { const q = t % h, z = Math.min(1, q / Ton) * 2 * Bp, up = 2 * Bp * (1 + r.off); return t < h ? -Bp + z * (1 + r.off) : -Bp + up - z * (1 - r.off); };
   const mean = (Ip * 2 * Ton) / T, g = (t) => {
     const q = t % h, one = t < h, on = q < Ton, a = on && one, b = on && !one, l = iL(t), ip = on ? l * k : 0, sh = q < e ? r.Ish * (q / e) : 0, o = {};

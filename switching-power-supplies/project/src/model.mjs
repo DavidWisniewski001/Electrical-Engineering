@@ -1,5 +1,5 @@
-import { waves12 } from "./loop.mjs"; import { waves02 } from "./ch2.mjs"; import { waves03 } from "./ch3.mjs";
-// Pure models for every problem. Chapters 2 and 3 are in ch2.mjs and ch3.mjs, and Chapter 12 in loop.mjs. SI units inside unless a name says otherwise.
+import { waves12 } from "./loop.mjs"; import { waves02 } from "./ch2.mjs"; import { waves03 } from "./ch3.mjs"; import { waves05 } from "./ch5.mjs";
+// Pure models for every problem. Chapters 2, 3 and 5 are in ch2.mjs, ch3.mjs and ch5.mjs, and Chapter 12 in loop.mjs. SI units inside unless a name says otherwise.
 // Every function: inputs in, all outputs out. No drawing, no text.
 
 // 1. Linear regulator, worst case at high line. Sec. 1.2.3-1.2.4, Eqs. 1.1-1.2
@@ -173,6 +173,7 @@ const seg = (r, f) => { const a = r.Ton / r.T, b0 = a + (r.Tr ?? r.Tfall ?? r.T 
 export const at01 = (pts, x) => { for (let j = 1; j < pts.length; j++) if (x <= pts[j][0]) { const [a, b] = [pts[j - 1], pts[j]]; return b[0] - a[0] < 1e-12 ? b[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return pts.at(-1)[1]; };
 export function waves(id, s, r) {
   if (r.loop) return waves12(id, s, r);
+  if (r.cf) return waves05(id, s, r);
   if (r.hb) return waves03(id, s, r);
   if (r.pw) return waves02(id, s, r);
   if (r.Ip && (r.e || id === "off")) return waves11(id, s, r);

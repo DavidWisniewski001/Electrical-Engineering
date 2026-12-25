@@ -8,7 +8,7 @@ const used = (css) => css.split("\n").filter((l) => !/iso-(plate|legend|key|swat
 const font = [400, 500, 600].map((w) => `@font-face{font-family:Barlow;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${readFileSync(`fonts/barlow-latin-${w}-normal.woff2`).toString("base64")}) format("woff2")}`).join("\n");
 // The kit's own names stay at module level; each lesson file is wrapped so names cannot clash.
 const js = [rd("kit/iso-kit.mjs").replace(/^export /gm, "").replace(/(?:const|let) (PAGE_CSS|ISO_CSS) = `[^`]*`;?/g, "const $1 = \"\";"),
-  `const { slaves, stair, walk, pushHeat, reset, ends, waves02, mains, block, shoot, bridge, waves03 } = (() => {${strip("ch2.mjs")}\n${strip("ch3.mjs")}\nreturn { mains, block, shoot, bridge, waves03, slaves, stair, walk, pushHeat, reset, ends, waves02 }; })();`,
+  `const { slaves, stair, walk, pushHeat, reset, ends, waves02, mains, block, shoot, bridge, waves03, peak, turnon, overlap, feed, waves05 } = (() => {${strip("ch2.mjs")}\n${strip("ch3.mjs")}\n${strip("ch5.mjs")}\nreturn { peak, turnon, overlap, feed, waves05, mains, block, shoot, bridge, waves03, slaves, stair, walk, pushHeat, reset, ends, waves02 }; })();`,
   `const { linear, buckLoss, buckChoke, outCap, boost, inverter, instant, flyback, flyStress, flyCap, mppCore, MPP, flyInstant, waves, at01, xcore, layers, layerJ, gapChoke, koolChoke, powder, swingChoke, hardOff, rcd, spike, lossless, clamped, soaV, lcFilter, loop2, loop3, condLoop, flyLoop, eaGain } = (() => {${strip("loop.mjs")}\n${strip("model.mjs")}\nreturn { linear, buckLoss, buckChoke, outCap, boost, inverter, instant, flyback, flyStress, flyCap, mppCore, MPP, flyInstant, waves, at01, xcore, layers, layerJ, gapChoke, koolChoke, powder, swingChoke, hardOff, rcd, spike, lossless, clamped, soaV, lcFilter, loop2, loop3, condLoop, flyLoop, eaGain }; })();`,
   `const { PROBLEMS, CHALLENGES, meets, initial } = (() => {${strip("problems.mjs")}\nreturn { PROBLEMS, CHALLENGES, meets, initial }; })();`,
   `const { sym, STR } = (() => {${strip("strings.en.mjs")}\nreturn { sym, STR }; })();`,
@@ -17,7 +17,7 @@ const js = [rd("kit/iso-kit.mjs").replace(/^export /gm, "").replace(/(?:const|le
   `(() => {${rd("src/app.js")}
 })();`].join("\n");
 const P = STR.problems;
-const CH = [1, 2, 3, 4, 7, 11, 12], RID = { 1: "recap", 2: "recap-forward", 3: "recap-bridge", 4: "recap-flyback", 7: "recap-magnetics", 11: "recap-snubbers", 12: "recap-loop" }, NEXT = { 1: 2, 2: 3, 3: 4, 4: 7, 7: 11, 11: 12 };
+const CH = [1, 2, 3, 4, 5, 7, 11, 12], RID = { 1: "recap", 2: "recap-forward", 3: "recap-bridge", 5: "recap-current", 4: "recap-flyback", 7: "recap-magnetics", 11: "recap-snubbers", 12: "recap-loop" }, NEXT = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 7, 7: 11, 11: 12 };
 const recap = (c) => { const x = c === 1 ? "" : String(c), H = STR["recapHead" + x]; return `<section class="recap" id="${RID[c]}" data-c="${c}"><h2>${STR["recapTitle" + x]}</h2><p>${STR["recapIntro" + x]}</p>
 <table><thead><tr>${H.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${STR["recapRows" + x].map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((q, i) => `<td data-l="${H[i + 1]}">${q}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <ol>${PROBLEMS.filter((p) => (p.ch || 1) === c).map((p) => `<li>${P[p.id].recap}</li>`).join("")}</ol><h2 class="nx">${STR["nextTitle" + x]}</h2><p>${STR["nextText" + x]}</p>${NEXT[c] ? `<button type="button" class="try" data-goto="${NEXT[c]}">${STR.openNext[NEXT[c]]}</button>` : ""}</section>`; };

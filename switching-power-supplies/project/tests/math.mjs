@@ -1,4 +1,4 @@
-import * as m0 from "../src/model.mjs"; import * as lp from "../src/loop.mjs"; import * as pf from "../src/ch2.mjs"; import * as pb from "../src/ch3.mjs"; const m={...m0,...lp,...pf,...pb}; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
+import * as m0 from "../src/model.mjs"; import * as lp from "../src/loop.mjs"; import * as pf from "../src/ch2.mjs"; import * as pb from "../src/ch3.mjs"; import * as pc from "../src/ch5.mjs"; const m={...m0,...lp,...pf,...pb,...pc}; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
 let bad=0; const near=(n,a,b,tol)=>{const ok=Math.abs(a-b)<=tol; if(!ok)bad++; console.log(ok?"ok  ":"FAIL",n,"model",+a.toPrecision(5),"book",b);};
 const row=(Vo,b)=>{const r=m.linear({Vo,Io:10,T:15,Vr:0,head:2.5}); near(`p7 ${Vo}V Vdcmax`,r.Vhigh,b[0],.06);near(" Pin",r.Pin,b[1],1);near(" PQ1",r.Pq,b[2],1);near(" eff",r.eff*100,b[3],1);};
 row(5,[10.1,101,51,50]);row(15,[23.7,237,87,63]);row(30,[44,440,140,68]);
@@ -20,7 +20,7 @@ for(const [i,fn] of [[0,m.linear],[1,m.buckLoss],[3,m.outCap]])for(let n=0;n<16;
 const bd=m.boostDesign({Vdc:5,Vo:12,Io:.5,f:50e3}),id=m.inverterDesign({Vdc:12,Vo:5,Io:1,f:50e3});console.log(bd,id);
 const b=m.boost(initial(PROBLEMS[4])),v=m.inverter(initial(PROBLEMS[5]));console.log(b,v);
 near("Eq1.16 boost Vo",5*Math.sqrt(.8*24*bd.Ton/(2*bd.L)),12,1e-9);near("Eq1.14 power",b.Pstored+b.Pdirect,6,1e-9);
-const FN={mains:m.mains,block:m.block,shoot:m.shoot,bridge:m.bridge,master:m.slaves,walk:m.walk,pheat:m.pushHeat,reset:m.reset,ends:m.ends,linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore,xcore:m.xcore,layers:m.layers,gap:m.gapChoke,kool:m.koolChoke,powder:m.powder,swing:m.swingChoke,off:m.hardOff,rcd:m.rcd,spike:m.spike,lossless:m.lossless,clamp:m.clamped,lcf:m.lcFilter,type2:m.loop2,type3:m.loop3,cond:m.condLoop,flyloop:m.flyLoop};
+const FN={peak:m.peak,turnon:m.turnon,overlap:m.overlap,feed:m.feed,mains:m.mains,block:m.block,shoot:m.shoot,bridge:m.bridge,master:m.slaves,walk:m.walk,pheat:m.pushHeat,reset:m.reset,ends:m.ends,linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore,xcore:m.xcore,layers:m.layers,gap:m.gapChoke,kool:m.koolChoke,powder:m.powder,swing:m.swingChoke,off:m.hardOff,rcd:m.rcd,spike:m.spike,lossless:m.lossless,clamp:m.clamped,lcf:m.lcFilter,type2:m.loop2,type3:m.loop3,cond:m.condLoop,flyloop:m.flyLoop};
 for(const p of PROBLEMS)CHALLENGES[p.id].forEach((g,n)=>{const S=(x)=>{const s=initial(p);for(const k in x){const c=p.controls.find(c=>c.key===k);if(c){const st=(x[k]-c.min)/c.step;if(x[k]<c.min||x[k]>c.max||Math.abs(st-Math.round(st))>1e-6){bad++;console.log("off-slider",p.id,n,k)}s[k]=x[k]*c.scale}else s[k]=x[k]}return s};
  const a=S({...g.keep,...(g.from||{})}),b=S({...g.keep,...g.sol});const ra=FN[p.id](a),rb=FN[p.id](b);if(g.need.every(q=>meets(a,ra,q))){bad++;console.log("already solved",p.id,n)}if(!g.need.every(q=>meets(b,rb,q))){bad++;console.log("solution fails",p.id,n,g.need.map(q=>[q[0],rb[q[0]]??b[q[0]]]))}});
 // instant readings: volt-seconds of the choke and charge of the capacitors must balance over a cycle
@@ -101,9 +101,32 @@ if(Math.abs(int(g("L").v))>.012*abs(g("L").v)+.01)fail("volt-seconds",int(g("L")
 if(g("Cb")&&Math.abs(int(g("Cb").i))>1e-6*(1+abs(g("Cb").i)))fail("charge Cb",int(g("Cb").i));if(!r.bad&&!r.ov&&Math.abs(int(g("T1").v))>2e-3*abs(g("T1").v))fail("core",int(g("T1").v));
 if(!r.bad&&g("T1").fx&&Math.abs(g("T1").fx[0][1]-g("T1").fx.at(-1)[1])>1e-6)fail("flux does not close",g("T1").fx.at(-1)[1]);
 for(const k of ["C1","C2"])if(g(k)&&Math.abs(int(g(k).i))>1e-6*(1+abs(g(k).i)))fail("charge "+k,int(g(k).i));}}
+// Chapter 5
+{const B=(id,o={})=>FN[id]({...initial(PROBLEMS.find(p=>p.id===id)),...o}),a=B("turnon"),b=B("turnon",{fit:"yes"}),v=B("overlap");
+near("p200 turn-on W",a.Pq,31,.1);near("p202 L2 uH",a.Ldes*1e6,7.9,.03);near("p203 stress V",b.Vq,450,1e-9);near("p203 resistor W",b.Pr,31,.2);near("p203 on-time us",a.Ton*1e6,12,.45);near("p203 charging, with the 6.4 ohm printed there",B("turnon",{fit:"yes",Rc:6.4}).t95*1e6,3.7,.01);
+near("p187 A",v.Ip,10.3,.03);near("p187 W each",v.Pe,28.5,.15);near("p187 W in all",v.Pq,114,.5);
+for(const [V,D,t] of [[200,.245,4.9],[184,.266,5.3],[160,.306,6.12],[136,.36,7.2]]){const r=B("feed",{Vdc:V});near("Table 5.1 share at "+V,r.D,D,.0008);near("Table 5.1 on-time",r.Ton*1e6,t,.03)}near("p217 A",B("feed",{Vdc:136}).I,24.5,1.1);near("p217 RMS A",B("feed",{Vdc:136}).Irms,14.7,.7);
+near("p225 N1",B("feed",{mode:"wide"}).N1,3.27,.005);near("p225 N2",B("feed",{mode:"wide"}).N2,2.46,.012);
+for(const [V,D,I] of [[50,.84,50.2],[100,.688,25.2],[136,.576,18.3],[160,.5,15.6],[175,.433],[185,.404],[200,.366]]){const r=B("feed",{Vdc:V,mode:"wide"});near("Table 5.2 share at "+V,r.D,D,V>160?.013:.004);if(I)near("Table 5.2 A",r.I,I,.25)}
+near("Table 5.2 RMS at 160 V",B("feed",{mode:"wide"}).Irms,11,.06);
+// Slope compensation: the closed form must match what the stepped pulses do, on both sides of the limit.
+for(let i=0;i<400;i++){const s={Vdc:14+46*Math.random(),comp:1.5*Math.random(),L:4e-5,dist:.001},r=m.peak(s),d=(k)=>r.pulses[k].v-r.v0;if(r.left>.05&&r.left<3&&Math.abs(Math.abs(d(1)/d(0))-r.left)>.01*r.left+1e-6){bad++;console.log("ratio",s,d(1)/d(0),r.left)}if(Math.abs(r.left-1)>.02&&(r.hunt>1e-4)!==(r.left>1)){bad++;console.log("hunt",s,r.hunt,r.left)}}
+near("half the down-slope keeps the average",Math.max(...[14,18,25,40,60].map(V=>Math.abs(m.peak({Vdc:V,comp:.5,L:4e-5,dist:.1}).Iav-10))),0,1e-6);
+const int=(a)=>{let e=0;for(let k=1;k<a.length;k++)e+=(a[k][1]+a[k-1][1])/2*(a[k][0]-a[k-1][0]);return e},abs=(a)=>int(a.map(([x,y])=>[x,Math.abs(y)]));
+for(const p of PROBLEMS.filter(p=>p.ch===5))for(let n=0;n<300;n++){const s=initial(p);for(const c of p.controls)s[c.key]=(n<64?((n>>p.controls.indexOf(c))&1?c.max:c.min):c.min+Math.round(Math.random()*(c.max-c.min)/c.step)*c.step)*c.scale;if(p.toggle)s[p.toggle.key]=p.toggle.options[(n+(n>>5))%2];const r=FN[p.id](s),fail=(t,x)=>{bad++;console.log("ch5",p.id,t,x,JSON.stringify(s))};
+for(const k in r)if(typeof r[k]==="number"&&!isFinite(r[k]))fail("NaN",k);const w=m.waves(p.id,s,r),g=(k)=>w.list.find(q=>q.part===k);let ok=true;
+for(const c of w.list)for(const k of ["v","i","p","saw","lev","gate","gate2","fx"])if(c[k]&&(c[k][0][0]!==0||Math.abs(c[k].at(-1)[0]-1)>1e-12||c[k].some((q,j)=>!isFinite(q[1])||(j&&q[0]<c[k][j-1][0]-1e-9)))){fail("shape",c.part+k);ok=false}
+if(!ok)break;const settled=p.id!=="peak"||r.left<1||Math.abs(r.two[1].e-r.two[0].v)<1e-6;
+for(const k of ["L","L1","T2"])if(g(k)&&settled&&Math.abs(int(g(k).v))>.02*abs(g(k).v)+.01)fail("volt-seconds "+k,int(g(k).v)/abs(g(k).v));
+if(g("Co")&&Math.abs(int(g("Co").i))>.012*g("Load").i[0][1])fail("charge Co",int(g("Co").i));if(g("T1")&&!r.bad&&Math.abs(int(g("T1").v))>2e-3*abs(g("T1").v))fail("core",int(g("T1").v));
+if(p.id==="turnon"&&Math.abs(int(g("Q1").p.filter(q=>q[0]<=r.te/r.T).slice(0,3))-r.Pq)>.02*r.Pq+.02)fail("turn-on heat",r.Pq);
+if(p.id==="turnon"&&r.on&&Math.abs(int(g("Rc").v.map(([x,y],j)=>[x,y*g("Rc").i[j][1]]))-r.Pr)>.06*r.Pr+.1)fail("Rc heat",[int(g("Rc").v.map(([x,y],j)=>[x,y*g("Rc").i[j][1]])),r.Pr]);
+if(p.id==="feed"){const P=-int(g("Cin").i.map(([x,y])=>[x,Math.min(0,y)]));const q=int(g("Q1").i)+int(g("Q2").i);if(Math.abs(q*s.Vdc-s.Po/.8)>.012*s.Po)fail("input power",q*s.Vdc);if(r.dI<.35*r.I&&Math.abs(Math.sqrt(int(g("Q1").i.map(([x,y])=>[x,y*y])))-r.Irms)>.03*r.Irms)fail("RMS",r.Irms)}
+if(p.id==="overlap"&&r.cf){const P=int(g("T1").v.map(([x,y],j)=>[x,y*g("T1").i[j][1]]));if(Math.abs(P-s.Po/.8)>.02*s.Po)fail("power",P)}
+for(const k of ["Q1","Q2","Q3","Q4","D1","D2","D3","Dz"])if(g(k)&&Math.min(...g(k).i.map(q=>q[1]))<-1e-6)fail("reverse current "+k,Math.min(...g(k).i.map(q=>q[1])));}}
 // waveform checks: choke volt-seconds, capacitor charge and Q1 power, integrated from the drawn traces
 const area=(p)=>{let a=0;for(let j=1;j<p.length;j++)a+=(p[j][0]-p[j-1][0])*(p[j][1]+p[j-1][1])/2;return a};
-for(const p of PROBLEMS){if(["core","layers","xcore"].includes(p.id)||p.ch>=11||p.ch===2||p.ch===3)continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
+for(const p of PROBLEMS){if(["core","layers","xcore"].includes(p.id)||p.ch>=11||p.ch===2||p.ch===3||p.ch===5)continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
  let r=FN[p.id](s);if(p.id==="cap")r={...r,Ton:s.D/s.f,Tr:(1-s.D)/s.f};const w=m.waves(p.id,s,r),fail=(t,...x)=>{bad++;console.log("wave",p.id,t,...x,s)};let stop=false;
  for(const q of w.list)for(const k of ["v","i","p","saw","gate"])if(q[k]){if(q[k][0][0]!==0||q[k].at(-1)[0]!==1||q[k].some((z,j)=>!isFinite(z[1])||(j&&z[0]<q[k][j-1][0]-1e-12))){fail("shape "+q.part+k,JSON.stringify(q[k]).slice(0,200));stop=true}}
  const g=(P,win)=>w.list.find(q=>q.part===P&&(!win||q.win===win));const Io=r.Io??s.Io??5;

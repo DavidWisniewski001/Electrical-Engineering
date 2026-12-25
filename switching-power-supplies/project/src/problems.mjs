@@ -27,6 +27,11 @@ export const PROBLEMS = [
   { id: "fcap", ch: 4, controls: [c("C", "C<sub>o</sub>", "µF", 500, 10000, 100, 2800, 1e-6), c("RC", "R<sub>esr</sub>C<sub>o</sub>", "µΩF", 5, 80, 5, 65, 1e-6), c("Io", "I<sub>o</sub>", "A", 1, 12, 0.5, 10), c("L", "L<sub>p</sub>", "µH", 20, 900, 0.2, 56.6, 1e-6)], fixed: { Vo: 5, Vdc: 38, n: 10, f: 50e3 } },
   { id: "ccm", ch: 4, controls: [c("L", "L<sub>p</sub>", "µH", 20, 900, 1, 791, 1e-6), c("Io", "I<sub>o</sub>", "A", 0.5, 12, 0.5, 10), c("Vdc", "V<sub>dc</sub>", "V", 30, 75, 1, 38), c("n", "N<sub>p</sub>/N<sub>s</sub>", "", 4, 15, 0.5, 9), c("f", "f", "kHz", 25, 150, 5, 50, 1e3)], fixed: { Vo: 5 } },
   { id: "core", ch: 4, controls: [c("N", "N", "", 10, 200, 1, 90), c("Ip", "I<sub>p</sub>", "A", 1, 15, 0.01, 7.33)], toggle: { key: "mu", options: [125, 60, 26, 14], val: 14 } },
+  // Chapter 5
+  { id: "peak", ch: 5, controls: [c("Vdc", "V<sub>dc</sub>", "V", 13.5, 60, 0.5, 30), c("comp", "Slope", "%", 0, 150, 5, 0, 0.01), c("L", "L", "µH", 20, 200, 2, 40, 1e-6), c("dist", "ΔI", "A", 0.1, 2, 0.1, 1)] },
+  { id: "turnon", ch: 5, controls: [c("L2", "L2", "µH", 0.5, 20, 0.1, 7.9, 1e-6), c("Rc", "R<sub>c</sub>", "Ω", 1, 40, 0.2, 9.6), c("IL", "I<sub>L</sub>", "A", 2, 25, 0.5, 12.5), c("tr", "t<sub>r</sub>", "µs", 0.05, 1, 0.05, 0.3, 1e-6), c("f", "f", "kHz", 20, 200, 5, 50, 1e3), c("V1", "V1", "V", 270, 400, 5, 330)], toggle: { key: "fit", options: ["no", "yes"], val: "no" } },
+  { id: "overlap", ch: 5, controls: [c("ov", "Overlap", "µs", -2, 2, 0.1, -2, 1e-6), c("Po", "P<sub>o</sub>", "W", 500, 5000, 50, 2000), c("tf", "t<sub>f</sub>", "µs", 0.05, 1, 0.05, 0.3, 1e-6)], toggle: { key: "kind", options: ["full", "cfed"], val: "full" } },
+  { id: "feed", ch: 5, controls: [c("Vdc", "V<sub>dc</sub>", "V", 50, 200, 1, 160), c("Po", "P<sub>o</sub>", "W", 600, 3000, 50, 2000)], toggle: { key: "mode", options: ["narrow", "wide"], val: "narrow" } },
   // Chapter 7
   { id: "xcore", ch: 7, controls: [c("B", "B<sub>max</sub>", "G", 600, 1600, 50, 1600), c("f", "f", "kHz", 50, 200, 5, 200, 1e3), c("Dc", "D<sub>cma</sub>", "cmil/A", 300, 1000, 50, 500)], toggle: { key: "core", options: ["813E343", "EC35", "EC41", "EC52", "E55", "EC70"], val: "E55" } },
   { id: "layers", ch: 7, controls: [c("p", "p", "", 1, 6, 1, 2), c("h", "h", "mil", 2, 40, 1, 36, 1, "added"), c("f", "f", "kHz", 25, 500, 5, 100, 1e3, "added")] },
@@ -132,6 +137,22 @@ export const CHALLENGES = {
     { keep: { Ip: 10 }, need: [["Lnow", ">=", 100e-6], ["use", "<=", 1]], sol: { N: 78 } },
     { keep: { mu: 26 }, need: [["Lnow", ">=", 139e-6], ["use", "<=", 1]], sol: { N: 70, Ip: 6.8 } },
     { keep: { Ip: 2 }, need: [["Lnow", ">=", 139e-6], ["use", "<=", 1], ["N", "<=", 40]], sol: { mu: 125, N: 31 } }],
+  peak: [
+    { keep: { Vdc: 18 }, need: [["hunt", "<=", 0.05], ["Iav", ">=", 9.9]], sol: { comp: 50 } },
+    { keep: { Vdc: 18 }, need: [["left", "<=", 0.05]], sol: { comp: 100 } },
+    { keep: { comp: 0 }, need: [["D", ">=", 0.42], ["left", "<=", 0.8]], sol: { Vdc: 28 } }],
+  turnon: [
+    { keep: { V1: 330, IL: 12.5, tr: 0.3, f: 50 }, need: [["Pq", "<=", 1], ["Vq", "<=", 450]], sol: { fit: "yes" } },
+    { keep: { V1: 330, IL: 12.5, tr: 0.3 }, need: [["Pt", "<=", 16]], sol: { f: 25 } },
+    { keep: { V1: 330, IL: 12.5, f: 200, fit: "yes" }, need: [["chg", ">=", 0.95], ["Vq", "<=", 520], ["Pq", "<=", 8]], sol: { Rc: 15 } }],
+  overlap: [
+    { keep: { Po: 2000, tf: 0.3 }, need: [["Pq", "<=", 70], ["Ish", "<=", 0], ["Pz", "<=", 0]], sol: { kind: "cfed", ov: 0.2 } },
+    { keep: { Po: 2000, kind: "full" }, need: [["Pq", "<=", 40], ["Ish", "<=", 0]], sol: { tf: 0.1 } },
+    { keep: { kind: "cfed" }, need: [["Po", ">=", 4000], ["Pe", "<=", 40], ["Pz", "<=", 0]], sol: { Po: 4000, tf: 0.15, ov: 0.5 } }],
+  feed: [
+    { keep: { Vdc: 200, Po: 2000 }, need: [["Ton", ">=", 7e-6]], sol: { mode: "wide" } },
+    { keep: { Po: 2000, mode: "narrow" }, need: [["Vq", "<=", 240], ["Irms", "<=", 15.5]], sol: { Vdc: 136 } },
+    { keep: { Po: 2000 }, need: [["gapI", "<=", 0], ["Irms", "<=", 13]], sol: { mode: "wide", Vdc: 150 } }],
   xcore: [
     { keep: { core: "E55", f: 200 }, need: [["rise", "<=", 40], ["Po", ">=", 3000]], sol: { B: 650 } },
     { keep: { core: "EC35" }, need: [["Po", ">=", 500], ["rise", "<=", 40]], sol: { f: 200, B: 900, Dc: 400 } },
