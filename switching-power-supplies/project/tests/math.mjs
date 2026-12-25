@@ -1,0 +1,47 @@
+import * as m from "../src/model.mjs"; import { PROBLEMS, CHALLENGES, meets, initial } from "../src/problems.mjs";
+let bad=0; const near=(n,a,b,tol)=>{const ok=Math.abs(a-b)<=tol; if(!ok)bad++; console.log(ok?"ok  ":"FAIL",n,"model",+a.toPrecision(5),"book",b);};
+const row=(Vo,b)=>{const r=m.linear({Vo,Io:10,T:15,Vr:0,head:2.5}); near(`p7 ${Vo}V Vdcmax`,r.Vhigh,b[0],.06);near(" Pin",r.Pin,b[1],1);near(" PQ1",r.Pq,b[2],1);near(" eff",r.eff*100,b[3],1);};
+row(5,[10.1,101,51,50]);row(15,[23.7,237,87,63]);row(30,[44,440,140,68]);
+near("p7 5V with 8V ripple eff (32-35%)",m.linear({Vo:5,Io:10,T:15,Vr:8,head:2.5}).eff*100,32,.5);
+const L={Vdc:48,Vo:5,Io:5,f:50e3,Ts:.3e-6};
+near("p19 conduction",m.buckLoss({...L,worst:false}).effDc*100,83.3,.05);near("p19 best",m.buckLoss({...L,worst:false}).eff*100,80.1,.06);near("p20 worst",m.buckLoss({...L,worst:true}).eff*100,67.2,.05);near("p20 linear",m.buckLoss({...L,worst:true}).effLinear*100,10.4,.05);
+const K={Vdc:20,Vo:5,Io:5,f:25e3,L:150e-6},q=m.buckChoke(K);
+near("p29 L uH",q.Lneed*1e6,150,.01);near("p29 dI",q.dI,1,1e-6);near("p29 Io(min)",q.Icrit,.5,1e-6);
+const c=m.outCap({dI:1,C:1e-3,RC:50e-6,f:25e3});
+near("p29 Ro",c.Ro,.05,1e-9);near("p29 Vrr mV",c.Vesr*1e3,50,1e-6);near("p29 half-cycle Vcr mV",c.Vcap*1e3,5,1e-6);console.log("true cap-only p-p mV",(Math.max(...c.pts.map(p=>p.vc))-Math.min(...c.pts.map(p=>p.vc)))*1e3,"total",c.total*1e3);
+// time-domain checks of boost / inverter: mean diode current = Io, volt-seconds balance
+for(const p of PROBLEMS.filter(p=>["choke","boost","invert"].includes(p.id))){const fn={choke:m.buckChoke,boost:m.boost,invert:m.inverter}[p.id];
+ for(let i=0;i<3000;i++){const s={...(p.fixed||{})};for(const q of p.controls)s[q.key]=(i<16?((i>>p.controls.indexOf(q))&1?q.max:q.min):q.min+Math.random()*(q.max-q.min))*q.scale;
+  const r=fn(s);for(const k in r)if(typeof r[k]==="number"&&!isFinite(r[k])){bad++;console.log("NaN",p.id,k,s);}
+  const Tr=r.Tr??r.Tfall, avg=(p.id==="choke"?(r.Ipk+r.Imin)/2*(r.Ton+Tr)/r.T:(r.Ipk+r.Imin)/2*Tr/r.T);
+  if(Math.abs(avg-s.Io)>1e-6*(1+s.Io)||r.Imin<-1e-9||r.Tdead<0){bad++;console.log("BAD",p.id,s,r,avg);break;}
+  if(p.id!=="choke"&&Math.abs(r.Pstored+r.Pdirect-r.Po)>1e-6*r.Po){bad++;console.log("power",p.id,r);break;}}}
+for(const [i,fn] of [[0,m.linear],[1,m.buckLoss],[3,m.outCap]])for(let n=0;n<16;n++){const p=PROBLEMS[i],s={...(p.fixed||{})};p.controls.forEach((q,j)=>s[q.key]=((n>>j)&1?q.max:q.min)*q.scale);for(const h of p.toggle?p.toggle.options:[0]){if(p.toggle)s[p.toggle.key]=h;const r=fn(s);for(const k in r)if(typeof r[k]==="number"&&!isFinite(r[k])){bad++;console.log("NaN",p.id,k)}}}
+const bd=m.boostDesign({Vdc:5,Vo:12,Io:.5,f:50e3}),id=m.inverterDesign({Vdc:12,Vo:5,Io:1,f:50e3});console.log(bd,id);
+const b=m.boost(initial(PROBLEMS[4])),v=m.inverter(initial(PROBLEMS[5]));console.log(b,v);
+near("Eq1.16 boost Vo",5*Math.sqrt(.8*24*bd.Ton/(2*bd.L)),12,1e-9);near("Eq1.14 power",b.Pstored+b.Pdirect,6,1e-9);
+const FN={linear:m.linear,loss:m.buckLoss,choke:m.buckChoke,cap:m.outCap,boost:m.boost,invert:m.inverter,stress:m.flyStress,dcm:m.flyback,fcap:m.flyCap,ccm:m.flyback,core:m.mppCore};
+for(const p of PROBLEMS)CHALLENGES[p.id].forEach((g,n)=>{const S=(x)=>{const s=initial(p);for(const k in x){const c=p.controls.find(c=>c.key===k);if(c){const st=(x[k]-c.min)/c.step;if(x[k]<c.min||x[k]>c.max||Math.abs(st-Math.round(st))>1e-6){bad++;console.log("off-slider",p.id,n,k)}s[k]=x[k]*c.scale}else s[k]=x[k]}return s};
+ const a=S(g.keep),b=S({...g.keep,...g.sol});const ra=FN[p.id](a),rb=FN[p.id](b);if(g.need.every(q=>meets(a,ra,q))){bad++;console.log("already solved",p.id,n)}if(!g.need.every(q=>meets(b,rb,q))){bad++;console.log("solution fails",p.id,n,g.need.map(q=>[q[0],rb[q[0]]??b[q[0]]]))}});
+// instant readings: volt-seconds of the choke and charge of the capacitors must balance over a cycle
+for(const id of ["loss","choke","cap","boost","invert"]){const p=PROBLEMS.find(p=>p.id===id);for(let n=0;n<200;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(c.min+Math.random()*(c.max-c.min))*c.scale;const r0=FN[id](s),r=id==="cap"?{...r0,Ton:s.D/s.f,Tr:(1-s.D)/s.f}:r0;let vs=0,qo=0,qi=0,N=20000;for(let i=0;i<N;i++){const x=m.instant(id,s,r,(i+.5)/N);vs+=(x.st==="on"?1:-1)*x.L[0]/N;qo+=x.Co[1]/N;qi+=x.Cin[1]/N}const Io=s.Io??5;if(Math.abs(vs)>.01||Math.abs(qo)>.004*(Io+1)||(id!=="loss"&&Math.abs(qi)>.01*(Io+3))){bad++;console.log("instant",id,vs,qo,qi,s);break}}}
+const q1=m.flyStress({Vdc:60,n:10,Vo:5,spike:25,Vr:200});near("p133 Vms",q1.Vms,120,1e-9);near("p133 Ton",q1.TonMax*1e6,9.9,.03);near("p133 margin",q1.margin,50,1e-9);near("p133 Lp",q1.L*1e6,56.6,.4);near("p133 Ip",q1.Ipk,6.6,.06);
+const fd=m.flyback({Vdc:38,Vo:5,Io:10,n:10,f:50e3,L:56.6e-6});near("Ip",fd.Ipk,6.6,.06);near("Ton",fd.Ton*1e6,9.9,.01);near("Tr",fd.Tr*1e6,6.1,.05);near("p133 Irms pri",fd.Irms,2.7,.05);near("p134 Irms sec",fd.Isrms,21,.3);near("p135 Is",fd.Is,66,.6);
+const fc=m.flyCap({Vdc:38,Vo:5,Io:10,n:10,f:50e3,L:56.6e-6,C:2800e-6,RC:65e-6});near("p134 droop mV",fc.droop*1e3,50,.5);near("p135 ESR",fc.Ro,.023,.0003);near("p135 spike V",fc.spike,1.5,.05);console.log("ripple rms from waveform",fc.ripRms,"Eq 4.15",fc.ripBook,"numeric",Math.sqrt(fc.pts.reduce((a,b)=>a+b.i*b.i,0)/fc.pts.length));
+const a1=m.flyback({Vdc:38,Vo:5,Io:10,n:9,f:50e3,L:52e-6}),b1=m.flyback({Vdc:38,Vo:5,Io:10,n:9,f:50e3,L:791e-6});
+near("p153 DCM Ton",a1.Ton*1e6,9.49,.02);near("DCM Ip",a1.Ipk,6.9,.05);near("DCM Is",a1.Is,62,.5);near("DCM Tr",a1.Tr*1e6,6.5,.02);near("p154 CCM Ton",b1.Ton*1e6,11.87,.01);near("CCM mid pri",b1.mid,2.77,.01);near("CCM mid sec",b1.midS,24.59,.02);near("p154 Lp",b1.Lcont*1e6,791,2);console.log("true CCM peaks",b1.Ipk,b1.Is,"cont",a1.cont,b1.cont);
+const us=m.flyStress({Vdc:375,n:21,Vo:5,spike:0,Vr:500});near("p148 Vms",us.Vms,500,2);
+const co=m.mppCore({mu:14,N:90,Ip:7.33});near("p149 Nmax",co.Nmax,117,.1);near("p149 L uH at 90 turns",co.Lnow*1e6,139,3);const c2=m.mppCore({mu:26,N:66,Ip:480/66});near("p149 55932 L",c2.Lnow*1e6,125,1);
+for(const id of ["stress","dcm","fcap","ccm"]){const p=PROBLEMS.find(p=>p.id===id);for(let n=0;n<400;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<40?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;const r=FN[id](s);for(const k in r)if(typeof r[k]==="number"&&!isFinite(r[k])){bad++;console.log("NaN",id,k,s)}let vs=0,qo=0,qi=0,N=4000;for(let i=0;i<N;i++){const x=m.flyInstant(id,s,r,(i+.5)/N);vs+=(x.st==="on"?1:-1)*x.L[0]/N;qo+=x.Co[1]/N;qi+=x.Cin[1]/N}const Io=r.Io??s.Io;if(Math.abs(vs)>.12*(s.Vdc/40)+.05||Math.abs(qo)>.01*(Io+1)||Math.abs(qi)>.05||r.Tdead<0||r.Imin<0){bad++;console.log("instant",id,vs,qo,qi,s);break}}}
+// waveform checks: choke volt-seconds, capacitor charge and Q1 power, integrated from the drawn traces
+const area=(p)=>{let a=0;for(let j=1;j<p.length;j++)a+=(p[j][0]-p[j-1][0])*(p[j][1]+p[j-1][1])/2;return a};
+for(const p of PROBLEMS){if(p.id==="core")continue;for(let n=0;n<300;n++){const s=initial(p);if(n)for(const c of p.controls)s[c.key]=(n<60?(Math.random()<.5?c.min:c.max):c.min+Math.random()*(c.max-c.min))*c.scale;if(p.toggle&&n%2)s[p.toggle.key]=p.toggle.options[1];
+ let r=FN[p.id](s);if(p.id==="cap")r={...r,Ton:s.D/s.f,Tr:(1-s.D)/s.f};const w=m.waves(p.id,s,r),fail=(t,...x)=>{bad++;console.log("wave",p.id,t,...x,s)};let stop=false;
+ for(const q of w.list)for(const k of ["v","i","p","saw","gate"])if(q[k]){if(q[k][0][0]!==0||q[k].at(-1)[0]!==1||q[k].some((z,j)=>!isFinite(z[1])||(j&&z[0]<q[k][j-1][0]-1e-12))){fail("shape "+q.part+k,JSON.stringify(q[k]).slice(0,200));stop=true}}
+ const g=(P,win)=>w.list.find(q=>q.part===P&&(!win||q.win===win));const Io=r.Io??s.Io??5;
+ if(Math.abs(area(g("Co").i))>.01*(Io+1)){fail("Co charge",area(g("Co").i));stop=true}
+ if(p.id==="linear"&&Math.abs(area(g("Cin").i))>1e-9){fail("Cin");stop=true}
+ if(!["linear","loss"].includes(p.id)){const L=g("L"),pk=Math.max(...L.v.map(z=>Math.abs(z[1])));if(Math.abs(area(L.v))>.02*pk){fail("volt-seconds",area(L.v));stop=true}}
+ if(p.id==="loss"&&n===0){const P=area(g("Q1").p);near("loss: mean of drawn Q1 power, W",P,r.Pq,.45)}
+ if(stop)break}}
+console.log(bad?`${bad} FAILURES`:"ALL PASS");process.exit(bad?1:0);

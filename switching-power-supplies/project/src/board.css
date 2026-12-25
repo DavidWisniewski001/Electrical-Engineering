@@ -1,0 +1,16 @@
+.iso-svg .cu{fill:var(--cu-fill);stroke:var(--cu-line);stroke-width:.6}
+.iso-svg .amp{fill:none;stroke:var(--amp);stroke-linejoin:round;stroke-linecap:round;opacity:.95}
+.iso-svg .amp-dash{fill:none;stroke:var(--amp-lite);stroke-linejoin:round;stroke-dasharray:3 13;animation:iso-flow 1100ms linear infinite}
+.iso-svg .amp-tip{fill:var(--amp);stroke:none}
+.iso-svg .turns{fill:none;stroke:var(--wind-line);stroke-width:.8}
+.iso-svg .alu{fill:var(--anatomy-top);stroke:none}
+.iso-svg .slot{fill:var(--bg,#fbfbfa);stroke:var(--anatomy-mid);stroke-width:.7}.iso-svg .wires{fill:none;stroke:var(--wind-2);stroke-width:1.7}.iso-svg .hole{fill:var(--dk-0);stroke:var(--anatomy-hi);stroke-width:.6}.winding.second>.iso-shade[data-shade="0"]{fill:var(--sec-0)}.winding.second>.iso-shade[data-shade="1"]{fill:var(--sec-1)}.winding.second>.iso-shade[data-shade="2"]{fill:var(--sec-2)}.winding.second>.iso-shade[data-shade="3"]{fill:var(--sec-3)}.second .turns{stroke:var(--sec-line)}
+.iso-svg .silk text{font-family:inherit;font-weight:600;letter-spacing:0}
+.iso-svg .silk.changed text{fill:var(--amp)}
+.pcb>.iso-top{fill:var(--pcb)}
+.winding>.iso-shade[data-shade="0"]{fill:var(--wind-0)}.winding>.iso-shade[data-shade="1"]{fill:var(--wind-1)}.winding>.iso-shade[data-shade="2"]{fill:var(--wind-2)}.winding>.iso-shade[data-shade="3"]{fill:var(--wind-3)}
+.epoxy>.iso-shade[data-shade="0"],.ferrite>.iso-shade[data-shade="0"],.sleeve>.iso-shade[data-shade="0"]{fill:var(--dk-0)}.epoxy>.iso-shade[data-shade="1"],.ferrite>.iso-shade[data-shade="1"],.sleeve>.iso-shade[data-shade="1"]{fill:var(--dk-1)}.epoxy>.iso-shade[data-shade="2"],.ferrite>.iso-shade[data-shade="2"],.sleeve>.iso-shade[data-shade="2"]{fill:var(--dk-2)}.epoxy>.iso-shade[data-shade="3"],.ferrite>.iso-shade[data-shade="3"],.sleeve>.iso-shade[data-shade="3"]{fill:var(--dk-3)}
+.epoxy>.iso-top,.ferrite>.iso-top{fill:var(--dk-top)}
+.iso{--sec-0:#3d5f91;--sec-1:#4b70a6;--sec-2:#5d83ba;--sec-3:#7398cc;--sec-line:#243d63;--amp:#c2501a;--amp-lite:#ffe3cf;--cu-fill:#f0d9c6;--cu-line:#c99f7e;--pcb:#eef1ee;--wind-0:#a9602f;--wind-1:#bd7440;--wind-2:#cf8953;--wind-3:#dd9d69;--wind-line:#7f431c;--dk-0:#55595d;--dk-1:#64686d;--dk-2:#74797e;--dk-3:#868b90;--dk-top:#9da2a6}
+.iso[data-theme="dark"]{--sec-0:#2c466d;--sec-1:#36557f;--sec-2:#426494;--sec-3:#5077a9;--sec-line:#14243c;--amp:#ff8b4a;--amp-lite:#5a2205;--cu-fill:#46301f;--cu-line:#7d553a;--pcb:#1d2321;--wind-0:#7a4320;--wind-1:#8c5029;--wind-2:#9f5f34;--wind-3:#b27143;--wind-line:#4e2810;--dk-0:#24272a;--dk-1:#2d3034;--dk-2:#363a3e;--dk-3:#40454a;--dk-top:#4c5257}
+@media (prefers-reduced-motion:reduce){.iso-svg .amp-dash{animation:none}}

@@ -1,0 +1,214 @@
+// The power stage as a real board, drawn with the anatomy kit (k).
+// Series parts stand on the back rail, shunt parts between the rails, the return rail runs along the front.
+export function boardKit(k) {
+  const W = 760, H = 430;
+  const PCB = { x: -152, y: -78, w: 306, d: 152, r: 5 }, PCB_H = 3.2, FOOT = 7;
+  const TOP = -34, GND = 46, S1 = -52, MID = 0, S2 = 50, CO = 96, RL = 131, IN = -104, TERM = -138;
+  const P = k.fitProjection([...k.boxCorners(PCB, -PCB_H - FOOT, 0), [S1, -55, 84]], W, H, { pad: 14, azimuth: 52 });
+  const at = (p) => k.iso(p, P);
+  const S = (p, s) => k.solidSvg(p, s), L = (d, s) => k.lineSvg(d, s), D = (p, s) => k.dotsSvg(p, s);
+  const slab = (x, y, w, d, r, z, h, st = 3, bev = 0) => k.slabOf({ x, y, w, d, r }, z, h, P, st, bev);
+  const box = (x, y, w, d, r, z, h, style = { tone: "mid" }, st = 3, bev = 0) => S(slab(x, y, w, d, r, z, h, st, bev), style);
+  const cu = (x, y, w, d) => `<path class="cu" d="${k.planOutline({ x, y, w, d, r: 1.5 }, 0, P, 3)}"/>`;
+  const silk = (x, y, text, size = 9, anchor = "middle", cls = "") => `<g class="silk ${cls}">${k.faceTextSvg(k.topMatrix([x, y], 0, P, "x"), text, { size, tone: "hi", anchor })}</g>`;
+
+  function base() {
+    const o = [`<path class="iso-halo" d="${k.haloOf(PCB, -PCB_H - FOOT, PCB_H, P)}"/>`];
+    const feet = [...k.corners(PCB, 9)].sort((a, b) => k.depthOf([...a, 0], P) - k.depthOf([...b, 0], P));
+    for (const [x, y] of feet) { o.push(S(k.cylinder(x, y, 5, -PCB_H - FOOT, 1.6, P, 24), { tone: "lo" })); o.push(S(k.cylinder(x, y, 3.6, -PCB_H - FOOT + 1.6, FOOT - 1.6, P, 20), { tone: "mid" })); }
+    const slabP = k.slabOf(PCB, -PCB_H, PCB_H, P, 6, 0.8);
+    o.push(S(slabP, { tone: "mid", className: "pcb", inner: L(k.sideSeam(PCB, -PCB_H / 2, P, 6), { tone: "faint" }) }));
+    for (const [x, y] of feet) { o.push(L(k.ring(x, y, 5, 0, P, 24), { tone: "lo" })); o.push(S(k.cylinder(x, y, 3.2, 0, 1.6, P, 20), { tone: "mid" })); o.push(L(k.lineOnTop([x - 3.2, y], [x + 3.2, y], 1.6, P), { tone: "lo" })); }
+    return o.join("");
+  }
+  // Main copper: the two rails, broken where a series part sits, and a leg under every shunt part.
+  // Flyback: the primary and secondary copper never touch. A milled slot marks the isolation gap.
+  const FQ = -22, FT = 8, SEC = 24;
+  function copperFly() {
+    const b = 6.5, L0 = TERM - 6;
+    return [cu(L0, TOP - b, 4 - L0 - 8, b * 2), cu(-10, TOP + b, 7, 17), cu(FQ - 4.5, -12, 22, 8), cu(FQ - 4.5, 18, 9, GND - b - 18), cu(L0, GND - b, FQ + 8 - L0, b * 2),
+      cu(SEC - 5, TOP - b, S2 - 9 - SEC + 5, b * 2), cu(S2 + 9, TOP - b, RL + 7 - S2 - 9, b * 2), cu(SEC - 5, -14, 9, GND + 14 - b), cu(SEC - 5, GND - b, RL + 12 - SEC, b * 2),
+      ...[IN, CO, RL].flatMap((x) => [cu(x - 4.5, TOP + b, 9, 23), cu(x - 4.5, 18, 9, GND - b - 18)]),
+      `<path class="slot" d="${k.planOutline({ x: 1, y: 2, w: 5, d: 66, r: 2.4 }, 0, P, 5)}"/>`].join("");
+  }
+  function copper(cfg) {
+    if (cfg.fly) return copperFly();
+    const o = [], b = 6.5;
+    const gaps = [cfg.s1 && S1, cfg.s2 && S2].filter((v) => v !== false && v !== undefined);
+    let from = TERM - 6;
+    for (const g of [...gaps, null]) { const to = g === null ? RL + 7 : g - 9; o.push(cu(from, TOP - b, to - from, b * 2)); from = g === null ? 0 : g + 9; }
+    o.push(cu(TERM - 6, GND - b, RL + 13 - TERM, b * 2));
+    for (const x of [IN, cfg.mid && MID, CO, RL].filter((v) => v !== undefined && v !== false && v !== null)) { o.push(cu(x - 4.5, TOP + b, 9, 23)); o.push(cu(x - 4.5, 18, 9, GND - b - 18)); }
+    return o.join("");
+  }
+  // Transistor or diode bolted to a finned heat sink. h is the sink height.
+  function sinkPart(x, y, h, { leads = 3, lit = false, w = 34 } = {}) {
+    const o = [], n = 6, y0 = y - 17;
+    o.push(L(k.planOutline({ x: x - w / 2 - 1.6, y: y0 - 1.6, w: w + 3.2, d: 20.2, r: 1.5 }, 0, P, 3), { tone: "lo" }));
+    for (let i = 0; i < n; i++) o.push(box(x - w / 2 + (i * (w - 2.4)) / (n - 1), y0, 2.4, 14.2, 0.4, 0, h, { tone: "mid", lit }, 2));
+    o.push(box(x - w / 2, y0 + 14, w, 3, 0.5, 0, h, { tone: "mid", lit }, 2, 0.4));
+    const f = y0 + 17, lx = leads === 3 ? [-3.4, 0, 3.4] : [-3, 3];
+    for (const dx of lx) o.push(box(x + dx - 0.6, f + 1, 1.2, 0.9, 0.2, 0, 6.5, { tone: "mid", crease: "none" }, 1));
+    o.push(box(x - 5.4, f, 10.8, 1.1, 0.3, 6, 16, { tone: "mid" }, 2));
+    o.push(box(x - 5.4, f + 0.6, 10.8, 3.4, 0.5, 6, 9.4, { tone: "hi", crease: "lo", className: "epoxy" }, 2, 0.4));
+    o.push(L(k.sideRing([x, f + 1.1, 18.6], 1.7, "y", P), { tone: "hi" }));
+    o.push(D([at([x, f + 1.1, 18.6])], { size: 0.6, tone: "hi" }));
+    return o.join("");
+  }
+  // Gapped E-core choke. s scales every edge, so volume goes as s cubed.
+  function choke(x, y, s, { lit = false, split = 0 } = {}) {
+    const o = [], w = 38 * s, d = 19 * s, t = 6.5 * s, leg = 6.5 * s, win = 19 * s, g = 1.1, r = 9.4 * s;
+    const X = x - w / 2, Y = y - d / 2, z0 = 2;
+    o.push(L(k.planOutline({ x: X - 2, y: Y - 2, w: w + 4, d: d + 4, r: 2 }, 0, P, 3), { tone: "lo" }));
+    for (const dx of [-0.36, 0.36]) for (const dy of [-0.36, 0.36]) o.push(S(k.cylinder(x + w * dx, y + d * dy, 1.2, 0, z0, P, 12), { tone: "mid", crease: "none" }));
+    const st = { tone: lit ? "hi" : "mid", lit, className: "ferrite" };
+    o.push(box(X, Y, w, d, 1, z0, t, st, 3, 0.5));
+    const zl = z0 + t, half = (win - g) / 2;
+    const legs = (lx) => { o.push(box(lx, Y, leg, d, 0.6, zl, half, st, 2)); o.push(box(lx + 0.5, Y + 0.5, leg - 1, d - 1, 0.5, zl + half, g, { tone: "faint", crease: "none" }, 2)); o.push(box(lx, Y, leg, d, 0.6, zl + half + g, half, st, 2)); };
+    legs(X);
+    o.push(S(k.cylinder(x, y, r + 1.4, zl, 1.4, P, 40), { tone: "mid" }));
+    const n = 9, zc = zl + 1.4, hc = win - 2.8;
+    const wind = (z, h, m, cls) => { let turns = ""; for (let i = 1; i < m; i++) turns += k.sideArc(x, y, r, z + (h * i) / m, P, 28); o.push(S(k.cylinder(x, y, r, z, h, P, 40), { tone: "mid", className: cls, inner: `<path class="turns" d="${turns}"/>` })); };
+    if (split) { const h1 = hc * 0.54, m = Math.max(2, Math.min(7, Math.round(12 / split))); wind(zc, h1, 9, "winding"); o.push(S(k.cylinder(x, y, r + 0.7, zc + h1, 1.2, P, 40), { tone: "mid" })); wind(zc + h1 + 1.2, hc - h1 - 1.2, m, "winding second"); }
+    else wind(zc, hc, n, "winding");
+    o.push(S(k.cylinder(x, y, r + 1.4, zc + hc, 1.4, P, 40), { tone: "mid" }));
+    legs(X + w - leg);
+    o.push(box(X, Y, w, d, 1, zl + win, t, st, 3, 0.6));
+    const cz = zl + win + t;
+    o.push(box(x - 2.6 * s, Y - 0.4, 5.2 * s, d + 0.8, 0.4, cz, 0.9, { tone: "mid" }, 2)); // spring clip strap
+    return o.join("");
+  }
+  // Powder-core toroid lying on a base. The number of wires follows the turns, up to what can be drawn.
+  function toroid(x, y, N, { lit = false } = {}) {
+    const o = [], R = 22, ri = 11, z = 2.4, h = 15, wires = Math.max(10, Math.min(64, Math.round(N * 0.6))), top = z + h;
+    o.push(box(x - 25, y - 25, 50, 50, 4, 0, z, { tone: "mid" }, 4, 0.4));
+    const f = (a, q) => [x + q * Math.cos(a), y + q * Math.sin(a)], az = (P.azimuth * Math.PI) / 180;
+    let side = "", over = ""; for (let i = 0; i < wires; i++) { const a = (i / wires) * 2 * Math.PI + 0.02, [x1, y1] = f(a, R), [x0, y0] = f(a, ri); over += k.lineOnTop([x0, y0], [x1, y1], top, P); if (Math.cos(a - az) > 0.02) side += k.segment([x1, y1, z], [x1, y1, top], P); }
+    o.push(S(k.cylinder(x, y, R, z, h, P, 60, 0), { tone: lit ? "hi" : "mid", lit, className: "ferrite", inner: `<path class="wires" d="${side}"/>` }));
+    o.push(`<path class="wires" d="${over}"/><path class="hole" d="${k.ring(x, y, ri, top, P, 40)}"/>`);
+    return o.join("");
+  }
+  function can(x, y, r, h, { lit = false } = {}) {
+    const o = [];
+    o.push(L(k.ring(x, y, r + 1.6, 0, P, 40), { tone: "lo" }));
+    o.push(S(k.cylinder(x, y, r, 0, 1.2, P, 40), { tone: "mid" }));
+    o.push(S(k.cylinder(x, y, r - 0.7, 1.2, 1.4, P, 40), { tone: "mid", crease: "none" }));
+    const seam = L(k.sideArc(x, y, r, h - 2.2, P, 32), { tone: "faint" }) + L(k.sideArc(x, y, r, 4.6, P, 32), { tone: "faint" });
+    o.push(S(k.cylinder(x, y, r, 2.6, h - 2.6, P, 44, 0.6), { tone: lit ? "hi" : "mid", lit, inner: seam, className: "sleeve" }));
+    const q = r * 0.78, e = q * Math.SQRT1_2;
+    o.push(`<path class="alu" d="${k.ring(x, y, q, h, P, 32)}"/>`);
+    o.push(L(k.ring(x, y, q, h, P, 32) + k.lineOnTop([x - e, y - e], [x + e, y + e], h, P) + k.lineOnTop([x - e, y + e], [x + e, y - e], h, P), { tone: "mid" }));
+    return o.join("");
+  }
+  function load(x, y) {
+    const o = [];
+    for (const yy of [y - 15, y + 13]) o.push(box(x - 5, yy, 10, 2, 0.4, 0, 5, { tone: "mid" }, 2));
+    o.push(box(x - 6.5, y - 19, 13, 38, 0.8, 4.4, 13, { tone: "mid", crease: "lo", className: "cement", inner: L(k.sideSeam({ x: x - 6.5, y: y - 19, w: 13, d: 38, r: 0.8 }, 14.6, P, 2), { tone: "faint" }) }, 2, 0.7));
+    o.push(L(k.planOutline({ x: x - 4.2, y: y - 16.5, w: 8.4, d: 33, r: 1 }, 17.4, P, 3), { tone: "lo" }));
+    return o.join("");
+  }
+  function terminal(y) {
+    const o = [], x = TERM;
+    o.push(box(x - 9, y - 9, 18, 18, 0.8, 0, 11, { tone: "mid" }, 2, 0.4));
+    o.push(box(x - 9, y - 6.5, 13, 13, 0.6, 11, 3.6, { tone: "mid" }, 2, 0.4));
+    o.push(S(k.cylinder(x - 2.5, y, 4.2, 14.6, 0.8, P, 28), { tone: "hi" }));
+    o.push(L(k.lineOnTop([x - 6.7, y], [x + 1.7, y], 15.4, P), { tone: "hi" }));
+    return o.join("");
+  }
+  // Controller: an 8-pin chip with its small parts, a gate trace to Q1 and a sense trace from the output.
+  function control(gateX, gateY, fly) {
+    const o = [], cx = -57, cy = 10;
+    const tr = (pts) => L(k.onTop(pts, 0, P), { tone: "lo" });
+    o.push(tr([[cx + 11.4, cy - 2], [cx + 16, cy - 2], [cx + 16, gateY + 3], [gateX - 6, gateY + 3]]));
+    if (fly) { o.push(tr([[cx - 3, cy + 7.5], [cx - 3, 31], [-3, 31]]), tr([[10, 31], [84, 31], [84, 20]])); }
+    else o.push(tr([[cx + 11.4, cy + 1.8], [cx + 24, cy + 1.8], [cx + 24, 32], [84, 32], [84, 20]]));
+    o.push(D([[gateX - 6, gateY + 3, 0], [84, 20, 0]].map(at), { size: 1.2, tone: "hi" }));
+    if (fly) o.push(box(-4, 27, 15, 8, 0.5, 0.6, 4, { tone: "hi", className: "epoxy" }, 2, 0.4));
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) o.push(box(cx + (s < 0 ? -12 : 7.6), cy - 6.6 + i * 3.8, 4.4, 1.7, 0.2, 0, 0.9, { tone: "mid", crease: "none" }, 1));
+    o.push(box(cx - 8, cy - 8, 16, 16, 0.6, 0.6, 4.6, { tone: "hi", className: "epoxy" }, 2, 0.5));
+    o.push(L(k.ring(cx - 5, cy - 5, 1.2, 5.2, P, 14), { tone: "lo" }));
+    const smd = (x, y, along) => { const [w, d] = along ? [7, 3.6] : [3.6, 7]; const e = along ? [[x, y, 1.6, d], [x + w - 1.6, y, 1.6, d]] : [[x, y, w, 1.6], [x, y + d - 1.6, w, 1.6]]; o.push(box(...e[0], 0.2, 0, 2, { tone: "mid", crease: "none" }, 1)); o.push(along ? box(x + 1.6, y, w - 3.2, d, 0.1, 0, 1.8, { tone: "mid" }, 1) : box(x, y + 1.6, w, d - 3.2, 0.1, 0, 1.8, { tone: "mid" }, 1)); o.push(box(...e[1], 0.2, 0, 2, { tone: "mid", crease: "none" }, 1)); };
+    smd(-84, 2, true); smd(-84, 9, true); smd(-84, 16, true); if (!fly) { smd(-62, 24, true); smd(-50, 24, true); smd(-29, 22, false); }
+    return o.join("");
+  }
+  function ruler() {
+    const y = 66, t = k.topTicks(-108, -28, 4, 5, y, 0, [2, 4], P);
+    return L(k.lineOnTop([-108, y], [-28, y], 0, P), { tone: "mid" }) + L(t.minor, { tone: "lo" }) + L(t.major, { tone: "mid" });
+  }
+
+  // Current loops. Each is a list of floor points walked in the direction the current flows.
+  const T0 = TERM + 4, path = {
+    "in-s1-s2-load": [[T0, TOP], [RL, TOP], [RL, GND], [T0, GND]],
+    "buck-off": [[MID, GND], [MID, TOP], [RL, TOP], [RL, GND], [MID, GND]],
+    "in-mid": [[T0, TOP], [MID, TOP], [MID, GND], [T0, GND]],
+    "co-load": [[CO, GND], [CO, TOP], [RL, TOP], [RL, GND], [CO, GND]],
+    "co-load-neg": [[CO, TOP], [CO, GND], [RL, GND], [RL, TOP], [CO, TOP]],
+    "fly-pri": [[T0, TOP], [-6.5, TOP], [-6.5, -8], [FQ, -8], [FQ, GND], [T0, GND]],
+    "fly-sec": [[SEC - 0.5, GND], [SEC - 0.5, TOP], [RL, TOP], [RL, GND], [SEC - 0.5, GND]],
+    "inv-off": [[MID, TOP], [MID, GND], [RL, GND], [RL, TOP], [MID, TOP]],
+  };
+  function flow(names, amps, dim = 0) {
+    const o = [];
+    names.forEach((name, i) => {
+      const pts = path[name], a = amps[i], w = ampWidth(a);
+      const d = "M" + pts.map((p) => at([p[0], p[1], 0]).map((v) => v.toFixed(1)).join(" ")).join("L");
+      o.push(`<path class="amp" d="${d}" style="stroke-width:${w.toFixed(1)}"/><path class="amp-dash" d="${d}" style="stroke-width:${Math.max(1.2, w * 0.42).toFixed(1)}"/>`);
+      let tips = "";
+      for (let j = 0; j < pts.length - 1; j++) {
+        const [a0, b0] = [pts[j], pts[j + 1]], len = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), u = [(b0[0] - a0[0]) / len, (b0[1] - a0[1]) / len];
+        const spots = a0[1] === b0[1] ? (a0[1] === GND ? [-78, -28, 48, 112] : [-78, -20, 22, 76, 112]) : [36];
+        for (const s of spots) {
+          const horiz = a0[1] === b0[1], c = horiz ? [s, a0[1]] : [a0[0], s];
+          const lo = horiz ? Math.min(a0[0], b0[0]) : Math.min(a0[1], b0[1]), hi = horiz ? Math.max(a0[0], b0[0]) : Math.max(a0[1], b0[1]), v = horiz ? c[0] : c[1];
+          if (v < lo + 5 || v > hi - 5) continue;
+          const z = 3.2 + w * 0.25, q = [[c[0] + u[0] * z, c[1] + u[1] * z], [c[0] - u[0] * z * 0.7 - u[1] * z, c[1] - u[1] * z * 0.7 + u[0] * z], [c[0] - u[0] * z * 0.7 + u[1] * z, c[1] - u[1] * z * 0.7 - u[0] * z]];
+          tips += k.onTop(q, 0, P, true);
+        }
+      }
+      o.push(`<path class="amp-tip" d="${tips}"/>`);
+    });
+    return o.join("");
+  }
+
+  // cfg: { s1, mid, s2 } name what stands in each slot; size: sink heights, choke scale, capacitor scale; lit: slot shown bright
+  const part = (name, svg) => (svg ? `<g class="part" data-p="${name}">${svg}</g>` : "");
+  const ampWidth = (a) => Math.min(7, 1.6 + 0.62 * a);
+  function scene(cfg, size, changed = {}) {
+    const slot = (name, x, y, where) => {
+      const lit = cfg.lit === where;
+      if (name === "L" && cfg.toroid) return toroid(x + 2, y + 4, size.N, { lit });
+      if (name === "L" && cfg.fly) return choke(FT, -24, size.L, { lit, split: size.split });
+      if (name === "L") return choke(x, where === "mid" ? y - 4 : y, size.L, { lit });
+      if (name === "Q1" || name === "D1") return sinkPart(cfg.fly && name === "Q1" ? FQ : x, cfg.fly && name === "Q1" ? 14 : where === "mid" ? y - 1 : y - 3, size[name], { leads: name === "Q1" ? 3 : 2, lit });
+      return "";
+    };
+    const c3 = Math.cbrt(size.C), tag = (key, x, y, text, size_) => silk(x, y, text, size_, "middle", changed[key] ? "changed" : "");
+    const gate = cfg.fly ? [FQ - 2, 14] : cfg.s1 === "Q1" ? [S1, TOP + 3] : [MID, 16];
+    return {
+      under: base() + copper(cfg) + ruler(),
+      over: cfg.fly ? [
+        tag("L", -62, TOP - 14, "T1", 11), tag("D1", S2 + 38, TOP - 14, "D1", 11), tag("Q1", FQ, 65, "Q1", 11), tag("C", CO - 6, 65, "Co", 11), silk(RL - 3, 65, "Load", 10), silk(TERM + 7, 65, "In", 10), silk(IN, 36, "Cin", 9), silk(-64, 37, "PWM", 8),
+        terminal(TOP), part("L", slot("L", FT, -24, "mid")), part("D1", slot("D1", S2, TOP, "s2")), part("Cin", can(IN, 4, 9.5, 28)), part("Ctl", control(...gate, true)), part("Q1", slot("Q1", FQ, 14, "s1")),
+        part("Co", can(CO, 4, Math.min(16, 10.5 * c3), Math.min(44, 30 * c3), { lit: cfg.lit === "co" })), part("Load", load(RL, 5)), terminal(GND),
+      ].join("") : ["",
+        cfg.s1 ? tag(cfg.s1, S1 + 31, TOP - 14, cfg.s1, 11) : "", cfg.s2 ? tag(cfg.s2, S2 + 38, TOP - 14, cfg.s2, 11) : "",
+        cfg.mid ? tag(cfg.mid, MID, 65, cfg.mid, 11) : "", tag("C", CO - 6, 65, "Co", 11), silk(RL - 3, 65, "Load", 10), silk(TERM + 7, 65, "In", 10), silk(IN, 36, "Cin", 9), silk(-57, 37, cfg.ctl || "PWM", 8),
+        terminal(TOP), part(cfg.s1, slot(cfg.s1, S1, TOP, "s1")), part(cfg.s2, slot(cfg.s2, S2, TOP, "s2")),
+        part("Cin", can(IN, 4, 9.5, 28)), part("Ctl", control(...gate)), part(cfg.mid, slot(cfg.mid, MID, 6, "mid")),
+        part("Co", can(CO, 4, 10.5 * c3, 30 * c3, { lit: cfg.lit === "co" })), part("Load", load(RL, 5)), terminal(GND),
+      ].join(""),
+    };
+  }
+  // Where a small scope sits (left, top) and the point on its part that it probes.
+  const top3 = (x, y, z) => at([x, y, z]);
+  function probes(cfg, size) {
+    const c3 = Math.cbrt(size.C || 1), coH = cfg.fly ? Math.min(44, 30 * c3) : 30 * c3, o = {}, up = [14, 162, 310, 458, 606], dn = [14, 172];
+    const sink = (n, x, y) => top3(x - 14, y, size[n]), chk = (x, y) => top3(x, y, 2 + 32 * size.L);
+    o.Cin = { at: [up[0], 0], tip: top3(IN, 4, 28) }; o.Ctl = { at: [dn[0], 1], tip: top3(-57, 16, 5) };
+    if (cfg.fly) { o.Q1 = { at: [dn[1], 1], tip: top3(FQ, 18, 10) }; o.L = { at: [up[1], 0], tip: chk(FT - 8, -30) }; o.D1 = { at: [up[2], 0], tip: sink("D1", S2 + 8, TOP - 8) }; }
+    else { const put = (n, key, tip) => { if (n) o[n] = { at: key, tip }; }; put(cfg.s1, [up[1], 0], cfg.s1 === "L" ? chk(S1, TOP) : sink(cfg.s1, S1 + 4, TOP - 8)); put(cfg.s2, [up[2], 0], cfg.s2 === "L" ? chk(S2, TOP - 4) : sink(cfg.s2, S2 + 4, TOP - 8)); put(cfg.mid, [dn[1], 1], cfg.mid === "L" ? top3(MID, 12, 10) : top3(MID, 12, 10)); }
+    o.Co = { at: [up[3], 0], tip: top3(CO + 4, 0, coH) }; o.Load = { at: [up[4], 0], tip: top3(RL, 0, 17.4) };
+    return o;
+  }
+  return { W, H, scene, flow, ampWidth, probes };
+}

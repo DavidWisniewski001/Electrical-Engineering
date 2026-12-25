@@ -1,0 +1,82 @@
+# Switching power supplies
+
+An interactive lesson for engineers on how switching power supplies work, built from the problems in a standard textbook. Each problem is a power stage on a drawn circuit board, with a scope probe on every part. Guess what will happen, move a value, and watch the waveforms, heat sinks, choke and capacitor respond. The theory comes after, as the explanation.
+
+<p>
+<img src="preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside sliders for load, voltage, inductance and frequency">
+<img src="preview-flyback-scope.png" width="48%" alt="Voltage and current waveforms at every part of a flyback converter on one time axis">
+</p>
+
+## Use it
+
+Download [switching-power-supplies.html](switching-power-supplies.html) and open it in a browser. It is one file and works offline, on a phone too. It is in English.
+
+In each problem you can:
+
+- change the inputs and compare the results with the book's values
+- read the voltage and current waveforms at every part, and drag through the switching cycle
+- take on three design challenges, 33 in all
+- plot any result against any input, and save up to three designs to compare
+- follow the solution worked with your own numbers
+
+The core saturation problem has no waveforms, because the book gives only its peak current.
+
+## Problems
+
+"Checked" means the book prints answers and the lesson agrees with them, apart from the differences listed below.
+
+| Chapter | Problem | Where in the book | Checked |
+|---|---|---|---|
+| 1 | Heat in a linear regulator | Section 1.2.3, table on p. 7 | Yes |
+| 1 | Conduction and switching losses in a buck | Sections 1.3.3 and 1.3.4, pp. 15–20 | Yes |
+| 1 | The buck choke, and when it runs dry | Section 1.3.6, pp. 21–29 | Yes |
+| 1 | Output capacitor and its ESR | Section 1.3.7, pp. 27–30 | Yes |
+| 1 | Boost, 5 V to 12 V | Problem added, using Section 1.4, pp. 31–40 | No |
+| 1 | Polarity inverter, 12 V to −5 V | Problem added, using Section 1.5, pp. 40–43 | No |
+| 4 | Turns ratio and the stress on the transistor | Sections 4.5.1 and 4.6, pp. 130–133 | Yes |
+| 4 | A 50 W flyback, step by step | Section 4.6, pp. 132–134 | Yes |
+| 4 | The flyback's output capacitor | Sections 4.6 and 4.6.4, pp. 134–135 and 145–146 | Yes |
+| 4 | Continuous against discontinuous mode | Section 4.8.4, pp. 153–154 | Yes |
+| 4 | Core saturation in four powder cores | Section 4.6.3, pp. 142 and 148–149 | Yes |
+
+The two added problems have no printed answer. They were checked against the book's equations and with an energy balance.
+
+## Where the lesson differs from the book
+
+- **p. 7:** the table prints 50% efficiency from rounded figures. Unrounded, it is 49.3%.
+- **p. 20:** one line prints 5/(5 + 1 + 2.44). It should be 5/(5 + 2.44). The final 67.2% is right.
+- **p. 29:** the capacitive ripple is counted twice, as 10 mV. Peak to peak it is 5 mV.
+- **p. 146, Eq. 4.15:** the formula gives 8.9 A RMS of capacitor ripple current for the 50 W design. The whole waveform gives about 18 A.
+- **p. 154:** the continuous-mode "peak" currents, 2.77 A and 24.6 A, are mid-ramp values. The peaks are about 3.05 A and 27.1 A.
+
+## Change it
+
+The source is in `project/`. Edit it there and rebuild. Don't edit the built HTML by hand. You need Node 20 or later. The browser test needs Python with Playwright. Set `CHROME_PATH` to use a Chrome you already have.
+
+```
+cd project
+npm run build
+npm test
+npm run test:browser
+```
+
+| File | What it holds |
+|---|---|
+| `src/model.mjs` | The circuit models and the waveforms, with no drawing or text |
+| `src/problems.mjs` | Controls, ranges, book values and challenges |
+| `src/strings.en.mjs`, `src/steps.en.mjs` | All the text. Another language is another pair of files |
+| `src/board.mjs` | The drawn circuit boards |
+| `src/app.js`, `src/page.css`, `src/board.css` | The page |
+| `tests/` | `math.mjs` checks the models against the book and balances every waveform over a cycle. `browser.py` moves every control and solves every challenge at two screen sizes |
+
+## Limits
+
+The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem draws switching edges at their real length. Ringing and diode recovery are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
+
+Chapters 2, 3 and 5 to 17 are not covered yet, and neither are Sections 1.3.8, 4.9 and 4.10.
+
+## Sources and third-party parts
+
+Problem and page numbers follow Abraham Pressman, Keith Billings and Taylor Morey, *Switching Power Supply Design*, third edition (McGraw-Hill, 2009). The wording, drawings and solutions here are new, and the book is not included.
+
+The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder. The Barlow typeface in `project/fonts` is under the SIL Open Font License, in `Barlow-OFL.txt`.
