@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node tests/math.mjs",
-    "test:browser": "python3 tests/browser.py"
+    "test:browser": "python3 tests/browser.py",
+    "test:play": "python3 tests/play.py"
   }
 }

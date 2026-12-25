@@ -1,17 +1,26 @@
 # Power electronics, one bench at a time
 
-An interactive lesson on power electronics that follows all 23 chapters of a standard textbook. Each chapter opens with a problem drawn on a bench. Guess what will happen, move a control, and watch the currents, heat, meters and scope respond. The theory comes after, as the explanation.
+An interactive lesson on power electronics that follows all 23 chapters of a standard textbook. Every problem is drawn on a bench. Guess what will happen, then grab a part, drag it, and watch the currents, heat, meters and scope respond. The theory comes after, as the explanation.
 
 <p>
 <img src="preview-buck-boost.png" width="48%" alt="A buck-boost converter on a circuit board with a scope and two meters, beside sliders for duty cycle, voltage, load and parts">
 <img src="preview-neutral.png" width="48%" alt="A three-phase panel feeding three computer power supplies, with a neutral bar that glows red">
 </p>
 
+<p><img src="preview-live-lab.png" width="98%" alt="The live lab: a buck converter whose controller is set too high, with the output voltage and inductor current oscillating on a scope"></p>
+
 ## Use it
 
 Download [power-electronics.html](power-electronics.html) and open it in a browser. It is one file and works offline, on a phone too. You need basic algebra.
 
-Each problem has a prediction, controls set to the starting values, a table of results compared with those values, plots, the theory, a solution worked with your own numbers, and one more question.
+There are four ways to play with it:
+
+- **Drag the parts.** Green labels mark parts you can drag sideways. On many graphs you can drag the dot too.
+- **Reach the goals.** There are 67, such as "make −48 V with less than 5% current ripple". The page ticks them off and remembers them.
+- **Find the mystery setting.** The page hides one setting, shows you a reading, and you work back to it.
+- **Run the live lab.** It simulates a buck, boost or buck–boost converter switch by switch. Double the load, dip the input, pull the load off, tune the controller until it oscillates, or blow the fuse.
+
+Each problem also has a prediction, controls set to the starting values, a table of results compared with those values, plots, the theory, a solution worked with your own numbers, and one more question.
 
 ## Problems
 
@@ -65,6 +74,7 @@ Each problem has a prediction, controls set to the starting values, a table of r
 | 22 | A parallel resonant converter: 270 V to 5 V | Problem 22.5, page 991 | No |
 | 23 | Turn the transistor off when its current is already zero | Problem 23.5, page 1036 | No |
 | 23 | The energy hiding in a transistor’s own capacitance | Section 23.1. Numbers added | No |
+
 ## Change it
 
 The source is in `project/`. Edit it there and rebuild. Don't edit the built HTML by hand. You need Node 20 or later. The browser test needs Python with Playwright.
@@ -74,19 +84,22 @@ cd project
 npm run build
 npm test
 npm run test:browser
+npm run test:play
 ```
 
 | File | What it holds |
 |---|---|
 | `src/ch_a.js` to `src/ch_d.js` | The problems: text, controls, models, plots, steps and book values |
 | `src/rigs.js` | The drawn benches |
+| `src/play.js` | The other benches, the parts you can drag, the sweeps and the goals |
+| `src/lab.js` | The live lab and its simulation |
 | `src/app.js`, `src/style.css` | The page |
 | `src/math.js` | Complex numbers, frequency response and number formatting |
-| `tests/` | `math.mjs` checks every model against its known values and at the ends of every control. `browser.py` moves every control in a browser at two screen sizes |
+| `tests/` | `math.mjs` checks every model against its known values and at the ends of every control, and proves every goal can be reached. `browser.py` moves every control in a browser at two screen sizes. `play.py` drags every part and graph dot, runs every sweep, and compares the lab simulation with the formulas |
 
 ## Limits
 
-The models are the book's: ideal waveforms, averaged behavior, constant device values. Where a model stops being valid, the page says so. Don't use it to size or build real equipment. Power converters hold dangerous voltage and stored energy, even after power is off.
+The models are the book's: ideal waveforms, averaged behavior, constant device values. Where a model stops being valid, the page says so. The live lab simulates each switch action, with the inductor's saturation current, fuse rating and losses chosen for the lab. Don't use it to size or build real equipment. Power converters hold dangerous voltage and stored energy, even after power is off.
 
 ## Sources and third-party parts
 

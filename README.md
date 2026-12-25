@@ -6,7 +6,7 @@
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with 26 drawn machines built from textbook problems, chapter by chapter, in four languages |
-| [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with a drawn bench for each and 46 problems you can change |
+| [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with 46 problems on drawn benches whose parts you can drag, and a converter that runs live |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 91 problems, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change |
@@ -71,7 +71,7 @@ Crank a generator, hide from a magnetic field inside an iron shell, or try to ou
 
 ## Power electronics
 
-Raise a duty cycle, damp a filter, or watch a neutral bar overheat on a balanced panel. The lesson covers all 23 chapters of a standard textbook, from the first switch to soft switching. It is free and works offline, in English. [Open the lesson folder](power-electronics) to download it.
+Drag a part to change it, damp a filter, or watch a neutral bar overheat on a balanced panel. In the live lab, kick a running converter, tune its controller or blow its fuse. The lesson covers all 23 chapters of a standard textbook, from the first switch to soft switching. It is free and works offline, in English. [Open the lesson folder](power-electronics) to download it.
 
 <p>
 <img src="power-electronics/preview-buck-boost.png" width="48%" alt="A buck-boost converter on a circuit board with a scope and two meters, beside its sliders">
