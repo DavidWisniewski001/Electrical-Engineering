@@ -79,9 +79,9 @@ export function boardKit(k, PLANS = {}) {
     return o.join("");
   }
   // Powder-core toroid lying on a base. The number of wires follows the turns, up to what can be drawn.
-  function toroid(x, y, N, { lit = false } = {}) {
-    const o = [], R = 22, ri = 11, z = 2.4, h = 15, wires = Math.max(10, Math.min(64, Math.round(N * 0.6))), top = z + h;
-    o.push(box(x - 25, y - 25, 50, 50, 4, 0, z, { tone: "mid" }, 4, 0.4));
+  function toroid(x, y, N, { lit = false, k: e = 1 } = {}) {
+    const o = [], R = 22 * e, ri = 11 * e, z = 2.4, h = 15 * e, wires = Math.max(10, Math.min(64, Math.round(N * 0.6))), top = z + h;
+    o.push(box(x - 25 * e, y - 25 * e, 50 * e, 50 * e, 4, 0, z, { tone: "mid" }, 4, 0.4));
     const f = (a, q) => [x + q * Math.cos(a), y + q * Math.sin(a)], az = (P.azimuth * Math.PI) / 180;
     let side = "", over = ""; for (let i = 0; i < wires; i++) { const a = (i / wires) * 2 * Math.PI + 0.02, [x1, y1] = f(a, R), [x0, y0] = f(a, ri); over += k.lineOnTop([x0, y0], [x1, y1], top, P); if (Math.cos(a - az) > 0.02) side += k.segment([x1, y1, z], [x1, y1, top], P); }
     o.push(S(k.cylinder(x, y, R, z, h, P, 60, 0), { tone: lit ? "hi" : "mid", lit, className: "ferrite", inner: `<path class="wires" d="${side}"/>` }));
@@ -349,6 +349,7 @@ export function boardKit(k, PLANS = {}) {
     choke: { s: 0.72, d: (x, y, s, o) => choke(x, y, s, o), tip: (x, y, s) => [x, y, 2 + 32 * s] }, xfmr: { s: 0.86, d: (x, y, s, o) => choke(x, y, s, { split: 3, ...o }), tip: (x, y, s) => [x, y, 2 + 32 * s] },
     can: { s: 1, d: (x, y, s, o) => can(x, y, 9.8 * s, 28 * s, o), tip: (x, y, s) => [x, y, 28 * s] }, film: { s: 0.7, d: (x, y, s, o) => film(x, y, s, o.lit), tip: (x, y, s) => [x, y + 4, 1.6 + 19 * s] }, drum: { s: 0.9, d: (x, y, s) => drum(x, y, s), tip: (x, y, s) => [x, y, 4 + 9 * s] },
     small: { s: 1, d: (x, y, s, o) => smallDiode(x, y, !!o.along), tip: (x, y) => [x, y, 5.5] }, hot: { s: 0.8, d: (x, y, s, o) => hotResistor(x, y, s, o.heat || 0), tip: (x, y, s) => [x, y, 4 + 11 * s] }, chip: { s: 1, d: (x, y) => chip(x, y), tip: (x, y) => [x, y, 5] }, chipR: { s: 1, d: (x, y) => chipR(x, y), tip: (x, y) => [x, y, 3] }, chipC: { s: 1, d: (x, y, s) => chipC(x, y, s), tip: (x, y, s) => [x, y, 6 * s] },
+    ring: { s: 0.55, d: (x, y, s, o) => toroid(x, y, o.n || 24, { ...o, k: s }), tip: (x, y, s) => [x, y, 2.4 + 15 * s] },
     load: { s: 1, d: (x, y) => load(x, y), tip: (x, y) => [x, y, 17.4] }, term: { s: 1, d: (x, y) => terminal(y, x), tip: (x, y) => [x - 2.5, y, 15.4] }, bar: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1, o.z, o.h, { tone: "mid", className: "ferrite" }, 3, 0.6), tip: (x, y) => [x, y, 0] },
     block: { s: 1, d: (x, y, s, o) => box(x - o.w / 2, y - o.d / 2, o.w, o.d, 1.2, 0, o.h, { tone: "mid", crease: "lo", className: o.cls || "epoxy", inner: L(k.sideSeam({ x: x - o.w / 2, y: y - o.d / 2, w: o.w, d: o.d, r: 1.2 }, o.h * 0.82, P, 3), { tone: "faint" }) }, 3, 0.7), tip: (x, y, s, o) => [x, y, o.h] },
   };
@@ -356,7 +357,7 @@ export function boardKit(k, PLANS = {}) {
     const q = PLANS[cfg.pw], hide = z.hide || [], list = q.parts.filter((p) => !hide.includes(p.id)).map((p) => ({ ...p, key: k.depthOf([p.x, p.y + (p.o?.dz || 0), 0], P) })).sort((a, b) => a.key - b.key);
     const labels = q.parts.filter((p) => p.lab && !(hide.includes(p.id) && !p.keep)).map((p) => silk(p.lab[1], p.lab[2], p.lab[0], p.lab[3] || 9)).join("") + (q.silk || []).map((l) => silk(l[1], l[2], l[0], l[3] || 9)).join("");
     const pad = q.parts.filter((p) => hide.includes(p.id) && p.pad).map((p) => pads([[p.x, p.y, ...p.pad]])).join("");
-    return { under: base() + q.cu.map(strip).join("") + (q.via || []).map(via).join(""), over: labels + pad + list.map((p) => { const m = KIND[p.t], s = z[p.id] ?? p.s ?? m.s, g = m.d(p.x, p.y, s, { ...(p.o || {}), lit: cfg.lit === p.id, heat: z.heat?.[p.id] }); return p.id[0] === "_" ? g : part(p.id, g); }).join("") };
+    return { under: base() + q.cu.map(strip).join("") + (q.via || []).map(via).join(""), over: labels + pad + list.map((p) => { const m = KIND[p.t], s = z[p.id] ?? p.s ?? m.s, g = m.d(p.x, p.y, s, { ...(p.o || {}), ...(z.part?.[p.id] || {}), lit: cfg.lit === p.id, heat: z.heat?.[p.id] }); return p.id[0] === "_" ? g : part(p.id, g); }).join("") };
   }
   const planProbes = (cfg, z) => Object.fromEntries(PLANS[cfg.pw].parts.filter((p) => p.at && !(z.hide || []).includes(p.id)).map((p) => { const m = KIND[p.t]; return [p.id, { at: p.at[1] ? [p.at[0], 1] : [[14, 162, 310, 458, 606][p.at[0]], 0], tip: at(m.tip(p.x, p.y, z[p.id] ?? p.s ?? m.s, p.o || {})) }]; }));
   const loops = (pw) => PLANS[pw].loops.map((l, i) => [`p-${pw}-${i}`, l[0], l[1]]);

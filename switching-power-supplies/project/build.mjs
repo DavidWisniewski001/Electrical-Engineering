@@ -4,7 +4,7 @@ import { ISO_CSS } from "./kit/iso-kit.mjs";
 import { addChapter } from "./src/lib.mjs"; import { STEPS } from "./src/steps.en.mjs";
 import { STR } from "./src/strings.en.mjs"; import { PROBLEMS } from "./src/problems.mjs";
 // Chapters 6 onwards keep everything in their own files: chN.mjs (models, boards, problems), chN.en.mjs (text), chN.ui.js (page wiring).
-const NEW = [6], own = {}; for (const n of NEW) { const [m, t] = await Promise.all([import(`./src/ch${n}.mjs`), import(`./src/ch${n}.en.mjs`)]); own[n] = m; PROBLEMS.push(...m.PROBLEMS); addChapter(STR, STEPS, n, t.TEXT); }
+const NEW = [6, 8, 9, 10], own = {}; for (const n of NEW) { const [m, t] = await Promise.all([import(`./src/ch${n}.mjs`), import(`./src/ch${n}.en.mjs`)]); own[n] = m; PROBLEMS.push(...m.PROBLEMS); addChapter(STR, STEPS, n, t.TEXT); }
 const CH = [1, 2, 3, 4, 5, 7, 11, 12, ...NEW].sort((a, b) => a - b);
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const rd = (f) => readFileSync(f, "utf8"), strip = (f) => rd("src/" + f).replace(/^import .*$/gm, "").replace(/^export /gm, "");

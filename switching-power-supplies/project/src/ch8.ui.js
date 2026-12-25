@@ -1,0 +1,12 @@
+// Chapter 8 on the page: readouts, part sizes and plots.
+{ const M = MODELS, PL = { ...PWR, plan: true, mag: "" }, uC = un(1e6, "µC"), times_ = (v) => "× " + num(v);
+Object.assign(SPEC, {
+  drive: { ...PL, added: true, fn: M.drive, px: "Ib", cfg: { pw: "drive", lit: "Q1" }, pick: "Q1", sy: "Pq", sx: "Ib2", ids: ["B", "Q1", "R1", "R2", "Load", "Cin", "Ctl"], outs: { tr: u.us, ts: u.us, tf: u.us, over: times_, Pq: u.W, Qs: uC }, size: (s, r) => ({ Q1: sinkH(r.Pq, 0.4) }), heat: (k, r) => (k === "Q1" ? r.Pq : null), alarm: (s, r) => (r.bad ? "Q1" : ""),
+    draw: (q) => { const v = twin(q, M.drive, "Ib", "tr", "ts", { k: 1e6, n: 160, top: 8, bad: q.r.bad && 1 }); return { ...v, mode: v.key + say(q.r.bad ? q.X.badMode : q.r.ts > 2e-6 ? q.X.slowMode : q.X.okMode, q.r.bad) }; } },
+  baker: { ...PL, fn: M.baker, px: "L", cfg: { pw: "baker", lit: "Q2" }, pick: "B", sy: "I3", sx: "beta", ids: ["B", "Q2", "T1", "Q1", "R1", "D2", "D1", "D3", "D4", "P", "Ctl"], outs: { Iend: u.A, Irev: u.A, I3: u.A, bias: u.V, Ph: u.W, NI: un(1, "At") }, size: (s) => ({ Q2: 32, hide: s.clamp === "tap" ? ["D1", "D2"] : [] }), alarm: (s, r) => (r.bad ? "Q2" : r.soak ? "T1" : ""),
+    draw: (q) => { const v = twin(q, M.baker, "L", "Iend", "Irev", { n: 180, top: Math.max(2.4, 1.6 * q.r.start), lim: [{ v: q.r.need, t: q.L.lim }], bad: q.r.bad && 1 }); return { ...v, mode: v.key + say(q.r.Ip <= 0 ? q.X.noneMode : q.r.bad ? q.X.badMode : q.r.soak ? q.X.satMode : q.X.okMode, q.r.bad || q.r.soak) }; } },
+  prop: { ...PL, fn: M.prop, px: "L", cfg: { pw: "prop", lit: "T1" }, pick: "B", sy: "hold", sx: "Ic", ids: ["B", "Q2", "T1", "Q1", "C1", "R1", "P", "Ctl"], outs: { hold: u.pc, kick: u.A, Vrev: u.V, share: u.pc, Ph: u.W, Np: num }, size: (s) => ({ Q2: 32, C1: clamp(0.62 * Math.cbrt(s.C / 3.3e-8), 0.45, 0.95) }), alarm: (s, r) => (r.bad ? "Q2" : ""),
+    draw: (q) => ({ ...versus(q, M.prop, "L", "hold", { k: 100, n: 60, top: Math.max(160, 130 * q.r.hold), lim: [{ v: 100, t: q.L.lim }], bad: q.r.bad && 1, fmt: u.pc }), mode: say(q.r.lo < -3.6 ? q.X.ringMode : q.r.hold < 0.995 ? q.X.badMode : q.r.kick < 0.5 * q.r.need ? q.X.weakMode : q.r.shy ? q.X.shyMode : q.X.okMode, q.r.bad) }) },
+});
+Object.assign(MORE, { drive: { need: u.A, Pac: u.W }, baker: { need: u.A, Np: num, Vq1: u.V, Vce: u.V, tsw: u.us }, prop: { start: u.A, Ib: u.A, i1: u.mA } });
+Object.assign(family, { drive: "pw", baker: "pw", prop: "pw" }); }

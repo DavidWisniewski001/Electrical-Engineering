@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/math.mjs && node tests/ch6.mjs",
+    "test": "node tests/math.mjs && node tests/ch6.mjs && node tests/ch8.mjs && node tests/ch9.mjs && node tests/ch10.mjs",
     "test:browser": "python3 tests/browser.py"
   }
 }

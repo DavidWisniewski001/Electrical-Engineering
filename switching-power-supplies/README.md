@@ -21,7 +21,7 @@ In each problem you can:
 
 - change the inputs and compare the results with the book's values
 - read the voltage and current waveforms at every part, and drag through the switching cycle
-- take on three design challenges, 132 in all
+- take on three design challenges, 162 in all
 - plot any result against any input, and save up to three designs to compare
 - follow the solution worked with your own numbers
 
@@ -67,6 +67,16 @@ The core saturation problem has no waveforms, because the book gives only its pe
 | 7 | A Kool Mµ powder toroid | Section 7.11.3, pp. 397–402 | The force and permeability agree. The turns do not |
 | 7 | One boost choke in three powder materials | Section 7.12, pp. 403–417 | Yes |
 | 7 | A swinging choke | Section 7.13, pp. 417–421 | Yes, except the swing |
+| 8 | Driving a bipolar transistor, and its storage time | Sections 8.2.1 to 8.2.4, pp. 424–429. The values were chosen for the lesson | The 3 µs storage time. The book shows the rest as curves |
+| 8 | A Baker clamp fed by a transformer | Sections 8.3 to 8.3.3.1, pp. 430–442 | Yes |
+| 8 | A base drive paid for by the collector | Section 8.3.5, pp. 443–450 | The part values agree. The base current does not |
+| 9 | Gate current and the Miller effect | Sections 9.2.3 to 9.2.5, pp. 464–472 | Yes, except one printed value |
+| 9 | The spike a rising drain puts on the gate | Section 9.2.12, pp. 484–485. Resistor and rise time were chosen for the lesson | Yes, the 29 V |
+| 9 | Choosing a MOSFET by its resistance | Section 9.2.9, pp. 477–480. Heat sink and air temperature were chosen for the lesson | Yes |
+| 9 | Two MOSFETs in parallel | Section 9.2.10, pp. 480–482. The values were chosen for the lesson | The book gives no numbers |
+| 9 | MOSFET or IGBT | Section 9.3, pp. 487–519. The values were chosen for the lesson | The book gives no worked example |
+| 10 | A magnetic amplifier as postregulator | Sections 10.3.1 to 10.3.8, pp. 516–540 | Yes |
+| 10 | A pulse-width controller made of two rings | Section 10.4, pp. 540–544. The power stage was chosen for the lesson | The book gives no numbers for it |
 | 11 | Turn-off loss without a snubber | Section 11.2, pp. 547–548 | Yes |
 | 11 | An RCD snubber | Sections 11.3 to 11.5, pp. 548–552 | Yes |
 | 11 | The leakage spike and the safe area | Section 11.7, pp. 555–558 | Yes, within 2% |
@@ -107,6 +117,11 @@ The two added problems have no printed answer. They were checked against the boo
 - **p. 399:** the Kool Mµ toroid needs about 220 turns, not 70. The book divides by 25.5 × 10⁻⁶ where it should be 25.5 × 10⁻⁹. With 70 turns the inductance is about 0.14 mH, not 1.2 mH.
 - **p. 410:** the iron powder core loss prints as 13.4 W. Its own figures, 47.7 cm³ at 300 mW/cm³, give 14.3 W.
 - **p. 420:** 2 A through 98 turns gives 20 oersteds, not 2. The choke then swings about 3.6 to 1 from 2 A to 20 A, not 5 to 1.
+- **pp. 443–450:** the proportional base drive treats its transformer as ideal. With the 162 µH that the book works out, the transformer's own current reverses during a 10 µs pulse, and the base ends up with 83% of what a gain of 6 needs. About 250 µH or five base turns repair it.
+- **p. 449:** one line prints N<sub>c</sub> = 6 turns where it means N<sub>b</sub>.
+- **p. 469:** the gate's fall time prints as 270 µs. Its own formula gives 2.7 µs.
+- **p. 480:** the duty cycle prints as 0.4%. It should be 0.4.
+- **p. 538:** 14.4 turns are rounded down to 14. The ring then lets the last 0.1 µs of the pulse through, so the output stops at about 0.56 V when it is switched off. 15 turns block it all.
 - **p. 548:** one line prints 63 where it means 635. The 19 W result is right.
 - **p. 550, Eq. 11.2:** the resistor's heat is printed with V<sub>dc</sub>². It should be (2V<sub>dc</sub>)², as the worked example on p. 552 uses.
 - **p. 552:** the 3.2 W in the transistor assumes an empty snubber capacitor. With the book's 714 Ω, some 10 V is left on it, and the loss is 3.7 W.
@@ -136,6 +151,7 @@ npm run test:browser
 | `src/ch3.mjs` | The half-bridge and full-bridge models of Chapter 3 and the line rectifier, with their waveforms |
 | `src/ch5.mjs` | The current-mode and current-fed models of Chapter 5, with their waveforms |
 | `src/ch6.mjs`, `src/ch6.en.mjs`, `src/ch6.ui.js` | Chapter 6 in three files: models, boards and challenges, then the text, then the page wiring. New chapters follow this pattern: add the number to `NEW` in `build.mjs` |
+| `src/ch8.*`, `src/ch9.*`, `src/ch10.*` | Chapters 8 to 10, the same way |
 | `src/lib.mjs` | Helpers for the newer chapters |
 | `src/loop.mjs` | The feedback loop models of Chapter 12 |
 | `src/model.mjs` | The other circuit models and the waveforms, with no drawing or text |
@@ -149,7 +165,7 @@ npm run test:browser
 
 The models are the book's first-order formulas with ideal or near-ideal parts. Only the buck loss problem, the push-pull loss problem and Chapter 11 draw switching edges at their real length. Diode recovery and the ringing after the first spike are left out. Inductance values in the core problem are estimates between zero current and the one point the book gives. In Chapter 7, core loss between the points of the book's table is interpolated. Powder loss is assumed to grow with the square of the flux swing. Permeability curves pass through the book's readings and are estimates elsewhere. The foil model assumes a sine wave. In Chapter 3 the line rectifier has 0.5 Ω in series and 1 V per diode, the clamp diodes and magnetizing current are not drawn, and the shoot-through current is limited only by the wiring. In Chapter 5 the slope-compensation problem freezes the error amplifier and holds the output voltage, and the clamp in the current-fed bridge is set 30 V above the highest input. In Chapter 11 the transistor current falls in a straight line, the primary current rises by a quarter during the on-time, and the magnetizing current is taken as 0.35 A. The safe area is read off the book's printed curve. In Chapter 12 the signals are averages over each switching cycle, so the switching ripple is not drawn and results near half the switching frequency are not reliable. The load-step waveforms assume a 14 V pulse and a 4.2 V ramp, which keep the book's gain and leave the on-time room to grow. Don't use the lesson to sign off a design. A real supply can hold a lethal charge after it is unplugged.
 
-Chapters 8 to 10 and 13 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 2.2.7, 2.2.14, 2.3.10, 2.3.11, 3.2.5, 4.9, 4.10, 5.6.6.8, 6.4.4 and 12.19 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
+Chapters 13 to 17 are not covered yet. Within the chapters that are, Sections 1.3.8, 2.2.7, 2.2.14, 2.3.10, 2.3.11, 3.2.5, 4.9, 4.10, 5.6.6.8, 6.4.4, 8.3.4, 8.3.6, 9.2.11, 9.2.13 and 12.19 are missing, and so are the common-mode choke and rod-core parts of Chapter 7.
 
 ## Sources and third-party parts
 
