@@ -73,3 +73,10 @@ This is a teaching model with ideal parts. The control panel problems use typica
 Except where a problem says its values are ours, problem numbers and values follow S. T. Karris, *Circuit Analysis I with MATLAB Computing and Simulink/SimPowerSystems Modeling* (Orchard, 2009), and C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits*, 6th ed. (McGraw-Hill). The wording, drawings and methods here are new, and neither book is included.
 
 The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder.
+
+## Get the books
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the books. Please buy from the original publisher:
+
+- S. T. Karris, *Circuit Analysis I with MATLAB Computing and Simulink/SimPowerSystems Modeling* (Orchard Publications, 2009, ISBN 978-1-934404-17-1). No publisher sales page was found.
+- C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits* (McGraw Hill): [McGraw Hill](https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html)

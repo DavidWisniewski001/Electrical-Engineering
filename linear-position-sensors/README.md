@@ -73,3 +73,9 @@ Three figures printed in the book look wrong, and the lesson says so where they 
 The lesson follows David S. Nyce, *Linear Position Sensors: Theory and Application* (Wiley, 2004). The explanations, drawings and problems here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license, in its `LICENSE` file. The Barlow fonts in `project/fonts` are under the SIL Open Font License, in `OFL.txt`.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- D. S. Nyce, *Linear Position Sensors: Theory and Application* (Wiley, 2004): [Wiley](https://www.wiley.com/en-us/Linear+Position+Sensors%3A+Theory+and+Application-p-9780471474272)

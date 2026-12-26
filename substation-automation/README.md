@@ -89,3 +89,9 @@ For learning only. Each problem states where its model stops being valid. Don't 
 Page numbers follow Evelio Padilla, *Substation Automation Systems: Design and Implementation* (Wiley, 2016). The wording, drawings and solutions here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder. The font is Hanken Grotesk, under the SIL Open Font License, in `project/fonts`.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- E. Padilla, *Substation Automation Systems: Design and Implementation* (Wiley, 2016): [Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118987216)

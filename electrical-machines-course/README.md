@@ -65,3 +65,9 @@ The course covers every section in short form. It doesn't reproduce the book's d
 ## Languages
 
 Pick a language in the top bar, or add `?lang=es`, `?lang=pt` or `?lang=tl` to the address. English is the text in the code; each `lang-*.js` file maps it to a translation, and a missing entry falls back to English. When you change an English sentence, change its key in the three files too. The translations haven't been reviewed by a native-speaking engineer yet. Section titles under *Read next* stay in English to match the printed book.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)

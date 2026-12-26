@@ -92,3 +92,9 @@ Each problem is idealized: perfect symmetry, thin wires, uniform current. The co
 Problem numbers follow Richard Fitzpatrick, *Maxwell's Equations and the Principles of Electromagnetism* (Infinity Science Press, 2008). The wording, drawings and solutions here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder. The IBM Plex Sans and STIX Two fonts are under the SIL Open Font License, in `project/fonts`.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- R. Fitzpatrick, *Maxwell’s Equations and the Principles of Electromagnetism* (Infinity Science Press, 2008, ISBN 978-1-934015-20-9): [author’s page (no publisher sales page found)](https://farside.ph.utexas.edu/Books/Maxwell/Maxwell.html)

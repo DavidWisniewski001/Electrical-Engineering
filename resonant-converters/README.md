@@ -87,3 +87,9 @@ The translations have not been reviewed by a native-speaking engineer. Decimal p
 Problem and page numbers follow Marian K. Kazimierczuk and Dariusz Czarkowski, *Resonant Power Converters*, second edition (Wiley, 2011). The wording, drawings and solutions here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- M. K. Kazimierczuk and D. Czarkowski, *Resonant Power Converters* (2nd edition, Wiley, 2011): [Wiley](https://www.wiley.com/en-us/Resonant+Power+Converters,+2nd+Edition-p-9780470905388)
