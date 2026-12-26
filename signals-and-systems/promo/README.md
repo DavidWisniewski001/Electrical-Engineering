@@ -4,8 +4,8 @@ For Facebook. Both videos have music and sound effects, all synthesized by `../p
 
 | File | What it is |
 |---|---|
-| `facebook-reel-signals-from-zero.mp4` | Reel, 29 seconds, 1080 × 1920 |
-| `facebook-video-hear-a-square-wave.mp4` | Feed video, 20 seconds, 1080 × 1350 |
+| `facebook-reel-signals-from-zero.mp4` | Reel, 31 seconds, 1080 × 1920 |
+| `facebook-video-hear-a-square-wave.mp4` | Feed video, 22 seconds, 1080 × 1350 |
 | `facebook-1-a-crank-draws-a-wave.png` | Picture: a turning crank draws a wave |
 | `facebook-2-red-in-blue-out.png` | Picture: the spring-and-damper bench |
 | `facebook-3-a-wave-that-isnt-there.png` | Picture: what happens when you sample too slowly |
@@ -16,6 +16,8 @@ For Facebook. Both videos have music and sound effects, all synthesized by `../p
 
 The scripts that make them are in `../project/promo`.
 
+The hook is added last, by `film.py older` in [`tools/promo`](../../tools/promo).
+
 ## Videos
 
 Click a preview to open the full video.
@@ -25,7 +27,7 @@ Click a preview to open the full video.
 <a href="facebook-video-hear-a-square-wave.mp4"><img src="preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
 </p>
 
-Full videos: [signals from zero, 29 seconds](facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds](facebook-video-hear-a-square-wave.mp4). Both have music.
+Full videos: [signals from zero, 31 seconds](facebook-reel-signals-from-zero.mp4) and [hear a square wave, 22 seconds](facebook-video-hear-a-square-wave.mp4). Both have music.
 
 ## Pictures
 

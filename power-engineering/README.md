@@ -7,7 +7,7 @@ An interactive lesson that follows electric power from a spinning magnet to a wa
 <a href="promo/facebook-video-lose-a-utility.mp4"><img src="promo/preview-video-lose-a-utility.gif" width="55%" alt="Moving preview: a switchboard loses one utility, then the other, and its generator takes over"></a>
 </p>
 
-Full videos: [from the plant to your outlet, 26 seconds](promo/facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 31 seconds](promo/facebook-video-lose-a-utility.mp4). Both have sound.
+Full videos: [from the plant to your outlet, 28 seconds](promo/facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 33 seconds](promo/facebook-video-lose-a-utility.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

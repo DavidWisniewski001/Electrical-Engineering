@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Both videos have sound, and both still make sense on mute. The tones follow the voltages on screen: twice the volts is one octave up.
+For Facebook. Both videos open with a 2-second hook and have original music, so there is nothing to license. Both still make sense on mute.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-circuits-you-can-move.mp4` | Reel with sound, 30 seconds, 1080 × 1920 |
-| `facebook-video-ghost-voltage.mp4` | Feed video with sound, 22 seconds, 1080 × 1350 |
+| `facebook-reel-circuits-you-can-move.mp4` | Reel with music, 32 seconds, 1080 × 1920 |
+| `facebook-video-ghost-voltage.mp4` | Feed video with music, 24 seconds, 1080 × 1350 |
 | `facebook-1-slide-a-resistor.png` | Picture: the bench with two sliding resistors |
 | `facebook-2-lost-neutral.png` | Picture: what each load gets when the neutral opens |
 | `facebook-3-coil-kicks-back.png` | Picture: the voltage spike from a relay coil |
@@ -16,6 +16,8 @@ For Facebook. Both videos have sound, and both still make sense on mute. The ton
 
 The scripts that make them are in `../project/promo`. The numbers come from the lesson's own solver.
 
+The hook and the music are added last, by `film.py older` in [`tools/promo`](../../tools/promo).
+
 ## Videos
 
 Click a preview to open the full video.
@@ -25,7 +27,7 @@ Click a preview to open the full video.
 <a href="facebook-video-ghost-voltage.mp4"><img src="preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
 </p>
 
-Full videos: [circuits you can move, 30 seconds](facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](facebook-video-ghost-voltage.mp4). Both have sound.
+Full videos: [circuits you can move, 32 seconds](facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 24 seconds](facebook-video-ghost-voltage.mp4). Both have music.
 
 ## Pictures
 

@@ -1,0 +1,23 @@
+Don't read the textbook. Break it.
+
+Stall a motor. Cook a neutral. Kill a utility. Jam a breaker. Short a supply. Nobody gets hurt, and you find out why it happened.
+
+I turned engineering textbooks into 11 free lessons you can play with. Each one is a drawn machine or circuit that works out the real numbers as you push it too far.
+
+⚙️ Electrical machines and circuit analysis
+⚡ Power engineering, with a UL 891 switchboard you can operate
+🔥 Power electronics, switching supplies and resonant converters
+🏗️ Substation automation and predictive control
+📏 Position sensors, signals and systems, and Maxwell's equations
+📴 They run in your browser and work offline
+
+To open one on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open a lesson folder
+3. Download the .html file named after the folder and open it in your browser
+
+They're for learning, not design data.
+
+Which one would you break first?
+
+#ElectricalEngineering #PowerEngineering #EngineeringStudents

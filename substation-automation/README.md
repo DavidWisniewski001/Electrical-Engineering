@@ -12,7 +12,7 @@ An interactive lesson on substation automation systems that covers all 19 chapte
 <a href="promo/facebook-video-close-in-step.mp4"><img src="promo/preview-video-close-in-step.gif" width="55%" alt="Moving preview: two live systems come into step and the breaker is allowed to close"></a>
 </p>
 
-Full videos: [one jammed breaker, 28 seconds](promo/facebook-reel-one-jammed-breaker.mp4) and [close in step, 19 seconds](promo/facebook-video-close-in-step.mp4). Both have sound.
+Full videos: [one jammed breaker, 30 seconds](promo/facebook-reel-one-jammed-breaker.mp4) and [close in step, 21 seconds](promo/facebook-video-close-in-step.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Both videos have sound, and both still make sense on mute. The held note follows a reading on screen: when the number rises, so does the note.
+For Facebook. Both videos open with a 2-second hook and have original music, made in code by `tools/promo/music.py`, so there is nothing to license. Both still make sense on mute.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-two-transistors-that-must-never-meet.mp4` | Reel with sound, 26 seconds, 1080 × 1920 |
-| `facebook-video-thicker-copper-runs-hotter.mp4` | Feed video with sound, 19 seconds, 1080 × 1350 |
+| `facebook-reel-two-transistors-that-must-never-meet.mp4` | Reel with music, 28 seconds, 1080 × 1920 |
+| `facebook-video-thicker-copper-runs-hotter.mp4` | Feed video with music, 21 seconds, 1080 × 1350 |
 | `facebook-1-two-transistors.png` | Picture: a half bridge whose two transistors overlap for 0.7 microseconds |
 | `facebook-2-five-volts-in.png` | Picture: a boost regulator making 15 volts from 5 |
 | `facebook-3-hold-the-lamp-back.png` | Picture: a lamp in series with a small ballast capacitor |
@@ -24,7 +24,7 @@ Click a preview to open the full video.
 <a href="facebook-video-thicker-copper-runs-hotter.mp4"><img src="preview-video-thicker-copper-runs-hotter.gif" width="55%" alt="Moving preview: a winding's copper gets thicker and its resistance doubles"></a>
 </p>
 
-Full videos: [two transistors that must never meet, 26 seconds](facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 19 seconds](facebook-video-thicker-copper-runs-hotter.mp4). Both have sound.
+Full videos: [two transistors that must never meet, 28 seconds](facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 21 seconds](facebook-video-thicker-copper-runs-hotter.mp4). Both have music.
 
 ## Pictures
 

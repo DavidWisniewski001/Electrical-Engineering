@@ -1,5 +1,14 @@
 # Electrical Engineering
 
+Eleven free lessons you can push until they break. They run in your browser and work offline.
+
+<p>
+<a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
+<a href="promo/facebook-1-break-the-textbook.png"><img src="promo/facebook-1-break-the-textbook.png" width="55%" alt="Eleven tiles, one for each lesson, from Stall a motor to Crank out a wave"></a>
+</p>
+
+Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-the-textbook.mp4) and [for the feed, 28 seconds](promo/facebook-video-break-the-textbook.mp4). Both have music.
+
 | Folder | What it is |
 |---|---|
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 226 problems you can change and solve live, a circuit builder, and four languages |
@@ -23,7 +32,7 @@ Slide a resistor, open a neutral, or draw your own circuit, and watch it get sol
 <a href="circuit-analysis/promo/facebook-video-ghost-voltage.mp4"><img src="circuit-analysis/promo/preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
 </p>
 
-Full videos: [circuits you can move, 30 seconds](circuit-analysis/promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](circuit-analysis/promo/facebook-video-ghost-voltage.mp4). Both have sound.
+Full videos: [circuits you can move, 32 seconds](circuit-analysis/promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 24 seconds](circuit-analysis/promo/facebook-video-ghost-voltage.mp4). Both have music.
 
 <p>
 <img src="circuit-analysis/promo/facebook-1-slide-a-resistor.png" width="48%" alt="A drawn bench with a supply, two sliding resistors and three meters">
@@ -42,7 +51,7 @@ Run a motor, load it until it stalls, then build your own. The course is free, w
 <a href="electrical-machines-course/promo/facebook-video-build-a-motor.mp4"><img src="electrical-machines-course/promo/preview-video-build-a-motor.gif" width="55%" alt="Moving preview: a motor is built step by step from a block of steel"></a>
 </p>
 
-Full videos: [inside a running motor, 26 seconds](electrical-machines-course/promo/facebook-reel-inside-a-motor.mp4) and [build a motor, 21 seconds](electrical-machines-course/promo/facebook-video-build-a-motor.mp4).
+Full videos: [inside a running motor, 28 seconds](electrical-machines-course/promo/facebook-reel-inside-a-motor.mp4) and [build a motor, 23 seconds](electrical-machines-course/promo/facebook-video-build-a-motor.mp4).
 
 <p>
 <img src="electrical-machines-course/promo/facebook-1-inside-a-motor.png" width="48%" alt="Cutaway of a running induction motor beside a cabinet with speed and torque gauges">
@@ -60,7 +69,7 @@ Drag a carriage and see how seven different sensors measure it, then work out wh
 <a href="linear-position-sensors/promo/facebook-video-plc-reading.mp4"><img src="linear-position-sensors/promo/preview-video-plc-reading.gif" width="55%" alt="Moving preview: a potentiometer reading drops when a PLC input is connected"></a>
 </p>
 
-Full videos: [time a twist in a wire, 28 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 22 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).
+Full videos: [time a twist in a wire, 30 seconds](linear-position-sensors/promo/facebook-reel-time-a-twist.mp4) and [what the PLC reads, 24 seconds](linear-position-sensors/promo/facebook-video-plc-reading.mp4).
 
 ## Maxwell's equations
 
@@ -71,7 +80,7 @@ Crank a generator, hide from a magnetic field inside an iron shell, or try to ou
 <a href="maxwells-equations/promo/facebook-video-measure-5000-amps.mp4"><img src="maxwells-equations/promo/preview-video-measure-5000-amps.gif" width="55%" alt="Moving preview: a busbar slides off center inside a coil and the reading stays at 514 millivolts"></a>
 </p>
 
-Full videos: [crank a generator, 25 seconds](maxwells-equations/promo/facebook-reel-crank-a-generator.mp4) and [measure 5000 amps, 19 seconds](maxwells-equations/promo/facebook-video-measure-5000-amps.mp4). Both have sound.
+Full videos: [crank a generator, 27 seconds](maxwells-equations/promo/facebook-reel-crank-a-generator.mp4) and [measure 5000 amps, 21 seconds](maxwells-equations/promo/facebook-video-measure-5000-amps.mp4). Both have music.
 
 <p>
 <img src="maxwells-equations/promo/facebook-1-crank-a-generator.png" width="48%" alt="A hand-cranked generator with a lit lamp, making 2.71 volts at 60 turns a second">
@@ -90,7 +99,7 @@ Drag a part to change it, damp a filter, or watch a neutral bar overheat on a ba
 <a href="power-electronics/promo/facebook-video-the-hot-neutral.mp4"><img src="power-electronics/promo/preview-video-the-hot-neutral.gif" width="55%" alt="Moving preview: the neutral bar of a balanced panel glows as the loads turn into computer power supplies"></a>
 </p>
 
-Full videos: [turn a voltage upside down, 25 seconds](power-electronics/promo/facebook-reel-turn-a-voltage-upside-down.mp4) and [the hot neutral, 19 seconds](power-electronics/promo/facebook-video-the-hot-neutral.mp4). Both have sound.
+Full videos: [turn a voltage upside down, 27 seconds](power-electronics/promo/facebook-reel-turn-a-voltage-upside-down.mp4) and [the hot neutral, 21 seconds](power-electronics/promo/facebook-video-the-hot-neutral.mp4). Both have music.
 
 <p>
 <img src="power-electronics/promo/facebook-1-minus-volts-out.png" width="48%" alt="A buck-boost converter turning 30 volts into minus 41 volts">
@@ -108,7 +117,7 @@ Follow power from a spinning magnet to a wall outlet, then open up the equipment
 <a href="power-engineering/promo/facebook-video-lose-a-utility.mp4"><img src="power-engineering/promo/preview-video-lose-a-utility.gif" width="55%" alt="Moving preview: a switchboard loses one utility, then the other, and its generator takes over"></a>
 </p>
 
-Full videos: [from the plant to your outlet, 26 seconds](power-engineering/promo/facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 31 seconds](power-engineering/promo/facebook-video-lose-a-utility.mp4). Both have sound.
+Full videos: [from the plant to your outlet, 28 seconds](power-engineering/promo/facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 33 seconds](power-engineering/promo/facebook-video-lose-a-utility.mp4). Both have music.
 
 <p>
 <img src="power-engineering/promo/facebook-1-from-the-plant-to-your-outlet.png" width="48%" alt="A power plant, transmission line, substation and house, joined by moving current">
@@ -127,7 +136,7 @@ Take the controller's seat and pick the switch positions yourself, then see how 
 <a href="predictive-control/promo/facebook-video-one-step-late.mp4"><img src="predictive-control/promo/preview-video-one-step-late.gif" width="55%" alt="Moving preview: a controller that answers one step late draws a rough current until it predicts further"></a>
 </p>
 
-Full videos: [try every move, 25 seconds](predictive-control/promo/facebook-reel-try-every-move.mp4) and [one step late, 19 seconds](predictive-control/promo/facebook-video-one-step-late.mp4). Both have sound.
+Full videos: [try every move, 27 seconds](predictive-control/promo/facebook-reel-try-every-move.mp4) and [one step late, 21 seconds](predictive-control/promo/facebook-video-one-step-late.mp4). Both have music.
 
 <p>
 <img src="predictive-control/promo/facebook-1-mix-two-neighbors.png" width="48%" alt="A drawing board where two pins rise to make a voltage between them">
@@ -146,7 +155,7 @@ Drag a coil, lighten a load, or shift two bridges in time, and watch the current
 <a href="resonant-converters/promo/facebook-video-hold-100-volts.mp4"><img src="resonant-converters/promo/preview-video-hold-100-volts.gif" width="55%" alt="Moving preview: a converter's output climbs from 100 to 169 volts, then comes back"></a>
 </p>
 
-Full videos: [tune a tank, 25 seconds](resonant-converters/promo/facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 19 seconds](resonant-converters/promo/facebook-video-hold-100-volts.mp4). Both have sound.
+Full videos: [tune a tank, 27 seconds](resonant-converters/promo/facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 21 seconds](resonant-converters/promo/facebook-video-hold-100-volts.mp4). Both have music.
 
 <p>
 <img src="resonant-converters/promo/facebook-1-tune-a-tank.png" width="48%" alt="A coil, a capacitor and a load on a board at resonance, with 263 volts on the coil">
@@ -165,7 +174,7 @@ Turn a crank and draw a wave, then see what a machine does to it. Each idea star
 <a href="signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4"><img src="signals-and-systems/promo/preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
 </p>
 
-Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds](signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4). Both have music.
+Full videos: [signals from zero, 31 seconds](signals-and-systems/promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 22 seconds](signals-and-systems/promo/facebook-video-hear-a-square-wave.mp4). Both have music.
 
 <p>
 <img src="signals-and-systems/promo/facebook-1-a-crank-draws-a-wave.png" width="48%" alt="A drawn machine whose turning crank moves a red pen and draws a wave">
@@ -184,7 +193,7 @@ Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees
 <a href="substation-automation/promo/facebook-video-close-in-step.mp4"><img src="substation-automation/promo/preview-video-close-in-step.gif" width="55%" alt="Moving preview: two live systems come into step and the breaker is allowed to close"></a>
 </p>
 
-Full videos: [one jammed breaker, 28 seconds](substation-automation/promo/facebook-reel-one-jammed-breaker.mp4) and [close in step, 19 seconds](substation-automation/promo/facebook-video-close-in-step.mp4). Both have sound.
+Full videos: [one jammed breaker, 30 seconds](substation-automation/promo/facebook-reel-one-jammed-breaker.mp4) and [close in step, 21 seconds](substation-automation/promo/facebook-video-close-in-step.mp4). Both have music.
 
 <p>
 <img src="substation-automation/promo/facebook-1-one-jammed-breaker.png" width="48%" alt="A double busbar switchyard where one jammed breaker takes out two circuits">
@@ -203,7 +212,7 @@ Move a value and watch the voltage and current change at every part, from a line
 <a href="switching-power-supplies/promo/facebook-video-thicker-copper-runs-hotter.mp4"><img src="switching-power-supplies/promo/preview-video-thicker-copper-runs-hotter.gif" width="55%" alt="Moving preview: a winding's copper gets thicker and its resistance doubles"></a>
 </p>
 
-Full videos: [two transistors that must never meet, 26 seconds](switching-power-supplies/promo/facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 19 seconds](switching-power-supplies/promo/facebook-video-thicker-copper-runs-hotter.mp4). Both have sound.
+Full videos: [two transistors that must never meet, 28 seconds](switching-power-supplies/promo/facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 21 seconds](switching-power-supplies/promo/facebook-video-thicker-copper-runs-hotter.mp4). Both have music.
 
 <p>
 <img src="switching-power-supplies/promo/facebook-1-two-transistors.png" width="48%" alt="A half bridge whose two transistors overlap for 0.7 microseconds">

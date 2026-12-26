@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Both videos have sound, and both still make sense on mute. The held note follows a reading on screen: when the number rises, so does the note.
+For Facebook. Both videos open with a 2-second hook and have original music, made in code by `tools/promo/music.py`, so there is nothing to license. Both still make sense on mute.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-try-every-move.mp4` | Reel with sound, 25 seconds, 1080 × 1920 |
-| `facebook-video-one-step-late.mp4` | Feed video with sound, 19 seconds, 1080 × 1350 |
+| `facebook-reel-try-every-move.mp4` | Reel with music, 27 seconds, 1080 × 1920 |
+| `facebook-video-one-step-late.mp4` | Feed video with music, 21 seconds, 1080 × 1350 |
 | `facebook-1-mix-two-neighbors.png` | Picture: a drawing board where two pins rise to make a voltage between them |
 | `facebook-2-decide-more-often.png` | Picture: a strip chart recorder drawing a rough current at 150 microseconds per decision |
 | `facebook-3-turn-a-servo-around.png` | Picture: a servo motor reversing in 25.8 milliseconds |
@@ -25,7 +25,7 @@ Click a preview to open the full video.
 <a href="facebook-video-one-step-late.mp4"><img src="preview-video-one-step-late.gif" width="55%" alt="Moving preview: a controller that answers one step late draws a rough current until it predicts further"></a>
 </p>
 
-Full videos: [try every move, 25 seconds](facebook-reel-try-every-move.mp4) and [one step late, 19 seconds](facebook-video-one-step-late.mp4). Both have sound.
+Full videos: [try every move, 27 seconds](facebook-reel-try-every-move.mp4) and [one step late, 21 seconds](facebook-video-one-step-late.mp4). Both have music.
 
 ## Pictures
 

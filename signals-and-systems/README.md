@@ -9,7 +9,7 @@ An interactive lesson for complete beginners. Each idea starts as a picture you 
 <a href="promo/facebook-video-hear-a-square-wave.mp4"><img src="promo/preview-video-hear-a-square-wave.gif" width="55%" alt="Moving preview: a square wave is built from smooth waves, then filtered"></a>
 </p>
 
-Full videos: [signals from zero, 29 seconds](promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 20 seconds](promo/facebook-video-hear-a-square-wave.mp4). Both have music.
+Full videos: [signals from zero, 31 seconds](promo/facebook-reel-signals-from-zero.mp4) and [hear a square wave, 22 seconds](promo/facebook-video-hear-a-square-wave.mp4). Both have music.
 
 <p>
 <img src="promo/facebook-1-a-crank-draws-a-wave.png" width="48%" alt="A drawn machine whose turning crank moves a red pen and draws a wave">

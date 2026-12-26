@@ -12,7 +12,7 @@ An interactive lesson on resonant power converters. It covers every chapter of a
 <a href="promo/facebook-video-hold-100-volts.mp4"><img src="promo/preview-video-hold-100-volts.gif" width="55%" alt="Moving preview: a converter's output climbs from 100 to 169 volts, then comes back"></a>
 </p>
 
-Full videos: [tune a tank, 25 seconds](promo/facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 19 seconds](promo/facebook-video-hold-100-volts.mp4). Both have sound.
+Full videos: [tune a tank, 27 seconds](promo/facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 21 seconds](promo/facebook-video-hold-100-volts.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

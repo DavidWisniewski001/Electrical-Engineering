@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Both videos have sound, and both still make sense on mute. The held note follows a reading on screen: when the number rises, so does the note.
+For Facebook. Both videos open with a 2-second hook and have original music, made in code by `tools/promo/music.py`, so there is nothing to license. Both still make sense on mute.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-one-jammed-breaker.mp4` | Reel with sound, 28 seconds, 1080 × 1920 |
-| `facebook-video-close-in-step.mp4` | Feed video with sound, 19 seconds, 1080 × 1350 |
+| `facebook-reel-one-jammed-breaker.mp4` | Reel with music, 30 seconds, 1080 × 1920 |
+| `facebook-video-close-in-step.mp4` | Feed video with music, 21 seconds, 1080 × 1350 |
 | `facebook-1-one-jammed-breaker.png` | Picture: a double busbar switchyard where one jammed breaker takes out two circuits |
 | `facebook-2-copper-or-fibre.png` | Picture: a cable trench full of 42 copper cables between the bays and the control house |
 | `facebook-3-one-hub-fails.png` | Picture: a star network whose hub has failed, with no devices in reach |
@@ -25,7 +25,7 @@ Click a preview to open the full video.
 <a href="facebook-video-close-in-step.mp4"><img src="preview-video-close-in-step.gif" width="55%" alt="Moving preview: two live systems come into step and the breaker is allowed to close"></a>
 </p>
 
-Full videos: [one jammed breaker, 28 seconds](facebook-reel-one-jammed-breaker.mp4) and [close in step, 19 seconds](facebook-video-close-in-step.mp4). Both have sound.
+Full videos: [one jammed breaker, 30 seconds](facebook-reel-one-jammed-breaker.mp4) and [close in step, 21 seconds](facebook-video-close-in-step.mp4). Both have music.
 
 ## Pictures
 

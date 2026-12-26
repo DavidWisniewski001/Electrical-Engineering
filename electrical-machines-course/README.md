@@ -11,7 +11,7 @@ An interactive course that follows the eight chapters of J. F. Gieras, *Electric
 <a href="promo/facebook-video-build-a-motor.mp4"><img src="promo/preview-video-build-a-motor.gif" width="55%" alt="Moving preview: a motor is built step by step from a block of steel"></a>
 </p>
 
-Full videos: [inside a running motor, 26 seconds](promo/facebook-reel-inside-a-motor.mp4) and [build a motor, 21 seconds](promo/facebook-video-build-a-motor.mp4).
+Full videos: [inside a running motor, 28 seconds](promo/facebook-reel-inside-a-motor.mp4) and [build a motor, 23 seconds](promo/facebook-video-build-a-motor.mp4).
 
 <p>
 <img src="promo/facebook-1-inside-a-motor.png" width="48%" alt="Cutaway of a running induction motor beside a cabinet with speed and torque gauges">

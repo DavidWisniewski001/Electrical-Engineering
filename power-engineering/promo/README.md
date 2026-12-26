@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Both videos have sound, and both still make sense on mute. The held note follows a reading on screen: when the number rises, so does the note.
+For Facebook. Both videos open with a 2-second hook and have original music, made in code by `tools/promo/music.py`, so there is nothing to license. Both still make sense on mute.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-from-the-plant-to-your-outlet.mp4` | Reel with sound, 26 seconds, 1080 × 1920 |
-| `facebook-video-lose-a-utility.mp4` | Feed video with sound, 31 seconds, 1080 × 1350 |
+| `facebook-reel-from-the-plant-to-your-outlet.mp4` | Reel with music, 28 seconds, 1080 × 1920 |
+| `facebook-video-lose-a-utility.mp4` | Feed video with music, 33 seconds, 1080 × 1350 |
 | `facebook-1-from-the-plant-to-your-outlet.png` | Picture: a power plant, transmission line, substation and house, joined by moving current |
 | `facebook-2-three-transformers.png` | Picture: three transformers wired delta to wye between two sets of bus bars |
 | `facebook-3-locked-to-the-grid.png` | Picture: a cutaway synchronous generator with a load angle of 48 degrees |
@@ -25,7 +25,7 @@ Click a preview to open the full video.
 <a href="facebook-video-lose-a-utility.mp4"><img src="preview-video-lose-a-utility.gif" width="55%" alt="Moving preview: a switchboard loses one utility, then the other, and its generator takes over"></a>
 </p>
 
-Full videos: [from the plant to your outlet, 26 seconds](facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 31 seconds](facebook-video-lose-a-utility.mp4). Both have sound.
+Full videos: [from the plant to your outlet, 28 seconds](facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 33 seconds](facebook-video-lose-a-utility.mp4). Both have music.
 
 ## Pictures
 

@@ -18,7 +18,7 @@ An interactive lesson for engineers on how switching power supplies work, built 
 <a href="promo/facebook-video-thicker-copper-runs-hotter.mp4"><img src="promo/preview-video-thicker-copper-runs-hotter.gif" width="55%" alt="Moving preview: a winding's copper gets thicker and its resistance doubles"></a>
 </p>
 
-Full videos: [two transistors that must never meet, 26 seconds](promo/facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 19 seconds](promo/facebook-video-thicker-copper-runs-hotter.mp4). Both have sound.
+Full videos: [two transistors that must never meet, 28 seconds](promo/facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 21 seconds](promo/facebook-video-thicker-copper-runs-hotter.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

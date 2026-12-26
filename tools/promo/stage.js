@@ -44,11 +44,12 @@
   S.show = (f) => {
     for (const e of S.fig.querySelectorAll(".tags em")) if (/ [pfa]A$/.test(e.textContent)) e.textContent = "0 A"; // rounding noise around zero
     const vis = (q, o, dy = 0) => { const e = typeof q === "string" ? $(q) : q; e.style.setProperty("opacity", o, "important"); if (e.id) e.style.translate = `0 ${dy}px`; };
-    const T = $("#ptitle"); if (T.__h !== f.title) { put("#ptitle", `<span>${f.title}</span>`); T.__h = f.title; T.style.fontSize = ""; const w = T.firstChild.offsetWidth, W = T.clientWidth; if (w > W) T.style.fontSize = Math.floor(parseFloat(getComputedStyle(T).fontSize) * W / w) + "px"; } vis("#ptitle", f.o * f.to, (1 - f.to) * 26);
+    const T = $("#ptitle"); if (T.__h !== f.title) { put("#ptitle", `<span>${f.title}</span>`); T.__h = f.title; T.style.fontSize = ""; const w = T.firstChild.offsetWidth, W = T.clientWidth; if (w > W) T.style.setProperty("font-size", Math.floor(parseFloat(getComputedStyle(T).fontSize) * W / w) + "px", "important"); } vis("#ptitle", f.o * f.to, (1 - f.to) * 26);
     put("#pstat", f.stats.map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join("")); vis("#pstat", f.o);
     if (f.slider) put("#pctl", `<p><span>${f.slider.label}</span><b>${f.slider.value}</b></p><i><u style="width:${(f.slider.x * 100).toFixed(2)}%"></u><s style="left:${(f.slider.x * 100).toFixed(2)}%"></s></i>`);
     else if (f.pick) put("#pctl", `<p><span>${f.pick.label}</span></p><div class="seg">${f.pick.options.map((x, i) => `<em class="${i === f.pick.on ? "on" : ""}">${x}</em>`).join("")}</div>`);
     else put("#pctl", "");
+    if (f.pop) { $("#ptitle").style.scale = f.pop; S.fig.style.setProperty("scale", f.push, "important"); }
     vis("#pctl", f.o); put("#pfoot", f.foot || ""); vis("#pfoot", f.o * (f.fo ?? 1)); vis(S.fig, f.o);
   };
 })();

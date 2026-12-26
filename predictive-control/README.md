@@ -12,7 +12,7 @@ An interactive lesson on model predictive control, the method that tries every s
 <a href="promo/facebook-video-one-step-late.mp4"><img src="promo/preview-video-one-step-late.gif" width="55%" alt="Moving preview: a controller that answers one step late draws a rough current until it predicts further"></a>
 </p>
 
-Full videos: [try every move, 25 seconds](promo/facebook-reel-try-every-move.mp4) and [one step late, 19 seconds](promo/facebook-video-one-step-late.mp4). Both have sound.
+Full videos: [try every move, 27 seconds](promo/facebook-reel-try-every-move.mp4) and [one step late, 21 seconds](promo/facebook-video-one-step-late.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

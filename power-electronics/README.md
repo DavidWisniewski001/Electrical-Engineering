@@ -16,7 +16,7 @@ An interactive lesson on power electronics that follows all 23 chapters of a sta
 <a href="promo/facebook-video-the-hot-neutral.mp4"><img src="promo/preview-video-the-hot-neutral.gif" width="55%" alt="Moving preview: the neutral bar of a balanced panel glows as the loads turn into computer power supplies"></a>
 </p>
 
-Full videos: [turn a voltage upside down, 25 seconds](promo/facebook-reel-turn-a-voltage-upside-down.mp4) and [the hot neutral, 19 seconds](promo/facebook-video-the-hot-neutral.mp4). Both have sound.
+Full videos: [turn a voltage upside down, 27 seconds](promo/facebook-reel-turn-a-voltage-upside-down.mp4) and [the hot neutral, 21 seconds](promo/facebook-video-the-hot-neutral.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

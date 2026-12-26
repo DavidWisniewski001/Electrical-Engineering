@@ -14,7 +14,7 @@ An interactive lesson on Maxwell's equations: 26 lessons, one for each drawn mac
 <a href="promo/facebook-video-measure-5000-amps.mp4"><img src="promo/preview-video-measure-5000-amps.gif" width="55%" alt="Moving preview: a busbar slides off center inside a coil and the reading stays at 514 millivolts"></a>
 </p>
 
-Full videos: [crank a generator, 25 seconds](promo/facebook-reel-crank-a-generator.mp4) and [measure 5000 amps, 19 seconds](promo/facebook-video-measure-5000-amps.mp4). Both have sound.
+Full videos: [crank a generator, 27 seconds](promo/facebook-reel-crank-a-generator.mp4) and [measure 5000 amps, 21 seconds](promo/facebook-video-measure-5000-amps.mp4). Both have music.
 
 Pictures and a post to share are in the [promo folder](promo).
 

@@ -4,14 +4,16 @@ For Facebook. Both videos have original music and sound effects, and both still 
 
 | File | What it is |
 |---|---|
-| `facebook-reel-time-a-twist.mp4` | Reel with sound, 28 seconds, 1080 × 1920 |
-| `facebook-video-plc-reading.mp4` | Feed video with sound, 22 seconds, 1080 × 1350 |
+| `facebook-reel-time-a-twist.mp4` | Reel with music, 30 seconds, 1080 × 1920 |
+| `facebook-video-plc-reading.mp4` | Feed video with music, 24 seconds, 1080 × 1350 |
 | `facebook-1-time-a-twist.png` | Picture: a magnetostrictive sensor at work |
 | `facebook-2-six-sensors.png` | Picture: the six sensors |
 | `facebook-3-plc-reading.png` | Picture: a PLC input pulling a reading down |
 | `facebook-4-cut-the-power.png` | Picture: an encoder after a power cut |
 | `facebook-post.txt` | The post text |
 | `preview-*.gif` | Small moving previews for the README pages |
+
+The hook is added last, by `film.py older` in [`tools/promo`](../../tools/promo).
 
 ## Videos
 

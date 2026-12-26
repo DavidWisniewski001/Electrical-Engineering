@@ -1,11 +1,11 @@
 # Promo material
 
-For Facebook. Both videos have sound, and both still make sense on mute. The held note follows a reading on screen: when the number rises, so does the note.
+For Facebook. Both videos open with a 2-second hook and have original music, made in code by `tools/promo/music.py`, so there is nothing to license. Both still make sense on mute.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-tune-a-tank.mp4` | Reel with sound, 25 seconds, 1080 × 1920 |
-| `facebook-video-hold-100-volts.mp4` | Feed video with sound, 19 seconds, 1080 × 1350 |
+| `facebook-reel-tune-a-tank.mp4` | Reel with music, 27 seconds, 1080 × 1920 |
+| `facebook-video-hold-100-volts.mp4` | Feed video with music, 21 seconds, 1080 × 1350 |
 | `facebook-1-tune-a-tank.png` | Picture: a coil, a capacitor and a load on a board at resonance, with 263 volts on the coil |
 | `facebook-2-switch-at-zero.png` | Picture: a Class E inverter whose transistor turns on at zero volts |
 | `facebook-3-shift-the-timing.png` | Picture: two bridges 84 degrees apart, giving the load 55 watts |
@@ -25,7 +25,7 @@ Click a preview to open the full video.
 <a href="facebook-video-hold-100-volts.mp4"><img src="preview-video-hold-100-volts.gif" width="55%" alt="Moving preview: a converter's output climbs from 100 to 169 volts, then comes back"></a>
 </p>
 
-Full videos: [tune a tank, 25 seconds](facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 19 seconds](facebook-video-hold-100-volts.mp4). Both have sound.
+Full videos: [tune a tank, 27 seconds](facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 21 seconds](facebook-video-hold-100-volts.mp4). Both have music.
 
 ## Pictures
 

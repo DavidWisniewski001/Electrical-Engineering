@@ -1,17 +1,19 @@
 # Promo material
 
-For Facebook. The videos have no sound.
+For Facebook. Both videos open with a 2-second hook and have original music, so there is nothing to license.
 
 | File | What it is |
 |---|---|
-| `facebook-reel-inside-a-motor.mp4` | Reel, 26 seconds, 1080 × 1920 |
-| `facebook-video-build-a-motor.mp4` | Feed video, 21 seconds, 1080 × 1350 |
+| `facebook-reel-inside-a-motor.mp4` | Reel, 28 seconds, 1080 × 1920 |
+| `facebook-video-build-a-motor.mp4` | Feed video, 23 seconds, 1080 × 1350 |
 | `facebook-1-inside-a-motor.png` | Picture: inside a running motor |
 | `facebook-2-eight-benches.png` | Picture: the eight test benches |
 | `facebook-3-build-a-motor.png` | Picture: building a motor in four steps |
 | `facebook-4-four-languages.png` | Picture: the course in four languages |
 | `facebook-post.txt` | The post text |
 | `preview-*.gif` | Small moving previews for the README pages |
+
+The hook and the music are added last, by `film.py older` in [`tools/promo`](../../tools/promo).
 
 ## Videos
 
@@ -22,7 +24,7 @@ Click a preview to open the full video.
 <a href="facebook-video-build-a-motor.mp4"><img src="preview-video-build-a-motor.gif" width="55%" alt="Moving preview: a motor is built step by step from a block of steel"></a>
 </p>
 
-Full videos: [inside a running motor, 26 seconds](facebook-reel-inside-a-motor.mp4) and [build a motor, 21 seconds](facebook-video-build-a-motor.mp4).
+Full videos: [inside a running motor, 28 seconds](facebook-reel-inside-a-motor.mp4) and [build a motor, 23 seconds](facebook-video-build-a-motor.mp4).
 
 ## Pictures
 

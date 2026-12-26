@@ -9,7 +9,7 @@ An interactive circuit analysis lesson. Every circuit is solved as you change it
 <a href="promo/facebook-video-ghost-voltage.mp4"><img src="promo/preview-video-ghost-voltage.gif" width="55%" alt="Moving preview: a meter reads 60 volts on a cut wire until a load is added"></a>
 </p>
 
-Full videos: [circuits you can move, 30 seconds](promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 22 seconds](promo/facebook-video-ghost-voltage.mp4). Both have sound.
+Full videos: [circuits you can move, 32 seconds](promo/facebook-reel-circuits-you-can-move.mp4) and [ghost voltage, 24 seconds](promo/facebook-video-ghost-voltage.mp4). Both have music.
 
 <p>
 <img src="promo/facebook-1-slide-a-resistor.png" width="48%" alt="A drawn bench with a supply, two sliding resistors and three meters">
