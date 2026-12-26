@@ -119,7 +119,7 @@ const MISS = {
   design: [["Block ω = 3 completely.", () => pzPart(3) < .001 && PZ.p1[0] < 0], ["Make a sharp peak at ω = 4 that is at least ten times taller than at ω = 8.", () => PZ.p1[0] < 0 && pzPart(4) > .97 && pzPart(8) < .1], ["Pass everything up to ω = 1 and hold ω = 3 at 70.7%, with one pair of poles.", () => !PZ.on.z && !PZ.on.p2 && PZ.p1[0] < 0 && near(pzPart(3), Math.SQRT1_2, .03) && pzPart(1) > .97 && pzPart(0) > .97], ["Silence the whistle and keep at least 90% of every part of the note.", () => notchGain(HUM[0]) < .02 && Math.min(...NOTE.map(([f]) => notchGain(f))) >= .9]],
   radio: [["Find the smallest carrier level that keeps the envelope above zero.", () => mode("u-x", "tone") && near(num("u-a"), 1)], ["Get the receiver's copy within 25%.", () => AM.err < .25], ["Keep the carrier strong, but make the detector too slow to follow.", () => num("u-a") >= 1 && AM.err > .4]],
   dft: [["Keep the wave at 0.3π and get one clean bar.", () => near(num("t-f"), .3) && !mode("t-two", "1") && mode("t-w", "rect") && num("t-n") % 20 === 0], ["Separate two waves that are 0.1π apart or less.", twoPeaks], ["Leave the wave off the bars, and use the window to push far-away leakage under 2%.", () => { const t = num("t-f") * DF.N / 2; return mode("t-w", "ham") && Math.abs(t - Math.round(t)) > .2 && DF.bars.every((a, k) => Math.abs(k - t) < 4 || a < .02) && DF.N >= 20; }]],
-  ...MISS2,
+  ...MISS2, ...MISS3,
 };
 const MIDS = Object.entries(MISS).flatMap(([s, l]) => l.map((_, i) => `m-${s}-${i}`));
 function missions(st) { if (!missions.ready) return; MISS[st]?.forEach(([, test], i) => { const id = `m-${st}-${i}`; if (done.has(id) || !test()) return; finish(id); $(id).toggleAttribute("data-ok", true); $(id).classList.add("new"); }); }

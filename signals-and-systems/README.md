@@ -37,29 +37,36 @@ Download [signals-and-systems.html](signals-and-systems.html) and open it in a b
 | Harmonics | Building a wave from sinusoids, drawing your own, hearing the result, and the integral behind each bar |
 | Filters | Frequency response and cutoff, worked out from the differential equation, and the Fourier transform |
 | Stability | Poles on the round map and on the s-plane, and the Laplace transform |
+| Energy | Energy, average power and RMS |
 | Laplace | Partial fractions, the transform rules, zeros on top of poles |
 | Feedback | Block diagrams, closed loops, circuits as impedances, op-amp amplifiers and integrators |
 | Bode plots | Decibels, straight-line plots, phase and phase margin |
 | One-time signals | The Fourier transform: width, delay, moving a spectrum, energy |
+| Phase | Sizes from one shape and phases from another, for signals and for pictures |
 | z-transform | Region of convergence, inverse transforms, difference equations with a past |
 | Build one | Set five numbers to make a digital system and watch it run |
 | Car ride | A quarter-car suspension rig on curbs, potholes and washboard roads: natural frequency and damping |
 | Balance | An inverted pendulum: hold it up by hand, then with proportional and integral feedback |
+| Motor | A telescope on a turntable: two gains, two poles, wind |
 | State space | Two water tanks: state, matrices, eigenvalues and paths in the state plane |
 | Filter design | Drag poles and zeros and watch the frequency response, then take a whistle out of a note by ear |
 | Radio | Amplitude modulation, sidebands and an envelope detector you can listen to |
 | Spectrum | The DFT, leakage, windows and telling two close frequencies apart |
 | Arrows | The DTFT as arrows laid end to end, the FFT and circular convolution |
+| Inside the FFT | An 8-sample butterfly diagram you can trace back |
 | Echo and noise | Deconvolution, comb filters and cleaning a signal with a threshold |
 | Digital filters | FIR filters by windowing, IIR filters by sampling and by the bilinear transform |
+| Rates and bits | Downsampling, upsampling, bits and oversampling |
 | Find a pulse | Correlation, spectrograms and changing the sampling rate |
+| Heartbeat | Autocorrelation and matched filters |
 | Pictures | Kernels you can draw under, edges, blur, and restoring a blurred picture |
+| Stripes | The frequencies inside a picture |
 | Wavelets | The Haar transform, compression and compressed sensing |
 | What next | Which Fourier tool to use, a table from book chapters to steps, and the symbols |
 
-There are 131 problems in all:
+There are 146 problems in all:
 
-- **115 live problems**, most with numbers from Ulaby and Yagle and a few from Sundararajan. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, press **Test me** for fresh numbers, or press **Match it** to find the hidden numbers behind a dashed curve. Six problems have no curve that changes, so they skip Match it.
+- **130 live problems**, most with numbers from Ulaby and Yagle and a few from Sundararajan. Drag any value and the plot, the answers and the working follow. Predict what will happen before you look, press **Test me** for fresh numbers, or press **Match it** to find the hidden numbers behind a dashed curve. Six problems have no curve that changes, so they skip Match it.
 - **16 practice problems** with hints and full working.
 
 Each step also has goals to reach with the controls ("Find it yourself") and a quick check. Your progress is saved in your browser only.
@@ -87,7 +94,8 @@ node test-live.mjs
 | `chapters.mjs` | The words and layout of the 12 steps from Laplace to wavelets |
 | `labs2.js` | Everything that moves in those 12 steps, and their missions |
 | `rigs2.mjs` | The two water tanks |
-| `live.js`, `live2.js`, `live3.js` | The 115 live problems: one entry each, with the model, plot, working and the book's printed answer |
+| `chapters2.mjs`, `labs3.js`, `rigs3.mjs` | The seven steps from Energy to Stripes: words, moving parts, and the telescope |
+| `live.js`, `live2.js`, `live3.js`, `live4.js` | The 130 live problems: one entry each, with the model, plot, working and the book's printed answer |
 | `labs.js` | The car ride, balance, filter design, radio and spectrum steps, and the missions |
 | `finish.js` | Quick checks, score and start-up |
 | `test-live.mjs` | Checks every live problem against the book, every slider at both ends, and that every mission can be reached |

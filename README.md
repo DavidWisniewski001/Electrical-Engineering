@@ -10,7 +10,7 @@
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines, in four languages |
 | [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
-| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with five drawn machines, sound and 131 problems, in four languages |
+| [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with six drawn machines, sound and 146 problems, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change, in four languages |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting, push-pull, forward, bridge, flyback, current-fed and resonant thyristor supplies and on transformers, chokes, transistor drive, magnetic amplifiers, snubbers, feedback loops, resonant converters, power factor correction, lamp ballasts and small regulators, with waveforms at every part and 78 problems you can change |
 

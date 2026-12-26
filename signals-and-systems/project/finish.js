@@ -1,5 +1,5 @@
 for (const el of document.querySelectorAll(".plot[data-d]")) { redraw[el.dataset.d](); sizes.observe(el); }
-redraw.sgram(); redraw.image(); redraw.restore();
+redraw.sgram(); redraw.image(); redraw.restore(); redraw.swap(); redraw.waves2(); redraw.mask();
 
 // ---------- quick checks ----------
 const QUIZ = {
@@ -29,6 +29,13 @@ const QUIZ = {
   corr: ["You double the length of a radar pulse and keep its height. What happens to the correlation peak?", [["It doubles, while the noise grows less", "Yes. The noise grows only by about 1.4, so the peak stands out more."], ["Nothing", "Twice as many matching products are added up."], ["Both double", "Noise is random, so much of it cancels."]], 0],
   image: ["A kernel's nine numbers add up to zero. What does it do to a plain wall?", [["Makes it darker by half", "That needs a sum of one half."], ["Leaves it alone", "That needs a sum of 1."], ["Turns it into nothing", "Yes. Only changes in brightness survive."]], 2],
   wavelet: ["Why do wavelets describe a sudden jump with so few numbers?", [["Each wavelet is short, so only those near the jump notice it", "Yes. The rest come out as zero."], ["They ignore jumps", "They catch jumps very well."], ["They use bigger numbers", "Size isn't the point. What counts is how many are not zero."]], 0],
+  energy: ["You double a voltage across a heater. What happens to the heat?", [["It doubles", "The current doubles too, so both double."], ["It goes up four times", "Yes. Power goes with the square of the voltage."], ["It stays the same", "More voltage always means more heat in a resistor."]], 1],
+  phase: ["Two signals have spectra of exactly the same size. Must they look alike?", [["Yes", "A click and a long hiss can share the same sizes."], ["No", "Yes, that's right: they needn't. The phases can differ, and they set the shape."], ["Only if they are short", "Length makes no difference here."]], 1],
+  motor: ["The telescope stops a little short because of the wind. What removes the error completely?", [["More braking", "Braking works against speed. When it stands still, there is no speed."], ["A larger pull", "That makes the error smaller, never zero."], ["A term that adds up the error over time", "Yes. It keeps growing until the error is gone."]], 2],
+  fft: ["A record grows from 1024 to 2048 samples. How much more work is the FFT?", [["A little over twice as much", "Yes. From 5120 to 11264 multiplications."], ["Four times as much", "That is the plain DFT."], ["The same", "There is one more stage, and each stage has twice as many butterflies."]], 0],
+  rates: ["You want to throw away two samples out of three. What comes first?", [["A filter that removes the top two thirds of the band", "Yes. What it removes would have folded back."], ["Nothing, just throw them away", "Anything high would land on a wrong pitch."], ["A filter afterward", "By then the false tones are mixed in, and no filter can tell them apart."]], 0],
+  heart: ["The peaks in the autocorrelation are at 0.8 s, 1.6 s and 2.4 s. What is the heart rate?", [["25 a minute", "That uses the third peak."], ["75 a minute", "Yes. 60 divided by 0.8."], ["150 a minute", "That would need a peak at 0.4 s."]], 1],
+  waves2: ["You turn a photo on its side. What happens to its spectrum?", [["It turns with the photo", "Yes. Upright stripes become level ones, so their squares move too."], ["Nothing", "Direction is part of the frequency of a stripe."], ["It gets wider", "That would need finer detail."]], 0],
   stability: ["A system has poles at distances 0.5 and 1.02 from the centre. Is it stable?", [["Yes, the average is under 1", "Averages don't help. The growing part never stops growing."], ["Yes, 1.02 is close enough", "It grows only 2% a step, but after 100 steps that is more than 7 times larger."], ["No", "Right. One pole outside the circle is enough to make it run away."]], 2],
 };
 const finish = (id) => { done.add(id); try { localStorage.setItem("signals-lesson-done", JSON.stringify([...done])); } catch {} score(); };
@@ -43,10 +50,10 @@ const mark = () => { let k = 0; spots.forEach((s, i) => { if (s.getBoundingClien
 addEventListener("scroll", mark, { passive: true }); mark();
 
 // ---------- start in the reader's language, and redraw every label when it changes ----------
-I18N.on(() => { shows.forEach((f) => f()); crank.draw(); bench.draw(); for (const el of document.querySelectorAll(".plot[data-d]")) redraw[el.dataset.d](); redraw.sgram(); redraw.image(); redraw.restore(); score(); mark(); });
+I18N.on(() => { shows.forEach((f) => f()); crank.draw(); bench.draw(); for (const el of document.querySelectorAll(".plot[data-d]")) redraw[el.dataset.d](); redraw.sgram(); redraw.image(); redraw.restore(); redraw.swap(); redraw.waves2(); redraw.mask(); score(); mark(); });
 for (const p of [QUIZ, PROBS]) (function walk(o) { for (const [k, v] of Object.entries(o)) if (typeof v === "string" && !["eq", "run", "id", "ref"].includes(k) && /\p{L}{2,}|\d/u.test(v)) I18N.seen.add(v); else if (v && typeof v === "object" && k !== "tool") walk(v); })(p);
 for (const l of Object.values(LIVE).flat()) for (const s of ((g) => [l.q, l.t, l.n, g.xl, ...(g.cap ?? []), ...l.v.map((x) => x[0]), ...l.o.map((o) => o[0]), ...[...l.v.map((x) => x[2]), ...l.o.map((o) => o[1])].filter((u) => /^(years|samples|steps|million\/s)$/.test(u))])(l.g(l.v.map((x) => x[6])))) if (s && /\p{L}{2,}/u.test(s)) I18N.seen.add(s);
 for (const t of ["This one is from Sundararajan.", "The numbers are ours. The method is in the section named beside the problem.", ...Object.values(RULE).map((r) => r[2])]) I18N.seen.add(t);
 for (const l of Object.values(MISS).flat()) I18N.seen.add(l[0]);
-missions.ready = true; window.lessonTest = { LIVE, PZ, PEN, AM, done, rootsOf, CO, TK, NT, EC, FR, RS, WV, CS, IM, haar };
+missions.ready = true; window.lessonTest = { LIVE, PZ, PEN, AM, done, rootsOf, CO, TK, NT, EC, FR, RS, WV, CS, IM, haar, MO, PH, SW, FY, RATE, BT, HE, BE, W2, MK, EN };
 { const l = I18N.wanted(); if (l !== "en") I18N.apply(l); }

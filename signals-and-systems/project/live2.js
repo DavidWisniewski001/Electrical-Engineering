@@ -1,7 +1,7 @@
 // ---------- live problems, second set: the rest of both books. Same shape as in live.js; src names the book if it isn't Ulaby and Yagle ----------
 const SU = "Sundararajan", simStep = (a3, a2, a1, a0, b2, b1, b0) => { const N = 3000, h = 30 / N, y = [0]; let q = [0, 0, 0]; const f = ([p, u, w]) => [u, w, (1 - a0 * p - a1 * u - a2 * w) / a3]; for (let i = 0; i < N; i++) { const k1 = f(q), k2 = f(q.map((v, j) => v + h / 2 * k1[j])); q = q.map((v, j) => v + h * k2[j]); y.push(clamp(b0 * q[0] + b1 * q[1] + b2 * q[2], -20, 20)); } return (t) => y[clamp(Math.round(t / h), 0, N)]; };
 const quad = (b, c) => { const d = b * b - 4 * c; return d >= 0 ? [(-b + Math.sqrt(d)) / 2, (-b - Math.sqrt(d)) / 2, 0] : [-b / 2, -b / 2, Math.sqrt(-d) / 2]; }; // roots of s² + bs + c: right, left, wobble
-const free2 = ([p, q, w]) => (t) => w ? E(p * t) * Math.cos(w * t) : Math.abs(p - q) < 1e-6 ? E(p * t) * (1 - p * t) : (p * E(q * t) - q * E(p * t)) / (p - q);
+const free2 = ([p, q, w]) => (t) => w ? E(p * t) * (Math.cos(w * t) - p / w * Math.sin(w * t)) : Math.abs(p - q) < 1e-6 ? E(p * t) * (1 - p * t) : (p * E(q * t) - q * E(p * t)) / (p - q);
 const dBof = (x) => 20 * Math.log10(Math.max(1e-6, x)), recur = (f, n) => { const y = {}; for (let i = 0; i <= n; i++) y[i] = clamp(f(i, (k) => y[k] ?? 0), -1e6, 1e6); return y; };
 const more = (st, list) => { LIVE[st] = [...(LIVE[st] ?? []), ...list]; for (const p of list) ITEMS[p.id] = p; };
 more("rules", [
