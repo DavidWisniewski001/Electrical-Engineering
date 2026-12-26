@@ -117,3 +117,9 @@ The models are the book's: ideal waveforms, averaged behavior, constant device v
 Problem and page numbers follow Robert W. Erickson and Dragan Maksimović, *Fundamentals of Power Electronics*, third edition (Springer, 2020). The wording, drawings and solutions here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder. The Barlow fonts in `project/fonts` are under the SIL Open Font License, in `OFL.txt` of that folder.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics* (3rd edition, Springer, 2020): [Springer](https://doi.org/10.1007/978-3-030-43881-4)

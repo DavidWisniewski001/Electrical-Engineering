@@ -107,3 +107,9 @@ Switches are ideal, with no dead time or losses, and coils and iron don't satura
 Section, equation and page numbers follow Jose Rodriguez and Patricio Cortes, *Predictive Control of Power Converters and Electrical Drives* (Wiley, 2012). The wording, drawings and solutions here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license. The fonts in `project/fonts` are under the SIL Open Font License. Both licenses are in those folders.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- J. Rodriguez and P. Cortes, *Predictive Control of Power Converters and Electrical Drives* (Wiley, 2012): [Wiley](https://www.wiley.com/en-us/Predictive+Control+of+Power+Converters+and+Electrical+Drives-p-9781119963981)

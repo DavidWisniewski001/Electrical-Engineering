@@ -92,7 +92,7 @@ Full videos: [crank a generator, 27 seconds](maxwells-equations/promo/facebook-r
 
 ## Power electronics
 
-Drag a part to change it, damp a filter, or watch a neutral bar overheat on a balanced panel. In the live lab, kick a running converter, tune its controller or blow its fuse. The lesson covers all 23 chapters of a standard textbook, from the first switch to soft switching. It is free and works offline, in English. [Open the lesson folder](power-electronics) to download it.
+Drag a part to change it, damp a filter, or watch a neutral bar overheat on a balanced panel. In the live lab, kick a running converter, tune its controller or blow its fuse. The lesson covers all 23 chapters of *Fundamentals of Power Electronics* by R. W. Erickson and D. Maksimović (3rd edition, Springer, 2020), from the first switch to soft switching. It is free and works offline, in English. [Open the lesson folder](power-electronics) to download it.
 
 <p>
 <a href="power-electronics/promo/facebook-reel-turn-a-voltage-upside-down.mp4"><img src="power-electronics/promo/preview-reel-turn-a-voltage-upside-down.gif" width="38%" alt="Moving preview: a converter turns 30 volts into minus 90, a hot transistor cools when it switches, and uneven pulses settle"></a>
@@ -129,7 +129,7 @@ Full videos: [from the plant to your outlet, 28 seconds](power-engineering/promo
 
 ## Predictive control
 
-Take the controller's seat and pick the switch positions yourself, then see how a machine that tries them all does better. Change any number in a problem and watch the inverter, rectifier or motor follow. The lesson covers all 13 chapters of a standard textbook. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](predictive-control) to download it.
+Take the controller's seat and pick the switch positions yourself, then see how a machine that tries them all does better. Change any number in a problem and watch the inverter, rectifier or motor follow. The lesson covers all 13 chapters of *Predictive Control of Power Converters and Electrical Drives* by J. Rodriguez and P. Cortes (Wiley, 2012). It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](predictive-control) to download it.
 
 <p>
 <a href="predictive-control/promo/facebook-reel-try-every-move.mp4"><img src="predictive-control/promo/preview-reel-try-every-move.gif" width="38%" alt="Moving preview: a voltage vector turns, a rough current smooths out, and a servo reverses sooner"></a>
@@ -148,7 +148,7 @@ Full videos: [try every move, 27 seconds](predictive-control/promo/facebook-reel
 
 ## Resonant converters
 
-Drag a coil, lighten a load, or shift two bridges in time, and watch the current, heat and voltage follow. The lesson covers every chapter with a circuit in a standard textbook, from the first LC tank to closed-loop control. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](resonant-converters) to download it.
+Drag a coil, lighten a load, or shift two bridges in time, and watch the current, heat and voltage follow. The lesson covers every chapter with a circuit in *Resonant Power Converters* by M. K. Kazimierczuk and D. Czarkowski (2nd edition, Wiley, 2011), from the first LC tank to closed-loop control. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](resonant-converters) to download it.
 
 <p>
 <a href="resonant-converters/promo/facebook-reel-tune-a-tank.mp4"><img src="resonant-converters/promo/preview-reel-tune-a-tank.gif" width="38%" alt="Moving preview: a coil and capacitor reach resonance, a switch turns on at zero volts, and two bridges cancel"></a>
@@ -186,7 +186,7 @@ Full videos: [signals from zero, 31 seconds](signals-and-systems/promo/facebook-
 
 ## Substation automation
 
-Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of a standard textbook, from the switchyard to IEC 61850 files. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](substation-automation) to download it.
+Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of *Substation Automation Systems: Design and Implementation* by E. Padilla (Wiley, 2016), from the switchyard to IEC 61850 files. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](substation-automation) to download it.
 
 <p>
 <a href="substation-automation/promo/facebook-reel-one-jammed-breaker.mp4"><img src="substation-automation/promo/preview-reel-one-jammed-breaker.gif" width="38%" alt="Moving preview: a jammed breaker costs two circuits, 42 copper cables become six fibre ones, and a hub fails"></a>
@@ -205,7 +205,7 @@ Full videos: [one jammed breaker, 30 seconds](substation-automation/promo/facebo
 
 ## Switching power supplies
 
-Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Watch a push-pull walk its core toward saturation, and stop it. Let both transistors of a half bridge conduct at once and see what the supply does. Then design the chokes and see why thicker copper can run hotter, and tame the voltage spike when the transistor lets go. Close the feedback loop, take some gain away, and see it start to oscillate. Strike a lamp, ride through a power cut, and let a regulator fall asleep at light load. The lesson has problems on all 17 chapters of a standard textbook, and 234 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
+Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Watch a push-pull walk its core toward saturation, and stop it. Let both transistors of a half bridge conduct at once and see what the supply does. Then design the chokes and see why thicker copper can run hotter, and tame the voltage spike when the transistor lets go. Close the feedback loop, take some gain away, and see it start to oscillate. Strike a lamp, ride through a power cut, and let a regulator fall asleep at light load. The lesson has problems on all 17 chapters of *Switching Power Supply Design* by A. Pressman, K. Billings and T. Morey (3rd edition, McGraw-Hill, 2009), and 234 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
 
 <p>
 <a href="switching-power-supplies/promo/facebook-reel-two-transistors-that-must-never-meet.mp4"><img src="switching-power-supplies/promo/preview-reel-two-transistors-that-must-never-meet.gif" width="38%" alt="Moving preview: two transistors overlap and short a supply, a boost choke works harder, and a lamp is held back by a capacitor"></a>
@@ -220,3 +220,23 @@ Full videos: [two transistors that must never meet, 28 seconds](switching-power-
 <img src="switching-power-supplies/promo/facebook-3-hold-the-lamp-back.png" width="48%" alt="A lamp in series with a small ballast capacitor">
 <img src="switching-power-supplies/promo/facebook-4-thicker-copper.png" width="48%" alt="A cut-open foil winding with current crowding at the faces of each layer">
 </p>
+
+## Get the books
+
+These lessons are unofficial study aids. They aren't affiliated with or endorsed by the authors or publishers, and they don't replace the books. Please buy from the original publisher:
+
+- [circuit-analysis](circuit-analysis): S. T. Karris, *Circuit Analysis I with MATLAB Computing and Simulink/SimPowerSystems Modeling* (Orchard Publications, 2009, ISBN 978-1-934404-17-1). No publisher sales page was found.
+- [circuit-analysis](circuit-analysis): C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits* (McGraw Hill): [McGraw Hill](https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html)
+- [electrical-machines-course](electrical-machines-course): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
+- [linear-position-sensors](linear-position-sensors): D. S. Nyce, *Linear Position Sensors: Theory and Application* (Wiley, 2004): [Wiley](https://www.wiley.com/en-us/Linear+Position+Sensors%3A+Theory+and+Application-p-9780471474272)
+- [maxwells-equations](maxwells-equations): R. Fitzpatrick, *Maxwell’s Equations and the Principles of Electromagnetism* (Infinity Science Press, 2008, ISBN 978-1-934015-20-9): [author’s page (no publisher sales page found)](https://farside.ph.utexas.edu/Books/Maxwell/Maxwell.html)
+- [power-electronics](power-electronics): R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics* (3rd edition, Springer, 2020): [Springer](https://doi.org/10.1007/978-3-030-43881-4)
+- [power-engineering](power-engineering): W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013): [Wiley](https://www.wiley.com/en-us/Transformers+and+Inductors+for+Power+Electronics:+Theory,+Design+and+Applications-p-9781119950578)
+- [power-engineering](power-engineering): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
+- [predictive-control](predictive-control): J. Rodriguez and P. Cortes, *Predictive Control of Power Converters and Electrical Drives* (Wiley, 2012): [Wiley](https://www.wiley.com/en-us/Predictive+Control+of+Power+Converters+and+Electrical+Drives-p-9781119963981)
+- [resonant-converters](resonant-converters): M. K. Kazimierczuk and D. Czarkowski, *Resonant Power Converters* (2nd edition, Wiley, 2011): [Wiley](https://www.wiley.com/en-us/Resonant+Power+Converters,+2nd+Edition-p-9780470905388)
+- [signals-and-systems](signals-and-systems): D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008): [Wiley](https://www.wiley.com/en-us/A+Practical+Approach+to+Signals+and+Systems-p-9780470823545)
+- [signals-and-systems](signals-and-systems): A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011): [CRC Press](https://www.crcpress.com/Signals-and-Systems-Laboratory-with-MATLAB/Palamides-Veloni/9781439830550)
+- [signals-and-systems](signals-and-systems): F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications* (2nd edition, Michigan Publishing, 2024): [Michigan Publishing](https://services.publishing.umich.edu/Books/S/Signals-and-Systems2)
+- [substation-automation](substation-automation): E. Padilla, *Substation Automation Systems: Design and Implementation* (Wiley, 2016): [Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118987216)
+- [switching-power-supplies](switching-power-supplies): A. Pressman, K. Billings and T. Morey, *Switching Power Supply Design* (3rd edition, McGraw-Hill, 2009): [McGraw Hill](https://www.mhprofessional.com/9780071482721-usa-switching-power-supply-design-3rd-ed-group)

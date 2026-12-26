@@ -51,3 +51,10 @@ This is a teaching model. Ratings, distances and loads are example values, and t
 The magnetics pages follow the topics of W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013). The machines page follows J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion*. The words, drawings and calculations here are new, and neither book is included.
 
 The drawing kit in `project/kit` and the checking tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.
+
+## Get the books
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the books. Please buy from the original publisher:
+
+- W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013): [Wiley](https://www.wiley.com/en-us/Transformers+and+Inductors+for+Power+Electronics:+Theory,+Design+and+Applications-p-9781119950578)
+- J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)

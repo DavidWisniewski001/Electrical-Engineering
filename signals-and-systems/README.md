@@ -118,3 +118,11 @@ The live problems, and the steps from Laplace to wavelets, follow F. T. Ulaby an
 Two printed results there don't hold up. In Examples 2-17(c) and 2-18(b), the underdamped car responses don't satisfy the book's own equation 2.158. The lesson uses the corrected response and says so on that problem. Exercise 5-9(c) prints an angle of −36.9°, but part (b) of the same exercise gives a circuit whose angle is −53.1°.
 
 The drawing kit in `project/kit` and the browser tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.
+
+## Get the books
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the books. Please buy from the original publisher:
+
+- D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008): [Wiley](https://www.wiley.com/en-us/A+Practical+Approach+to+Signals+and+Systems-p-9780470823545)
+- A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011): [CRC Press](https://www.crcpress.com/Signals-and-Systems-Laboratory-with-MATLAB/Palamides-Veloni/9781439830550)
+- F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications* (2nd edition, Michigan Publishing, 2024): [Michigan Publishing](https://services.publishing.umich.edu/Books/S/Signals-and-Systems2)

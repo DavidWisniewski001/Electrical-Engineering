@@ -221,3 +221,9 @@ All 17 chapters are covered, but not every section. Sections 1.3.8, 2.2.7, 2.2.1
 Problem and page numbers follow Abraham Pressman, Keith Billings and Taylor Morey, *Switching Power Supply Design*, third edition (McGraw-Hill, 2009). The wording, drawings and solutions here are new, and the book is not included.
 
 The drawing kit in `project/kit` is under the MIT license, in the `LICENSE` file of that folder. The Barlow typeface in `project/fonts` is under the SIL Open Font License, in `Barlow-OFL.txt`.
+
+## Get the book
+
+This lesson is an unofficial study aid. It isn't affiliated with or endorsed by the authors or publishers, and it doesn't replace the book. Please buy from the original publisher:
+
+- A. Pressman, K. Billings and T. Morey, *Switching Power Supply Design* (3rd edition, McGraw-Hill, 2009): [McGraw Hill](https://www.mhprofessional.com/9780071482721-usa-switching-power-supply-design-3rd-ed-group)
