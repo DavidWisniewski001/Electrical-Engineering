@@ -1,0 +1,21 @@
+An inverter can only do eight things. So why not try all eight on paper, 20,000 times a second, and do the best one?
+
+That's predictive control. It has one catch: the math takes time, so the answer arrives one step late. In this example the tracking error more than doubles, from 0.55 to 1.21 amps. The cure is to predict one step further, and the error drops back to 0.61.
+
+I put together a free lesson where you can try it on inverters, rectifiers and motors.
+
+🎛️ 27 problems, and every boxed number is yours to change
+🕹️ Take the controller's seat and pick the switch positions yourself
+🌎 English, Español, Português and Tagalog
+📴 Works offline once you download it
+
+The problems follow Rodriguez and Cortes's Predictive Control of Power Converters and Electrical Drives. It's an independent study aid, not design data.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the predictive-control folder
+3. Download predictive-control.html and open it in your browser
+
+Work with drives? Tell me what you'd tune first. If you speak Spanish, Portuguese or Tagalog, tell me where the wording could be better.
+
+#PredictiveControl #MotorDrives #PowerElectronics

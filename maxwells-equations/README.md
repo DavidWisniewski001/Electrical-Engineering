@@ -9,6 +9,15 @@ An interactive lesson on Maxwell's equations: 26 lessons, one for each drawn mac
 
 <img src="preview-shield.png" width="98%" alt="A hollow iron ball cut in half, with blue magnetic field lines running around the hollow inside its wall">
 
+<p>
+<a href="promo/facebook-reel-crank-a-generator.mp4"><img src="promo/preview-reel-crank-a-generator.gif" width="38%" alt="Moving preview: a wire loop turns between two magnets and lights a lamp, field lines bend around an iron shell, and a fast electron beams"></a>
+<a href="promo/facebook-video-measure-5000-amps.mp4"><img src="promo/preview-video-measure-5000-amps.gif" width="55%" alt="Moving preview: a busbar slides off center inside a coil and the reading stays at 514 millivolts"></a>
+</p>
+
+Full videos: [crank a generator, 25 seconds](promo/facebook-reel-crank-a-generator.mp4) and [measure 5000 amps, 19 seconds](promo/facebook-video-measure-5000-amps.mp4). Both have sound.
+
+Pictures and a post to share are in the [promo folder](promo).
+
 ## Use it
 
 Download [maxwells-equations.html](maxwells-equations.html) and open it in a browser. It is one file and works offline. The language menu is at the top right. Your language, finished tasks and quiz answers are saved in that browser only.

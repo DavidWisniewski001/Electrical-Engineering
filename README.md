@@ -67,8 +67,18 @@ Full videos: [time a twist in a wire, 28 seconds](linear-position-sensors/promo/
 Crank a generator, hide from a magnetic field inside an iron shell, or try to outrun light, and watch every reading follow. There are 26 lessons, from vector fields to relativity. The lesson is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](maxwells-equations) to download it.
 
 <p>
-<img src="maxwells-equations/preview-generator.png" width="48%" alt="A hand-cranked generator between two magnet poles, with sliders for field, area, speed and resistance">
-<img src="maxwells-equations/preview-rogowski-coil.png" width="48%" alt="A Rogowski coil around a copper busbar that sits off center">
+<a href="maxwells-equations/promo/facebook-reel-crank-a-generator.mp4"><img src="maxwells-equations/promo/preview-reel-crank-a-generator.gif" width="38%" alt="Moving preview: a wire loop turns between two magnets and lights a lamp, field lines bend around an iron shell, and a fast electron beams"></a>
+<a href="maxwells-equations/promo/facebook-video-measure-5000-amps.mp4"><img src="maxwells-equations/promo/preview-video-measure-5000-amps.gif" width="55%" alt="Moving preview: a busbar slides off center inside a coil and the reading stays at 514 millivolts"></a>
+</p>
+
+Full videos: [crank a generator, 25 seconds](maxwells-equations/promo/facebook-reel-crank-a-generator.mp4) and [measure 5000 amps, 19 seconds](maxwells-equations/promo/facebook-video-measure-5000-amps.mp4). Both have sound.
+
+<p>
+<img src="maxwells-equations/promo/facebook-1-crank-a-generator.png" width="48%" alt="A hand-cranked generator with a lit lamp, making 2.71 volts at 60 turns a second">
+<img src="maxwells-equations/promo/facebook-2-hide-from-a-field.png" width="48%" alt="Magnetic field lines bending around the hollow of an iron shell">
+<img src="maxwells-equations/promo/facebook-3-a-fast-electron.png" width="48%" alt="The radiation of an electron at 0.91 times light speed, squeezed along its path">
+<img src="maxwells-equations/promo/facebook-4-measure-5000-amps.png" width="48%" alt="A Rogowski coil around an off-center busbar, reading 514 millivolts">
+<img src="maxwells-equations/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
 </p>
 
 ## Power electronics
@@ -76,8 +86,36 @@ Crank a generator, hide from a magnetic field inside an iron shell, or try to ou
 Drag a part to change it, damp a filter, or watch a neutral bar overheat on a balanced panel. In the live lab, kick a running converter, tune its controller or blow its fuse. The lesson covers all 23 chapters of a standard textbook, from the first switch to soft switching. It is free and works offline, in English. [Open the lesson folder](power-electronics) to download it.
 
 <p>
-<img src="power-electronics/preview-buck-boost.png" width="48%" alt="A buck-boost converter on a circuit board with a scope and two meters, beside its sliders">
-<img src="power-electronics/preview-neutral.png" width="48%" alt="A three-phase panel feeding three computer power supplies, with a neutral bar that glows red">
+<a href="power-electronics/promo/facebook-reel-turn-a-voltage-upside-down.mp4"><img src="power-electronics/promo/preview-reel-turn-a-voltage-upside-down.gif" width="38%" alt="Moving preview: a converter turns 30 volts into minus 90, a hot transistor cools when it switches, and uneven pulses settle"></a>
+<a href="power-electronics/promo/facebook-video-the-hot-neutral.mp4"><img src="power-electronics/promo/preview-video-the-hot-neutral.gif" width="55%" alt="Moving preview: the neutral bar of a balanced panel glows as the loads turn into computer power supplies"></a>
+</p>
+
+Full videos: [turn a voltage upside down, 25 seconds](power-electronics/promo/facebook-reel-turn-a-voltage-upside-down.mp4) and [the hot neutral, 19 seconds](power-electronics/promo/facebook-video-the-hot-neutral.mp4). Both have sound.
+
+<p>
+<img src="power-electronics/promo/facebook-1-minus-volts-out.png" width="48%" alt="A buck-boost converter turning 30 volts into minus 41 volts">
+<img src="power-electronics/promo/facebook-2-switch-dont-throttle.png" width="48%" alt="A series transistor glowing at 500 watts with 50 percent efficiency">
+<img src="power-electronics/promo/facebook-3-uneven-pulses.png" width="48%" alt="A scope showing uneven current pulses in a boost converter">
+<img src="power-electronics/promo/facebook-4-the-hot-neutral.png" width="48%" alt="A balanced panel with 84 amps in each phase and 146 amps in the neutral">
+</p>
+
+## Power engineering
+
+Follow power from a spinning magnet to a wall outlet, then open up the equipment along the way. Rewire a transformer bank, take a utility away from a UL 891 switchboard, or push a generator until it slips. The lesson is free and works offline, in English. [Open the lesson folder](power-engineering) to download it.
+
+<p>
+<a href="power-engineering/promo/facebook-reel-from-the-plant-to-your-outlet.mp4"><img src="power-engineering/promo/preview-reel-from-the-plant-to-your-outlet.gif" width="38%" alt="Moving preview: power runs from a plant to a house, three transformers are rewired, and a generator leans ahead of the grid"></a>
+<a href="power-engineering/promo/facebook-video-lose-a-utility.mp4"><img src="power-engineering/promo/preview-video-lose-a-utility.gif" width="55%" alt="Moving preview: a switchboard loses one utility, then the other, and its generator takes over"></a>
+</p>
+
+Full videos: [from the plant to your outlet, 26 seconds](power-engineering/promo/facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 31 seconds](power-engineering/promo/facebook-video-lose-a-utility.mp4). Both have sound.
+
+<p>
+<img src="power-engineering/promo/facebook-1-from-the-plant-to-your-outlet.png" width="48%" alt="A power plant, transmission line, substation and house, joined by moving current">
+<img src="power-engineering/promo/facebook-2-three-transformers.png" width="48%" alt="Three transformers wired delta to wye between two sets of bus bars">
+<img src="power-engineering/promo/facebook-3-locked-to-the-grid.png" width="48%" alt="A cutaway synchronous generator with a load angle of 48 degrees">
+<img src="power-engineering/promo/facebook-4-lose-a-utility.png" width="48%" alt="A main-tie-gen-tie-main switchboard with one utility lost and the other carrying 1,030 amps">
+<img src="power-engineering/promo/facebook-5-inside-a-building.png" width="48%" alt="A commercial building cut open, with 12.47 kilovolts in and 277 and 120 volts inside">
 </p>
 
 ## Predictive control
@@ -85,8 +123,18 @@ Drag a part to change it, damp a filter, or watch a neutral bar overheat on a ba
 Take the controller's seat and pick the switch positions yourself, then see how a machine that tries them all does better. Change any number in a problem and watch the inverter, rectifier or motor follow. The lesson covers all 13 chapters of a standard textbook. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](predictive-control) to download it.
 
 <p>
-<img src="predictive-control/preview-switching-weight.png" width="48%" alt="A strip chart recorder draws an inverter's current beside sliders for weight, sampling time, inductance and voltage">
-<img src="predictive-control/preview-matrix-converter.png" width="48%" alt="A matrix converter drawn as three copper bars crossing three others, with orange posts at the closed switches">
+<a href="predictive-control/promo/facebook-reel-try-every-move.mp4"><img src="predictive-control/promo/preview-reel-try-every-move.gif" width="38%" alt="Moving preview: a voltage vector turns, a rough current smooths out, and a servo reverses sooner"></a>
+<a href="predictive-control/promo/facebook-video-one-step-late.mp4"><img src="predictive-control/promo/preview-video-one-step-late.gif" width="55%" alt="Moving preview: a controller that answers one step late draws a rough current until it predicts further"></a>
+</p>
+
+Full videos: [try every move, 25 seconds](predictive-control/promo/facebook-reel-try-every-move.mp4) and [one step late, 19 seconds](predictive-control/promo/facebook-video-one-step-late.mp4). Both have sound.
+
+<p>
+<img src="predictive-control/promo/facebook-1-mix-two-neighbors.png" width="48%" alt="A drawing board where two pins rise to make a voltage between them">
+<img src="predictive-control/promo/facebook-2-decide-more-often.png" width="48%" alt="A strip chart recorder drawing a rough current at 150 microseconds per decision">
+<img src="predictive-control/promo/facebook-3-turn-a-servo-around.png" width="48%" alt="A servo motor reversing in 25.8 milliseconds">
+<img src="predictive-control/promo/facebook-4-one-step-late.png" width="48%" alt="A recorder showing 1.21 amps of tracking error when the answer comes late">
+<img src="predictive-control/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
 </p>
 
 ## Resonant converters
@@ -94,8 +142,18 @@ Take the controller's seat and pick the switch positions yourself, then see how 
 Drag a coil, lighten a load, or shift two bridges in time, and watch the current, heat and voltage follow. The lesson covers every chapter with a circuit in a standard textbook, from the first LC tank to closed-loop control. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](resonant-converters) to download it.
 
 <p>
-<img src="resonant-converters/preview-converter.png" width="48%" alt="A CLL resonant converter on a circuit board beside sliders for frequency, load and supply">
-<img src="resonant-converters/preview-class-e.png" width="48%" alt="A Class E inverter on a circuit board beside sliders for load, capacitance, on-time and frequency">
+<a href="resonant-converters/promo/facebook-reel-tune-a-tank.mp4"><img src="resonant-converters/promo/preview-reel-tune-a-tank.gif" width="38%" alt="Moving preview: a coil and capacitor reach resonance, a switch turns on at zero volts, and two bridges cancel"></a>
+<a href="resonant-converters/promo/facebook-video-hold-100-volts.mp4"><img src="resonant-converters/promo/preview-video-hold-100-volts.gif" width="55%" alt="Moving preview: a converter's output climbs from 100 to 169 volts, then comes back"></a>
+</p>
+
+Full videos: [tune a tank, 25 seconds](resonant-converters/promo/facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 19 seconds](resonant-converters/promo/facebook-video-hold-100-volts.mp4). Both have sound.
+
+<p>
+<img src="resonant-converters/promo/facebook-1-tune-a-tank.png" width="48%" alt="A coil, a capacitor and a load on a board at resonance, with 263 volts on the coil">
+<img src="resonant-converters/promo/facebook-2-switch-at-zero.png" width="48%" alt="A Class E inverter whose transistor turns on at zero volts">
+<img src="resonant-converters/promo/facebook-3-shift-the-timing.png" width="48%" alt="Two bridges 84 degrees apart, giving the load 55 watts">
+<img src="resonant-converters/promo/facebook-4-hold-100-volts.png" width="48%" alt="A resonant converter whose output has climbed to 169 volts at light load">
+<img src="resonant-converters/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
 </p>
 
 ## Signals and systems
@@ -122,8 +180,18 @@ Full videos: [signals from zero, 29 seconds](signals-and-systems/promo/facebook-
 Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of a standard textbook, from the switchyard to IEC 61850 files. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](substation-automation) to download it.
 
 <p>
-<img src="substation-automation/preview-switchyard.png" width="48%" alt="A double busbar switchyard where one jammed breaker makes a line fault take out two circuits">
-<img src="substation-automation/preview-interlocking.png" width="48%" alt="A feeder bay with breaker, disconnector and earthing switch, and a bay controller that releases a command">
+<a href="substation-automation/promo/facebook-reel-one-jammed-breaker.mp4"><img src="substation-automation/promo/preview-reel-one-jammed-breaker.gif" width="38%" alt="Moving preview: a jammed breaker costs two circuits, 42 copper cables become six fibre ones, and a hub fails"></a>
+<a href="substation-automation/promo/facebook-video-close-in-step.mp4"><img src="substation-automation/promo/preview-video-close-in-step.gif" width="55%" alt="Moving preview: two live systems come into step and the breaker is allowed to close"></a>
+</p>
+
+Full videos: [one jammed breaker, 28 seconds](substation-automation/promo/facebook-reel-one-jammed-breaker.mp4) and [close in step, 19 seconds](substation-automation/promo/facebook-video-close-in-step.mp4). Both have sound.
+
+<p>
+<img src="substation-automation/promo/facebook-1-one-jammed-breaker.png" width="48%" alt="A double busbar switchyard where one jammed breaker takes out two circuits">
+<img src="substation-automation/promo/facebook-2-copper-or-fibre.png" width="48%" alt="A cable trench full of 42 copper cables between the bays and the control house">
+<img src="substation-automation/promo/facebook-3-one-hub-fails.png" width="48%" alt="A star network whose hub has failed, with no devices in reach">
+<img src="substation-automation/promo/facebook-4-close-in-step.png" width="48%" alt="A breaker between two live systems 60 degrees apart, with the close command refused">
+<img src="substation-automation/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
 </p>
 
 ## Switching power supplies
@@ -131,6 +199,15 @@ Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees
 Move a value and watch the voltage and current change at every part, from a linear regulator to a 50 W flyback. Watch a push-pull walk its core toward saturation, and stop it. Let both transistors of a half bridge conduct at once and see what the supply does. Then design the chokes and see why thicker copper can run hotter, and tame the voltage spike when the transistor lets go. Close the feedback loop, take some gain away, and see it start to oscillate. Strike a lamp, ride through a power cut, and let a regulator fall asleep at light load. The lesson has problems on all 17 chapters of a standard textbook, and 234 design challenges. The lesson is free and works offline, in English. [Open the lesson folder](switching-power-supplies) to download it.
 
 <p>
-<img src="switching-power-supplies/preview-buck.png" width="48%" alt="A buck regulator on a circuit board with a small scope on every part, beside its sliders">
-<img src="switching-power-supplies/preview-flyback-scope.png" width="48%" alt="Voltage and current waveforms at every part of a flyback converter on one time axis">
+<a href="switching-power-supplies/promo/facebook-reel-two-transistors-that-must-never-meet.mp4"><img src="switching-power-supplies/promo/preview-reel-two-transistors-that-must-never-meet.gif" width="38%" alt="Moving preview: two transistors overlap and short a supply, a boost choke works harder, and a lamp is held back by a capacitor"></a>
+<a href="switching-power-supplies/promo/facebook-video-thicker-copper-runs-hotter.mp4"><img src="switching-power-supplies/promo/preview-video-thicker-copper-runs-hotter.gif" width="55%" alt="Moving preview: a winding's copper gets thicker and its resistance doubles"></a>
+</p>
+
+Full videos: [two transistors that must never meet, 26 seconds](switching-power-supplies/promo/facebook-reel-two-transistors-that-must-never-meet.mp4) and [thicker copper runs hotter, 19 seconds](switching-power-supplies/promo/facebook-video-thicker-copper-runs-hotter.mp4). Both have sound.
+
+<p>
+<img src="switching-power-supplies/promo/facebook-1-two-transistors.png" width="48%" alt="A half bridge whose two transistors overlap for 0.7 microseconds">
+<img src="switching-power-supplies/promo/facebook-2-five-volts-in.png" width="48%" alt="A boost regulator making 15 volts from 5">
+<img src="switching-power-supplies/promo/facebook-3-hold-the-lamp-back.png" width="48%" alt="A lamp in series with a small ballast capacitor">
+<img src="switching-power-supplies/promo/facebook-4-thicker-copper.png" width="48%" alt="A cut-open foil winding with current crowding at the faces of each layer">
 </p>

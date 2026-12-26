@@ -1,0 +1,21 @@
+Put 100 volts across a coil and a capacitor in series, find the right frequency, and the coil alone sees 263 volts.
+
+Nothing is broken. At resonance the two cancel each other, and only the load limits the current. Resonant converters use that ringing to switch at the moment the voltage is already zero.
+
+I put together a free lesson with 26 circuit boards you can tune.
+
+🔧 Drag a coil, lighten a load, or shift two bridges in time
+🎯 78 goals to reach, such as holding 100 volts while the load changes
+🌎 English, Español, Português and Tagalog
+📴 Works offline once you download it
+
+The problems follow Kazimierczuk and Czarkowski's Resonant Power Converters. It's an independent study aid, not design data. Real circuits like these can hold a dangerous charge.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the resonant-converters folder
+3. Download resonant-converters.html and open it in your browser
+
+Know someone who designs power supplies? Tag them. If you speak Spanish, Portuguese or Tagalog, tell me where the wording could be better.
+
+#ResonantConverters #PowerElectronics #ElectricalEngineering

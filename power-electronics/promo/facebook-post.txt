@@ -1,0 +1,21 @@
+Three equal loads on a balanced panel. The neutral should carry nothing.
+
+Make those loads computer power supplies and it carries 146 amps, while each phase carries 84. The peaky currents don't cancel in the neutral. They add.
+
+I put together a free power electronics lesson where you can watch it happen. Every problem sits on a drawn bench. Guess first, then drag a part and see.
+
+🔧 46 problems across all 23 chapters of a standard textbook
+🔥 Parts heat up, meters move and scopes redraw as you change things
+🧪 A live lab: kick a running converter, tune it, or blow its fuse
+📴 Works offline once you download it
+
+The problems follow Erickson and Maksimović's Fundamentals of Power Electronics. It's an independent study aid, not design data.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the power-electronics folder
+3. Download power-electronics.html and open it in your browser
+
+Ever found a hot neutral on a balanced panel? Tell me about it.
+
+#PowerElectronics #Harmonics #ElectricalEngineering

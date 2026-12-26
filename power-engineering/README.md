@@ -2,6 +2,15 @@
 
 An interactive lesson that follows electric power from a spinning magnet to a wall outlet, then opens up the equipment along the way. Tap a numbered part, move a slider, and watch the voltage and current respond.
 
+<p>
+<a href="promo/facebook-reel-from-the-plant-to-your-outlet.mp4"><img src="promo/preview-reel-from-the-plant-to-your-outlet.gif" width="38%" alt="Moving preview: power runs from a plant to a house, three transformers are rewired, and a generator leans ahead of the grid"></a>
+<a href="promo/facebook-video-lose-a-utility.mp4"><img src="promo/preview-video-lose-a-utility.gif" width="55%" alt="Moving preview: a switchboard loses one utility, then the other, and its generator takes over"></a>
+</p>
+
+Full videos: [from the plant to your outlet, 26 seconds](promo/facebook-reel-from-the-plant-to-your-outlet.mp4) and [lose a utility, 31 seconds](promo/facebook-video-lose-a-utility.mp4). Both have sound.
+
+Pictures and a post to share are in the [promo folder](promo).
+
 ## Use it
 
 Download [power-engineering.html](power-engineering.html) and open it in a browser. It is one file and works offline, apart from the Overpass font, which falls back to a system font. Progress in the machines chapters is saved in that browser only.

@@ -7,6 +7,15 @@ An interactive lesson on resonant power converters. It covers every chapter of a
 <img src="preview-class-e.png" width="48%" alt="A Class E inverter on a circuit board beside sliders for load, capacitance, on-time and frequency">
 </p>
 
+<p>
+<a href="promo/facebook-reel-tune-a-tank.mp4"><img src="promo/preview-reel-tune-a-tank.gif" width="38%" alt="Moving preview: a coil and capacitor reach resonance, a switch turns on at zero volts, and two bridges cancel"></a>
+<a href="promo/facebook-video-hold-100-volts.mp4"><img src="promo/preview-video-hold-100-volts.gif" width="55%" alt="Moving preview: a converter's output climbs from 100 to 169 volts, then comes back"></a>
+</p>
+
+Full videos: [tune a tank, 25 seconds](promo/facebook-reel-tune-a-tank.mp4) and [hold 100 volts, 19 seconds](promo/facebook-video-hold-100-volts.mp4). Both have sound.
+
+Pictures and a post to share are in the [promo folder](promo).
+
 ## Use it
 
 Download [resonant-converters.html](resonant-converters.html) and open it in a browser. It is one file and works offline, on a phone too. The language menu is at the top right. You need basic algebra and Ohm's law.

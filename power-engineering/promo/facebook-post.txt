@@ -1,0 +1,22 @@
+What does a main-tie-gen-tie-main switchboard do when it loses a utility?
+
+The dead main opens, the ties close, and the other utility picks up all 1,030 amps. Lose that one too and the generator starts, then takes 720 amps after the cooling and the control panel are shed.
+
+I put together a free lesson that follows power from a spinning magnet to your wall outlet, and opens up the equipment on the way. The switchboard is one you can operate.
+
+⚡ Power plant, line, substation, street and house
+🔀 Wye, delta, high-leg and open delta banks you can rewire
+🏢 A 480Y/277 V building and a UL 891 switchboard with working breakers
+🧲 Magnetics, and electrical machines on a test bench
+📴 Works offline once you download it
+
+This is a teaching model with example ratings. Don't size or wire real equipment from it.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the power-engineering folder
+3. Download power-engineering.html and open it in your browser
+
+If you build or test switchboards, what would you want it to show next?
+
+#PowerEngineering #Switchboard #UL891

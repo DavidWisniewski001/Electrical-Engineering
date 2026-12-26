@@ -1,0 +1,21 @@
+Use foil four times as thick in a transformer winding and it should run cooler. At 100 kHz its resistance more than doubles.
+
+Each layer's magnetic field pushes current around in the next one, so extra copper just gives it more room to circulate. For this two-layer winding the best foil is 8.5 mils, not 36.
+
+I put together a free lesson on switching power supplies. Each problem is a power stage on a drawn board, with a small scope on every part.
+
+🔧 78 problems on all 17 chapters of a standard textbook
+📈 Voltage and current at every part, redrawn as you move a slider
+🎯 234 design challenges
+📴 Works offline once you download it
+
+The problems follow Pressman, Billings and Morey's Switching Power Supply Design. It's for learning, not for signing off a design. Real supplies can hold a lethal charge.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the switching-power-supplies folder
+3. Download switching-power-supplies.html and open it in your browser
+
+Wind your own magnetics? Tell me your rule of thumb for foil.
+
+#SwitchingPowerSupply #PowerElectronics #Magnetics

@@ -11,6 +11,15 @@ An interactive lesson on power electronics that follows all 23 chapters of a sta
 
 <p><img src="preview-live-lab.png" width="98%" alt="The live lab: a buck converter whose controller is set too high, with the output voltage and inductor current oscillating on a scope"></p>
 
+<p>
+<a href="promo/facebook-reel-turn-a-voltage-upside-down.mp4"><img src="promo/preview-reel-turn-a-voltage-upside-down.gif" width="38%" alt="Moving preview: a converter turns 30 volts into minus 90, a hot transistor cools when it switches, and uneven pulses settle"></a>
+<a href="promo/facebook-video-the-hot-neutral.mp4"><img src="promo/preview-video-the-hot-neutral.gif" width="55%" alt="Moving preview: the neutral bar of a balanced panel glows as the loads turn into computer power supplies"></a>
+</p>
+
+Full videos: [turn a voltage upside down, 25 seconds](promo/facebook-reel-turn-a-voltage-upside-down.mp4) and [the hot neutral, 19 seconds](promo/facebook-video-the-hot-neutral.mp4). Both have sound.
+
+Pictures and a post to share are in the [promo folder](promo).
+
 ## Use it
 
 Download [power-electronics.html](power-electronics.html) and open it in a browser. It is one file and works offline, on a phone too. You need basic algebra.

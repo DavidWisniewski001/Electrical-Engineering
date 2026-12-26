@@ -1,0 +1,21 @@
+Two live systems, 60 degrees apart. Both read close to 115 kV. Can you close the breaker between them?
+
+No. There are 113 kV across those open contacts, and closing would slam the two systems together. The controller refuses until the angle, voltage and frequency all agree.
+
+I put together a free lesson on substation automation where you can try it. Jam a breaker, cut a fibre, or swap 42 copper cables for six fibre ones, and see what the operator sees.
+
+🏗️ 19 chapters, from the switchyard to IEC 61850 files
+🔧 22 problems you can change, each on a drawn piece of a substation
+🌎 English, Español, Português and Tagalog
+📴 Works offline once you download it
+
+The lesson follows Evelio Padilla's Substation Automation Systems. It's for learning only. Don't use it to operate or set real equipment.
+
+To open it on a computer:
+1. Go to https://github.com/DavidWisniewski001/Electrical-Engineering
+2. Open the substation-automation folder
+3. Download substation-automation.html and open it in your browser
+
+Work in substations? Tell me what surprised you most when you started. If you speak Spanish, Portuguese or Tagalog, tell me where the wording could be better.
+
+#SubstationAutomation #IEC61850 #PowerSystems

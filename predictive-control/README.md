@@ -7,6 +7,15 @@ An interactive lesson on model predictive control, the method that tries every s
 <img src="preview-matrix-converter.png" width="48%" alt="A matrix converter drawn as three copper bars crossing three others, with orange posts where a switch is closed">
 </p>
 
+<p>
+<a href="promo/facebook-reel-try-every-move.mp4"><img src="promo/preview-reel-try-every-move.gif" width="38%" alt="Moving preview: a voltage vector turns, a rough current smooths out, and a servo reverses sooner"></a>
+<a href="promo/facebook-video-one-step-late.mp4"><img src="promo/preview-video-one-step-late.gif" width="55%" alt="Moving preview: a controller that answers one step late draws a rough current until it predicts further"></a>
+</p>
+
+Full videos: [try every move, 25 seconds](promo/facebook-reel-try-every-move.mp4) and [one step late, 19 seconds](promo/facebook-video-one-step-late.mp4). Both have sound.
+
+Pictures and a post to share are in the [promo folder](promo).
+
 ## Use it
 
 Download [predictive-control.html](predictive-control.html) and open it in a browser. It is one file and works offline, on a phone too. You need basic algebra and Ohm's law.
