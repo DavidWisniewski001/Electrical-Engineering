@@ -1,6 +1,6 @@
 # Electrical Engineering
 
-Twelve free lessons you can push until they break. They run in your browser and work offline.
+Thirteen free lessons you can push until they break. They run in your browser and work offline.
 
 <p>
 <a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
@@ -21,6 +21,7 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines, in four languages |
 | [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with six drawn machines, sound and 146 problems, in four languages |
+| [soft-switching-converters](soft-switching-converters) | An interactive lesson on soft-switching full-bridge converters, with one worked problem for each of 8 chapters on the same drawn converter board, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change, in four languages |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting, push-pull, forward, bridge, flyback, current-fed and resonant thyristor supplies and on transformers, chokes, transistor drive, magnetic amplifiers, snubbers, feedback loops, resonant converters, power factor correction, lamp ballasts and small regulators, with waveforms at every part and 78 problems you can change |
 
@@ -194,6 +195,15 @@ Full videos: [signals from zero, 31 seconds](signals-and-systems/promo/facebook-
 <img src="signals-and-systems/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
 </p>
 
+## Soft-switching converters
+
+Lighten the load, shorten a dead time, or pull the clamping diodes, and see which switch turns red. The lesson works one problem from each of the 8 chapters of *Soft-Switching PWM Full-Bridge Converters* by X. Ruan (Wiley, 2014), all on one converter board. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](soft-switching-converters) to download it.
+
+<p>
+<img src="soft-switching-converters/preview-hard-switching.png" width="48%" alt="A converter board at light load, with switch Q2 red because it turned on with voltage still across it">
+<img src="soft-switching-converters/preview-ringing.png" width="48%" alt="A converter board without clamping diodes, where the output diode voltage overshoots">
+</p>
+
 ## Substation automation
 
 Jam a breaker, lose a GPS signal, or cut a fibre, and see what the operator sees. The lesson covers all 19 chapters of *Substation Automation Systems: Design and Implementation* by E. Padilla (Wiley, 2016), from the switchyard to IEC 61850 files. It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](substation-automation) to download it.
@@ -249,5 +259,6 @@ These lessons are unofficial study aids. They aren't affiliated with or endorsed
 - [signals-and-systems](signals-and-systems): D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008): [Wiley](https://www.wiley.com/en-us/A+Practical+Approach+to+Signals+and+Systems-p-9780470823545)
 - [signals-and-systems](signals-and-systems): A. Palamides and A. Veloni, *Signals and Systems Laboratory with MATLAB* (CRC Press, 2011): [CRC Press](https://www.crcpress.com/Signals-and-Systems-Laboratory-with-MATLAB/Palamides-Veloni/9781439830550)
 - [signals-and-systems](signals-and-systems): F. T. Ulaby and A. E. Yagle, *Signals and Systems: Theory and Applications* (2nd edition, Michigan Publishing, 2024): [Michigan Publishing](https://services.publishing.umich.edu/Books/S/Signals-and-Systems2)
+- [soft-switching-converters](soft-switching-converters): X. Ruan, *Soft-Switching PWM Full-Bridge Converters: Topologies, Control, and Design* (Wiley, 2014, ISBN 978-1-118-70220-8): [Wiley](https://doi.org/10.1002/9781118702215)
 - [substation-automation](substation-automation): E. Padilla, *Substation Automation Systems: Design and Implementation* (Wiley, 2016): [Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118987216)
 - [switching-power-supplies](switching-power-supplies): A. Pressman, K. Billings and T. Morey, *Switching Power Supply Design* (3rd edition, McGraw-Hill, 2009): [McGraw Hill](https://www.mhprofessional.com/9780071482721-usa-switching-power-supply-design-3rd-ed-group)

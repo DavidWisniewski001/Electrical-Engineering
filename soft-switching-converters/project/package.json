@@ -1,0 +1,10 @@
+{
+  "name": "soft-switching-converters",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/book-values.mjs && node tests/languages.mjs",
+    "test:browser": "python3 tests/browser.py"
+  }
+}

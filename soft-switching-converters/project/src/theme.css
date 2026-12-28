@@ -1,0 +1,14 @@
+.mask .iso-top{fill:var(--mask)}.mask .iso-shade,.mask .iso-fill{fill:var(--mask-side)}.mask .iso-edge{stroke:var(--mask-edge)}
+.cu{fill:none;stroke:var(--cu);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.print{fill:none;stroke:var(--silk);stroke-width:.7;opacity:.5}.barrier{fill:none;stroke:var(--silk);stroke-width:1.1;stroke-dasharray:6 4;opacity:.6}
+.vias circle{fill:var(--cu);opacity:1}
+.amp{fill:none;stroke:var(--amp);stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:9 5;opacity:0}
+.silk.iso-face-text{fill:var(--silk);font-weight:600}
+.iso-face-text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:0;fill:var(--anatomy-hi)}
+.hole{fill:var(--anatomy-shade-0);stroke:var(--anatomy-mid);stroke-width:.6}
+.part[data-state=on]{--anatomy-face:var(--on-t);--anatomy-top:var(--on-t);--anatomy-paper:var(--on-t);--anatomy-shade-3:var(--on-1);--anatomy-shade-2:var(--on-1);--anatomy-shade-1:var(--on-2);--anatomy-shade-0:var(--on-2);--anatomy-hi:var(--on-ink);--anatomy-mid:var(--on-ink);--anatomy-lo:var(--on-ink);--anatomy-faint:var(--on-2)}
+.part[data-state=diode]{--anatomy-face:var(--di-t);--anatomy-top:var(--di-t);--anatomy-paper:var(--di-t);--anatomy-shade-3:var(--di-1);--anatomy-shade-2:var(--di-1);--anatomy-shade-1:var(--di-2);--anatomy-shade-0:var(--di-2);--anatomy-hi:var(--di-ink);--anatomy-mid:var(--di-ink)}
+.part[data-state=hot]{--anatomy-face:var(--hot-t);--anatomy-top:var(--hot-t);--anatomy-paper:var(--hot-t);--anatomy-shade-3:var(--hot-1);--anatomy-shade-2:var(--hot-1);--anatomy-shade-1:var(--hot-2);--anatomy-shade-0:var(--hot-2);--anatomy-hi:#fff;--anatomy-mid:#fff;--anatomy-lo:#ffd0d0}
+.iso{--mask:#1c4f9c;--mask-side:#143b78;--mask-edge:#0e2c5c;--cu:#4f80c8;--silk:#fff;--amp:#ff7a1a;
+--on-t:#ff9a4d;--on-1:#f7842f;--on-2:#dc6a17;--on-ink:#4a1f00;--di-t:#ffdcc0;--di-1:#ffd0ab;--di-2:#f3bb8f;--di-ink:#6a3407;--hot-t:#e2323a;--hot-1:#d0242d;--hot-2:#b11820}
+.iso[data-theme=dark]{--mask:#173f7d;--mask-side:#0f2c5a;--mask-edge:#3d6db5;--cu:#3f6db4;--anatomy-paper:#2a2a2c;--anatomy-face:#38383b;--anatomy-top:#3b3b3e;--anatomy-shade-0:#1d1d1f;--anatomy-shade-1:#232325;--anatomy-shade-2:#2a2a2c;--anatomy-shade-3:#303033;--anatomy-hi:#ececec;--anatomy-mid:#8c8c90;--anatomy-lo:#626266;--anatomy-faint:#4b4b4f}
