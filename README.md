@@ -1,6 +1,6 @@
 # Electrical Engineering
 
-Eleven free lessons you can push until they break. They run in your browser and work offline.
+Twelve free lessons you can push until they break. They run in your browser and work offline.
 
 <p>
 <a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
@@ -13,6 +13,7 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 |---|---|
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 226 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
+| [electromagnetics](electromagnetics) | An interactive lesson on electromagnetics in 14 chapters, with 16 drawn machines built from textbook examples, a prediction and a check for each, in four languages |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with 26 drawn machines built from textbook problems, chapter by chapter, in four languages |
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with 46 problems on drawn benches whose parts you can drag, and a converter that runs live |
@@ -58,6 +59,15 @@ Full videos: [inside a running motor, 28 seconds](electrical-machines-course/pro
 <img src="electrical-machines-course/promo/facebook-2-eight-benches.png" width="48%" alt="The eight test benches, from energy conversion to the brushless motor">
 <img src="electrical-machines-course/promo/facebook-3-build-a-motor.png" width="48%" alt="Building a motor in four steps: size the core, cut the slots, wind the coils, assemble and run">
 <img src="electrical-machines-course/promo/facebook-4-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
+
+## Electromagnetics
+
+Predict what a machine will do, then move a slider and find out. Pump oil with nothing but charge, magnetize an iron core, measure a load you cannot reach, and steer a beam without moving the antenna. There are 16 lessons on all 14 chapters of *Elements of Electromagnetics* by M. N. O. Sadiku (6th edition, Oxford University Press, 2015), from adding vectors to solving fields on a grid. The lesson is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](electromagnetics) to download it.
+
+<p>
+<img src="electromagnetics/preview-iron-core.png" width="48%" alt="A three-legged iron core with a coil and an air gap, beside its problem, a prediction and sliders">
+<img src="electromagnetics/preview-standing-wave.png" width="48%" alt="A slotted line with a sliding probe and a standing wave drawn above it">
 </p>
 
 ## Linear position sensors
@@ -228,6 +238,7 @@ These lessons are unofficial study aids. They aren't affiliated with or endorsed
 - [circuit-analysis](circuit-analysis): S. T. Karris, *Circuit Analysis I with MATLAB Computing and Simulink/SimPowerSystems Modeling* (Orchard Publications, 2009, ISBN 978-1-934404-17-1). No publisher sales page was found.
 - [circuit-analysis](circuit-analysis): C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits* (McGraw Hill): [McGraw Hill](https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html)
 - [electrical-machines-course](electrical-machines-course): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
+- [electromagnetics](electromagnetics): M. N. O. Sadiku, *Elements of Electromagnetics* (6th edition, Oxford University Press, 2015, ISBN 978-0-19-932138-4): [Oxford University Press, current 7th edition](https://global.oup.com/ukhe/product/elements-of-electromagnetics-9780190698621)
 - [linear-position-sensors](linear-position-sensors): D. S. Nyce, *Linear Position Sensors: Theory and Application* (Wiley, 2004): [Wiley](https://www.wiley.com/en-us/Linear+Position+Sensors%3A+Theory+and+Application-p-9780471474272)
 - [maxwells-equations](maxwells-equations): R. Fitzpatrick, *Maxwell’s Equations and the Principles of Electromagnetism* (Infinity Science Press, 2008, ISBN 978-1-934015-20-9): [author’s page (no publisher sales page found)](https://farside.ph.utexas.edu/Books/Maxwell/Maxwell.html)
 - [power-electronics](power-electronics): R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics* (3rd edition, Springer, 2020): [Springer](https://doi.org/10.1007/978-3-030-43881-4)

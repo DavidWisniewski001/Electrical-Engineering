@@ -1,0 +1,34 @@
+/* Red is the electric field, blue the magnetic field, ochre charge, current and line voltage. Nothing else on the page is coloured. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141416);--bench:light-dark(#dfe0df,#222326);--ink:light-dark(#17181a,#ededee);--soft:light-dark(#55585c,#a6a8ad);--line:light-dark(#c9cbcc,#3b3d42);
+  --E:light-dark(#c8281e,#ff7566);--B:light-dark(#1f4fc4,#86a8ff);--S:light-dark(#8f5a00,#e9ae3d);--K:var(--ink);
+  --math:"STIX Two Math","STIX Two Text",Cambria,serif;--text:"STIX Two Text","STIX Two Math",Georgia,serif;--ui:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--text);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:26px}h3{font-size:19px;line-height:1.25}p{margin:0;text-wrap:pretty}
+math{font-family:var(--math)}.mE,.tE{color:var(--E)}.mB,.tB{color:var(--B)}.mS,.tS{color:var(--S)}
+:focus-visible{outline:3px solid var(--B);outline-offset:3px;border-radius:2px}h1:focus{outline:none}
+::selection{background:color-mix(in srgb,var(--S) 35%,transparent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tile{fill:color-mix(in srgb,light-dark(#fff,#6b6d74) var(--l),light-dark(#a9adae,#16171a));stroke:light-dark(#7d8184,#0d0e10);stroke-width:.25}
+.water{fill:light-dark(#eef0ef,#26272b)}.soft{opacity:.55}.see{opacity:.42}
+.src{--anatomy-paper:light-dark(#e0a83e,#a87a20);--anatomy-top:light-dark(#f0c673,#c79638);--anatomy-shade-0:light-dark(#a8740f,#6a4a10);--anatomy-shade-1:light-dark(#bd8720,#7f5a16);--anatomy-shade-2:light-dark(#d39a30,#956a1b);--anatomy-shade-3:light-dark(#e6b352,#b28228);--anatomy-hi:light-dark(#5e3b00,#ffe0a3)}
+.ghost{opacity:.6}.track{fill:none;stroke:var(--S);stroke-width:2}.heat{fill:light-dark(#d9480f,#ff7a3c);stroke:none}
+.live{fill:light-dark(#efb040,#a97818);stroke:none}.iso-svg .iron{fill:light-dark(#b9bdc0,#54565c)}.bowl{fill:light-dark(#d3d6d6,#17181b);stroke:var(--anatomy-hi);stroke-width:.8}
+.plastic{--k:20%;--anatomy-paper:color-mix(in srgb,light-dark(#5b6b78,#aebccb) var(--k),var(--bench));--anatomy-top:var(--anatomy-paper);--anatomy-shade-0:color-mix(in srgb,light-dark(#3f4c57,#8fa0b2) var(--k),light-dark(#b9bdbf,#1b1c1f));--anatomy-shade-1:var(--anatomy-shade-0);--anatomy-shade-2:color-mix(in srgb,light-dark(#4c5a66,#9fb0c1) var(--k),light-dark(#cdd0d1,#232428));--anatomy-shade-3:var(--anatomy-paper);opacity:.86}
+.turns{fill:none;stroke:light-dark(#b0703c,#c98a58);stroke-width:2.6;stroke-linecap:round}.blade{fill:none;stroke:light-dark(#b0703c,#d39a6c);stroke-width:4;stroke-linecap:round}
+.jacket{--anatomy-shade-2:light-dark(#6a6e72,#3c3e43);--anatomy-shade-3:light-dark(#7d8185,#4a4c52);--anatomy-top:light-dark(#8b8f93,#54565c);--anatomy-shade-0:light-dark(#4a4d51,#222327);--anatomy-shade-1:light-dark(#585b5f,#2d2e33)}
+.hump{fill:color-mix(in srgb,var(--S) 38%,transparent);stroke:none}.crest{fill:none;stroke:var(--S);stroke-width:2.4}
+.metal{--anatomy-top:light-dark(#e9c3a2,#7d5436);--anatomy-shade-0:light-dark(#c08c64,#4a2f1d);--anatomy-shade-2:light-dark(#d8a985,#633f28)}
+.rule3{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}.lobe{fill:color-mix(in srgb,var(--E) 5%,transparent);stroke:none}
+.belt{fill:light-dark(#c9a26a,#6b5231)}.spark{fill:none;stroke:light-dark(#c8281e,#ff9a8c);stroke-width:2.6;stroke-linejoin:round}
+.oil{--k:26%;opacity:.7}.cu{fill:light-dark(#e2b084,#7a4e30)}.insul{fill:light-dark(#f4f3ef,#33353a)}.loopb{fill:color-mix(in srgb,var(--B) 12%,transparent);stroke:none}
+.lobe2{fill:color-mix(in srgb,var(--E) 14%,transparent);stroke:none}.vwall{fill:color-mix(in srgb,light-dark(#c98a1b,#e0a83e) var(--k),light-dark(#e9eae8,#2b2c30))}
+.pin2 circle{fill:var(--ink);stroke:var(--bench);stroke-width:1.5}.pin2 text{fill:var(--bg);font:600 13px var(--ui);text-anchor:middle}
+.skinline{fill:none;stroke:light-dark(#d9480f,#ff7a3c);stroke-width:2.4}
