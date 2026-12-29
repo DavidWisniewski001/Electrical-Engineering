@@ -1,6 +1,6 @@
 ---
 name: power-lesson-builder
-description: Rebuilds, edits or extends David's interactive lesson "Power Engineering" (house path, transformer connections, commercial customer, UL 891 main-tie-gen-tie-main board, three magnetics pages on transformers and inductors, and an electrical machines course with a test bench, practice and an exam). Use when the user asks to change that lesson, add a page, part, connection or waveform to it, export it as HTML, or make a similar electrical power lesson in the same style.
+description: Rebuilds, edits or extends David's interactive lesson "Power Engineering" (house path, substation equipment in pictures, transformer connections, commercial customer, UL 891 main-tie-gen-tie-main board, three magnetics pages on transformers and inductors, and an electrical machines course with a test bench, practice and an exam). Use when the user asks to change that lesson, add a page, part, connection or waveform to it, export it as HTML, or make a similar electrical power lesson in the same style.
 ---
 
 # Power lesson builder
@@ -11,7 +11,7 @@ The full source of the lesson is in `project/`. Change the source and rebuild. N
 
 ```bash
 cp -r <this skill>/project ./lesson && cd lesson
-node test.mjs && node build.mjs          # writes index.html, about 3.8 MB, one self-contained file
+node test.mjs && node build.mjs          # writes index.html, about 5 MB, one self-contained file
 ```
 
 Needs Node 20 or later and nothing else. The source here is a snapshot. If the lesson also lives as an artifact, find it by its title and compare it with a fresh build before replacing it. If the live page is newer, tell the user, and carry its changes into the source first.
@@ -28,6 +28,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `scene.mjs`, `shop.mjs`, `bench.mjs`, `swbd.mjs` | The four isometric scenes and the pin positions |
 | `iso.mjs`, `mats.mjs`, `kit/` | Drawing helpers, material colors, the Anatomy toolkit (MIT, keep its LICENSE) |
 | `views.html` | HTML and styles of pages 2 to 4 |
+| `yard.html`, `yard.js`, `img/` | The Substation page (`#yard`): its HTML, its data and behavior, and its three pictures. `YARD` holds the ten items, `YPHOTO` the pins on the transformer picture, `YQUIZ` the questions |
 | `mviews.html`, `mag.css` | HTML and styles of pages 5 to 7: Magnetics, Magnetics design, High frequency |
 | `mag.js` | The magnetics model `MG`: fields, cores, gaps, design rules, skin and proximity effect, core loss, capacitance, planar coils, variable inductors |
 | `mparts1.js`, `mparts2.js`, `mparts3.js` | The 11, 13 and 15 numbered parts of those pages: words, sliders, graphs, drawing, formulas, worked example |
@@ -57,6 +58,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 - **A magnetics figure:** every part needs one, under its id in `FIGS`: `t` title, `h` hint, `x: [half width, half depth, top]`, `r(s, t)` readout and `b(o, s)`, which draws it. `s` holds the same slider values as the part, and numbers come from `MG`. Use `put` for still solids and `live` for anything that moves with time. Dragging changes the first slider, and clicking steps the first row of buttons. Raise `top` if something is cut off at the top. Keep the flat diagram (`m`) too. Then look at the figure at each end of every slider, because parts grow into each other there.
 - **A deeper note on an older part:** add it to `DEEP` in `deeper.js` under `house`, `shop` or `conn`, with the part's id. Work every figure out from a model there.
 - **Something in the machines course:** a chapter is one entry in `COURSE`. `kind` names its simulator in `sims`, `goals` are the experiments (`init` sets the bench, `ok` decides when it is solved), `calcs` make a new problem from `r(min, max, step)`, and the first answer in `quiz` is the right one. In text, `[[a|b]]` is a fraction, `_` a subscript and `^` a superscript. Write units as N⋅m with ⋅ (U+22C5), because the page font draws · as nothing. When you change an experiment, change its solution in `emtest.mjs`. Never renumber or reorder goals, calcs or questions: saved progress is stored by chapter id and position.
+- **A pin or view on the Substation page:** positions are on a 2000 by 1125 grid laid over each picture, whatever its real size. `at` is the pin, `box` is center and width to move in on, `pic` is a second view cut from another picture, and `mech` borrows a moving drawing from `parts.js`. The pictures come from an image generator, so check what they show before teaching from it. Known faults: the “Reconnector” label, two arrows that miss their equipment, and the arc on the disconnect. The page says so.
 - **A link between a part and a machine:** `more` at the end of `deeper.js` for a part on pages 1 to 4, `also` in `COURSE` for the way back.
 - **A new page:** a `<div id="v-name" hidden>` in `views.html`, a tab in `build.mjs`, a scene file built on `iso.mjs`, and an entry in `VIEWS` in `live.js` with `start()` and `frame(now)`. Use `explorer({...})` when the page is a scene with numbered parts.
 

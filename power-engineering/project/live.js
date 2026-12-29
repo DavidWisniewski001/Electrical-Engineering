@@ -199,7 +199,7 @@ const magPage = (pre, view, parts, pins, areas) => { for (const p of parts) p.s 
 const mag1 = magPage("m-", "magnetics", MP1, MPINS[0], { all: [500, 330, 1000], near: [500, 340, 560] }), mag2 = magPage("d-", "design", MP2, MPINS[1], { all: [500, 330, 1000], near: [500, 340, 560] }), mag3 = magPage("h-", "highfreq", MP3, MPINS[2], { all: [500, 330, 1000], near: [500, 340, 560] });
 /* page 8 (Electrical machines) is MACHINES, from emlive.js. Its links name a chapter: #machines-induction */
 /* pages */
-const VIEWS = { system: home, connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
+const VIEWS = { system: home, yard: yardPage(), connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
 function show(first) {
   const [h, sub] = location.hash.slice(1).split("-"), id = VIEWS[h] ? h : "system", jump = () => { const v = VIEWS[id]; if (v.route) return v.route(sub) && first !== true && scrollTo(0, 0); if (sub && v.pick && v.has(sub)) { v.pick(sub); v.stage.scrollIntoView({ block: "start" }); return true; } }; if (id === view) return void jump(); view = id;
   for (const v in VIEWS) $("v-" + v).hidden = v !== id; document.querySelectorAll("#pages a").forEach((a) => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); { const b = document.querySelector("#pages [aria-current]"), l = b.parentNode; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.clientWidth / 2; }

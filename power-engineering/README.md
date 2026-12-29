@@ -20,6 +20,7 @@ Download [power-engineering.html](power-engineering.html) and open it in a brows
 | Page | What it covers |
 |---|---|
 | To your outlet | Power plant, transmission line, substation, street and house |
+| Substation | Ten pieces of equipment to recognize in labeled pictures, disconnect switches against breakers, and a safe switching order to try |
 | Transformer connections | How single transformers are wired into wye, delta and other banks |
 | Commercial customer | A 480Y/277 V building: pad-mount, switchboard, motors, lighting and controls |
 | UL 891 switchboard | A main-tie-gen-tie-main board with breakers you can operate |
@@ -49,6 +50,8 @@ This is a teaching model. Ratings, distances and loads are example values, and t
 ## Sources and third-party parts
 
 The magnetics pages follow the topics of W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013). The machines page follows J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion*. The words, drawings and calculations here are new, and neither book is included.
+
+The Substation page is adapted from a study guide based on Aaron Danner’s videos on electricity distribution. Its three pictures were made with an image generator.
 
 The drawing kit in `project/kit` and the checking tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.
 
