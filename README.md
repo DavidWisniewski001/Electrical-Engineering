@@ -1,6 +1,6 @@
 # Electrical Engineering
 
-Thirteen free lessons you can push until they break. They run in your browser and work offline.
+Fourteen free lessons you can push until they break. They run in your browser and work offline.
 
 <p>
 <a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
@@ -12,6 +12,7 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 | Folder | What it is |
 |---|---|
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 226 problems you can change and solve live, a circuit builder, and four languages |
+| [digital-signal-processing](digital-signal-processing) | An interactive lesson on digital signal processing, with one worked problem for each of Chapters 2 to 10 of its textbook on a drawn machine of its own |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [electromagnetics](electromagnetics) | An interactive lesson on electromagnetics in 14 chapters, with 16 drawn machines built from textbook examples, a prediction and a check for each, in four languages |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
@@ -42,6 +43,15 @@ Full videos: [circuits you can move, 32 seconds](circuit-analysis/promo/facebook
 <img src="circuit-analysis/promo/facebook-3-coil-kicks-back.png" width="48%" alt="The voltage on a 24 volt relay coil drops to minus 50 volts at switch-off, then dies away">
 <img src="circuit-analysis/promo/facebook-4-ghost-voltage.png" width="48%" alt="A meter reads 60 volts on a wire that is cut at both ends, beside a live wire">
 <img src="circuit-analysis/promo/facebook-5-four-languages.png" width="48%" alt="The same lesson page in English, Spanish, Portuguese and Tagalog">
+</p>
+
+## Digital signal processing
+
+Flash a lamp at a spinning disk until it seems to turn backwards, fold a rule until a tone disappears, or push a filter's poles outward until it rings forever. The lesson works one problem from each of Chapters 2 to 10 of *DSP First* by J. H. McClellan, R. W. Schafer and M. A. Yoder (2nd edition, Pearson, 2016), each on its own drawn machine. It is free and works offline, in English. [Open the lesson folder](digital-signal-processing) to download it.
+
+<p>
+<img src="digital-signal-processing/preview-strobe.png" width="48%" alt="A strobe table where a disk turning clockwise looks as if it turns counterclockwise">
+<img src="digital-signal-processing/preview-zeros.png" width="48%" alt="A ring of posts around the unit circle that drops to nothing at two zeros">
 </p>
 
 ## Electrical machines course
@@ -247,6 +257,7 @@ These lessons are unofficial study aids. They aren't affiliated with or endorsed
 
 - [circuit-analysis](circuit-analysis): S. T. Karris, *Circuit Analysis I with MATLAB Computing and Simulink/SimPowerSystems Modeling* (Orchard Publications, 2009, ISBN 978-1-934404-17-1). No publisher sales page was found.
 - [circuit-analysis](circuit-analysis): C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits* (McGraw Hill): [McGraw Hill](https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html)
+- [digital-signal-processing](digital-signal-processing): J. H. McClellan, R. W. Schafer and M. A. Yoder, *DSP First* (2nd edition, Pearson, 2016, ISBN 978-0-13-601925-1): [Pearson, current eTextbook](https://www.pearson.com/en-us/pearsonplus/p/9780137848188)
 - [electrical-machines-course](electrical-machines-course): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
 - [electromagnetics](electromagnetics): M. N. O. Sadiku, *Elements of Electromagnetics* (6th edition, Oxford University Press, 2015, ISBN 978-0-19-932138-4): [Oxford University Press, current 7th edition](https://global.oup.com/ukhe/product/elements-of-electromagnetics-9780190698621)
 - [linear-position-sensors](linear-position-sensors): D. S. Nyce, *Linear Position Sensors: Theory and Application* (Wiley, 2004): [Wiley](https://www.wiley.com/en-us/Linear+Position+Sensors%3A+Theory+and+Application-p-9780471474272)
