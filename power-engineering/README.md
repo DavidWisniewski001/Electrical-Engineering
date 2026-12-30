@@ -19,7 +19,7 @@ Download [power-engineering.html](power-engineering.html) and open it in a brows
 
 | Page | What it covers |
 |---|---|
-| To your outlet | Power plant, transmission line, substation, street and house |
+| To your outlet | Three separate systems: power plant to house over AC, an underground supply with a pad-mounted transformer, and HVDC from offshore wind to a town |
 | Substation | Ten pieces of equipment to recognize in labeled pictures, disconnect switches against breakers, and a safe switching order to try |
 | AC or DC | One high-voltage DC link from grid to grid, both kinds of converter, three ways to build a link, undersea cables, and the distance where DC starts to pay |
 | Transformer connections | How single transformers are wired into wye, delta and other banks |

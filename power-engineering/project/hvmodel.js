@@ -38,7 +38,9 @@ const HV = (() => {
   const C = { land: [30, .16, 100, .06, 2000], sea: [30, 2.2, 100, .8, 150] };
   G.cost = (d, sea) => { const c = C[sea ? "sea" : "land"]; return { ac: c[0] + c[1] * d, dc: c[2] + c[3] * d }; };
   G.even = (sea) => { const c = C[sea ? "sea" : "land"]; return (c[2] - c[0]) / (c[1] - c[3]); }; G.dmax = (sea) => C[sea ? "sea" : "land"][4];
-  /* page 1: 500 MW over 100 km by a DC link with the same peak voltage to ground and the same wire */
+  /* page 1: the separate HVDC system. ±320 kV, 900 MW, 100 km of cable and 600 km of line at 0.01 ohm per km for each wire, module stations */
+  const o = G.OFF = { V: 320, P: 900, sea: 100, land: 600 }; o.I = o.P * 1e3 / (2 * o.V); o.line = 2 * o.I ** 2 * .01 * (o.sea + o.land) / 1e6; o.out = o.P - o.line - 2 * G.MMC * o.P;
+  /* for the comparison chart: the AC system's 500 MW by DC, same peak voltage to ground and same wire */
   G.link = (kv, km = KM) => { const v = kv * R2 / R3, i = PLANT_W / (2 * v * 1e3), line = 2 * i * i * OHM_KM * km, st = 2 * G.LCC * PLANT_W; return { v, i, line, st, pct: (line + st) / PLANT_W * 100 }; };
   G.acPct = (kv, km = KM) => 3 * (PLANT_W / (R3 * kv * 1e3)) ** 2 * OHM_KM * km / PLANT_W * 100;
   G.evenLoss = (kv) => 2 * G.LCC * 100 / ((G.acPct(kv) - G.link(kv).line / PLANT_W * 100) / KM);  // km where the two losses match

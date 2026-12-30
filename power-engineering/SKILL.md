@@ -29,7 +29,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `iso.mjs`, `mats.mjs`, `kit/` | Drawing helpers, material colors, the Anatomy toolkit (MIT, keep its LICENSE) |
 | `views.html` | HTML and styles of pages 2 to 4 |
 | `yard.html`, `yard.js`, `img/` | The Substation page (`#yard`): its HTML, its data and behavior, and the pictures. `viewer()` is the picture with zooming pins, also used by the AC or DC page. `YARD` holds the ten items, `YPHOTO` the pins on the transformer picture, `YQUIZ` the questions |
-| `hvmodel.js` | AC or DC page: the example DC link, converter waves and harmonics, skin effect, long-line voltage rise, cable charging, cost curves. Also the DC link on page 1 |
+| `hvmodel.js` | AC or DC page: the example DC link, converter waves and harmonics, skin effect, long-line voltage rise, cable charging, cost curves. `HV.OFF` holds the separate HVDC system on page 1 |
 | `hvparts.js`, `hvscene.mjs`, `hvdc.html`, `hvdc.js` | The AC or DC page (`#hvdc`): eight parts, their scene, the HTML, and the behavior. `ACDC`, `CONVS`, `LINKPICS` and `CABLES` hold the notes on its four pictures, `HROWS` the comparison table, `HREAL` the real links (dated, with sources), `HQUIZ` the questions |
 | `mviews.html`, `mag.css` | HTML and styles of pages 5 to 7: Magnetics, Magnetics design, High frequency |
 | `mag.js` | The magnetics model `MG`: fields, cores, gaps, design rules, skin and proximity effect, core loss, capacitance, planar coils, variable inductors |
@@ -64,6 +64,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 - **A picture beside a part on page 1:** `YARDOF` in `yard.js` maps the part to an item on the Substation page. `ACOF` does the same for the AC or DC page. `YCROP` is the crop used when that item has no second view. Any new substation item goes in both places: a part in `parts.js` with its drawing in `scene.mjs`, and an entry in `YARD`.
 - **A link between a part and a machine:** `more` at the end of `deeper.js` for a part on pages 1 to 4, `also` in `COURSE` for the way back.
 - **New material goes on page 1 too.** David wants every addition to show on the clickable overview, not only behind its tab.
+- **Page 1 shows three separate systems** and they never share wires: AC (`plant`, `corr`, `sub`, `hood`), the underground supply (`under`) and HVDC (`hvdc`). David asked for this so that it does not look as if AC and DC are always used together. Each has its own heading, its own button above the drawing, and its own run of parts in `parts.js`. The underground house has its own fuse, so it uses `calc(true)`.
 - **A new page:** a `<div id="v-name" hidden>` in `views.html`, a tab in `build.mjs`, a scene file built on `iso.mjs`, and an entry in `VIEWS` in `live.js` with `start()` and `frame(now)`. Use `explorer({...})` when the page is a scene with numbered parts.
 
 ## Rules that keep the lesson right
