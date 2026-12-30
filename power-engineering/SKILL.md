@@ -47,6 +47,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `refs.mjs` | The reference tables and design steps at the foot of pages 5 to 7 |
 | `mlib.js`, `mlive.js` | Drawing helpers for circuits and cores. Graphs with their own axes, sliders, the math block |
 | `live.js` | Behavior: viewer, graphs, page tabs |
+| `padbox.js`, `padbox.html` | The residential pad-mounted transformer on page 1 (`#system-padfront`, `#system-padwiring`): its switch, fuse and tap model (`PM`), front panel, working wiring diagram, and notes on David’s two pictures. The scene’s box follows the front-panel picture |
 | `build.mjs` | Page 1 HTML, shared styles, assembly |
 | `test.mjs`, `magtest.mjs`, `emtest.mjs`, `clickall.json`, `tools/` | Checks. `magtest.mjs` and `emtest.mjs` hold the models to worked examples from the literature |
 

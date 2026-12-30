@@ -277,21 +277,27 @@ O = ISL.under;
     r += poly("gable", [[b, c, h + 2], [b, d, h + 2], [b, m, rg]]) + poly("roofA", [[a - 5, m, rg + 1], [b + 5, m, rg + 1], [b + 5, d + 6, h - 3], [a - 5, d + 6, h - 3]]) + poly("fascia", [[b + 5, m, rg + 1], [b + 5, d + 6, h - 3], [b + 5, d + 6, h - 6], [b + 5, m, rg - 3]]) + poly("fascia", [[b + 5, m, rg + 1], [b + 5, c - 6, h - 3], [b + 5, c - 6, h - 6], [b + 5, m, rg - 3]]) + poly("fascia2", [[a - 5, d + 6, h - 3], [b + 5, d + 6, h - 3], [b + 5, d + 6, h - 6], [a - 5, d + 6, h - 6]]);
     const win = (p) => poly("win uw", p); r += win([[84, d + .3, 16], [106, d + .3, 16], [106, d + .3, 34], [84, d + .3, 34]]) + line("mull2", [[95, d + .4, 16], [95, d + .4, 34]]) + win([[b + .3, -8, 16], [b + .3, 12, 16], [b + .3, 12, 34], [b + .3, -8, 34]]) + line("mull2", [[b + .4, 2, 16], [b + .4, 2, 34]]) + poly("panelin", [[b + .3, -40, 2], [b + .3, -24, 2], [b + .3, -24, 34], [b + .3, -40, 34]]);
     r += box("steel", 50, d, 18, 14, 5, 20, { r: .6 }) + `<g transform="${face([57, d + 5.2, 30], "y")}"><circle r="5" class="mring"/><circle r="4.2" class="mglass"/></g>` + line("conduit big", [[57, d + 3, 0], [57, d + 3, 18]]); put(77, -18, r); }
-  // the transformer with its doors folded back: high voltage on the left, low voltage on the right
-  { const a = -52, w = 60, y = 36, z = 4, h = 42, P4 = (x0, x1, z0, z1, e) => [[x0, y + e, z0], [x1, y + e, z0], [x1, y + e, z1], [x0, y + e, z1]]; let r = box("conc", a - 5, -4, 0, w + 10, 44, 4) + box("pad", a, 0, z, w, y, h, { r: 1, b: .8 });
-    r += poly("panelin", P4(a + 3, a + w - 3, z + 1, z + h - 4, .2)) + line("doorl", [[a + 29, y + .4, z + 1], [a + 29, y + .4, z + h - 4]]);
-    for (const [x0, x1] of [[a - 27, a - 1], [a + w + 1, a + w + 27]]) r += box("pad", x0, y - 1, z + 1, x1 - x0, 1.6, h - 4, { r: .2 });
-    for (const x of [a + 10, a + 21]) r += lat("steel", [[0, 3.4], [3, 3.4]], [x, y, z + 27], [0, 1, 0]);
-    r += lat("tyre", [[0, 3], [7, 2.4], [8, 1]], [a + 10, y + 2, z + 27], [0, 1, 0]) + line("elbow", [[a + 10, y + 6, z + 27], [a + 10, y + 6, 1]]) + lat("tyre", [[0, 2.8], [4, 2]], [a + 21, y + 2, z + 27], [0, 1, 0]);
-    for (const i of [0, 1, 2]) r += lat("copper", [[0, 1.8], [5, 1.8]], [a + 36 + i * 8, y, z + 27], [0, 1, 0]);
-    put(a + w / 2, y / 2, r); }
+  // the transformer, front panel laid out like David's picture: fx, fz are fractions of the front, from its lower left corner
+  const a = -62, w = 80, fy = 34, z0 = 4, h = 54, FX = (f) => a + f * w, FZ = (f) => z0 + f * h, on = (e, pts) => pts.map(([x, z]) => [FX(x), fy + e, FZ(z)]), rect = (x, z, dx, dz, e) => on(e, [[x - dx, z - dz], [x + dx, z - dz], [x + dx, z + dz], [x - dx, z + dz]]);
+  { let r = box("conc", a - 6, -6, 0, w + 12, 47, z0) + box("pad", a, 0, z0, w, fy, h, { r: .6 }) + box("pad", a - 2, -2, z0 + h, w + 4, fy + 4, 4, { r: 1, b: .8 });
+    r += poly("padin", rect(.5, .48, .46, .43, .2)) + line("padbar", on(.6, [[.63, .91], [.49, .34], [.49, .05]]));
+    for (const x of [.015, .985]) for (const z of [.2, .8]) r += poly("padst", rect(x, z, .012, .05, .4));
+    const plate = (x, z, q) => poly("padst", rect(x, z, q, q * w / h, .4)), dial = (x, z, q, c) => lat(c, [[0, q], [1.6, q]], [FX(x), fy, FZ(z)], [0, 1, 0]);
+    r += plate(.16, .76, .042) + dial(.16, .76, 2.2, "brass") + dial(.376, .82, 1.9, "steel") + dial(.3, .64, 2.4, "tyre") + line("padw", on(1.8, [[.3, .64], [.33, .675]])) + dial(.3, .165, 2.2, "tyre") + line("padw", on(1.8, [[.3, .165], [.3, .205]]));
+    for (const x of [.5, .69, .83]) r += dial(x, .76, 3.7, "steel") + lat("wall", [[0, 3], [.4, 3]], [FX(x), fy + 1.6, FZ(.76)], [0, 1, 0]) + line("padn", [[FX(x), fy + 2.2, FZ(.76)], [FX(x) + 1.6, fy + 2.2, FZ(.8)]]);
+    r += poly("padst", rect(.6, .19, .065, .065, .4)) + poly("padst", rect(.13, .1, .03, .02, .4)) + poly("padst", rect(.92, .08, .025, .02, .4));
+    for (const [x, z] of [[.16, .51], [.3, .35]]) r += plate(x, z, .05) + lat("tyre", [[0, 3.2], [5, 3], [8, 2.6], [9, 1.4]], [FX(x), fy + .4, FZ(z)], [0, 1, 0]) + line("elbow", [[FX(x), fy + 6, FZ(z)], [FX(x), fy + 6, 2]]);
+    r += poly("padst", rect(.72, .41, .012, .12, .4)); for (const [x, z] of [[.84, .576], [.72, .41], [.84, .244]]) r += poly("padcu", rect(x, z, .043, .064, .5)) + box("copper", FX(x) - .7, fy, FZ(z) - 2.4, 1.4, 5, 4.8, { r: .1 });
+    put(a + w / 2, fy / 2, r); }
   { let r = post(y2) + cutout(px - 18, y2 + 4, 82) + line("conduit big", [[px, y2 + 5, 0], [px, y2 + 5, 72]]) + lat("steel", [[0, 2], [5, 3], [7, 1]], [px, y2 + 5, 71], [0, 0, 1]); put(px, y2, r); }
   out.push(sorted(it));
   // street wires, then the tapped phase: cutout, riser, buried cable, elbow
   ["a", "b", "c"].forEach((ph, i) => { const x = px + (i - 1) * 20; out.push(lw(ph, sag([x, -92, 113], [x, y1 + 5, 114], 1), "mv"), lw(ph, sag([x, y1 + 5, 114], [x, y2 + 5, 114], 7), "mv")); });
-  out.push(lw("a", [[px - 20, y2 + 5, 114], [px - 21, y2 + 5, 106], [px - 17, y2 + 3, 100]], "mv thin"), lw("a", [[px - 20, y2 + 8, 82], [px - 10, y2 + 7, 72], [px, y2 + 5, 78], [px, y2 + 5.6, 0], [px, cx + .4, 0], [px, cx + .4, -20], [-42, cx + .4, -20], [-42, cx + .4, 3], [-42, 42, 5], [-42, 42, 31]], "mv thin"));
-  ["l1", "n", "l2"].forEach((ph, i) => { const x = -16 + i * 8, z = -8 - i * 3; out.push(lw(ph, [[x, 41, 31], [x, 42, 4], [x, cx + .4, 3], [x, cx + .4, z], [54 + i * 3, cx + .4, z], [54 + i * 3, cx + .4, 0], [54 + i * 3, 30, 0], [54 + i * 3, 30, 18]], "lv thin udn")); });
-  pin("rise", [px, y2 + 6, 52]); pin("ucab", [-74, cx, -20]); pin("pad", [-22, 20, 48]); pin("ulat", [57, 32, 48]); }
+  out.push(lw("a", [[px - 20, y2 + 5, 114], [px - 21, y2 + 5, 106], [px - 17, y2 + 3, 100]], "mv thin"), lw("a", [[px - 20, y2 + 8, 82], [px - 10, y2 + 7, 72], [px, y2 + 5, 78], [px, y2 + 5.6, 0], [px, cx + .4, 0], [px, cx + .4, -20], [FX(.16), cx + .4, -20], [FX(.16), cx + .4, 0], [FX(.16), fy + 7, 4], [FX(.16), fy + 7, FZ(.51)]], "mv thin uin"));
+  // out of H1B and on to the next box
+  out.push(lw("a", [[FX(.3), fy + 7, FZ(.35)], [FX(.3), fy + 7, 4], [FX(.3), cx + .4, 0], [FX(.3), cx + .4, -25], [132, cx + .4, -25]], "mv thin unx"));
+  [["l1", .93, .576, 0], ["n", .72, .41, 2], ["l2", .84, .244, 1]].forEach(([ph, x, z, i]) => { const X = FX(x), Z = -7 - i * 3; out.push(lw(ph, [[FX(ph === "n" ? .72 : .84), fy + 4, FZ(z)], [X, fy + 6, FZ(z) - 2], [X, fy + 6, 4], [X, cx + .4, 0], [X, cx + .4, Z], [54 + i * 3, cx + .4, Z], [54 + i * 3, cx + .4, 0], [54 + i * 3, 30, 0], [54 + i * 3, 30, 18]], "lv thin udn")); });
+  pin("rise", [px, y2 + 6, 52]); pin("ucab", [-74, cx, -20]); pin("pad", [-20, 36, 58]); pin("ulat", [57, 32, 48]); }
 /* ---------- the HVDC system: separate from everything above, joined to it by nothing ---------- */
 { // put the world point (0, 0) of this group at a chosen place in the drawing
   const TX = 1186, TY = 236; O = [0, 0]; const [a0, b0] = s2([0, 0]), [a1, b1] = s2([1, 0]), dx = (TX - a0) / (a1 - a0), dy = (TY - b0) / (b1 - b0); ISL.dc = [(dx + dy) / 2, (dy - dx) / 2]; }

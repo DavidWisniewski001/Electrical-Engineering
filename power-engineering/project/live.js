@@ -72,13 +72,14 @@ const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, cal
   areas: { get all() { const e = $("stage"); const r = e.clientWidth / e.clientHeight; return [676, 318, Math.max(1000, 1590 / Math.max(1, .66 * r))]; }, ac: [500, 332, 1000], hvdc: [1245, 310, 500], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592], under: [58, 500, 380] },
   refresh(C, svg) {
     const c = svg.classList; for (const l in LOADS) { c.toggle("on-" + l, S.loads[l] && S.fuse); $("ld-" + l).setAttribute("aria-pressed", S.loads[l]); }
-    c.toggle("dead", !S.fuse); c.toggle("idle", !C.w); c.toggle("uidle", !calc(true).w); c.toggle("ulit", S.loads.lights);
+    c.toggle("dead", !S.fuse); c.toggle("idle", !C.w); { const p = PM(); c.toggle("uidle", !UG().w); c.toggle("ulit", S.loads.lights && p.live); c.toggle("uno-in", !p.h1a); c.toggle("uno-nx", !p.h1b); }
     $("fuse").textContent = S.fuse ? "Blow the fuse" : "Replace the fuse"; $("fuse").classList.toggle("hot", !S.fuse);
     $("kvo").textContent = S.kv + " kV"; $("kvs").textContent = `${amps(C.iT)} per wire, ${fmt(C.lossPct, 1)}% lost as heat`;
     $("use").textContent = S.fuse ? `Each house is using ${fmt(C.w / 1e3, 2)} kW` : "The overhead house is dark: its fuse has blown";
     bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], ["drop", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
   },
   tick(T, dt, C, svg) { kwh += C.w / 1e3 * dt / 60; svg.getElementById("rotor").setAttribute("transform", `rotate(${(T * 180 / PI + 90).toFixed(1)})`); if (S.loads.ac && S.fuse) svg.querySelector(".fan").setAttribute("transform", `rotate(${(T * 200) % 360})`); } });
+padPage(home);
 $("pics").innerHTML = frontPics(0); $("pics2").innerHTML = frontPics(1);
 /* voltage at each stage, one bar per stage on a log scale */
 function bars(id, st, top) { const hi = Math.log10(top), lo = 1.2; $(id).innerHTML = st.map(([i, n, v, a, nt]) => `<button data-id="${i}"><b>${n}</b><span class="bar"><i style="width:${v ? ((Math.log10(v) - lo) / (hi - lo) * 100).toFixed(1) : 0}%"></i></span><span class="big">${v >= 1e3 ? fmt(v / 1e3, v === 12470 ? 2 : 0) + " kV" : v + " V"}</span><span class="cur">${amps(a)}<small>${nt}</small></span></button>`).join(""); }
