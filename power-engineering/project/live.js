@@ -29,7 +29,7 @@ function explorer(o) {
     if (!stage.clientWidth) return; const r = stage.clientWidth / stage.clientHeight; let w = cam[2]; const need = cam[2] * (.92 - .26 * clamp((cam[2] - 330) / 670, 0, 1)) * r; if (need > w) w = need;
     const h = w / r, s = w / stage.clientWidth; svg.setAttribute("viewBox", `${(cam[0] - w / 2).toFixed(1)} ${(cam[1] - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
     for (const p of [...pinEls, ...labEls]) p.setAttribute("transform", `translate(${p.dataset.x} ${p.dataset.y}) scale(${s})`);
-    stage.classList.toggle("far", s > 1.45);
+    stage.classList.toggle("far", s > (o.far || 1.45));
   }
   const go = (v) => { from = [...cam]; to = v; k = calm.matches ? .999 : 0; if (calm.matches) { cam = [...v]; setCam(); } }, mech = () => { el("mech").innerHTML = cur.m(T, C); if (FC) FC.frame(T, playing); };
   function refresh() {
@@ -68,8 +68,8 @@ function explorer(o) {
 }
 
 /* ---- page 1: the whole path to a house ---- */
-const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, pic: partPic, phone: "plant",
-  areas: { get all() { const e = $("stage"); return e.clientWidth > 2.2 * e.clientHeight ? [672, 318, 1000] : [650, 318, 1620]; }, ac: [500, 332, 1000], hvdc: [1245, 310, 500], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592], under: [58, 500, 380] },
+const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, pic: partPic, phone: "plant", far: 1.75,
+  areas: { get all() { const e = $("stage"); const r = e.clientWidth / e.clientHeight; return [676, 318, Math.max(1000, 1590 / Math.max(1, .66 * r))]; }, ac: [500, 332, 1000], hvdc: [1245, 310, 500], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592], under: [58, 500, 380] },
   refresh(C, svg) {
     const c = svg.classList; for (const l in LOADS) { c.toggle("on-" + l, S.loads[l] && S.fuse); $("ld-" + l).setAttribute("aria-pressed", S.loads[l]); }
     c.toggle("dead", !S.fuse); c.toggle("idle", !C.w); c.toggle("uidle", !calc(true).w); c.toggle("ulit", S.loads.lights);
