@@ -1,6 +1,6 @@
 ---
 name: power-lesson-builder
-description: Rebuilds, edits or extends David's interactive lesson "Power Engineering" (house path, substation equipment in pictures, transformer connections, commercial customer, UL 891 main-tie-gen-tie-main board, three magnetics pages on transformers and inductors, and an electrical machines course with a test bench, practice and an exam). Use when the user asks to change that lesson, add a page, part, connection or waveform to it, export it as HTML, or make a similar electrical power lesson in the same style.
+description: Rebuilds, edits or extends David's interactive lesson "Power Engineering" (house path, substation equipment in pictures, AC and DC transmission, transformer connections, commercial customer, UL 891 main-tie-gen-tie-main board, three magnetics pages on transformers and inductors, and an electrical machines course with a test bench, practice and an exam). Use when the user asks to change that lesson, add a page, part, connection or waveform to it, export it as HTML, or make a similar electrical power lesson in the same style.
 ---
 
 # Power lesson builder
@@ -28,7 +28,9 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `scene.mjs`, `shop.mjs`, `bench.mjs`, `swbd.mjs` | The four isometric scenes and the pin positions |
 | `iso.mjs`, `mats.mjs`, `kit/` | Drawing helpers, material colors, the Anatomy toolkit (MIT, keep its LICENSE) |
 | `views.html` | HTML and styles of pages 2 to 4 |
-| `yard.html`, `yard.js`, `img/` | The Substation page (`#yard`): its HTML, its data and behavior, and its three pictures. `YARD` holds the ten items, `YPHOTO` the pins on the transformer picture, `YQUIZ` the questions |
+| `yard.html`, `yard.js`, `img/` | The Substation page (`#yard`): its HTML, its data and behavior, and the pictures. `viewer()` is the picture with zooming pins, also used by the AC or DC page. `YARD` holds the ten items, `YPHOTO` the pins on the transformer picture, `YQUIZ` the questions |
+| `hvmodel.js` | AC or DC page: the example DC link, converter waves and harmonics, skin effect, long-line voltage rise, cable charging, cost curves. Also the DC link on page 1 |
+| `hvparts.js`, `hvscene.mjs`, `hvdc.html`, `hvdc.js` | The AC or DC page (`#hvdc`): eight parts, their scene, the HTML, and the behavior. `ACDC` holds the notes on the comparison picture, `HROWS` the comparison table |
 | `mviews.html`, `mag.css` | HTML and styles of pages 5 to 7: Magnetics, Magnetics design, High frequency |
 | `mag.js` | The magnetics model `MG`: fields, cores, gaps, design rules, skin and proximity effect, core loss, capacitance, planar coils, variable inductors |
 | `mparts1.js`, `mparts2.js`, `mparts3.js` | The 11, 13 and 15 numbered parts of those pages: words, sliders, graphs, drawing, formulas, worked example |
@@ -61,6 +63,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 - **A pin or view on the Substation page:** positions are on a 2000 by 1125 grid laid over each picture, whatever its real size. `at` is the pin, `box` is center and width to move in on, `pic` is a second view cut from another picture, and `mech` borrows a moving drawing from `parts.js`. The pictures come from an image generator, so check what they show before teaching from it. Known faults: the “Reconnector” label, two arrows that miss their equipment, and the arc on the disconnect. The page says so.
 - **A picture beside a part on page 1:** `YARDOF` in `yard.js` maps the part to an item on the Substation page. `YCROP` is the crop used when that item has no second view. Any new substation item goes in both places: a part in `parts.js` with its drawing in `scene.mjs`, and an entry in `YARD`.
 - **A link between a part and a machine:** `more` at the end of `deeper.js` for a part on pages 1 to 4, `also` in `COURSE` for the way back.
+- **New material goes on page 1 too.** David wants every addition to show on the clickable overview, not only behind its tab.
 - **A new page:** a `<div id="v-name" hidden>` in `views.html`, a tab in `build.mjs`, a scene file built on `iso.mjs`, and an entry in `VIEWS` in `live.js` with `start()` and `frame(now)`. Use `explorer({...})` when the page is a scene with numbered parts.
 
 ## Rules that keep the lesson right
@@ -71,7 +74,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 4. **Say what is an example.** Ratings and delays that were chosen, not given, are called example values in the page footer.
 5. **Check standards facts** (UL 67, 845, 891, 1558, 508A, NEC) against a current source before adding or changing one. Do not quote section numbers from memory or copy text from a standard.
 6. **Original drawings and words.** Use reference pictures, videos and books for ideas and content, not to copy. The magnetics pages follow the topics of Hurley and Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013), and credit it in the footer. Do not paste its text or figures. Three of its printed results don't follow from its own formulas (examples 2.4, 7.1 and 7.7), so the model uses the corrected values. The machines page follows J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion*, on the same terms. Its machines keep the book’s 50 Hz and 60 Hz ratings, and the footer says so.
-7. **Colors carry meaning.** Phase A red, B yellow, C blue, neutral white, L2 violet. Breakers: red closed, green open. On the machines page, violet is where flux leaves the rotor and teal where it enters. On the magnetics pages, copper is current, blue is field or flux, red is loss.
+7. **Colors carry meaning.** Phase A red, B yellow, C blue, neutral white, L2 violet. DC positive pink, DC negative mint. Breakers: red closed, green open. On the machines page, violet is where flux leaves the rotor and teal where it enters. On the magnetics pages, copper is current, blue is field or flux, red is loss.
 8. **Plain words.** Short sentences for a reader who isn't an engineer, and US spelling. Each part answers what it does, how it works and why it matters.
 9. **Private data stays out.** Real job names, customers and one-lines go in only when the user asks, and the user is told the page would show them.
 
