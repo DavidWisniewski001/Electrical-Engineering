@@ -69,24 +69,25 @@ function explorer(o) {
 
 /* ---- page 1: the whole path to a house ---- */
 const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, pic: partPic, phone: "plant",
-  areas: { all: [500, 332, 1000], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592] },
+  areas: { all: [500, 332, 1000], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592], sea: [92, 552, 250] },
   refresh(C, svg) {
     const c = svg.classList; for (const l in LOADS) { c.toggle("on-" + l, S.loads[l] && S.fuse); $("ld-" + l).setAttribute("aria-pressed", S.loads[l]); }
     c.toggle("dead", !S.fuse); c.toggle("ug", S.svc === "ug"); c.toggle("oh", S.svc === "oh"); c.toggle("idle", !C.w);
     $("oh").setAttribute("aria-pressed", S.svc === "oh"); $("ug").setAttribute("aria-pressed", S.svc === "ug");
     $("fuse").textContent = S.fuse ? "Blow the fuse" : "Replace the fuse"; $("fuse").classList.toggle("hot", !S.fuse);
-    $("kvo").textContent = S.kv + " kV"; $("kvs").textContent = `${amps(C.iT)} per wire, ${fmt(C.lossPct, 1)}% lost as heat`;
+    $("kvo").textContent = S.kv + " kV"; const L = HV.link(S.kv), dc = S.via === "dc"; $("kvs").textContent = dc ? `DC link, 2 wires: ${amps(L.i)} each, ${fmt(L.pct, 1)}% lost with both stations. The AC line would lose ${fmt(C.lossPct, 1)}%.` : `AC line, 3 wires: ${amps(C.iT)} each, ${fmt(C.lossPct, 1)}% lost as heat`; c.toggle("viadc", dc); $("viaac").setAttribute("aria-pressed", !dc); $("viadc").setAttribute("aria-pressed", dc);
     $("use").textContent = S.fuse ? `House is using ${fmt(C.w / 1e3, 2)} kW` : "House is dark: the fuse has blown";
-    bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], [S.svc === "oh" ? "drop" : "pad", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
+    bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], dc ? ["dcl", "DC link", L.v * 1e3, L.i, "500 MW, each wire"] : ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], [S.svc === "oh" ? "drop" : "pad", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
   },
   tick(T, dt, C, svg) { kwh += C.w / 1e3 * dt / 60; svg.getElementById("rotor").setAttribute("transform", `rotate(${(T * 180 / PI + 90).toFixed(1)})`); if (S.loads.ac && S.fuse) svg.querySelector(".fan").setAttribute("transform", `rotate(${(T * 200) % 360})`); } });
-$("pics").innerHTML = frontPics();
+$("pics").innerHTML = frontPics(0); $("pics2").innerHTML = frontPics(1);
 /* voltage at each stage, one bar per stage on a log scale */
 function bars(id, st, top) { const hi = Math.log10(top), lo = 1.2; $(id).innerHTML = st.map(([i, n, v, a, nt]) => `<button data-id="${i}"><b>${n}</b><span class="bar"><i style="width:${v ? ((Math.log10(v) - lo) / (hi - lo) * 100).toFixed(1) : 0}%"></i></span><span class="big">${v >= 1e3 ? fmt(v / 1e3, v === 12470 ? 2 : 0) + " kV" : v + " V"}</span><span class="cur">${amps(a)}<small>${nt}</small></span></button>`).join(""); }
 for (const l in LOADS) $("ld-" + l).onclick = () => { S.loads[l] = !S.loads[l]; home.refresh(); };
 $("oh").onclick = () => { S.svc = "oh"; home.refresh(); }; $("ug").onclick = () => { S.svc = "ug"; home.refresh(); };
 $("fuse").onclick = () => { S.fuse = !S.fuse; home.pick("cut"); };
-const KV = [69, 138, 230, 345, 500, 765]; $("kv").oninput = (e) => { S.kv = KV[+e.target.value]; if (home.cur().id !== "tower") home.pick("tower"); else home.refresh(); };
+for (const v of ["ac", "dc"]) $("via" + v).onclick = () => { S.via = v; home.pick(v === "dc" ? "dcl" : "tower"); };
+const KV = [69, 138, 230, 345, 500, 765]; $("kv").oninput = (e) => { S.kv = KV[+e.target.value]; if (!["tower", "conv", "dcl", "sea"].includes(home.cur().id)) home.pick(S.via === "dc" ? "dcl" : "tower"); else home.refresh(); };
 
 /* ---- page 3: the commercial customer ---- */
 const shop = explorer({ pre: "c-", view: "v-commercial", parts: CPARTS, pins: CPINS, calc: () => ccalc(), deep: DEEP.shop, phone: "elec",
@@ -200,7 +201,7 @@ const magPage = (pre, view, parts, pins, areas) => { for (const p of parts) p.s 
 const mag1 = magPage("m-", "magnetics", MP1, MPINS[0], { all: [500, 330, 1000], near: [500, 340, 560] }), mag2 = magPage("d-", "design", MP2, MPINS[1], { all: [500, 330, 1000], near: [500, 340, 560] }), mag3 = magPage("h-", "highfreq", MP3, MPINS[2], { all: [500, 330, 1000], near: [500, 340, 560] });
 /* page 8 (Electrical machines) is MACHINES, from emlive.js. Its links name a chapter: #machines-induction */
 /* pages */
-const VIEWS = { system: home, yard: yardPage(), connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
+const VIEWS = { system: home, yard: yardPage(), hvdc: hvPage(), connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
 function show(first) {
   const [h, sub] = location.hash.slice(1).split("-"), id = VIEWS[h] ? h : "system", jump = () => { const v = VIEWS[id]; if (v.route) return v.route(sub) && first !== true && scrollTo(0, 0); if (sub && v.pick && v.has(sub)) { v.pick(sub); v.stage.scrollIntoView({ block: "start" }); return true; } }; if (id === view) return void jump(); view = id;
   for (const v in VIEWS) $("v-" + v).hidden = v !== id; document.querySelectorAll("#pages a").forEach((a) => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); { const b = document.querySelector("#pages [aria-current]"), l = b.parentNode; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.clientWidth / 2; }

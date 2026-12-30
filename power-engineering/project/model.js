@@ -1,6 +1,6 @@
 // All electrical values on the page come from here.
 const TAU = Math.PI * 2, R2 = Math.SQRT2, R3 = Math.sqrt(3);
-const S = { kv: 345, svc: "oh", fuse: true, loads: { lights: true, kettle: true, heater: false, ac: true, ev: false } };
+const S = { kv: 345, via: "ac", svc: "oh", fuse: true, loads: { lights: true, kettle: true, heater: false, ac: true, ev: false } };
 const LOADS = {
   lights: { name: "Lights and TV", w: 360, v: 120, leg: 1, pf: 1 },
   kettle: { name: "Kettle", w: 1500, v: 120, leg: 1, pf: 1 },

@@ -3,7 +3,7 @@ import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
 export const W = 1000, H = 664;
 const place = (X, Y) => [(Y * 2.8284 + X * 1.41421) / 2, (Y * 2.8284 - X * 1.41421) / 2];
-const ISL = { plant: place(0, 0), corr: place(330, -6), sub: place(690, 0), hood: place(330, 262) };
+const ISL = { plant: place(0, 0), corr: place(330, -6), sub: place(690, 0), hood: place(330, 262), sea: place(-52, 326) };
 const g = (isl, p) => [ISL[isl][0] + p[0], ISL[isl][1] + p[1], p[2] ?? 0];
 const ext = [...k.boxCorners({ x: ISL.plant[0] - 120, y: ISL.plant[1] - 100, w: 240, d: 200, r: 0 }, -14, 70),
   ...k.boxCorners({ x: ISL.sub[0] - 170, y: ISL.sub[1] - 95, w: 340, d: 190, r: 0 }, -14, 112),
@@ -100,7 +100,13 @@ const tower = (x, y) => { let r = ""; const q = [[-1, -1], [1, -1], [1, 1], [-1,
   return r; };
 const T = [[-50, 50], [50, -50]], ty = [-36, 0, 36], tz = [122, 114, 122];
 out.push(sorted(T.map(([x, y]) => [D(x, y), tower(x, y)])));
-out.push(tree(84, 60), tree(20, 92, .75));
+/* the DC way across: a converter station at each end and two conductors between them */
+const conv = (x, y) => { let r = box("conc", x - 24, y - 19, 0, 48, 38, 2) + box("wall", x - 21, y - 16, 2, 42, 32, 24) + box("roofc", x - 19, y - 14, 26, 38, 28, 1) + box("duct", x - 12, y - 8, 27, 10, 14, 4) + box("duct", x + 4, y - 8, 27, 10, 14, 4); return r + poly("frame", [[x + 21.2, y + 2, 2], [x + 21.2, y + 11, 2], [x + 21.2, y + 11, 14], [x + 21.2, y + 2, 14]]); };
+const mast = (x, y) => { let r = box("conc", x - 5, y - 5, 0, 10, 10, 2); const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]], zs = [2, 18, 34, 48, 60], h = (z) => 6 - 4 * z / 60, c = (Q, z) => [x + Q[0] * h(z), y + Q[1] * h(z), z]; for (const Q of q) r += line("leg", zs.map((z) => c(Q, z))); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) r += line("brace", [c(q[j], zs[i]), c(q[(j + 1) % 4], zs[i + 1])]);
+  for (const e of [-1, 1]) r += line("leg", [[x, y + 2 * e, 60], [x, y + 19 * e, 57], [x, y + 2 * e, 52]]) + lat("porc", shedProf(11, 2.2, 4), [x, y + 18 * e, 46], [0, 0, 1]); return r; };
+const CV = [[-14, 92], [92, -14]], DM = [54, 54];
+out.push(conv(...CV[1]), conv(...CV[0]), mast(...DM), tree(98, 96, .7), tree(44, 102, .6));
+pin("conv", [CV[0][0], CV[0][1], 30]); pin("dcl", [DM[0], DM[1], 64]);
 pin("tower", [0, 0, 128]);
 
 /* ---------- substation ---------- */
@@ -149,9 +155,22 @@ out.push(`<g class="nearfence">${fence([164, -89], [164, 89])}${fence([-164, 89]
 const span = (ph, a, b, s, c) => out.push(wire(ph, sag(a, b, s, 22), c));
 ["a", "b", "c"].forEach((ph, i) => {
   const t1 = g("corr", [T[0][0], T[0][1] + ty[i], tz[i]]), t2 = g("corr", [T[1][0], T[1][1] + ty[i], tz[i]]);
-  span(ph, g("plant", [92, gsuY[i], 68]), t1, 7); span(ph, t1, t2, 9); span(ph, t2, g("sub", [X.in, py[i], 66]), 8);
+  span(ph, g("plant", [92, gsuY[i], 68]), t1, 7); span(ph, t1, t2, 9, "acmid"); { const a = g("corr", [CV[0][0] - 21, CV[0][1] - 8 + i * 8, 24]), b = g("corr", [CV[1][0] - 12 + i * 8, CV[1][1] - 16, 24]); span(ph, t1, a, 4, "dcv thin"); span(ph, b, t2, 4, "dcv thin"); } span(ph, t2, g("sub", [X.in, py[i], 66]), 8);
 });
+[["dp", -1], ["dm", 1]].forEach(([p, e]) => { const m = g("corr", [DM[0], DM[1] + 18 * e, 46]); span(p, g("corr", [CV[0][0] + 21, CV[0][1] + 8 * e, 24]), m, 3, "dcv"); span(p, m, g("corr", [CV[1][0] + 8 * e, CV[1][1] + 16, 24]), 3, "dcv"); });
 out.push(`<path class="shield" d="${gpath(sag(g("corr", [-50, 50, 176]), g("corr", [50, -50, 176]), 6))}"/>`);
+
+/* ---------- under the sea: wind farm, converter platform and a cable on the seabed ---------- */
+O = ISL.sea;
+{ const h = 54, z = 30; out.push(`<path class="iso-halo" d="${k.haloOf({ x: O[0] - h, y: O[1] - h, w: 108, d: 108, r: 4 }, -14, 14, P)}"/>`, box("powder", -h, -h, -14, 108, 108, 14, { r: 4 }));
+  out.push(ball("leaf", [-34, 38, 1], 4), ball("conc", [30, 40, 1], 4), ball("conc", [38, 32, 0], 3));
+  const px = -14, py = 6, legs = [[-13, -10], [13, -10], [-13, 10], [13, 10]], tb = [[-36, -34], [14, -38]];
+  for (const [x, y] of tb) out.push(cyl("steel", x, y, 0, 2.2, z, 14)); for (const [a, b] of legs) out.push(cyl("brass", px + a, py + b, 0, 1.5, z, 10));
+  const run = (e) => [[px + 8, py + e, z], [px + 12, py + e, 14], [px + 18, py + e, 3], [px + 30, py + 6 + e, 1.5], [h, py + 14 + e, 1.5]];
+  out.push(lw("dp", run(-4)), lw("dm", run(4))); pin("sea", [30, 20, 6]);
+  out.push(poly("sea1", [[-h, h, 0], [h, h, 0], [h, h, z], [-h, h, z]]), poly("sea2", [[h, -h, 0], [h, h, 0], [h, h, z], [h, -h, z]]), poly("sea3", [[-h, -h, z], [h, -h, z], [h, h, z], [-h, h, z]]));
+  for (const [x, y] of tb) { out.push(cyl("wall", x, y, z, 1.8, 50, 14), box("wall", x - 3, y - 2, z + 50, 9, 4, 4)); const [a, b] = s2([x + 7, y, z + 52]); out.push(`<g transform="translate(${f1(a)} ${f1(b)})"><g class="spin">${[0, 120, 240].map((d) => `<path d="M-1.3 0L0 -${f1(27 * u)}L1.6 0Z" fill="#f3f0e6" stroke="#22363f" stroke-width=".4" transform="rotate(${d})"/>`).join("")}</g><circle r="1.9" fill="#d7e2e4" stroke="#22363f" stroke-width=".4"/></g>`); }
+  for (const [a, b] of legs) out.push(cyl("brass", px + a, py + b, z, 1.5, 12, 10)); out.push(box("steel", px - 18, py - 14, z + 12, 36, 28, 3), box("wall", px - 14, py - 11, z + 15, 26, 22, 13), box("roofc", px - 13, py - 10, z + 28, 24, 20, 1), box("duct", px - 8, py - 5, z + 29, 8, 9, 3)); }
 
 /* ---------- neighbourhood ---------- */
 O = ISL.hood;
@@ -269,7 +288,7 @@ O = ISL.hood;
 out.push(lw("l1", [[-15.5, 41, 45], [-15.5, 49, 45]], "lv dn"), lw("l2", [[-15.5, 41, 43], [-15.5, 49, 43]], "lv dn"));
 out.push(lw("l1", [[-52, 60.7, 44.6], [-102, 60.7, 44.6], [-102, 60.7, 25]], "lv dn hid"));
 const lab = (id, t, isl, p) => { O = ISL[isl]; const [a, b] = s2(p); return { id, t, x: f1(a), y: f1(b) }; };
-const lab0 = [lab("plant", "Power plant", "plant", [-60, 124]), lab("corr", "Transmission", "corr", [10, 138]), lab("sub", "Substation", "sub", [172, 20]), lab("hood", "Your street", "hood", [-120, 236])];
+const lab0 = [lab("plant", "Power plant", "plant", [-60, 124]), lab("corr", "Transmission", "corr", [10, 138]), lab("sub", "Substation", "sub", [172, 20]), lab("hood", "Your street", "hood", [-120, 236]), lab("sea", "Offshore wind", "sea", [10, -70, 88])];
 export const labels = lab0.map((l) => ({ ...l, x: Math.min(905, Math.max(95, l.x)), y: l.id === "plant" ? 256 : l.y }));
 export { pins };
 export const svg = out.join("\n");

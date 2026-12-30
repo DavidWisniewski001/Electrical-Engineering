@@ -21,7 +21,7 @@ Download [power-engineering.html](power-engineering.html) and open it in a brows
 |---|---|
 | To your outlet | Power plant, transmission line, substation, street and house |
 | Substation | Ten pieces of equipment to recognize in labeled pictures, disconnect switches against breakers, and a safe switching order to try |
-| AC or DC | One high-voltage DC link from grid to grid, an AC and DC comparison to try, and the distance where DC starts to pay |
+| AC or DC | One high-voltage DC link from grid to grid, both kinds of converter, three ways to build a link, undersea cables, and the distance where DC starts to pay |
 | Transformer connections | How single transformers are wired into wye, delta and other banks |
 | Commercial | A 480Y/277 V building: pad-mount, switchboard, motors, lighting and controls |
 | UL 891 switchboard | A main-tie-gen-tie-main board with breakers you can operate |
@@ -54,7 +54,7 @@ The magnetics pages follow the topics of W. G. Hurley and W. H. Wölfle, *Transf
 
 The Substation page is adapted from a study guide based on Aaron Danner’s videos on electricity distribution. Its three pictures were made with an image generator.
 
-The AC or DC page is adapted from a guide to the video “If HVDC Is Better, Why Don’t We Use It Everywhere?” by LifeAda English, and its comparison picture was made with an image generator. The page lists the sources its figures were checked against.
+The AC or DC page is adapted from two guides: one to the video “If HVDC Is Better, Why Don’t We Use It Everywhere?” by LifeAda English, the other to “Everything about HVDC” by The Electric Brit. Its four pictures were made with an image generator. The page lists the sources its figures were checked against.
 
 The drawing kit in `project/kit` and the checking tools in `project/tools` are under the MIT license, in the `LICENSE` file of each folder.
 

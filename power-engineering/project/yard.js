@@ -53,22 +53,34 @@ const picSvg = (k, vb, label, extra = "") => `<svg viewBox="${vb}" role="${extra
 /* which item in the pictures belongs to which part of the drawing on page 1 */
 const YARDOF = { rods: "rods", sarr: "arresters", disc: "switches", brk: "breaker", tube: "busbars", subx: "transformer", reg: "regulators", recl: "recloser", ins: "insulators", cut: "fused" };
 const YCROP = { arresters: [270, 415, 330, 250, "The ribbed columns on the stand are the arresters."], recloser: [1575, 330, 320, 240, "The box on the pole is the recloser. The picture calls it a “Reconnector.”"], insulators: [590, 330, 300, 225, "Ribbed columns holding up the live tubes."], fused: [1330, 335, 260, 195, "Three slanted fuse tubes on a crossarm."] };
-const partPic = (id) => { const p = YARD.find((y) => y.id === YARDOF[id]); if (!p) return ""; const [k, x, y, w, h, cap] = p.pic || ["yard", ...YCROP[p.id]]; return `<a href="#yard-${p.id}">${picSvg(k, [x, y, w, h].join(" "), cap)}</a><figcaption>${cap} <a class="go" style="margin:0;padding:4px 0" href="#yard-${p.id}">Find it in the yard</a></figcaption>`; };
-const frontPics = () => [["yard", "yard", "The whole yard", "Ten numbered items to recognize"], ["yard-transformer", "photo", "Transformer and regulators", "Tall and short bushings, cooling fins and dials"], ["yard-switches", "arc", "Disconnect switch and circuit breaker", "Why only one can stop a current"]].map(([h, k, t, s]) => `<a href="#${h}">${picSvg(k, "0 0 2000 1125", t)}<b>${t}</b><span>${s}</span></a>`).join("");
+const ACOF = { tower: ["acdc", "picture", "Three wires for AC, two for DC.", "Compare AC and DC"], conv: ["convs", "converters", "The two kinds of converter: thyristor valves and transistor modules.", "Explore the picture"], dcl: ["links", "links", "Three ways to build a DC link. This one is a bipole.", "Explore the picture"], sea: ["cable", "cable", "A subsea cable cut across. It is a capacitor as long as the cable.", "Explore the picture"] };
+const partPic = (id) => { if (ACOF[id]) { const [k, to, cap, go] = ACOF[id]; return `<a href="#hvdc-${to}">${picSvg(k, "0 0 2000 1125", cap)}</a><figcaption>${cap} <a class="go" style="margin:0;padding:4px 0" href="#hvdc-${to}">${go}</a></figcaption>`; } const p = YARD.find((y) => y.id === YARDOF[id]); if (!p) return ""; const [k, x, y, w, h, cap] = p.pic || ["yard", ...YCROP[p.id]]; return `<a href="#yard-${p.id}">${picSvg(k, [x, y, w, h].join(" "), cap)}</a><figcaption>${cap} <a class="go" style="margin:0;padding:4px 0" href="#yard-${p.id}">Find it in the yard</a></figcaption>`; };
+const frontPics = (set) => [[["yard", "yard", "The whole yard", "Ten numbered items to recognize"], ["yard-transformer", "photo", "Transformer and regulators", "Tall and short bushings, cooling fins and dials"], ["yard-switches", "arc", "Disconnect switch and circuit breaker", "Why only one can stop a current"]], [["hvdc-picture", "acdc", "AC and DC lines", "Three wires or two, and what the current does inside them"], ["hvdc-converters", "convs", "Two kinds of converter", "Thyristor valves and transistor modules"], ["hvdc-links", "links", "Three ways to build a DC link", "Back-to-back, monopole and bipole"], ["hvdc-cable", "cable", "Inside a subsea cable", "Why long undersea cables carry DC"]]][set].map(([h, k, t, s]) => `<a href="#${h}">${picSvg(k, "0 0 2000 1125", t)}<b>${t}</b><span>${s}</span></a>`).join("");
+/* a picture with numbered pins that can move in on one of them */
+function quizBox(host, tally, items, hello) {
+  let right = 0, done = 0; const score = () => $(tally).textContent = done ? `${right} right out of ${done} answered.` : hello;
+  $(host).innerHTML = items.map(([q, o]) => `<div class="q" style="display:block"><h3>${q}</h3><div>${o.map((a) => `<button>${a}</button>`).join("")}</div><p aria-live="polite"></p></div>`).join("");
+  [...$(host).children].forEach((box, i) => { const [, , ok, why] = items[i], bs = [...box.querySelectorAll("button")]; bs.forEach((b, j) => b.onclick = () => { bs.forEach((x) => x.disabled = true); bs[ok].classList.add("yes"); if (j !== ok) b.classList.add("no"); done++; if (j === ok) right++; box.querySelector("p").textContent = (j === ok ? "Right. " : "Not quite. ") + why; score(); }); }); score();
+}
+/* a list of notes that goes with a picture in viewer(). Returns the viewer */
+function noted(pic, legend, whole, k, label, items) {
+  const V = viewer($(pic), k, label, items, (i) => place(i)), L = $(legend), place = (i) => { V.sel(i); V.go(items[i].box); L.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", i === j)); };
+  L.innerHTML = items.map((p, i) => `<li><button><i>${i + 1}</i><span><b>${p.n}</b><span>${typeof p.t === "function" ? p.t() : p.t}</span></span></button></li>`).join("");
+  L.querySelectorAll("button").forEach((b, i) => b.onclick = () => { place(i); if ($(pic).getBoundingClientRect().top < 0) $(pic).scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); }); $(whole).onclick = () => V.whole(); return V;
+}
+function viewer(host, k, label, items, pickItem) {
+  host.innerHTML = picSvg(k, "0 0 2000 1125", label, items.map((p, i) => `<g class="pin" data-i="${i}" role="button" tabindex="0" aria-label="${p.name || p.n}"><circle r="20" class="hit"/><circle r="11.5" class="dot"/><text y="4.6">${i + 1}</text></g>`).join(""));
+  const svg = host.firstElementChild, pinEls = [...svg.querySelectorAll(".pin")], all = [1000, 562.5, 2000]; let cam = all, from = all, to = all, k1 = 1;
+  const draw = () => { const cw = svg.clientWidth; if (!cw) return; const r = cw / svg.clientHeight, w = cam[2], h = w / r, s = w / cw, put = (c, d, max) => d >= max ? (max - d) / 2 : clamp(c - d / 2, 0, max - d);
+    svg.setAttribute("viewBox", `${put(cam[0], w, 2000).toFixed(1)} ${put(cam[1], h, 1125).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`); pinEls.forEach((p, i) => p.setAttribute("transform", `translate(${items[i].at}) scale(${s})`)); };
+  const go = (v) => { from = cam; to = v; k1 = calm.matches ? 1 : 0; if (k1) { cam = v; draw(); } };
+  svg.addEventListener("click", (e) => { const p = e.target.closest(".pin"); if (p) pickItem(+p.dataset.i); });
+  svg.addEventListener("keydown", (e) => { const p = e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickItem(+p.dataset.i); } });
+  new ResizeObserver(draw).observe(svg);
+  return { go, whole: () => go(all), sel: (i) => pinEls.forEach((p, j) => p.classList.toggle("sel", i === j)), frame(dt) { if (k1 < 1) { k1 = Math.min(1, k1 + dt / .8); const e = k1 < .5 ? 4 * k1 ** 3 : 1 - ((-2 * k1 + 2) ** 3) / 2; cam = from.map((v, i) => i === 2 ? v * (to[2] / v) ** e : v + (to[i] - v) * e); draw(); } } };
+}
 function yardPage() {
   const pic = picSvg;
-  /* a picture with numbered pins that can move in on one of them */
-  function viewer(host, k, label, items, pickItem) {
-    host.innerHTML = pic(k, "0 0 2000 1125", label, items.map((p, i) => `<g class="pin" data-i="${i}" role="button" tabindex="0" aria-label="${p.name || p.n}"><circle r="20" class="hit"/><circle r="11.5" class="dot"/><text y="4.6">${i + 1}</text></g>`).join(""));
-    const svg = host.firstElementChild, pinEls = [...svg.querySelectorAll(".pin")], all = [1000, 562.5, 2000]; let cam = all, from = all, to = all, k1 = 1;
-    const draw = () => { const cw = svg.clientWidth; if (!cw) return; const r = cw / svg.clientHeight, w = cam[2], h = w / r, s = w / cw, put = (c, d, max) => d >= max ? (max - d) / 2 : clamp(c - d / 2, 0, max - d);
-      svg.setAttribute("viewBox", `${put(cam[0], w, 2000).toFixed(1)} ${put(cam[1], h, 1125).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`); pinEls.forEach((p, i) => p.setAttribute("transform", `translate(${items[i].at}) scale(${s})`)); };
-    const go = (v) => { from = cam; to = v; k1 = calm.matches ? 1 : 0; if (k1) { cam = v; draw(); } };
-    svg.addEventListener("click", (e) => { const p = e.target.closest(".pin"); if (p) pickItem(+p.dataset.i); });
-    svg.addEventListener("keydown", (e) => { const p = e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickItem(+p.dataset.i); } });
-    new ResizeObserver(draw).observe(svg);
-    return { go, whole: () => go(all), sel: (i) => pinEls.forEach((p, j) => p.classList.toggle("sel", i === j)), frame(dt) { if (k1 < 1) { k1 = Math.min(1, k1 + dt / .8); const e = k1 < .5 ? 4 * k1 ** 3 : 1 - ((-2 * k1 + 2) ** 3) / 2; cam = from.map((v, i) => i === 2 ? v * (to[2] / v) ** e : v + (to[i] - v) * e); draw(); } } };
-  }
   let V, P, cur = 0, T = .9, last = 0, playing = !calm.matches; const E = { stage: $("y-stage"), has: (id) => YARD.some((p) => p.id === id) };
   const mech = () => { const p = YARD[cur], q = p.mech && PARTS.find((x) => x.id === p.mech); if (!q && !p.draw) return; const was = S.fuse; if (p.mech === "cut") S.fuse = T % 12 < 6; $("y-mech").innerHTML = q ? q.m(T, calc()) : p.draw(T); S.fuse = was; };
   function pick(i, move = true) {
@@ -108,9 +120,7 @@ function yardPage() {
     $("y-legend").innerHTML = YPHOTO.map((p, i) => `<li><button><i>${i + 1}</i><span><b>${p.n}</b><span>${p.t}</span></span></button></li>`).join(""); $("y-legend").querySelectorAll("button").forEach((b, i) => b.onclick = () => { pickPhoto(i); const r = $("y-photo").getBoundingClientRect(); if (r.top < 0) $("y-photo").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); });
     $("y-prev").onclick = () => pick(cur - 1); $("y-next").onclick = () => pick(cur + 1); $("y-whole").onclick = () => V.whole(); $("y-pwhole").onclick = () => P.whole(); $("y-play").textContent = playing ? "Pause" : "Play"; $("y-play").onclick = () => { playing = !playing; $("y-play").textContent = playing ? "Pause" : "Play"; };
     document.querySelectorAll("#v-yard [data-sw]").forEach((b) => b.onclick = () => turn(b.dataset.sw)); turn("reset");
-    let right = 0, done = 0; const score = () => $("y-score").textContent = done ? `${right} right out of ${done} answered.` : "Four questions. Pick an answer to see why.";
-    $("y-quiz").innerHTML = YQUIZ.map(([q, o]) => `<div class="q" style="display:block"><h3>${q}</h3><div>${o.map((a) => `<button>${a}</button>`).join("")}</div><p aria-live="polite"></p></div>`).join("");
-    [...$("y-quiz").children].forEach((box, i) => { const [, , ok, why] = YQUIZ[i], bs = [...box.querySelectorAll("button")]; bs.forEach((b, j) => b.onclick = () => { bs.forEach((x) => x.disabled = true); bs[ok].classList.add("yes"); if (j !== ok) b.classList.add("no"); done++; if (j === ok) right++; box.querySelector("p").textContent = (j === ok ? "Right. " : "Not quite. ") + why; score(); }); }); score();
+    quizBox("y-quiz", "y-score", YQUIZ, "Four questions. Pick an answer to see why.");
     pick(0, false);
   };
   return E;
