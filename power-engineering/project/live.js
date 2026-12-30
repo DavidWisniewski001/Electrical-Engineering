@@ -45,7 +45,7 @@ function explorer(o) {
     el("more").innerHTML = cur.more ? `<a class="go" href="#${cur.more[0]}">${cur.more[1]}</a>` : "";
     if (cur.ctl) { buildCtl(el("ctl"), cur, E.refresh); FC = figCard(el("fig"), cur, i + 1, E.refresh); } if (el("deep")) el("deep").innerHTML = cur.eq ? mathHtml(cur) : deepHtml(o.deep, cur.id, C);
     el("count").textContent = `Part ${i + 1} of ${o.parts.length}`; el("prev").disabled = !i; el("next").disabled = i === o.parts.length - 1;
-    pinEls.forEach((p) => p.classList.toggle("sel", p.dataset.id === id));
+    if (o.pic) el("pic").innerHTML = o.pic(id); pinEls.forEach((p) => p.classList.toggle("sel", p.dataset.id === id));
     el("list").querySelectorAll("button").forEach((b) => { const on = b.dataset.id === id; b.setAttribute("aria-current", on); if (on) { const l = el("list"); l.scrollTo({ left: b.offsetLeft - l.clientWidth / 2 + b.clientWidth / 2, behavior: calm.matches ? "auto" : "smooth" }); } });
     if (move) go([...o.pins[id], cur.zoom]); refresh();
   }
@@ -68,8 +68,8 @@ function explorer(o) {
 }
 
 /* ---- page 1: the whole path to a house ---- */
-const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, phone: "plant",
-  areas: { all: [500, 332, 1000], plant: [174, 150, 372], corr: [507, 140, 350], sub: [826, 150, 350], hood: [500, 440, 640] },
+const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, pic: partPic, phone: "plant",
+  areas: { all: [500, 332, 1000], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592] },
   refresh(C, svg) {
     const c = svg.classList; for (const l in LOADS) { c.toggle("on-" + l, S.loads[l] && S.fuse); $("ld-" + l).setAttribute("aria-pressed", S.loads[l]); }
     c.toggle("dead", !S.fuse); c.toggle("ug", S.svc === "ug"); c.toggle("oh", S.svc === "oh"); c.toggle("idle", !C.w);
@@ -80,6 +80,7 @@ const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, cal
     bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], [S.svc === "oh" ? "drop" : "pad", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
   },
   tick(T, dt, C, svg) { kwh += C.w / 1e3 * dt / 60; svg.getElementById("rotor").setAttribute("transform", `rotate(${(T * 180 / PI + 90).toFixed(1)})`); if (S.loads.ac && S.fuse) svg.querySelector(".fan").setAttribute("transform", `rotate(${(T * 200) % 360})`); } });
+$("pics").innerHTML = frontPics();
 /* voltage at each stage, one bar per stage on a log scale */
 function bars(id, st, top) { const hi = Math.log10(top), lo = 1.2; $(id).innerHTML = st.map(([i, n, v, a, nt]) => `<button data-id="${i}"><b>${n}</b><span class="bar"><i style="width:${v ? ((Math.log10(v) - lo) / (hi - lo) * 100).toFixed(1) : 0}%"></i></span><span class="big">${v >= 1e3 ? fmt(v / 1e3, v === 12470 ? 2 : 0) + " kV" : v + " V"}</span><span class="cur">${amps(a)}<small>${nt}</small></span></button>`).join(""); }
 for (const l in LOADS) $("ld-" + l).onclick = () => { S.loads[l] = !S.loads[l]; home.refresh(); };

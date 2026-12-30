@@ -49,8 +49,14 @@ const YQUIZ = [
   ["Why do voltage regulators often stand in groups of three?", ["One runs, one is a backup and one is a spare", "One each for high, medium and low voltage", "One for each phase", "They step the voltage down in three stages"], 2, "The line has three phases, and each can carry a different load. One regulator corrects one phase."],
   ["What closes a line again by itself after a branch or an animal touches it?", ["A disconnect switch", "A recloser", "A fused disconnect", "A lightning arrester"], 1, "A recloser opens, waits and tries again. The yard picture calls it a “Reconnector.”"],
   ["What can a circuit breaker do that a disconnect switch can’t?", ["Work without insulators", "Leave a gap you can see", "Stop fault current, by putting out the arc in a chamber", "Hang on a wooden pole"], 2, "A disconnect has no way to put out a large arc. Its strength is the visible gap."] ];
+const picSvg = (k, vb, label, extra = "") => `<svg viewBox="${vb}" role="${extra ? "group" : "img"}" aria-label="${label}"><image href="${YPICS[k]}" width="2000" height="1125"/>${extra}</svg>`;
+/* which item in the pictures belongs to which part of the drawing on page 1 */
+const YARDOF = { rods: "rods", sarr: "arresters", disc: "switches", brk: "breaker", tube: "busbars", subx: "transformer", reg: "regulators", recl: "recloser", ins: "insulators", cut: "fused" };
+const YCROP = { arresters: [270, 415, 330, 250, "The ribbed columns on the stand are the arresters."], recloser: [1575, 330, 320, 240, "The box on the pole is the recloser. The picture calls it a “Reconnector.”"], insulators: [590, 330, 300, 225, "Ribbed columns holding up the live tubes."], fused: [1330, 335, 260, 195, "Three slanted fuse tubes on a crossarm."] };
+const partPic = (id) => { const p = YARD.find((y) => y.id === YARDOF[id]); if (!p) return ""; const [k, x, y, w, h, cap] = p.pic || ["yard", ...YCROP[p.id]]; return `<a href="#yard-${p.id}">${picSvg(k, [x, y, w, h].join(" "), cap)}</a><figcaption>${cap} <a class="go" style="margin:0;padding:4px 0" href="#yard-${p.id}">Find it in the yard</a></figcaption>`; };
+const frontPics = () => [["yard", "yard", "The whole yard", "Ten numbered items to recognize"], ["yard-transformer", "photo", "Transformer and regulators", "Tall and short bushings, cooling fins and dials"], ["yard-switches", "arc", "Disconnect switch and circuit breaker", "Why only one can stop a current"]].map(([h, k, t, s]) => `<a href="#${h}">${picSvg(k, "0 0 2000 1125", t)}<b>${t}</b><span>${s}</span></a>`).join("");
 function yardPage() {
-  const pic = (k, vb, label, extra = "") => `<svg viewBox="${vb}" role="${extra ? "group" : "img"}" aria-label="${label}"><image href="${YPICS[k]}" width="2000" height="1125"/>${extra}</svg>`;
+  const pic = picSvg;
   /* a picture with numbered pins that can move in on one of them */
   function viewer(host, k, label, items, pickItem) {
     host.innerHTML = pic(k, "0 0 2000 1125", label, items.map((p, i) => `<g class="pin" data-i="${i}" role="button" tabindex="0" aria-label="${p.name || p.n}"><circle r="20" class="hit"/><circle r="11.5" class="dot"/><text y="4.6">${i + 1}</text></g>`).join(""));

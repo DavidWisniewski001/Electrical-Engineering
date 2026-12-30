@@ -3,10 +3,10 @@ import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
 export const W = 1000, H = 664;
 const place = (X, Y) => [(Y * 2.8284 + X * 1.41421) / 2, (Y * 2.8284 - X * 1.41421) / 2];
-const ISL = { plant: place(0, 0), corr: place(330, -6), sub: place(655, 0), hood: place(330, 262) };
+const ISL = { plant: place(0, 0), corr: place(330, -6), sub: place(690, 0), hood: place(330, 262) };
 const g = (isl, p) => [ISL[isl][0] + p[0], ISL[isl][1] + p[1], p[2] ?? 0];
 const ext = [...k.boxCorners({ x: ISL.plant[0] - 120, y: ISL.plant[1] - 100, w: 240, d: 200, r: 0 }, -14, 70),
-  ...k.boxCorners({ x: ISL.sub[0] - 110, y: ISL.sub[1] - 95, w: 220, d: 190, r: 0 }, -14, 90),
+  ...k.boxCorners({ x: ISL.sub[0] - 170, y: ISL.sub[1] - 95, w: 340, d: 190, r: 0 }, -14, 112),
   ...k.boxCorners({ x: ISL.hood[0] - 250, y: ISL.hood[1] - 210, w: 500, d: 420, r: 0 }, -14, 10), g("corr", [-50, 50, 182]), g("corr", [50, -50, 182])];
 export const P = k.fitProjection(ext, W, H, { pad: 16 });
 const u = k.axisVector(P, [1, 0, 0])[0] / Math.SQRT1_2; // screen px per world unit
@@ -105,36 +105,51 @@ pin("tower", [0, 0, 128]);
 
 /* ---------- substation ---------- */
 O = ISL.sub;
-out.push(slab("gravel", 220, 190));
-const fence = (a, b) => { let r = ""; const n = 9; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; r += line("post", [[...p, 0], [...p, 16]]); } for (const z of [3, 9.5, 16]) r += line("mesh", [[...a, z], [...b, z]]); return r; };
-out.push(fence([-104, -89], [104, -89]), fence([-104, -89], [-104, 89]));
-out.push(box("wall", 24, -82, 0, 60, 26, 28, { inner: seam(24, -82, 60, 26, 24) }), box("roof", 21, -85, 28, 66, 32, 3), poly("door", [[34, -55.9, 0], [44, -55.9, 0], [44, -55.9, 20], [34, -55.9, 20]]), poly("glass", [[54, -55.9, 10], [74, -55.9, 10], [74, -55.9, 20], [54, -55.9, 20]]));
+out.push(slab("gravel", 340, 190));
+const fence = (a, b, n = 9) => { let r = ""; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; r += line("post", [[...p, 0], [...p, 16]]); } for (const z of [3, 9.5, 16]) r += line("mesh", [[...a, z], [...b, z]]); return r; };
+out.push(fence([-164, -89], [164, -89], 14), fence([-164, -89], [-164, 89]));
+out.push(box("wall", 84, -82, 0, 60, 26, 28, { inner: seam(84, -82, 60, 26, 24) }), box("roof", 81, -85, 28, 66, 32, 3), poly("door", [[94, -55.9, 0], [104, -55.9, 0], [104, -55.9, 20], [94, -55.9, 20]]), poly("glass", [[114, -55.9, 10], [134, -55.9, 10], [134, -55.9, 20], [114, -55.9, 20]]));
 const gantry = (x, hw, h) => { const post = (y) => box("steel", x - 3, y - 3, 0, 6, 6, h) + line("brace", [[x + 3, y - 3, 6], [x + 3, y + 3, 24], [x + 3, y - 3, 42], [x + 3, y + 3, 60]]); return post(-hw) + post(hw) + box("steel", x - 3, -hw - 5, h, 6, hw * 2 + 10, 6); };
-const py = [-30, 0, 30];
-out.push(gantry(-84, 46, 84));
-py.forEach((y) => out.push(lat("porc", shedProf(16, 2.8, 6), [-84, y, 67], [0, 0, 1])));
-py.forEach((y) => { out.push(box("conc", -48, y - 7, 0, 22, 14, 4), box("steel", -45, y - 5, 4, 16, 10, 16, { b: .5 }), ins(-37, y, 20, 18, 3.4, 5), lat("tank", [[0, 4.4], [1, 5], [27, 5], [28, 4.4]], [-51, y, 42], [1, 0, 0]), dots([[-42, y + 5.1, 14], [-32, y + 5.1, 14]])); });
-out.push(box("conc", 0, -40, 0, 66, 80, 4), box("tank", 8, -32, 4, 48, 60, 46, { b: 1, inner: seam(8, -32, 48, 60, 12) + seam(8, -32, 48, 60, 45) }));
-for (let i = 0; i < 7; i++) out.push(box("tank", 11 + i * 6.2, 28, 10, 3.6, 10, 34, { r: .5 }));
-out.push(poly("plate", [[56.1, 8, 26], [56.1, -8, 26], [56.1, -8, 36], [56.1, 8, 36]]), dots([[56.2, 6, 34], [56.2, -6, 34], [56.2, 6, 28], [56.2, -6, 28]], .5));
+// Along the yard, x runs with the power: line gantry, arresters, disconnects, breakers, bus tubes, transformer, regulators, recloser, feeder gantry.
+const py = [-30, 0, 30], X = { in: -148, arr: -130, d1: -113, d2: -90, brk: -62, b1: -34, b2: -2, tx: 16, reg: 104, rec: 131, out: 154 };
+out.push(gantry(X.in, 46, 84), ...[-46, 46].map((y) => line("rod", [[X.in, y, 90], [X.in, y, 112]])));
+py.forEach((y) => out.push(lat("porc", shedProf(16, 2.8, 6), [X.in, y, 67], [0, 0, 1])));
+// surge arresters: ribbed columns, each with its own wire down to ground
+py.forEach((y) => out.push(box("steel", X.arr - 2.5, y - 2.5, 0, 5, 5, 14), lat("arrest", shedProf(24, 3.4, 7), [X.arr, y, 14], [0, 0, 1]), line("gndw", [[X.arr + 3, y + 3, 14], [X.arr + 3, y + 3, 0]])));
+// disconnect switches: two post insulators and a flat blade per phase, drawn closed
+py.forEach((y) => { for (const x of [X.d1, X.d2]) out.push(box("steel", x - 2, y - 2, 0, 4, 4, 13)); out.push(box("steel", X.d1 - 4, y - 3, 13, X.d2 - X.d1 + 8, 6, 3)); for (const x of [X.d1, X.d2]) out.push(ins(x, y, 16, 17, 2.8, 5)); out.push(line("blade0", [[X.d1, y, 34.5], [X.d2, y, 34.5]]), line("blade", [[X.d1, y, 34.5], [X.d2, y, 34.5]]), box("copper", X.d2 - 2.2, y - 2, 33, 4.4, 4, 4, { r: .3 }), box("steel", X.d1 - 2, y - 2, 33, 4, 4, 3, { r: .3 })); });
+py.forEach((y) => { const x = X.brk; out.push(box("conc", x - 11, y - 7, 0, 22, 14, 4), box("steel", x - 8, y - 5, 4, 16, 10, 16, { b: .5 }), ins(x, y, 20, 18, 3.4, 5), lat("tank", [[0, 4.4], [1, 5], [27, 5], [28, 4.4]], [x - 14, y, 42], [1, 0, 0]), dots([[x - 5, y + 5.1, 14], [x + 5, y + 5.1, 14]])); });
+// bus tubes on post insulators
+py.forEach((y) => { for (const x of [X.b1, X.b2]) out.push(box("steel", x - 2, y - 2, 0, 4, 4, 22), ins(x, y, 22, 20, 3, 6)); out.push(lat("bustube", [[0, 1.2], [.8, 2], [41.200, 2], [42, 1.2]], [X.b1 - 5, y, 44], [1, 0, 0])); });
+{ const x = X.tx; out.push(box("conc", x, -40, 0, 66, 80, 4), box("tank", x + 8, -32, 4, 48, 60, 46, { b: 1, inner: seam(x + 8, -32, 48, 60, 12) + seam(x + 8, -32, 48, 60, 45) }));
+  for (let i = 0; i < 7; i++) out.push(box("tank", x + 11 + i * 6.2, 28, 10, 3.6, 10, 34, { r: .5 }));
+  out.push(poly("plate", [[x + 56.1, 8, 26], [x + 56.1, -8, 26], [x + 56.1, -8, 36], [x + 56.1, 8, 36]]), dots([[x + 56.2, 6, 34], [x + 56.2, -6, 34], [x + 56.2, 6, 28], [x + 56.2, -6, 28]], .5)); }
 const hv = [-22, -2, 18];
-hv.forEach((y) => out.push(ins(18, y, 50, 28, 3.6, 8)));
-hv.forEach((y) => out.push(ins(46, y, 50, 13, 2.4, 4)));
-out.push(cyl("tank", 32, -26, 50, 1.6, 12, 12), cyl("tank", 32, 14, 50, 1.6, 12, 12), lat("tank", [[0, 4], [1, 6], [51, 6], [52, 4]], [32, -31, 67], [0, 1, 0]));
-out.push(gantry(92, 30, 60));
-const ly = [-20, 0, 20];
-ly.forEach((y) => out.push(lat("porc", shedProf(8, 2.4, 3), [92, y, 51], [0, 0, 1])));
-pin("brk", [-37, 30, 54]); pin("subx", [32, 28, 44]);
-["a", "b", "c"].forEach((ph, i) => {
-  out.push(lw(ph, sag([-84, py[i], 66], [-51, py[i], 43], 3, 8)), lw(ph, sag([-23, py[i], 43], [18, hv[i], 79], 3, 8)), lw(ph, sag([46, hv[2 - i], 64], [92, ly[2 - i], 50], 4, 8), "mv"));
-});
-out.push(`<g class="nearfence">${fence([104, -89], [104, 89])}${fence([-104, 89], [104, 89])}</g>`);
+hv.forEach((y) => out.push(ins(X.tx + 18, y, 50, 28, 3.6, 8)));
+hv.forEach((y) => out.push(ins(X.tx + 46, y, 50, 13, 2.4, 4)));
+out.push(cyl("tank", X.tx + 32, -26, 50, 1.6, 12, 12), cyl("tank", X.tx + 32, 14, 50, 1.6, 12, 12), lat("tank", [[0, 4], [1, 6], [51, 6], [52, 4]], [X.tx + 32, -31, 67], [0, 1, 0]));
+// voltage regulators: one can per phase, two bushings each
+const ry = [-26, 0, 26];
+out.push(box("conc", X.reg - 13, -39, 0, 26, 78, 3));
+ry.forEach((y) => out.push(cyl("tank", X.reg, y, 3, 9, 34, 28), cyl("tank", X.reg, y, 37, 9.8, 2, 28), ins(X.reg - 4.500, y, 39, 11, 2.2, 4), ins(X.reg + 4.500, y, 39, 11, 2.2, 4), poly("plate", [[X.reg + 9.2, y + 2.5, 18], [X.reg + 9.2, y - 2.5, 18], [X.reg + 9.2, y - 2.5, 26], [X.reg + 9.2, y + 2.5, 26]])));
+// recloser: one tank on a stand, three bushings in and three out
+const cy = [-9, 0, 9];
+out.push(box("steel", X.rec - 2, -11, 0, 4, 3, 18), box("steel", X.rec - 2, 8, 0, 4, 3, 18), box("blue", X.rec - 6, -14, 18, 12, 28, 15, { r: 1.5, b: .6 }));
+cy.forEach((y) => out.push(ins(X.rec - 3.5, y, 33, 9, 1.8, 3))); cy.forEach((y) => out.push(ins(X.rec + 3.5, y, 33, 9, 1.8, 3)));
+const ly = [-20, 0, 20], outWires = [];
+["a", "b", "c"].forEach((ph, i) => { const j = 2 - i, w = (a, b, s, c) => outWires.push(lw(ph, sag(a, b, s, 8), c));
+  w([X.in, py[i], 66], [X.arr, py[i], 39], 2); w([X.arr, py[i], 39], [X.d1, py[i], 35], 2); w([X.d2, py[i], 35], [X.brk - 14, py[i], 43], 1.5); w([X.brk + 14, py[i], 43], [X.b1 - 5, py[i], 44], 1.5); w([X.b2 + 3, py[i], 45], [X.tx + 18, hv[i], 79], 3);
+  w([X.tx + 46, hv[j], 64], [X.reg - 4.5, ry[j], 51], 2, "mv"); w([X.reg + 4.5, ry[j], 51], [X.rec - 3.5, cy[j], 43], 2, "mv"); w([X.rec + 3.5, cy[j], 43], [X.out, ly[j], 50], 2, "mv"); });
+out.push(...outWires, gantry(X.out, 30, 60));
+ly.forEach((y) => out.push(lat("porc", shedProf(8, 2.4, 3), [X.out, y, 51], [0, 0, 1])));
+pin("rods", [X.in, -46, 114]); pin("sarr", [X.arr, 34, 14]); pin("disc", [(X.d1 + X.d2) / 2, -30, 46]); pin("brk", [X.brk, 34, 14]); pin("tube", [(X.b1 + X.b2) / 2, -30, 56]); pin("subx", [X.tx + 32, 28, 34]); pin("reg", [X.reg, 26, 20]); pin("recl", [X.rec + 2, -8, 38]);
+out.push(`<g class="nearfence">${fence([164, -89], [164, 89])}${fence([-164, 89], [164, 89], 14)}</g>`);
 
 // spans between islands
 const span = (ph, a, b, s, c) => out.push(wire(ph, sag(a, b, s, 22), c));
 ["a", "b", "c"].forEach((ph, i) => {
   const t1 = g("corr", [T[0][0], T[0][1] + ty[i], tz[i]]), t2 = g("corr", [T[1][0], T[1][1] + ty[i], tz[i]]);
-  span(ph, g("plant", [92, gsuY[i], 68]), t1, 7); span(ph, t1, t2, 9); span(ph, t2, g("sub", [-84, py[i], 66]), 8);
+  span(ph, g("plant", [92, gsuY[i], 68]), t1, 7); span(ph, t1, t2, 9); span(ph, t2, g("sub", [X.in, py[i], 66]), 8);
 });
 out.push(`<path class="shield" d="${gpath(sag(g("corr", [-50, 50, 176]), g("corr", [50, -50, 176]), 6))}"/>`);
 
@@ -234,7 +249,7 @@ pin("guy", [168, 172, 46]); pin("com", [163, 30, 59]); pin("pad", [33, 148, 26])
 // overhead conductors
 const dx = [-32, 14, 32];
 const bPole = dx.map((d) => g("hood", [B[0] + d, B[1] + 6.5, 175]));
-["a", "b", "c"].forEach((ph, i) => { span(ph, g("sub", [92, ly[2 - i], 50]), bPole[i], 8, "mv"); });
+["a", "b", "c"].forEach((ph, i) => { span(ph, g("sub", [X.out, ly[2 - i], 50]), bPole[i], 8, "mv"); });
 ["a", "b", "c"].forEach((ph, i) => { const y = [B, A, C].map((q) => [q[0] + dx[i], q[1] + 6.5, 175]); out.push(lw(ph, sag(y[0], y[1], 6), "mv"), lw(ph, sag(y[1], y[2], 8, 18), "mv")); });
 out.push(lw("n", sag([B[0] + 20, B[1] + 2, 132], [A[0] + 20, A[1] + 2, 132], 5), "mv"), lw("n", sag([A[0] + 20, A[1] + 2, 132], [C[0] + 20, C[1] + 2, 132], 7), "mv"));
 for (const o of [0, 5]) out.push(`<path class="comm" d="${path(sag([163, -207, 62 - o], [163, A[1] + 2, 62 - o], 4))}"/><path class="comm" d="${path(sag([163, A[1] + 2, 62 - o], [163, C[1] + 2, 62 - o], 5))}"/>`);
@@ -254,7 +269,7 @@ O = ISL.hood;
 out.push(lw("l1", [[-15.5, 41, 45], [-15.5, 49, 45]], "lv dn"), lw("l2", [[-15.5, 41, 43], [-15.5, 49, 43]], "lv dn"));
 out.push(lw("l1", [[-52, 60.7, 44.6], [-102, 60.7, 44.6], [-102, 60.7, 25]], "lv dn hid"));
 const lab = (id, t, isl, p) => { O = ISL[isl]; const [a, b] = s2(p); return { id, t, x: f1(a), y: f1(b) }; };
-const lab0 = [lab("plant", "Power plant", "plant", [-60, 124]), lab("corr", "Transmission", "corr", [10, 138]), lab("sub", "Substation", "sub", [112, 20]), lab("hood", "Your street", "hood", [-120, 236])];
-export const labels = lab0.map((l) => ({ ...l, x: Math.min(905, Math.max(95, l.x)), y: l.id === "plant" ? 236 : l.y }));
+const lab0 = [lab("plant", "Power plant", "plant", [-60, 124]), lab("corr", "Transmission", "corr", [10, 138]), lab("sub", "Substation", "sub", [172, 20]), lab("hood", "Your street", "hood", [-120, 236])];
+export const labels = lab0.map((l) => ({ ...l, x: Math.min(905, Math.max(95, l.x)), y: l.id === "plant" ? 256 : l.y }));
 export { pins };
 export const svg = out.join("\n");

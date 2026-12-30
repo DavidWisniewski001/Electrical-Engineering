@@ -8,8 +8,8 @@ import { pins as pB } from "./magB.mjs";
 import { pins as pC } from "./magC.mjs";
 const r = (f) => readFileSync(new URL(f, import.meta.url), "utf8"); let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log("FAIL  " + m); } }, near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: got ${a}, expected ${b}`);
-const lib = new Function(isoScript() + r("model.js") + r("conn.js") + r("cmodel.js") + r("swmodel.js") + ";let kwh=1;" + r("parts.js") + r("cparts.js") + ["mag.js", "mlib.js", "mparts1.js", "mparts2.js", "mparts3.js", "deeper.js", "figkit.js", "figs1.js", "figs2.js", "figs3.js", "yard.js"].map(r).join("\n") + ";return {YARD,YPHOTO,YQUIZ,FIGS,figBuild,MG,MP1,MP2,MP3,DEEP,F,S,calc,LOADS,CONN,solveConn,Q,ccalc,PARTS,CPARTS,FD,XFA,GENA,mkBoard,trace,tryBreaker,stepBoard,stopGen,cAbs,cSub}")();
-const { S, calc, CONN, solveConn, Q, ccalc, PARTS, CPARTS, YARD, YPHOTO, YQUIZ } = lib;
+const lib = new Function(isoScript() + r("model.js") + r("conn.js") + r("cmodel.js") + r("swmodel.js") + ";let kwh=1;const YPICS={};" + r("parts.js") + r("cparts.js") + ["mag.js", "mlib.js", "mparts1.js", "mparts2.js", "mparts3.js", "deeper.js", "figkit.js", "figs1.js", "figs2.js", "figs3.js", "yard.js"].map(r).join("\n") + ";return {YARDOF,partPic,YARD,YPHOTO,YQUIZ,FIGS,figBuild,MG,MP1,MP2,MP3,DEEP,F,S,calc,LOADS,CONN,solveConn,Q,ccalc,PARTS,CPARTS,FD,XFA,GENA,mkBoard,trace,tryBreaker,stepBoard,stopGen,cAbs,cSub}")();
+const { S, calc, CONN, solveConn, Q, ccalc, PARTS, CPARTS, YARD, YPHOTO, YQUIZ, YARDOF, partPic } = lib;
 // house path
 let c = calc(); near(c.iG, 14434, 1, "generator amps"); near(c.iT, 836.7, .2, "amps at 345 kV"); near(c.lossPct, 1.5, .05, "loss at 345 kV, %"); S.kv = 69; near(calc().lossPct, 37.8, .1, "loss at 69 kV, %"); S.kv = 345;
 // transformer connections: phase to phase, a b c to ground, shift
@@ -44,5 +44,6 @@ const owners = { house: PARTS, shop: CPARTS, conn: CONN, board: [{ id: "bus" }] 
 // substation page: pins and close-ups stay on their picture, and every item is explained and links somewhere real
 for (const p of [...YARD, ...YPHOTO]) { const nm = "yard " + (p.id || p.n), [x, y] = p.at, [cx, cy, w] = p.box, h = w * 9 / 16; ok(x > 0 && x < 2000 && y > 0 && y < 1125, nm + ": pin off the picture"); ok(Math.abs(x - cx) < w / 2 && Math.abs(y - cy) < h / 2, nm + ": pin outside its close-up"); }
 for (const p of YARD) { ok(p.sum && p.how.length > 2 && p.nums.length === 3, `yard ${p.id}: text missing`); ok(p.pic || p.draw || PARTS.some((q) => q.id === p.mech), `yard ${p.id}: no second view`); if (p.pic) ok(p.pic[1] >= 0 && p.pic[2] >= 0 && p.pic[1] + p.pic[3] <= 2000 && p.pic[2] + p.pic[4] <= 1125, `yard ${p.id}: view off the picture`); if (p.more) ok(known(p.more[0]), `yard ${p.id}: link goes nowhere`); if (p.draw) for (let t = 0; t < 13; t += .5) ok(!/NaN|undefined/.test(p.draw(t)), `yard ${p.id}: drawing`); }
+for (const id in YARDOF) ok(PARTS.some((p) => p.id === id) && /viewBox="[\d. ]+"/.test(partPic(id)), `picture for part ${id}`);
 for (const [q, o, a, why] of YQUIZ) ok(o.length === 4 && o[a] && why, "yard quiz: " + q);
 console.log(bad ? `${bad} of ${n} checks failed` : `all ${n} checks passed`); process.exit(bad ? 1 : 0);
