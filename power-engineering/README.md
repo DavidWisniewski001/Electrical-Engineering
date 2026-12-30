@@ -22,7 +22,7 @@ Download [power-engineering.html](power-engineering.html) and open it in a brows
 | To your outlet | Three separate systems: power plant to house over AC, an underground supply with a pad-mounted transformer, and HVDC from offshore wind to a town |
 | Substation | Ten pieces of equipment to recognize in labeled pictures, disconnect switches against breakers, and a safe switching order to try |
 | AC or DC | One high-voltage DC link from grid to grid, both kinds of converter, three ways to build a link, undersea cables, and the distance where DC starts to pay |
-| Transformer connections | How single transformers are wired into wye, delta and other banks |
+| Transformers | How single transformers are wired into wye, delta and other banks, and the inside of a residential pad-mount with a switch, fuse and taps to work |
 | Commercial | A 480Y/277 V building: pad-mount, switchboard, motors, lighting and controls |
 | UL 891 switchboard | A main-tie-gen-tie-main board with breakers you can operate |
 | Magnetics | Fields, cores, air gaps and the real transformer |

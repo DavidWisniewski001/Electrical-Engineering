@@ -79,8 +79,7 @@ const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, cal
     bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], ["drop", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
   },
   tick(T, dt, C, svg) { kwh += C.w / 1e3 * dt / 60; svg.getElementById("rotor").setAttribute("transform", `rotate(${(T * 180 / PI + 90).toFixed(1)})`); if (S.loads.ac && S.fuse) svg.querySelector(".fan").setAttribute("transform", `rotate(${(T * 200) % 360})`); } });
-padPage(home);
-$("pics").innerHTML = frontPics(0); $("pics2").innerHTML = frontPics(1);
+$("pics").innerHTML = frontPics();
 /* voltage at each stage, one bar per stage on a log scale */
 function bars(id, st, top) { const hi = Math.log10(top), lo = 1.2; $(id).innerHTML = st.map(([i, n, v, a, nt]) => `<button data-id="${i}"><b>${n}</b><span class="bar"><i style="width:${v ? ((Math.log10(v) - lo) / (hi - lo) * 100).toFixed(1) : 0}%"></i></span><span class="big">${v >= 1e3 ? fmt(v / 1e3, v === 12470 ? 2 : 0) + " kV" : v + " V"}</span><span class="cur">${amps(a)}<small>${nt}</small></span></button>`).join(""); }
 for (const l in LOADS) $("ld-" + l).onclick = () => { S.loads[l] = !S.loads[l]; home.refresh(); };
@@ -198,10 +197,11 @@ $("sdeep").innerHTML = deepHtml(DEEP.board, "bus");
 const magPage = (pre, view, parts, pins, areas) => { for (const p of parts) p.s = Object.fromEntries(p.ctl.map((c) => [c.k, c.v])); return explorer({ pre, view: "v-" + view, parts, pins, areas, phone: "near", calc: (p) => (p || parts[0]).s, refresh() {}, tick(T, dt, C, svg) { const f = svg.querySelectorAll(".fan"), n = svg.querySelectorAll(".needle"); f.forEach((e) => e.setAttribute("transform", `rotate(${(T * 200) % 360})`)); n.forEach((e) => e.setAttribute("transform", `rotate(${(sin(T) * 34).toFixed(1)})`)); } }); };
 const mag1 = magPage("m-", "magnetics", MP1, MPINS[0], { all: [500, 330, 1000], near: [500, 340, 560] }), mag2 = magPage("d-", "design", MP2, MPINS[1], { all: [500, 330, 1000], near: [500, 340, 560] }), mag3 = magPage("h-", "highfreq", MP3, MPINS[2], { all: [500, 330, 1000], near: [500, 340, 560] });
 /* page 8 (Electrical machines) is MACHINES, from emlive.js. Its links name a chapter: #machines-induction */
+padPage(bench, home);
 /* pages */
 const VIEWS = { system: home, yard: yardPage(), hvdc: hvPage(), connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
 function show(first) {
-  const [h, sub] = location.hash.slice(1).split("-"), id = VIEWS[h] ? h : "system", jump = () => { const v = VIEWS[id]; if (v.route) return v.route(sub) && first !== true && scrollTo(0, 0); if (sub && v.pick && v.has(sub)) { v.pick(sub); v.stage.scrollIntoView({ block: "start" }); return true; } }; if (id === view) return void jump(); view = id;
+  const [h, sub] = location.hash.slice(1).split("-"), id = VIEWS[h] ? h : "system", jump = () => { const v = VIEWS[id]; if (v.route) return v.route(sub) && first !== true && scrollTo(0, 0); if (sub && v.pick && v.has(sub)) { v.pick(sub); v.stage.scrollIntoView({ block: "start" }); return true; } }; if (id === view) return void (sub || first === true ? jump() : (VIEWS[id].route && jump(), scrollTo(0, 0))); view = id;
   for (const v in VIEWS) $("v-" + v).hidden = v !== id; document.querySelectorAll("#pages a").forEach((a) => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); { const b = document.querySelector("#pages [aria-current]"), l = b.parentNode; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.clientWidth / 2; }
   if (!begun[id]) { begun[id] = 1; VIEWS[id].start(); } if (first !== true) scrollTo(0, 0); jump();
 }

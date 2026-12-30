@@ -181,7 +181,7 @@ const PARTS = [
     return r + ln("M122 106H214", CN, 1.2) + ln("M158 76L214 66", CN, 1.2) + ln("M172 134L214 150", CN, 1.2) + ln("M172 48L214 28", CN, 1.2) + tx(218, 32, "tough outer jacket") + tx(218, 70, "plastic insulation") + tx(218, 110, "7,200 V conductor") + tx(218, 154, "grounded copper") + tx(218, 171, "neutral wires"); } },
 { id: "pad", area: "under", name: "Pad-mounted transformer", zoom: 200, sum: "The same job as the transformer on a pole, in a locked steel box on the ground. The doors are left off here to show the front.",
   how: ["The high-voltage side is on the left. The loop comes in at H1A and goes on to the next box from H1B, each through a molded rubber elbow. No live metal shows, which is called dead-front.", "The loop switch chooses which cable feeds the transformer. A bayonet fuse in the oil protects the line.", "Inside, a core and coils sit in oil and turn 7,200 V into 120 and 240 V, just like the one on the pole.", "The low-voltage side is on the right, behind a barrier. X1 and X3 are the hot legs. X2 is the neutral, strapped to the tank and ground.", "A 100 kVA box usually serves several houses."],
-  more: ["system-padwiring", "Work its switch, fuse and taps"],
+  more: ["connections-padwiring", "Work its switch, fuse and taps"],
   nums: () => [["In", "7,200 V"], ["Out", "120 / 240 V"], ["This house uses", fmt(UG().pct * KVA / 100, 1) + "% of 100 kVA"]],
   v: () => { const v = PM().live ? PM().v2 / 2 : 0; return { t: [sine(CA, "X1 to neutral", v), sine(C2, "X3 to neutral", v, PI)], max: 200, unit: "V", rms: v, note: "outgoing side" }; }, i: () => ({ t: [sine(CA, "X1", UG().i1, -UG().p1), sine(C2, "X3", UG().i2, PI - UG().p2)], max: 100, unit: "A" }),
   m: (t) => padFace(t) },

@@ -47,7 +47,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `refs.mjs` | The reference tables and design steps at the foot of pages 5 to 7 |
 | `mlib.js`, `mlive.js` | Drawing helpers for circuits and cores. Graphs with their own axes, sliders, the math block |
 | `live.js` | Behavior: viewer, graphs, page tabs |
-| `padbox.js`, `padbox.html` | The residential pad-mounted transformer on page 1 (`#system-padfront`, `#system-padwiring`): its switch, fuse and tap model (`PM`), front panel, working wiring diagram, and notes on David’s two pictures. The scene’s box follows the front-panel picture |
+| `padbox.js`, `padbox.html` | The residential pad-mounted transformer on the Transformers page (`#connections-padfront`, `#connections-padwiring`): its switch, fuse and tap model (`PM`), front panel, working wiring diagram, and notes on David’s two pictures. The scene’s box follows the front-panel picture |
 | `build.mjs` | Page 1 HTML, shared styles, assembly |
 | `test.mjs`, `magtest.mjs`, `emtest.mjs`, `clickall.json`, `tools/` | Checks. `magtest.mjs` and `emtest.mjs` hold the models to worked examples from the literature |
 
@@ -65,6 +65,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 - **A picture beside a part on page 1:** `YARDOF` in `yard.js` maps the part to an item on the Substation page. `ACOF` does the same for the AC or DC page. `YCROP` is the crop used when that item has no second view. Any new substation item goes in both places: a part in `parts.js` with its drawing in `scene.mjs`, and an entry in `YARD`.
 - **A link between a part and a machine:** `more` at the end of `deeper.js` for a part on pages 1 to 4, `also` in `COURSE` for the way back.
 - **New material goes on page 1 too.** David wants every addition to show on the clickable overview, not only behind its tab.
+- **Put detail on the page that suits it.** Page 1 gets the numbered part, its picture and a link. Longer sections, picture notes and experiments go on the topic’s own page. If a separate lesson in the repository covers it better, link to that lesson instead of repeating it.
 - **Page 1 shows three separate systems** and they never share wires: AC (`plant`, `corr`, `sub`, `hood`), the underground supply (`under`) and HVDC (`hvdc`). David asked for this so that it does not look as if AC and DC are always used together. Each has its own heading, its own button above the drawing, and its own run of parts in `parts.js`. The underground house has its own fuse, so it uses `calc(true)`.
 - **A new page:** a `<div id="v-name" hidden>` in `views.html`, a tab in `build.mjs`, a scene file built on `iso.mjs`, and an entry in `VIEWS` in `live.js` with `start()` and `frame(now)`. Use `explorer({...})` when the page is a scene with numbered parts.
 
