@@ -1,6 +1,6 @@
 # Electrical Engineering
 
-Thirteen free lessons you can push until they break. They run in your browser and work offline.
+Fourteen free lessons you can push until they break. They run in your browser and work offline.
 
 <p>
 <a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
@@ -11,6 +11,7 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 
 | Folder | What it is |
 |---|---|
+| [active-filters](active-filters) | An interactive lesson on choosing and building analog filters, with 15 problems you can change on a drawn limit gauge and a drawn circuit board |
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 226 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [electromagnetics](electromagnetics) | An interactive lesson on electromagnetics in 14 chapters, with 16 drawn machines built from textbook examples, a prediction and a check for each, in four languages |
@@ -24,6 +25,15 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 | [soft-switching-converters](soft-switching-converters) | An interactive lesson on soft-switching full-bridge converters, with one worked problem for each of 8 chapters on the same drawn converter board, in four languages |
 | [substation-automation](substation-automation) | An interactive lesson on substation automation in 19 chapters, with a drawn model for each and 22 problems you can change, in four languages |
 | [switching-power-supplies](switching-power-supplies) | An interactive lesson on linear, buck, boost, inverting, push-pull, forward, bridge, flyback, current-fed and resonant thyristor supplies and on transformers, chokes, transistor drive, magnetic amplifiers, snubbers, feedback loops, resonant converters, power factor correction, lamp ballasts and small regulators, with waveforms at every part and 78 problems you can change |
+
+## Active filters
+
+Raise the gain until a filter oscillates, or swap its shape and watch ten poles become three. Seven problems decide what filter you need and eight build it, from chapters 3 and 5 of *Modern Analog Filter Analysis and Design* by R. Raut and M. N. S. Swamy (Wiley-VCH, 2010). It is free and works offline, in English. [Open the lesson folder](active-filters) to download it.
+
+<p>
+<img src="active-filters/preview-limit-gauge.png" width="48%" alt="A frame of beads following a filter's response, clear of two red zones">
+<img src="active-filters/preview-oscillating.png" width="48%" alt="A filter board with a lit warning lamp and a steady oscillation on the scope">
+</p>
 
 ## Circuit analysis
 
@@ -245,6 +255,7 @@ Full videos: [two transistors that must never meet, 28 seconds](switching-power-
 
 These lessons are unofficial study aids. They aren't affiliated with or endorsed by the authors or publishers, and they don't replace the books. Please buy from the original publisher:
 
+- [active-filters](active-filters): R. Raut and M. N. S. Swamy, *Modern Analog Filter Analysis and Design: A Practical Approach* (Wiley-VCH, 2010, ISBN 978-3-527-40766-8): [Wiley-VCH](https://www.wiley-vch.de/en/areas-interest/engineering/modern-analog-filter-analysis-and-design-978-3-527-40766-8)
 - [circuit-analysis](circuit-analysis): S. T. Karris, *Circuit Analysis I with MATLAB Computing and Simulink/SimPowerSystems Modeling* (Orchard Publications, 2009, ISBN 978-1-934404-17-1). No publisher sales page was found.
 - [circuit-analysis](circuit-analysis): C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits* (McGraw Hill): [McGraw Hill](https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html)
 - [electrical-machines-course](electrical-machines-course): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)

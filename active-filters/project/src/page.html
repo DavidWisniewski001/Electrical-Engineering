@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Active filters you can turn</title>
+<meta name="claude:search" content="Interactive lesson on analog filters, built from Chapters 3 and 5 of Raut and Swamy. Fifteen worked problems on drawn machines: a limit gauge for choosing Butterworth, Chebyshev, elliptic and Bessel filters, and a test bench for Sallen-Key, KHN, Tow-Thomas and OTA-C circuits. Move a slider and watch the parts, the scope and the frequency response.">
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeed);--soft:light-dark(#4a5557,#a9b6b6);--rule:light-dark(#cdd6d5,#2c3a3c);--teal:light-dark(#0b5d63,#6fc4c9);--band:light-dark(#0b5d63,#0a474c);--ok:light-dark(#1c6b3c,#7fd3a0);--no:light-dark(#a3341f,#ff9c86);--amber:#ffb52e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Variable",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3.t{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(32px,4.4vw,46px);max-width:20em}h3.t{font-size:clamp(25px,3.2vw,34px);max-width:26em}
+h4{font-size:16px;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*ISO*/
+/*FIG*/
+</style></head><body>
+<style>header{padding:40px 0 0}header p{margin-top:16px;font-size:17px}.lead{display:grid;grid-template-columns:3fr 2fr;gap:8px 48px}.lead p:last-child{color:var(--soft);font-size:16px}
+#toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px;margin:16px 0 0;padding:14px 0;border-block:1px solid var(--rule)}#toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:0}#toc .c{font-weight:700;color:var(--ink)}#toc a{display:inline-block;padding:10px 0;color:var(--teal);text-underline-offset:4px}
+@media(max-width:760px){#toc{grid-template-columns:minmax(0,1fr)}.lead{grid-template-columns:minmax(0,1fr)}}</style>
+<header class="wrap"><h1>%TITLE%</h1><div class="lead"><p>%INTRO%</p><p>%NEED% %UNITS%</p></div><nav aria-label="Problems" id="toc"></nav></header>
+<style>
+.chap{padding-top:60px}.chap p{margin-top:14px;font-size:17px}section{padding-top:52px}.ref{color:var(--soft);margin:10px 0 22px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.band{background:var(--band);color:#fff;margin:28px 0 36px;padding:20px 0 28px}
+.opts{display:grid;gap:8px;margin:4px 0 12px}.opts button{text-align:start;background:none;border:1px solid var(--rule);border-radius:6px;padding:10px 14px;min-height:44px}.opts button:hover{border-color:var(--teal)}
+.opts [data-s=ok]{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.opts [data-s=no]{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}.fb:empty{display:none}
+[data-quiz=check]{border-top:1px solid var(--rule);padding:24px 0 8px}[data-quiz=check] .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 36px}.stage{grid-row:span 2}.cause{margin:6px 0 0;min-height:3.2em;font-weight:600;max-width:none}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px;margin-bottom:2px}.sl i{font-style:normal;opacity:.75;margin-left:4px}.sl output{font-weight:700;font-variant-numeric:tabular-nums}.sl.tone{border-top:1px solid #ffffff40;margin-top:8px;padding-top:10px}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,50%),#ffffff45 0)}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#ffffff45}input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px #0008}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0}
+.pick{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}.pick legend{margin-bottom:4px;padding:0}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;margin:0}.pick span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff70;border-radius:6px}.pick :checked+span{background:#fff;color:#0b3f44;font-weight:600}.pick :focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.reset{background:none;border:1px solid #ffffff70;border-radius:6px;min-height:44px;padding:0 16px;margin-top:6px}.reset:hover{background:#ffffff1f}
+.out dl{margin:0}.out dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #ffffff38}.out dd{margin:0;font-weight:700;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.out small{display:block;font-size:13px;font-weight:400;opacity:.8}.alarm dd{color:var(--amber)}.alarm small{color:#fff}
+.partlist{display:none;margin:10px 0 0}.partlist span{display:inline-block;margin:0 14px 2px 0;white-space:nowrap}.partlist .ch{color:var(--amber);font-weight:600}
+.plot{grid-column:1/-1;margin:0}.plot p{margin:0 0 2px;font-size:14px;opacity:.85}.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 28px}.pair figcaption{grid-column:1/-1}.dash{stroke-dasharray:3 4}.plot svg{display:block;width:100%;height:270px}.plot figcaption{display:flex;gap:22px;margin-bottom:4px}.plot figcaption span::before{content:"";display:inline-block;width:26px;border-top:3px solid var(--amber);vertical-align:middle;margin-right:8px}.plot .kb::before{border-top:2px dashed #cfe0e0}
+.plot text{fill:#e3eeee;font:13px "Inter Variable",system-ui,sans-serif}.plot .msg{font-weight:700;font-size:15px;fill:var(--amber)}.gr{stroke:#ffffff26}.gr.z{stroke:#ffffff80}.bk{fill:none;stroke:#cfe0e0;stroke-width:1.6;stroke-dasharray:6 5}.nw{fill:none;stroke:var(--amber);stroke-width:3;stroke-linejoin:round}.tn{stroke:#fff;stroke-width:1.2}.plot circle{fill:#fff;stroke:var(--band);stroke-width:2}
+.eq{font:21px/2.3 "Libre Caslon Text",Georgia,serif;margin:4px 0 10px;color:var(--teal)}.eq small{font:15px "Inter Variable",system-ui,sans-serif;color:var(--soft)}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;font-size:.88em;margin-inline:3px}.fr>span+span{border-top:1.4px solid}.rt>span{border-top:1.4px solid;padding:3px 3px 0}
+sub,sup{font-size:.72em;line-height:0}.sym{margin:0}.sym div{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:6px 0;border-top:1px solid var(--rule)}.sym dt{font-weight:600}.sym dd{margin:0}.steps{margin:0;padding-inline-start:1.4em;font-variant-numeric:tabular-nums}.steps li{padding:4px 0;overflow-wrap:anywhere}
+.note{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule)}
+.recap{padding-block:40px 28px}.recap ul{padding-inline-start:1.2em;columns:2;column-gap:56px;margin:18px 0 0}.recap li{break-inside:avoid;padding-bottom:10px}#foot{color:var(--soft);font-size:14px;border-top:1px solid var(--rule);padding-top:18px;margin-bottom:48px;max-width:none}
+@media(max-width:900px){.two,.lab{grid-template-columns:minmax(0,1fr)}.lab{padding-inline:0}.stage{position:sticky;top:0;z-index:3;background:var(--band);padding:8px 8px 10px;box-shadow:0 8px 10px -10px #000a}.stage svg{max-height:44vh}.cause{padding-inline:8px;font-size:15px;min-height:4.6em;line-height:1.5}.panel,.out,.plot{padding-inline:clamp(16px,3vw,32px)}.band{padding-top:0}.partlist{display:block}.recap ul{columns:1}.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="lessons"></main>
+<p class="wrap" id="foot"></p>
+<script type="module">
+/*JS*/
+</script></body></html>
