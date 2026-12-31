@@ -1,0 +1,10 @@
+{
+  "name": "power-systems-harmonics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/chapter-2.mjs && node tests/chapters-3-to-10.mjs",
+    "test:browser": "python3 tests/browser.py"
+  }
+}

@@ -1,6 +1,6 @@
 # Electrical Engineering
 
-Fourteen free lessons you can push until they break. They run in your browser and work offline.
+Sixteen free lessons you can push until they break. They run in your browser and work offline.
 
 <p>
 <a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
@@ -15,10 +15,12 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 | [circuit-analysis](circuit-analysis) | An interactive circuit analysis lesson with 226 problems you can change and solve live, a circuit builder, and four languages |
 | [electrical-machines-course](electrical-machines-course) | An interactive course on transformers, motors and generators, with a cutaway test bench for each machine |
 | [electromagnetics](electromagnetics) | An interactive lesson on electromagnetics in 14 chapters, with 16 drawn machines built from textbook examples, a prediction and a check for each, in four languages |
+| [emi-filter-design](emi-filter-design) | An interactive lesson on EMI filter design, with 20 textbook problems you can change on drawn boards, from ground leakage to the size of the finished filter |
 | [linear-position-sensors](linear-position-sensors) | An interactive lesson on seven position sensors, cut open on one test bench, with problems you can change |
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with 26 drawn machines built from textbook problems, chapter by chapter, in four languages |
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with 46 problems on drawn benches whose parts you can drag, and a converter that runs live |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
+| [power-systems-harmonics](power-systems-harmonics) | An interactive lesson on harmonics in power systems in 9 chapters, with 20 problems on drawn machines, from a rectifier's current to a complete filter study |
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines, in four languages |
 | [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with six drawn machines, sound and 146 problems, in four languages |
@@ -79,6 +81,15 @@ Predict what a machine will do, then move a slider and find out. Pump oil with n
 <p>
 <img src="electromagnetics/preview-iron-core.png" width="48%" alt="A three-legged iron core with a coil and an air gap, beside its problem, a prediction and sliders">
 <img src="electromagnetics/preview-standing-wave.png" width="48%" alt="A slotted line with a sliding probe and a standing wave drawn above it">
+</p>
+
+## EMI filter design
+
+Swap a core, stretch a ground wire, or lower the input voltage, and see which filter stops working. The lesson works 20 problems from *EMI Filter Design* by R. L. Ozenbaugh and T. M. Pullen (CRC Press, 2012), and points out where the book's own numbers don't agree. It is free, works offline and is in English. [Open the lesson folder](emi-filter-design) to download it.
+
+<p>
+<img src="emi-filter-design/preview-choke.png" width="48%" alt="A common-mode choke whose winding does not fit, with a red lamp and the turns needed against the turns that fit">
+<img src="emi-filter-design/preview-damping.png" width="48%" alt="A converter filter with a damping resistor and capacitor, and a lamp showing that it oscillates">
 </p>
 
 ## Linear position sensors
@@ -146,6 +157,15 @@ Full videos: [from the plant to your outlet, 28 seconds](power-engineering/promo
 <img src="power-engineering/promo/facebook-3-locked-to-the-grid.png" width="48%" alt="A cutaway synchronous generator with a load angle of 48 degrees">
 <img src="power-engineering/promo/facebook-4-lose-a-utility.png" width="48%" alt="A main-tie-gen-tie-main switchboard with one utility lost and the other carrying 1,030 amps">
 <img src="power-engineering/promo/facebook-5-inside-a-building.png" width="48%" alt="A commercial building cut open, with 12.47 kilovolts in and 277 and 120 volts inside">
+</p>
+
+## Power systems harmonics
+
+Overload a neutral with balanced loads, tune a filter, or burn out a resistor that looked generously rated. The lesson covers Chapters 2 to 10 of *Power Systems Harmonics* by G. J. Wakileh (Springer, 2001), with 20 problems from capacitor banks and K-factor to 12-pulse drives and long lines. It is free and works offline, in English. [Open the lesson folder](power-systems-harmonics) to download it.
+
+<p>
+<img src="power-systems-harmonics/preview-neutral.png" width="48%" alt="A four-wire panel with balanced loads, where the neutral bar glows">
+<img src="power-systems-harmonics/preview-damped-filter.png" width="48%" alt="A damped harmonic filter whose resistor grid glows at almost twice its rated power">
 </p>
 
 ## Predictive control
@@ -260,11 +280,13 @@ These lessons are unofficial study aids. They aren't affiliated with or endorsed
 - [circuit-analysis](circuit-analysis): C. K. Alexander and M. N. O. Sadiku, *Fundamentals of Electric Circuits* (McGraw Hill): [McGraw Hill](https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html)
 - [electrical-machines-course](electrical-machines-course): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
 - [electromagnetics](electromagnetics): M. N. O. Sadiku, *Elements of Electromagnetics* (6th edition, Oxford University Press, 2015, ISBN 978-0-19-932138-4): [Oxford University Press, current 7th edition](https://global.oup.com/ukhe/product/elements-of-electromagnetics-9780190698621)
+- [emi-filter-design](emi-filter-design): R. L. Ozenbaugh and T. M. Pullen, *EMI Filter Design* (3rd edition, CRC Press, 2012, ISBN 978-1-138-07407-1): [Routledge / CRC Press](https://www.routledge.com/EMI-Filter-Design/Ozenbaugh-Pullen/p/book/9781138074071)
 - [linear-position-sensors](linear-position-sensors): D. S. Nyce, *Linear Position Sensors: Theory and Application* (Wiley, 2004): [Wiley](https://www.wiley.com/en-us/Linear+Position+Sensors%3A+Theory+and+Application-p-9780471474272)
 - [maxwells-equations](maxwells-equations): R. Fitzpatrick, *Maxwell’s Equations and the Principles of Electromagnetism* (Infinity Science Press, 2008, ISBN 978-1-934015-20-9): [author’s page (no publisher sales page found)](https://farside.ph.utexas.edu/Books/Maxwell/Maxwell.html)
 - [power-electronics](power-electronics): R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics* (3rd edition, Springer, 2020): [Springer](https://doi.org/10.1007/978-3-030-43881-4)
 - [power-engineering](power-engineering): W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013): [Wiley](https://www.wiley.com/en-us/Transformers+and+Inductors+for+Power+Electronics:+Theory,+Design+and+Applications-p-9781119950578)
 - [power-engineering](power-engineering): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
+- [power-systems-harmonics](power-systems-harmonics): G. J. Wakileh, *Power Systems Harmonics: Fundamentals, Analysis and Filter Design* (Springer, 2001, ISBN 978-3-540-42238-9): [Springer](https://doi.org/10.1007/978-3-662-04343-1)
 - [predictive-control](predictive-control): J. Rodriguez and P. Cortes, *Predictive Control of Power Converters and Electrical Drives* (Wiley, 2012): [Wiley](https://www.wiley.com/en-us/Predictive+Control+of+Power+Converters+and+Electrical+Drives-p-9781119963981)
 - [resonant-converters](resonant-converters): M. K. Kazimierczuk and D. Czarkowski, *Resonant Power Converters* (2nd edition, Wiley, 2011): [Wiley](https://www.wiley.com/en-us/Resonant+Power+Converters,+2nd+Edition-p-9780470905388)
 - [signals-and-systems](signals-and-systems): D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008): [Wiley](https://www.wiley.com/en-us/A+Practical+Approach+to+Signals+and+Systems-p-9780470823545)
