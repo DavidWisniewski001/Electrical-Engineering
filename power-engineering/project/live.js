@@ -42,7 +42,7 @@ function explorer(o) {
   function pick(id, move = true) {
     cur = o.parts.find((p) => p.id === id); const i = o.parts.indexOf(cur);
     el("name").textContent = cur.name; el("sum").textContent = cur.sum; el("how").innerHTML = cur.how.map((h) => `<li>${cur.eq ? F(h) : h}</li>`).join("");
-    el("more").innerHTML = cur.more ? `<a class="go" href="#${cur.more[0]}">${cur.more[1]}</a>` : "";
+    el("more").innerHTML = cur.more ? /^https:/.test(cur.more[0]) ? `<a class="go" href="${cur.more[0]}" target="_blank" rel="noopener">${cur.more[1]}</a>` : `<a class="go" href="#${cur.more[0]}">${cur.more[1]}</a>` : "";
     if (cur.ctl) { buildCtl(el("ctl"), cur, E.refresh); FC = figCard(el("fig"), cur, i + 1, E.refresh); } if (el("deep")) el("deep").innerHTML = cur.eq ? mathHtml(cur) : deepHtml(o.deep, cur.id, C);
     el("count").textContent = `Part ${i + 1} of ${o.parts.length}`; el("prev").disabled = !i; el("next").disabled = i === o.parts.length - 1;
     if (o.pic) el("pic").innerHTML = o.pic(id); pinEls.forEach((p) => p.classList.toggle("sel", p.dataset.id === id));
