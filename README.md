@@ -1,6 +1,6 @@
 # Electrical Engineering
 
-Thirteen free lessons you can push until they break. They run in your browser and work offline.
+Fourteen free lessons you can push until they break. They run in your browser and work offline.
 
 <p>
 <a href="promo/facebook-reel-break-the-textbook.mp4"><img src="promo/preview-reel-break-the-textbook.gif" width="38%" alt="Moving preview: a motor stalls, a neutral overheats, a utility fails, and eight more lessons follow, two seconds each"></a>
@@ -18,6 +18,7 @@ Full videos: [break the textbook, tall, 28 seconds](promo/facebook-reel-break-th
 | [maxwells-equations](maxwells-equations) | An interactive lesson on Maxwell's equations, with 26 drawn machines built from textbook problems, chapter by chapter, in four languages |
 | [power-electronics](power-electronics) | An interactive power electronics lesson in 23 chapters, with 46 problems on drawn benches whose parts you can drag, and a converter that runs live |
 | [power-engineering](power-engineering) | An interactive lesson that follows power from the plant to your outlet, with pages on transformers, switchboards, magnetics and machines |
+| [power-systems-harmonics](power-systems-harmonics) | An interactive lesson on harmonics in power systems in 9 chapters, with 20 problems on drawn machines, from a rectifier's current to a complete filter study |
 | [predictive-control](predictive-control) | An interactive lesson on predictive control of inverters, rectifiers and motors in 13 chapters, with 27 problems you can change on drawn machines, in four languages |
 | [resonant-converters](resonant-converters) | An interactive lesson on resonant power converters with 26 drawn circuit boards, one or more for every chapter with a circuit, and 78 goals to reach, in four languages |
 | [signals-and-systems](signals-and-systems) | A beginner's interactive lesson on signals and systems, covering every chapter of two textbooks, with six drawn machines, sound and 146 problems, in four languages |
@@ -138,6 +139,15 @@ Full videos: [from the plant to your outlet, 28 seconds](power-engineering/promo
 <img src="power-engineering/promo/facebook-5-inside-a-building.png" width="48%" alt="A commercial building cut open, with 12.47 kilovolts in and 277 and 120 volts inside">
 </p>
 
+## Power systems harmonics
+
+Overload a neutral with balanced loads, tune a filter, or burn out a resistor that looked generously rated. The lesson covers Chapters 2 to 10 of *Power Systems Harmonics* by G. J. Wakileh (Springer, 2001), with 20 problems from capacitor banks and K-factor to 12-pulse drives and long lines. It is free and works offline, in English. [Open the lesson folder](power-systems-harmonics) to download it.
+
+<p>
+<img src="power-systems-harmonics/preview-neutral.png" width="48%" alt="A four-wire panel with balanced loads, where the neutral bar glows">
+<img src="power-systems-harmonics/preview-damped-filter.png" width="48%" alt="A damped harmonic filter whose resistor grid glows at almost twice its rated power">
+</p>
+
 ## Predictive control
 
 Take the controller's seat and pick the switch positions yourself, then see how a machine that tries them all does better. Change any number in a problem and watch the inverter, rectifier or motor follow. The lesson covers all 13 chapters of *Predictive Control of Power Converters and Electrical Drives* by J. Rodriguez and P. Cortes (Wiley, 2012). It is free, works offline and comes in English, Spanish, Portuguese and Tagalog. [Open the lesson folder](predictive-control) to download it.
@@ -254,6 +264,7 @@ These lessons are unofficial study aids. They aren't affiliated with or endorsed
 - [power-electronics](power-electronics): R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics* (3rd edition, Springer, 2020): [Springer](https://doi.org/10.1007/978-3-030-43881-4)
 - [power-engineering](power-engineering): W. G. Hurley and W. H. Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013): [Wiley](https://www.wiley.com/en-us/Transformers+and+Inductors+for+Power+Electronics:+Theory,+Design+and+Applications-p-9781119950578)
 - [power-engineering](power-engineering): J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion* (CRC Press): [Routledge / CRC Press](https://www.routledge.com/Electrical-Machines-Fundamentals-of-Electromechanical-Energy-Conversion/Gieras/p/book/9780367736941)
+- [power-systems-harmonics](power-systems-harmonics): G. J. Wakileh, *Power Systems Harmonics: Fundamentals, Analysis and Filter Design* (Springer, 2001, ISBN 978-3-540-42238-9): [Springer](https://doi.org/10.1007/978-3-662-04343-1)
 - [predictive-control](predictive-control): J. Rodriguez and P. Cortes, *Predictive Control of Power Converters and Electrical Drives* (Wiley, 2012): [Wiley](https://www.wiley.com/en-us/Predictive+Control+of+Power+Converters+and+Electrical+Drives-p-9781119963981)
 - [resonant-converters](resonant-converters): M. K. Kazimierczuk and D. Czarkowski, *Resonant Power Converters* (2nd edition, Wiley, 2011): [Wiley](https://www.wiley.com/en-us/Resonant+Power+Converters,+2nd+Edition-p-9780470905388)
 - [signals-and-systems](signals-and-systems): D. Sundararajan, *A Practical Approach to Signals and Systems* (Wiley, 2008): [Wiley](https://www.wiley.com/en-us/A+Practical+Approach+to+Signals+and+Systems-p-9780470823545)

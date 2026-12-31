@@ -1,0 +1,27 @@
+import {readFileSync} from 'fs';
+const rd=f=>readFileSync(new URL(f,import.meta.url),'utf8');
+const M=new Function(rd('../src/model.js')+rd('../src/model2.js')+';return M')();
+let n=0,bad=0;const eq=(k,g,w,t)=>{n++;if(!(Math.abs(g-w)<=t)){bad++;console.log('FAIL',k,g,'book',w)}};const C=M.C;
+const z={al:60,ld:'zero'},b={al:60,ld:'big'};
+[[1,-.23873,.8045],[3,.11937,-.20675],[5,.11937,.06892],[7,-.05968,.03446],[9,.01194,-.06202],[11,.04775,.02757],[13,-.0341,.01969],[15,.00426,-.03692],[17,.02984,.01723],[19,-.02387,.01378]].forEach(([h,A,B])=>{const r=M.rectAB(h,z);eq('T3.1 A'+h,r[0],A,2e-5);eq('T3.1 B'+h,r[1],B,2e-5)});
+eq('Ex3.2 THD',M.recti(b).thd,48.34,.01);eq('Ex3.2 I1',M.recti(b).i1,.900316,1e-5);eq('Ex3.2 lag',M.recti(b).lag,60,1e-6);eq('Ex3.4 lag',M.recti({al:150,ld:'big'}).lag,150,1e-6);eq('Vo max',M.recti({al:0,ld:'zero'}).vo/(220*Math.SQRT2),.63662,1e-4);
+for(const s of[z,b]){let r=0,a=0;for(let i=0;i<36000;i++){const v=M.rectAt(i/100,s);r+=v*v}eq('rms numeric '+s.ld,Math.sqrt(r/36000),M.recti(s).rms,1e-3)}
+{const p=M.pulse({n:2,sh:30,un:0});eq('3.25 I5',p.i5,0,1e-9);eq('I7',p.i7,0,1e-9);eq('I11',p.i11,100/11,1e-9);eq('I13',p.i13,100/13,1e-9);console.log('6p thd',M.pulse({n:1,sh:0,un:0}).thd,'12p',p.thd,p.first);for(const[k,f]of[[1,5],[2,11],[3,17],[4,23]])eq('p='+6*k,M.pulse({n:k,sh:60/k,un:0}).first,f,0)}
+const T={4000:{8.5:[5.007,2.349,179.9],3.8:[7.488,3.514,269],2.5:[9.232,4.332,331.6],1.75:[11.035,5.177,396.4],.59:[19.005,8.917,682.7]},1500:{8.5:[4.8,2.45,124.6],3.8:[7.179,3.664,186.3],2.5:[8.851,4.518,229.7],1.75:[10.579,5.4,274.5],.59:[18.219,9.3,472.8]}};
+for(const s in T)for(const c in T[s]){const o=M.amp({scc:+s,xr:s==4000?7:6.5,qc:+c,h:5}),w=T[s][c];eq(`T4.2 ${s} ${c} hr`,o.hr,w[0],.007);eq(`T4.2 Zc ${s} ${c}`,o.zc,w[1],.004);eq('Af',o.af,w[2],w[2]*.002)}
+const g=M.gen({be:160,nq:10,a3:21,a5:10,a7:3.5}),f=M.gen({be:180,nq:10,a3:21,a5:10,a7:3.5});
+[2004.9,-247.4,26.37,3.53].forEach((v,i)=>eq('T4.3 E',g.E[i],v,1));eq('THD',g.thd,12.414,.02);eq('Eph',g.eph,2.02,.001);eq('El',g.el,3.473,.001);eq('kw3',g.k3,-.5529,1e-3);eq('kw5',g.k5,.1237,1e-3);eq('kw7',g.k7,.0474,1e-3);eq('Ex4.4 THD',f.thd,14.189,.02);eq('Ex4.4 Eph',f.eph,2.056,.001);
+const k=M.kfac({i5:19,i7:13,i11:8,i13:5,hi:1,ld:100});eq('Ex5.1 THD',k.thd,25.18,.01);eq('K',k.k,4.436,.002);eq('Kn',k.kn,4.171,.002);eq('D',k.d,70.74,.02);
+const t=M.tuned({qc:6.2,hn:11,qf:60,scc:750});eq('Ex5.2 XC',t.xc,175.645,.001);eq('hr',t.h0,11,.002);eq('Xn',t.xn,15.968,.001);eq('R',t.r,.2662,.0002);eq('Qf',t.qfil,6.252,.001);
+{const u=M.tuned({qc:2,hn:11,qf:60,scc:242});eq('Ex5.4 XL',u.xl,4.5,.001);eq('R',u.r,.825,.001);eq('size',u.qfil,2.017,.001);eq('h0',u.h0,11,1e-6)}
+[[.5,20],[2,80],[3,120],[5,200]].forEach(([Q,r])=>eq('Ex5.7 R',M.damp({qc:6.8,hn:4,qf:Q,h:4}).r,r,.2));{const d=M.damp({qc:6.8,hn:4,qf:2,h:4});eq('XC',d.xc,160,.2);eq('XL',d.xl,10,.02);eq('size',d.qfil,7.25,.005)}
+const l=M.limits({std:'iec',i1:4,i5:80,i7:60,i11:25,i13:13,ra:30});eq('Ex6.1 THD',l.thd,103.894,.001);eq('Irms',l.irms,5.768,.001);eq('I5',l.amps[0],3.2,1e-9);eq('I13',l.amps[3],.52,1e-9);
+const mo={n:2970,rr:.306,xr:5.5};[[1,31.188,.01],[5,45.2497,1.198],[7,63.346,.8586]].forEach(([h,Z,s])=>{const o=M.motor({...mo,h});eq('Ex7.1x Z'+h,o.z,Z,.02);eq('slip',o.slip,s,1e-4)});
+{const v=M.vec({h:1,conn:'dy1',load:10});eq('Ex8.8 Ip',v.ip,80.2,.05);eq('Is',v.is,398.2,.05);console.log('dy1 shift',v.shift,M.vec({h:5,conn:'dy1',load:10}).shift,M.vec({h:3,conn:'dy1',load:10}).blocked)}
+const li=M.line({len:300,scc:1000,h:1,md:'eq'});eq('9.18 lam',li.lam,4943,2);eq('Zc',li.zc,399.18,.01);eq('fo',li.fo,16.5,.03);console.log(li,M.line({len:300,scc:1e6,h:1,md:'eq'}).hr);
+const S={scc:4000,n:4,qc:3.8,ld:40};console.log('scan',M.scan(S),M.scan({...S,n:0}),'z7 nofilter',M.scanZ(7,{...S,n:0}));eq('Fig 10.2 peak order',M.scan({...S,n:0}).ph,7.5,.03);eq('Fig 10.2 peak ohm',M.scan({...S,n:0}).pk,9.974,.001);eq('Ex10.1 size',M.scan(S).qfil,4.974,.001);
+const r=M.rate({qf:5,k:100,pr:3.7});eq('Ex10.2 THD (book prints 36.823, but its own Irms ratio 1.072 needs 38.6)',r.thd,Math.sqrt((131.1/122.3)**2-1)*100,.1);eq('Irms',r.irms,131.1,.05);eq('R',r.r,75.026,.05);eq('IR1',r.ir1,2.286,.001);eq('IR',r.ir,9.82,.005);eq('P',r.p,7.235,.01);eq('IL',r.il,130.7369,.02);eq('V',r.cap,1.088,.001);
+{const o=M.rate({qf:1,k:100,pr:3.7});eq('Ex10.5 P/Prated',o.load/100,4.79,.02);eq('IR1',o.ir1,11.38,.01);eq('P/P1',o.p/o.p1,9.1,.05)}
+{let ok=0;const L={recti:{al:[0,150],ld:['big','zero']},pulse:{n:[1,4],sh:[0,30],un:[0,30]},amp:{scc:[1000,5000],xr:[4,20],qc:[.5,10],h:[1,25]},gen:{be:[90,180],nq:[1,10],a3:[0,30],a5:[0,20],a7:[0,10]},kfac:{i5:[0,60],i7:[0,40],i11:[0,20],i13:[0,15],hi:[0,3],ld:[20,120]},tuned:{qc:[2,12],hn:[3,13],qf:[30,100],scc:[200,2000]},damp:{qc:[2,12],hn:[3,17],qf:[.5,5],h:[1,25]},limits:{std:['iec','ieee'],i1:[.5,10],i5:[0,100],i7:[0,100],i11:[0,50],i13:[0,30],ra:[10,1500]},motor:{h:[1,2,3,25],n:[0,2990],rr:[.1,1],xr:[2,8]},vec:{h:[1,3,5],conn:['dy1','dy11','yy0'],load:[1,10]},line:{len:[50,600],scc:[500,12000],h:[1,49],md:['eq','nom']},scan:{scc:[1500,4000],n:[0,4],qc:[0,8],ld:[0,40]},rate:{qf:[.5,5],k:[0,200],pr:[1,15]}};
+for(const f in L){let set=[{}];for(const k in L[f])set=set.flatMap(o=>L[f][k].map(v=>({...o,[k]:v})));for(const a of set){ok++;const o=M[f](a);for(const k in o)if(typeof o[k]==='number'&&(Number.isNaN(o[k])||(!isFinite(o[k])&&!(f==='motor'&&a.h===3)&&!(f==='vec'&&o.blocked)&&k!=='first'))){bad++;console.log('BAD',f,JSON.stringify(a),k,o[k])}}}console.log(n,'checks',ok,'corners',bad,'failures')}
+process.exit(bad?1:0);
