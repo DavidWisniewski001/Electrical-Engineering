@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planning a telephone and data network in ten problems</title>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+
+:root{--ink:#1b1d21;--soft:#565b64;--line:#d5d8de;--page:#fff;--panel:#f4f5f7;--accent:#1f5fbf;--good:#1f8a55;--bad:#c93a32;--mark:#e3a11b;--sig:#4f86d9;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{padding-top:48px;padding-bottom:20px}
+h1{font-size:34px;line-height:1.18;letter-spacing:-.015em;margin:0 0 16px;max-width:22em;text-wrap:balance}
+h2{font-size:27px;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:36px 0 10px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent)}
+sub,sup{line-height:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:13px 10px;color:var(--soft);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.tabs a:first-child{margin-left:-10px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--accent)}
+.prob,.end{padding-top:56px;padding-bottom:40px}
+.prob+.prob,.end{border-top:1px solid var(--line)}
+.ref,.note{color:var(--soft);font-size:15px}
+.quiz{border:0;padding:0;margin:0}
+.quiz legend{padding:0;margin-bottom:8px;max-width:68ch}
+.quiz label{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer;width:fit-content;max-width:100%}
+.quiz input{accent-color:var(--accent);width:17px;height:17px;flex:none;transform:translateY(3px);margin:0}
+.feedback{min-height:0;margin-top:8px}
+.feedback.yes b{color:var(--good)}
+.feedback.no b{color:var(--bad)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:36px;align-items:start}
+.fig{--anatomy-weight:.7px}
+.fig .art{background:#fbfbfa;border:1px solid var(--line)}
+.status{margin:14px 0 6px;font-weight:600}
+.change{font-size:15px;color:var(--soft);min-height:7.6em}
+.change p{margin:0 0 2px}
+.change b{color:var(--ink);font-weight:600}
+.panel h3{margin-top:0}
+.control{margin-bottom:16px}
+.control label{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;margin-bottom:4px}
+.control output{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.control input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--accent);touch-action:pan-y}
+.control select{width:100%;font:inherit;font-size:16px;padding:7px 8px;border:1px solid #9aa0aa;border-radius:4px;background:#fff;color:var(--ink)}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid #9aa0aa;border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.results{border-collapse:collapse;margin-top:28px;width:100%;max-width:760px;font-size:16px;font-variant-numeric:tabular-nums}
+.results th,.results td{text-align:right;padding:7px 0 7px 16px;border-bottom:1px solid var(--line);font-weight:400}
+.results th:first-child{text-align:left;padding-left:0}
+.results thead th{color:var(--soft);font-size:14px}
+.results td{white-space:nowrap}
+.results td:nth-child(2){font-weight:600}
+.results td:nth-child(3){color:var(--soft)}
+.theory{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;margin-top:12px}
+.theory>div:last-child{padding-top:40px}
+.eqs p{font-size:18px;margin:0 0 6px;overflow-wrap:anywhere}
+dl{margin:0;font-size:15px}
+dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:5px 0}
+dt{font-weight:600;font-style:italic}dd{margin:0}
+.steps{margin:0;padding:0;list-style:none;max-width:860px;font-variant-numeric:tabular-nums}
+.steps li{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.steps li span:first-child{color:var(--soft)}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;max-width:1072px}
+.plots figure{margin:0;max-width:560px}
+.plots+h3{margin-top:28px}
+figcaption{display:flex;flex-direction:column;font-size:15px;line-height:1.4;margin-bottom:6px}
+figcaption span{color:var(--soft);font-size:14px}
+.plots svg{display:block;width:100%;height:auto}
+.plots text{font:13px var(--body);fill:var(--soft)}
+.grid{stroke:#e6e8ec}
+.curve{fill:none;stroke:var(--accent);stroke-width:2}
+.opt{fill:#fff;stroke:var(--accent);stroke-width:2}
+.limit{stroke:var(--bad);stroke-dasharray:5 4;stroke-width:1.4}
+.plots .limit-text{fill:var(--bad)}
+.you{fill:var(--ink)}
+.book{fill:none;stroke:var(--soft);stroke-width:1.4;stroke-dasharray:3 2}
+.end ul{padding-left:20px;max-width:68ch}
+.end li{margin-bottom:8px}
+.drawn{margin:10px 0 0;font-size:14px}
+/* drawing */
+.fig .tree>.iso-shade{fill:#b9d9c5}
+.fig .cable{fill:none;stroke:#8a8a8f;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.fig .cable-core{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.fig .iso-line[data-tone=red]{stroke:var(--bad);stroke-width:1.5px}
+.fig .needle{stroke-width:1.7px}
+.fig .screen{fill:#eef3fb;stroke:#8a8a8f;stroke-width:.7}
+.fig .iso-solid[data-lit]>.iso-top{fill:#cfe0f8}.fig .iso-solid[data-lit]>.iso-shade{fill:#a9c6ee}.fig .iso-solid[data-lit]>.iso-edge{stroke:#173f7c}
+.fig .good>.iso-top{fill:#7fcfa5}.fig .good>.iso-shade{fill:#3fa673}
+.fig .bad>.iso-top{fill:#f0a19b}.fig .bad>.iso-shade{fill:#d8564d}
+.fig .iso-solid.mark>.iso-top{fill:#f8dc9c}.fig .iso-solid.mark>.iso-shade{fill:#eabf5c}
+.fig .iso-solid.sig>.iso-top{fill:#c9b6ec}.fig .iso-solid.sig>.iso-shade{fill:#9f82d8}
+.fig .iso-solid.home>.iso-top{fill:#8db6f0}
+.s0>.iso-top,i.s0{fill:#9cc3f5;background:#9cc3f5}.s0>.iso-shade{fill:#6a9fe0}
+.fig .s1>.iso-top,i.s1{fill:#8fd3c4;background:#8fd3c4}.fig .s1>.iso-shade{fill:#56ab99}
+.fig .s2>.iso-top,i.s2{fill:#f6cf86;background:#f6cf86}.fig .s2>.iso-shade{fill:#dda843}
+.fig .s3>.iso-top,i.s3{fill:#d3bdf0;background:#d3bdf0}.fig .s3>.iso-shade{fill:#a98bd8}
+.fig .s4>.iso-top,i.s4{fill:#f2b3a0;background:#f2b3a0}.fig .s4>.iso-shade{fill:#d9836a}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:10px 0 0}
+.legend i{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px}
+.tag path{stroke:#4a4f58;stroke-width:.8;fill:none}
+.tag circle{fill:#4a4f58}
+.tag text{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fbfbfa;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:860px){.lab,.theory{grid-template-columns:minmax(0,1fr);gap:24px}.theory>div:last-child{padding-top:0}}
+@media(max-width:600px){body{font-size:16px}.wrap{padding-left:16px;padding-right:16px}.top{padding-top:28px}h1{font-size:27px}h2{font-size:23px}.fig .art{margin:0 -16px;border-width:1px 0}.tag text{font-size:20px}.steps li{grid-template-columns:1fr;gap:0}.results{font-size:15px}.results th,.results td{padding-left:10px}.control input[type=range]{height:36px}button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="wrap top"><h1>Planning a telephone and data network in ten problems</h1><p>Each problem comes from <cite>Fundamentals of Telecommunications</cite>, second edition, by Roger L. Freeman (Wiley, 2005). It starts at the book’s numbers. Where the book gives none, a value was added and the reference says so. Guess what will happen, change one thing, and watch which parts of the network respond. The theory follows as the explanation.</p><p>You need basic algebra. Decibels are explained in the first problem and used in most of the others.</p></header>
+<nav class="bar" aria-label="Problems"><div class="wrap tabs"><a href="#levels">Levels</a><a href="#loop">Loop</a><a href="#trunks">Trunks</a><a href="#frame">Frames</a><a href="#slips">Clock slips</a><a href="#echo">Echo</a><a href="#microwave">Radio hop</a><a href="#fiber">Fiber</a><a href="#voip">Packets</a><a href="#cells">Cells</a></div></nav>
+<main><section class="wrap prob" id="levels"></section>
+<section class="wrap prob" id="loop"></section>
+<section class="wrap prob" id="trunks"></section>
+<section class="wrap prob" id="frame"></section>
+<section class="wrap prob" id="slips"></section>
+<section class="wrap prob" id="echo"></section>
+<section class="wrap prob" id="microwave"></section>
+<section class="wrap prob" id="fiber"></section>
+<section class="wrap prob" id="voip"></section>
+<section class="wrap prob" id="cells"></section>
+<section class="wrap end"><h2>What to keep</h2><ul><li>Work in decibels. Losses and gains along a circuit then simply add.</li><li>Every link has two or more limits. Find out which one is reached first before you spend money on the other.</li><li>Delay is the sum of many small waits. Nothing at the far end can remove it.</li><li>Sharing makes equipment busier, but it leaves less room for a surge.</li></ul><p>The models are simple on purpose. They leave out temperature, bridged taps, rain, fiber nonlinearity, bursty traffic and terrain between cells. Real designs use measured data and current standards. The book is from 2005 and some of its limits have changed since.</p><p>This lesson is for learning only. Telephone lines carry battery and ringing voltage, fiber lasers can injure eyes without being visible, and work on towers and near microwave dishes is dangerous. Leave real equipment to trained people.</p></section></main>
+<noscript><p class="wrap">This lesson needs JavaScript for its drawings and controls.</p></noscript>
+<script>
+const K = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+})();
+
+const M = (() => {
+// Every formula in the lesson, as plain functions. Inputs in, all outputs out. No drawing code.
+// Page and equation numbers are the printed ones in Freeman, Fundamentals of Telecommunications, 2nd ed. (Wiley, 2005).
+const log10 = (x) => Math.log(x) / Math.LN10;
+const toDb = (ratio) => 10 * log10(ratio);
+const fromDb = (db) => Math.pow(10, db / 10);
+
+/* 1. Levels. Eq. (3.6) p. 51, section C.6 p. 625, section C.10 p. 634 */
+const combineDbm = (levels) => toDb(levels.reduce((sum, l) => sum + fromDb(l), 0));
+function levels({ s0, lx, noise, n }) {
+  const at = s0 + lx;
+  return { at, mw: fromDb(at), mw0: fromDb(s0), snr: at - noise, total: at + toDb(n), totalMw: n * fromDb(at), good: at - noise >= 40, over: s0 > 3.17 };
+}
+
+/* 2. Subscriber loop. Pages 94 to 100, tables 5.1, 5.2 and 5.4 */
+const GAUGES = {
+  28: { ohm: 132, db: 0.615, mm: 0.32 },
+  26: { ohm: 83.5, db: 0.51, mm: 0.405, dbKmH88: 1.09 },
+  24: { ohm: 51.9, db: 0.41, mm: 0.511, dbKmH88: 0.69 },
+  22: { ohm: 32.4, db: 0.32, mm: 0.644, dbKmH88: 0.44 },
+  19: { ohm: 16.1, db: 0.21, mm: 0.91, dbKmH88: 0.26 },
+};
+const LOOP = { iMin: 0.02, bridge: 400, set: 300, maxDb: 8, coil: 15, firstCoil: 3, coilEvery: 6 };
+const coilCount = (kft) => (kft < LOOP.firstCoil ? 0 : Math.floor((kft - LOOP.firstCoil) / LOOP.coilEvery) + 1);
+function loop({ awg, kft, volts, loaded }) {
+  const g = GAUGES[awg], db1 = loaded ? g.dbKmH88 * 0.3048 : g.db;
+  const wire = (len) => g.ohm * len + (loaded ? LOOP.coil * coilCount(len) : 0);
+  const rMax = volts / LOOP.iMin - LOOP.bridge - LOOP.set;
+  let sigLimit = rMax / g.ohm; // with coils the resistance climbs in steps, so step back from the unloaded answer
+  if (loaded) while (sigLimit > 0 && wire(sigLimit) > rMax) sigLimit -= 0.01;
+  const lossLimit = LOOP.maxDb / db1, r = wire(kft), current = volts / (LOOP.bridge + LOOP.set + r);
+  return { r, rMax, mA: current * 1000, loss: db1 * kft, dbPerKft: db1, ohmPerKft: g.ohm, coils: loaded ? coilCount(kft) : 0, sigLimit, lossLimit,
+    reach: Math.min(sigLimit, lossLimit), first: sigLimit < lossLimit ? "signaling" : "loss", dialTone: current >= LOOP.iMin - 1e-12, loud: db1 * kft <= LOOP.maxDb + 1e-9 };
+}
+const wireDiameterInches = (ohmPerMile) => Math.sqrt(0.1095 / ohmPerMile); // Eq. (5.1)
+function twoGauges({ kft, limit, coarse, fine, coils, coilOhm }) { // p. 100
+  const x = (limit - coils * coilOhm - coarse * kft) / (fine - coarse);
+  return { fine: x, coarse: kft - x };
+}
+
+/* 3. Trunks. Eq. (4.1) p. 57, table 4.1 p. 62. The book gives the table but not the Erlang B formula. */
+function erlangB(a, n) { let b = 1; for (let k = 1; k <= n; k++) b = (a * b) / (k + a * b); return b; }
+function trunksFor(a, target) { let b = 1, k = 0; while (b > target && k < 5000) { k++; b = (a * b) / (k + a * b); } return k; }
+function loadFor(n, target) { let lo = 0, hi = 3 * n + 5; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; erlangB(m, n) < target ? (lo = m) : (hi = m); } return (lo + hi) / 2; }
+function trunks({ calls, hold, n, target }) {
+  const a = (calls * hold) / 60, b = erlangB(a, n), carried = a * (1 - b), each = [];
+  let was = 1;
+  for (let k = 1; k <= n; k++) { const now = (a * was) / (k + a * was); each.push(a * (was - now)); was = now; }
+  const need = trunksFor(a, target);
+  return { a, ccs: a * 36, b, lost: calls * b, carried, perTrunk: carried / n, each, need, spare: n - need, meets: b <= target };
+}
+
+/* 4. Frames. Pages 116, 117 and 122 */
+function frame({ slots, bits, framing, rate, signaling }) {
+  const speech = signaling === "slot" ? slots - 2 : slots; // one slot for framing and one for signaling, as in E1
+  const frameBits = slots * bits + framing, bps = frameBits * rate;
+  const frameUs = 1e6 / rate;
+  const sigPerChannel = signaling === "robbed" ? rate / 6 : (bits * rate) / speech;
+  return { speech, frameBits, bps, frameUs, slotUs: (frameUs * bits) / frameBits, gateUs: frameUs / slots, bitNs: 1e9 / bps, channelBps: bits * rate, speechBps: speech * bits * rate,
+    overhead: 1 - (speech * bits) / frameBits, highestHz: rate / 2, steps: Math.pow(2, bits), sigPerChannel, stepGainDb: 20 * log10(2) };
+}
+const HIERARCHY = { T: [[1, 24, 1.544], [2, 96, 6.312], [3, 672, 44.736], [4, 4032, 274.176]], E: [[1, 30, 2.048], [2, 120, 8.448], [3, 480, 34.368], [4, 1920, 139.264]] };
+
+/* 5. Slips. Pages 138 to 144, table 6.4 */
+const CLOCKS = { perfect: 0, s1: 1e-11, s2: 1.6e-8, hold3: 0.37e-6, s3: 4.6e-6, s4: 32e-6 };
+function slips({ far, near, opposed, days, links }) {
+  const f = CLOCKS[far], g = CLOCKS[near], offset = (opposed ? f + g : Math.abs(f - g));
+  const perDay = offset * 8000 * 86400, everyDays = perDay > 0 ? 1 / perDay : null;
+  const drift = offset * days * 86400 * 8000; // frames gained or lost since the buffer was centred
+  return { offset, perDay: perDay * links, perLinkDay: perDay, everyDays: everyDays === null ? null : everyDays / links, slipped: Math.floor(drift + 1e-9) * links, fill: drift - Math.floor(drift + 1e-9), driftFrames: drift,
+    faster: opposed || f >= g, driftUsPerDay: offset * 86400 * 1e6 };
+}
+
+/* 6. Echo. Pages 188 to 192. The curve is read from figure 8.19, p. 190 (about 0.3 dB reading error). */
+const ECHO_CURVE = [[0, 1.1], [2, 2.5], [4, 3.76], [5, 4.35], [6, 4.89], [8, 5.98], [10, 6.94], [12, 7.9], [15, 9.21], [20, 11.24], [25, 13.07], [30, 14.85], [35, 16.42], [40, 17.84], [45, 19.22], [50, 20.44], [55, 21.61], [60, 22.8]];
+const MEDIA = { radio: 186, fiber: 125, carrier: 105, pair: 50, loaded: 14 }; // miles per millisecond, p. 191
+const returnLoss = (zn, zl) => (Math.abs(zn - zl) < 1e-9 ? null : 20 * log10((zn + zl) / Math.abs(zn - zl))); // Eq. (8.1)
+function curveLoss(ms) {
+  if (ms >= 60) return null;
+  for (let i = 1; i < ECHO_CURVE.length; i++) { const [x1, y1] = ECHO_CURVE[i]; if (ms <= x1) { const [x0, y0] = ECHO_CURVE[i - 1]; return y0 + ((y1 - y0) * (ms - x0)) / (x1 - x0); } }
+  return null;
+}
+function curveDelay(db) {
+  for (let i = 1; i < ECHO_CURVE.length; i++) { const [x1, y1] = ECHO_CURVE[i]; if (db <= y1) { const [x0, y0] = ECHO_CURVE[i - 1]; return Math.max(0, x0 + ((x1 - x0) * (db - y0)) / (y1 - y0)); } }
+  return 60;
+}
+const MEAN_RETURN_LOSS = 11;
+function echo({ miles, medium, loss, zl, zn = 600 }) {
+  const delay = (2 * miles) / MEDIA[medium], rl = returnLoss(zn, zl);
+  const base = curveLoss(delay);
+  // Added, not from the book: the pad acts twice on the echo and the hybrid once, so 1 dB of return loss replaces half a dB of pad.
+  const credit = rl === null ? Infinity : (rl - MEAN_RETURN_LOSS) / 2;
+  const canceler = delay > 45;
+  const need = base === null ? null : Math.max(4, base - credit);
+  const margin = need === null ? null : loss - need;
+  const path = rl === null ? null : 2 * loss + rl;
+  const verdict = loss < 4 ? "sing" : canceler ? "canceler" : margin >= 0 ? "ok" : margin >= -0.5 ? "edge" : "echo";
+  return { delay, oneWay: delay / 2, rl, base, need, margin, path, canceler, verdict };
+}
+
+/* 7. Microwave hop. Pages 201 to 213 */
+const MODS = { qpsk: { bits: 2, eb: 10.5 }, qam16: { bits: 4, eb: 14.4 }, qam64: { bits: 6, eb: 18.8 } }; // Eb/N0 for a BER of 1e-6, read from figure 9.13, p. 211
+const freeSpaceLoss = (ghz, miles) => 96.6 + 20 * log10(ghz) + 20 * log10(miles); // Eq. (9.4a)
+const dishGain = (ghz, feet) => 20 * log10(feet) + 20 * log10(ghz) + 7.5; // Eq. (9.17a)
+const earthBulge = (d1, d2, k) => (0.667 * d1 * d2) / k; // Eq. (9.2a)
+const fresnel = (ghz, d1, d2) => 72.1 * Math.sqrt((d1 * d2) / (ghz * (d1 + d2))); // Eq. (9.3a)
+const availability = (marginDb) => (marginDb < -30 ? 0 : Math.exp(-Math.LN2 / fromDb(marginDb))); // Rayleigh fading about the median
+const fadeMargin = (avail) => toDb(Math.LN2 / -Math.log(avail));
+const hopAvailability = (system, hops) => 1 - (1 - system) / hops;
+function microwave({ miles, ghz, dish, watts, mod, k, mbps = 48, lineLoss = 3.5, nf = 2 }) {
+  const fsl = freeSpaceLoss(ghz, miles), gain = dishGain(ghz, dish), dbw = toDb(watts);
+  const eirp = dbw - lineLoss + gain, irl = eirp - fsl, rsl = irl + gain - lineLoss, n0 = -204 + nf;
+  const ebno = rsl - toDb(mbps * 1e6) - n0, margin = ebno - MODS[mod].eb, usable = margin - 2;
+  const avail = availability(usable), half = miles / 2;
+  const bulge = earthBulge(half, half, k), clear = 0.6 * fresnel(ghz, half, half), tower = bulge + clear + 60;
+  return { fsl, gain, dbw, eirp, irl, rsl, n0, ebno, margin, usable, avail, outageMin: (1 - avail) * 43200, bulge, clear, tower, tall: tower > 300, bandwidth: (mbps / MODS[mod].bits) * 1.5, need: MODS[mod].eb };
+}
+
+/* 8. Fiber link. Pages 237, 238, 243 and 244. Dispersion figures are added, not from the book. */
+const PIN = { 34: -52.5, 45: -49.9, 140: -46, 274: -43, 650: -36, 1200: -33.2 }; // table 9.7, InGaAs PIN, 1.3 µm
+const WINDOWS = { 1550: { db: 0.25, ps: 17, edfa: true }, 1330: { db: 0.5, ps: 2, edfa: false } };
+function fiber({ mbps, window, gain, margin, width, km, tx = -0.3, splice = 0.25, connectors = 1 }) {
+  const w = WINDOWS[window], g = w.edfa ? gain : 0, budget = tx - PIN[mbps] + g, left = budget - connectors - margin;
+  const perKm = w.db + splice, lossKm = Math.max(0, Math.floor((left + splice) / perKm + 1e-9)); // one fewer splice than reels
+  const spread = w.ps * width * km, bitPs = 1e6 / mbps, dispKm = bitPs / 4 / (w.ps * width);
+  const loss = km * w.db + Math.max(0, km - 1) * splice, spare = left - loss;
+  return { g, budget, left, perKm, lossKm, dispKm, reach: Math.min(lossKm, dispKm), first: lossKm <= dispKm ? "loss" : "dispersion", loss, spare, rx: tx + g - connectors - loss, sens: PIN[mbps], spread, bitPs, share: spread / bitPs, ok: spare >= -1e-9 && spread <= bitPs / 4 };
+}
+
+/* 9. Voice in packets. Pages 390 to 394 */
+const CODECS = { g711: { kbps: 64, bytes: 80 }, g726: { kbps: 32, bytes: 40 }, g728: { kbps: 16, bytes: 20 }, g729: { kbps: 8, bytes: 10 } }; // table 15.1: every frame is 10 ms
+const packetMs = (bytes, kbps) => (bytes * 8) / kbps;
+function voip({ codec, frames, line, routers, queue, km }) {
+  const c = CODECS[codec], payload = c.bytes * frames, total = payload + 48, fill = packetMs(payload, c.kbps);
+  const pps = 1000 / fill, rate = (total * 8) / fill, ser = packetMs(total, line);
+  const send = ser * (routers + 1), prop = km / 200, jitter = fill;
+  const sum = fill + send + queue + jitter + prop, load = rate / line;
+  return { payload, total, fill, pps, rate, ser, send, queue, jitter, prop, sum, load, fits: load <= 1, efficiency: payload / total, calls: Math.floor(line / rate), verdict: load > 1 ? "overload" : sum <= 100 ? "goal" : sum <= 150 ? "ok" : sum <= 400 ? "poor" : "bad" };
+}
+
+/* 10. Cells. Pages 460, 476 to 478 */
+const reuseRatio = (n) => Math.sqrt(3 * n); // hexagon geometry, added: the book gives D/R and N but not this link
+const ratioFor = (ciDb, interferers = 6, slope = 4) => Math.pow(interferers * fromDb(ciDb), 1 / slope); // Eq. (18.8) solved for a
+const validCluster = (n) => { for (let i = 0; i * i <= n; i++) for (let j = 0; j <= i; j++) if (i * i + i * j + j * j === n) return true; return false; };
+function cells({ n, sectors, radius, slope, channels = 395, target = 0.02 }) {
+  const a = reuseRatio(n), interferers = { 1: 6, 3: 2, 6: 1 }[sectors], ci = toDb(Math.pow(a, slope) / interferers);
+  const perSet = Math.floor(channels / (n * sectors)), perCell = perSet * sectors, erl = loadFor(perSet, target) * sectors, area = 1.5 * Math.sqrt(3) * radius * radius;
+  return { a, d: a * radius, interferers, ci, meets: ci >= 18, sets: n * sectors, perSet, perCell, erl, area, erlPerSqMi: erl / area, need: ratioFor(18, interferers, slope) };
+}
+
+return { log10, toDb, fromDb, combineDbm, levels, GAUGES, LOOP, coilCount, loop, wireDiameterInches, twoGauges, erlangB, trunksFor, loadFor, trunks, frame, HIERARCHY, CLOCKS, slips, ECHO_CURVE, MEDIA, returnLoss, curveLoss, curveDelay, MEAN_RETURN_LOSS, echo, MODS, freeSpaceLoss, dishGain, earthBulge, fresnel, availability, fadeMargin, hopAvailability, microwave, PIN, WINDOWS, fiber, CODECS, packetMs, voip, reuseRatio, ratioFor, validCluster, cells };
+})();
+
+// The inputs of each problem: ranges, steps and the starting values. Words are in strings.js.
+const r = (key, min, max, step, value) => ({ key, min, max, step, value });
+const o = (key, options, value) => ({ key, options: options.map((x) => [x]), value });
+const CONTROLS = {
+  levels: [r("s0", -30, 6, 1, -10), r("lx", -30, 10, 1, -22), r("noise", -90, -40, 1, -72), r("n", 1, 60, 1, 12)],
+  loop: [r("kft", 3, 60, 0.5, 15), o("awg", [26, 24, 22, 19], 26), o("loaded", [false, true], false), o("volts", [48, 84, 96], 48)],
+  trunks: [r("calls", 20, 900, 10, 400), r("hold", 0.5, 5, 0.1, 2.5), r("n", 1, 60, 1, 30), o("target", [0.001, 0.005, 0.01, 0.02, 0.05], 0.001)],
+  frame: [r("slots", 4, 40, 1, 24), r("bits", 4, 12, 1, 8), r("framing", 0, 8, 1, 1), r("rate", 4000, 16000, 500, 8000), o("signaling", ["robbed", "slot"], "robbed")],
+  slips: [o("far", ["s1", "s2", "hold3", "s3", "s4"], "hold3"), o("near", ["perfect", "s1", "s2", "hold3", "s3"], "perfect"), o("opposed", [true, false], true), r("days", 0.01, 2, 0.01, 1), r("links", 1, 12, 1, 1)],
+  echo: [r("miles", 50, 3500, 1, 578), o("medium", ["radio", "fiber", "carrier", "pair", "loaded"], "carrier"), r("loss", 0, 15, 0.5, 7), r("zl", 100, 1800, 4, 336)],
+  microwave: [r("miles", 5, 40, 0.5, 21), r("ghz", 2, 11, 0.1, 4.1), r("dish", 2, 12, 0.5, 6.5), r("watts", 0.5, 10, 0.5, 2), o("mod", ["qpsk", "qam16", "qam64"], "qam64"), o("k", [1.33, 1, 0.66], 1.33)],
+  fiber: [r("km", 5, 250, 1, 161), o("mbps", [34, 45, 140, 274, 650, 1200], 140), o("window", [1550, 1330], 1550), r("gain", 0, 40, 1, 40), r("margin", 0, 8, 0.5, 4), r("width", 0.1, 4, 0.1, 0.5)],
+  voip: [o("codec", ["g711", "g726", "g728", "g729"], "g711"), r("frames", 1, 6, 1, 1), o("line", [64, 128, 256, 512, 1544], 1544), r("routers", 0, 12, 1, 4), r("queue", 0, 150, 5, 20), r("km", 0, 20000, 250, 5000)],
+  cells: [o("n", [3, 4, 7, 9, 12, 13], 7), o("sectors", [1, 3, 6], 1), r("radius", 0.6, 10, 0.2, 6), r("slope", 2, 5, 0.1, 4)],
+};
+const defaults = (id) => Object.fromEntries(CONTROLS[id].map((c) => [c.key, c.value]));
+
+// Every word on the page. To add a language, translate this object. No formulas live here beyond the text that shows them.
+const f = (x, d = 1) => (x === null || x === undefined || !Number.isFinite(x) ? "–" : (+x.toFixed(d) === 0 ? 0 : x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−"));
+const lossOrGain = (x) => (x < 0 ? `${f(-x, 0)} dB of loss` : x > 0 ? `${f(x, 0)} dB of gain` : "no loss or gain");
+const mediaSpeed = { radio: "186", fiber: "125", carrier: "105", pair: "50", loaded: "14" };
+
+const S = {
+  ui: {
+    title: "Planning a telephone and data network in ten problems",
+    intro: ["Each problem comes from <cite>Fundamentals of Telecommunications</cite>, second edition, by Roger L. Freeman (Wiley, 2005). It starts at the book’s numbers. Where the book gives none, a value was added and the reference says so. Guess what will happen, change one thing, and watch which parts of the network respond. The theory follows as the explanation.", "You need basic algebra. Decibels are explained in the first problem and used in most of the others."],
+    problems: "Problems", source: "Where in the book", predict: "Predict", controls: "Change it", reset: "Back to the book’s values", now: "Now", book: "Book’s values", output: "Result", theory: "The theory", symbols: "Symbols", work: "Worked with your numbers", check: "Check", recap: "Recap", next: "Next problem", differs: "Where the book’s numbers disagree", graph: "Graphs", up: "Up", down: "Down", same: "No change", start: "You are at the book’s values. Dashed marks on the drawing stay at these values for comparison.", moved: (c, a, b) => `${c}: ${a} to ${b}.`, still: (c, a) => `${c} is still ${a}.`, right: "Correct.", wrong: "Not quite.", guess: "Now try it on the drawing.", marks: "The black dot is your setting. The dashed circle is the book’s.", limit: "limit", none: "none",
+    endTitle: "What to keep",
+    end: ["Work in decibels. Losses and gains along a circuit then simply add.", "Every link has two or more limits. Find out which one is reached first before you spend money on the other.", "Delay is the sum of many small waits. Nothing at the far end can remove it.", "Sharing makes equipment busier, but it leaves less room for a surge."],
+    limits: ["The models are simple on purpose. They leave out temperature, bridged taps, rain, fiber nonlinearity, bursty traffic and terrain between cells. Real designs use measured data and current standards. The book is from 2005 and some of its limits have changed since.", "This lesson is for learning only. Telephone lines carry battery and ringing voltage, fiber lasers can injure eyes without being visible, and work on towers and near microwave dishes is dangerous. Leave real equipment to trained people."],
+    noscript: "This lesson needs JavaScript for its drawings and controls.",
+  },
+  p: {
+    levels: {
+      nav: "Levels", title: "How strong is the signal at this point?",
+      ref: "Section 3.4, page 51. The multichannel total is from section C.6, page 625, and the level rule is also in section C.10, page 634. The noise reading and the 40 dB voice guideline (page 41) were added to the book’s example.",
+      problem: "A technician sends a test tone into a circuit at −10 dBm, at the point where the circuit’s level is defined as zero. A test point farther along is marked −22 dBr. What should the meter read there? The same circuit also shares a carrier with other channels, so the carrier has to handle their combined power.",
+      predict: { q: "The marking at the test point changes from −22 dBr to −19 dBr. What happens to the power there, in milliwatts?", opts: ["It rises by 3 mW", "It roughly doubles", "It rises by about 14%"], right: 1, why: "Three decibels is a factor of two in power, whatever the starting power is." },
+      controls: { s0: { sym: "S<sub>0</sub>", name: "Tone at the zero point", unit: "dBm" }, lx: { sym: "L<sub>x</sub>", name: "Relative level at the test point", unit: "dBr" }, noise: { sym: "N", name: "Noise at the test point", unit: "dBm" }, n: { sym: "n", name: "Channels on the carrier", unit: "" } },
+      outputs: [["at", "Tone at the test point", "dBm", 1], ["mw", "Same, as power", "mW", 5], ["snr", "Signal-to-noise ratio", "dB", 1], ["total", "All channels together", "dBm", 2], ["totalMw", "Same, as power", "mW", 4]],
+      drawn: "Each fin of the loss block is 2 dB. A lit bar beside the middle scale marks the gap between signal and noise.",
+      status: (i, o) => (o.over ? "The tone is above +3.17 dBm0, the overload point the book gives for digital multiplexers (page 52)." : o.good ? "The ratio meets the 40 dB guideline for voice." : "The ratio is under the 40 dB guideline for voice, so people would notice the noise."),
+      theory: ["A decibel is a ratio. It compares two powers on a logarithmic scale, so 10 dB is ten times the power and 3 dB is about twice. dBm compares a power with 1 milliwatt, which makes it an actual level.", "Each point in a circuit also has a relative level, dBr, that says how far it sits above or below the zero point. Add it to the level at the zero point and you have the level here.", "Levels along one path add as decibels. Powers from separate channels don’t. Convert those to milliwatts, add, then convert back. For equal channels this is the same as adding 10 log n."],
+      eqs: ["S<sub>x</sub> = S<sub>0</sub> + L<sub>x</sub>", "S/N = S<sub>x</sub> − N", "S<sub>total</sub> = S<sub>x</sub> + 10 log n"],
+      symbols: [["S<sub>0</sub>", "level at the zero point, set on the oscillator, in dBm0"], ["L<sub>x</sub>", "relative level of the test point, set by the loss or gain in between, in dBr"], ["S<sub>x</sub>", "level read at the test point, in dBm"], ["N", "noise level at the same point, in dBm"], ["n", "number of equal channels"]],
+      work: (i, o) => [["Add the relative level", `${f(i.s0, 0)} + (${f(i.lx, 0)}) = <b>${f(o.at, 0)} dBm</b>`], ["Turn it into power", `10<sup>${f(o.at, 0)}/10</sup> = ${f(o.mw, 5)} mW`], ["Compare with the noise", `${f(o.at, 0)} − (${f(i.noise, 0)}) = ${f(o.snr, 0)} dB`], [`Add ${i.n} equal channels`, `${f(o.at, 0)} + 10 log ${i.n} = ${f(o.total, 2)} dBm`]],
+      plots: [{ title: "Power against relative level", x: "Relative level (dBr)", y: "Power (mW)", note: "Equal steps in decibels are equal ratios in power, so the curve gets steeper as the level rises." }],
+      check: { q: "At one point the tone is +3 dBm and the noise is −39 dBm. Both then pass through 10 dB of loss. What is the signal-to-noise ratio afterwards?", opts: ["32 dB", "42 dB", "52 dB"], right: 1, why: ["Loss lowers the tone, but it lowers the noise by the same amount.", "The ratio is 3 − (−39) = 42 dB, and loss moves both levels down together. The two levels come from exercise 4 on page 52, which has no printed answer. The 10 dB was added.", "Loss can’t improve the ratio. It moves both levels by the same amount."] },
+      differs: "", recap: "Levels along a path add in decibels. Separate signals add in milliwatts.", next: "Next, the first stretch of wire every call crosses, where decibels are one of two limits.",
+      tags: (i, o) => ({ plate: "LEVELS IN dBm", osc: "TONE", path: lossOrGain(i.lx).toUpperCase(), tone: `Tone ${f(i.s0, 0)} dBm`, pad: lossOrGain(i.lx), signal: `Signal ${f(o.at, 0)}`, noise: `Noise ${f(i.noise, 0)}`, cards: `${i.n} channel${i.n == 1 ? "" : "s"}`, total: `Total ${f(o.total, 1)}`, alt: "A tone generator, a loss or gain block, and three level scales with a shelf of channel cards" }),
+    },
+    loop: {
+      nav: "Loop", title: "How far can the telephone be from the exchange?",
+      ref: "Sections 5.4.2 to 5.4.4, pages 94 to 99, with tables 5.1, 5.2 and 5.4. The 15,000 ft starting length was added.",
+      problem: "An exchange feeds 48 V to a telephone over a pair of 26 gauge copper wires. The exchange’s feed bridge has 400 Ω and the telephone set 300 Ω. At least 20 mA must flow, or the exchange can’t tell that the handset was lifted. The voice may lose at most 8 dB at 1000 Hz. How long can the pair be?",
+      predict: { q: "You make the 26 gauge loop longer and longer. Which limit is reached first?", opts: ["The current falls below 20 mA", "The loss passes 8 dB", "Both at the same length"], right: 1, why: "On plain 26 gauge wire the loss limit comes at 15,700 ft and the current limit at 20,400 ft. The voice is too weak well before the exchange loses the signal." },
+      controls: { kft: { sym: "ℓ", name: "Loop length", unit: "thousand ft" }, awg: { sym: "", name: "Wire gauge", unit: "", opts: { 26: "26 (thin)", 24: "24", 22: "22", 19: "19 (thick)" } }, loaded: { sym: "", name: "Load coils", unit: "", opts: { false: "None", true: "88 mH each 6000 ft" } }, volts: { sym: "V", name: "Supply", unit: "V", opts: { 48: "48 V", 84: "84 V", 96: "96 V" } } },
+      outputs: [["r", "Wire and coil resistance", "Ω", 0], ["mA", "Loop current", "mA", 1], ["loss", "Loss at 1000 Hz", "dB", 2], ["sigLimit", "Longest loop for current", "thousand ft", 1], ["lossLimit", "Longest loop for loss", "thousand ft", 1], ["coils", "Load coils in the loop", "", 0]],
+      drawn: "The ruler is to scale. Buildings, poles and wire thickness are not. The red dial marks are 20 mA and 8 dB.",
+      status: (i, o) => `${o.dialTone ? "The exchange sees the call" : "Under 20 mA, so the exchange can’t see the call"}, and ${o.loud ? "the voice is loud enough" : "the voice is too weak"}. On this wire ${o.first === "loss" ? "loss" : "current"} is the first limit.`,
+      theory: ["The current follows Ohm’s law around the whole loop. The supply pushes it through the feed bridge, the wire out and back, and the telephone. Longer or thinner wire has more resistance.", "The voice is alternating current. The two wires act as a long capacitor that lets some of it leak across, so the loss grows with length even when there is plenty of current.", "Load coils add inductance that offsets that capacitance. The loss drops a lot, but each coil adds about 15 Ω. The book loads loops longer than 18,000 ft (page 100). A higher supply voltage helps the current and does nothing for the loss."],
+      eqs: ["I = V ÷ (400 + 300 + r ℓ + 15 c)", "A = a ℓ"],
+      symbols: [["I", "current in the loop, in amperes"], ["V", "voltage at the exchange"], ["r", "resistance of the pair out and back, in Ω per 1000 ft"], ["ℓ", "length of the loop, in thousands of feet"], ["c", "number of load coils on the poles"], ["A, a", "total loss, and loss per 1000 ft, in dB"]],
+      work: (i, o) => [["Resistance the supply allows", `${i.volts} ÷ 0.020 − 400 − 300 = ${f(o.rMax, 0)} Ω`], ["Longest loop for current", o.coils || i.loaded ? `about <b>${f(o.sigLimit, 1)}</b> thousand ft, counting the coils` : `${f(o.rMax, 0)} ÷ ${o.ohmPerKft} = <b>${f(o.sigLimit, 2)}</b> thousand ft`], ["Longest loop for loss", `8 ÷ ${f(o.dbPerKft, 3)} = <b>${f(o.lossLimit, 2)}</b> thousand ft`], ["At this length", `${f(o.mA, 1)} mA and ${f(o.loss, 2)} dB`]],
+      plots: [{ title: "Loss against length", x: "Length (thousand ft)", y: "Loss (dB)", note: "" }, { title: "Current against length", x: "Length (thousand ft)", y: "Current (mA)", note: "" }],
+      check: { q: "A 32,000 ft loop must stay at or under 1300 Ω. It has five load coils of 9 Ω. You join 24 gauge (51.9 Ω per 1000 ft) to 22 gauge (32.4 Ω). How much can be the thinner 24 gauge?", opts: ["About 11,200 ft", "About 16,000 ft", "About 20,800 ft"], right: 0, why: ["If x is the 24 gauge length, 51.9x + 32.4(32 − x) + 45 = 1300. So x = 11.2, and the other 20,800 ft must be 22 gauge. This is the example on page 100.", "Half and half gives 1394 Ω, which is over the limit.", "That is the length of the thicker 22 gauge wire."] },
+      differs: "The book says current is usually what limits a loop. With its own tables, loss is reached first on every unloaded gauge from 26 to 19. It also gives three values for a load coil’s resistance: 15 Ω on page 98, 9 Ω on page 100, and about 7 Ω implied by table 5.4. The table on page 95 prints 28 gauge wire as 0.032 mm. It is 0.32 mm.",
+      recap: "A loop has a current limit and a loss limit. Loading fixes loss. More volts or thicker wire fixes current.", next: "The loop belongs to one customer. Next, the trunks that everyone shares.",
+      tags: (i, o) => ({ plate: "LOOP LENGTH, THOUSANDS OF FEET", office: "EXCHANGE", mA: `${f(o.mA, 1)} mA`, db: `${f(o.loss, 1)} dB loss`, phone: "Telephone", sig: "Current limit" + (o.sigLimit > 60 ? " beyond 60" : ""), lossFlag: "Loss limit", battery: `${i.volts} V supply`, alt: "An exchange, a pole line carrying a wire pair to a house, two meters and a ruler with a flag at each limit" }),
+    },
+    trunks: {
+      nav: "Trunks", title: "How many trunks between two exchanges?",
+      ref: "Section 4.2, pages 57 to 66, with table 4.1 on page 62. The starting 400 calls an hour was chosen to match the book’s 16.68 erlangs and 30 trunks.",
+      problem: "In the busy hour, 400 calls try to pass between two exchanges. The average call lasts 2.5 minutes. Only one call in a thousand may be turned away because every trunk is in use. How many trunks are needed?",
+      predict: { q: "The calls double to 800 an hour, but the 30 trunks stay. How many calls are turned away each hour?", opts: ["About 1, twice as many as before", "About 20", "More than 100"], right: 2, why: "About 153. At this size the group was already near its limit, so the added calls have almost nowhere to go." },
+      controls: { calls: { sym: "C", name: "Calls in the busy hour", unit: "" }, hold: { sym: "T", name: "Average call length", unit: "min" }, n: { sym: "n", name: "Trunks installed", unit: "" }, target: { sym: "B", name: "Calls you accept to lose", unit: "", opts: { 0.001: "1 in 1000", 0.005: "1 in 200", 0.01: "1 in 100", 0.02: "1 in 50", 0.05: "1 in 20" } } },
+      outputs: [["a", "Offered traffic", "erlangs", 2], ["b", "Calls turned away", "%", 3, 100], ["lost", "Same, per hour", "calls", 1], ["carried", "Carried traffic", "erlangs", 2], ["perTrunk", "Average time a trunk is busy", "%", 1, 100], ["need", "Trunks needed for your target", "", 0]],
+      drawn: "Calls try the trunks in order from the left, so the last ones work the least. The tray shows at most 44 lost calls. The dial is logarithmic, and its red mark is your target.",
+      status: (i, o) => (o.meets ? `${i.n} trunks meet the target${o.spare > 0 ? `, with ${o.spare} to spare` : ", with none to spare"}.` : `${i.n} trunks are too few. The target needs ${o.need}.`),
+      theory: ["Traffic is measured in erlangs. One erlang is one trunk busy for the whole hour, so the figure is also the average number of calls in progress.", "Calls arrive at random, so you need more trunks than the average. The Erlang B formula gives the share of calls that find every trunk busy, if those callers give up. The book prints its results as table 4.1 and leaves the formula out. It is added here so the sliders can work between the table’s rows.", "A large group is more efficient than a small one, because the surges of many callers even out. But a group that runs close to full has little left for a busy day."],
+      eqs: ["A = C T ÷ 60", "B(0) = 1,  B(k) = A B(k−1) ÷ (k + A B(k−1))"],
+      symbols: [["A", "offered traffic, in erlangs"], ["C", "calls in the busy hour"], ["T", "average call length in minutes"], ["n", "trunks, one post each on the drawing"], ["B(n)", "share of calls turned away with n trunks"]],
+      work: (i, o) => [["Traffic", `${i.calls} × ${f(+i.hold, 1)} ÷ 60 = <b>${f(o.a, 2)} erlangs</b> (${f(o.ccs, 0)} hundred call-seconds)`], [`Chance that all ${i.n} are busy`, `B(${i.n}) = ${f(o.b * 100, 3)}%`], ["Calls turned away in the hour", `${i.calls} × ${f(o.b, 5)} = ${f(o.lost, 1)}`], [`Trunks for ${f(i.target * 100, 1)}% or better`, `<b>${o.need}</b>`]],
+      plots: [{ title: "Calls turned away against load", x: "Calls in the busy hour", y: "Turned away (%)", note: "The curve is nearly flat, then climbs quickly. That bend is where a trunk group stops coping with a busy day." }],
+      check: { q: "You have about 50 trunks and accept one lost call in 100. Which carries more: one group of 49, or five separate groups of 10?", opts: ["One group of 49", "Five groups of 10", "They carry the same"], right: 0, why: ["One group of 49 can be offered 37.00 erlangs. Each group of 10 can be offered 4.46, so five make 22.3 (table 4.1, page 62). In one big group, a call can use any free trunk.", "Each small group can be full while its neighbors have free trunks. They take 22.3 erlangs together, against 37.00.", "Splitting a group always costs capacity, because a free trunk in one part can’t help another."] },
+      differs: "Page 66 gives 120 trunks for 100 erlangs at one lost call in 100. The formula gives 117. The entry for 37 trunks at 0.001 in table 4.1 is 22.03 where the formula gives 22.08. Page 65 counts 41.54 erlangs as earning money on 47 trunks, but that is what is offered. With 5% lost, 39.46 are carried. Page 57 prints 593.5 call-minutes for 237 × 2.5, which is 592.5.",
+      recap: "Traffic is calls times length. The number of trunks depends on how many calls you’re willing to lose.", next: "Thirty trunks used to mean thirty pairs of wires. Next, how they share one.",
+      tags: (i, o) => ({ plate: "ONE POST PER TRUNK, HEIGHT = TIME BUSY", a: "EXCH. A", b: "EXCH. B", block: `${f(o.b * 100, o.b < 0.01 ? 2 : 1)}% lost`, first: "First trunk tried", last: `Trunk ${i.n}`, lost: `${f(o.lost, 1)} lost an hour`, alt: "Two exchange cabinets with a post for every trunk between them, and a tray that collects lost calls" }),
+    },
+    frame: {
+      nav: "Frames", title: "How do 24 calls share one pair of wires?",
+      ref: "Sections 6.2.1 to 6.2.3, pages 109 to 117. Higher levels are in section 6.8, pages 122 to 125.",
+      problem: "The North American T1 system carries 24 telephone channels. Each is sampled 8000 times a second and each sample becomes 8 bits. One extra bit marks where each round of samples, called a frame, begins. What bit rate must the line carry? The European E1 system makes a different choice, and you can compare the two.",
+      predict: { q: "You go from 24 channels to 32 and keep everything else. What happens to the time one frame takes?", opts: ["It gets longer", "It stays at 125 µs", "It gets shorter"], right: 1, why: "Each channel must still be sampled every 125 µs. More channels squeeze into the same time, so the bits get shorter and the line runs faster." },
+      controls: { slots: { sym: "m", name: "Time slots in a frame", unit: "" }, bits: { sym: "b", name: "Bits in each sample", unit: "" }, framing: { sym: "F", name: "Extra framing bits", unit: "" }, rate: { sym: "f<sub>s</sub>", name: "Samples a second", unit: "" }, signaling: { sym: "", name: "Signaling travels in", unit: "", opts: { robbed: "Borrowed speech bits", slot: "Its own time slot" } } },
+      presets: [["T1", { slots: 24, bits: 8, framing: 1, rate: 8000, signaling: "robbed" }], ["E1", { slots: 32, bits: 8, framing: 0, rate: 8000, signaling: "slot" }]],
+      outputs: [["frameBits", "Bits in a frame", "", 0], ["bps", "Line rate", "Mb/s", 3, 1e-6], ["frameUs", "Frame time", "µs", 1], ["gateUs", "Time for each slot", "µs", 2], ["speech", "Speech channels", "", 0], ["channelBps", "Rate of one channel", "kb/s", 0, 1e-3], ["sigPerChannel", "Signaling for each channel", "b/s", 0], ["highestHz", "Highest frequency it can carry", "Hz", 0]],
+      drawn: "The tray always shows one frame, whatever time it takes.",
+      status: (i, o) => (o.highestHz < 3400 ? `Sampling at ${f(+i.rate, 0)} a second can’t carry the full voice band, which reaches 3400 Hz.` : i.signaling === "slot" ? "Two slots carry no speech: one marks the frame, one carries signaling for all the channels." : "All slots carry speech. In every sixth frame the last bit of each sample is borrowed for signaling."),
+      theory: ["A voice channel sampled 8000 times a second needs attention once every 125 µs. In between, the line is free for other channels. A switch visits each in turn, and one full round is a frame.", "The far end must know where the frame starts. T1 adds one bit per frame for this. E1 gives up a whole time slot.", "The lines also have to say when a phone rings or is answered. T1 borrows the last bit of each sample in every sixth frame. E1 uses a second slot, shared by 30 channels. The model applies the E1 plan whenever you pick “Its own time slot”.", "One more bit per sample doubles the number of steps, which cuts the rounding error by about 6 dB (page 112). The book’s rule is for evenly spaced steps."],
+      eqs: ["bits per frame = m b + F", "R = f<sub>s</sub> (m b + F)"],
+      symbols: [["m", "time slots in a frame, the blocks on the tray"], ["b", "bits in each sample, the discs on the stack"], ["F", "extra bits that mark the start of a frame"], ["f<sub>s</sub>", "samples a second, which is also frames a second"], ["R", "line rate in bits a second"]],
+      work: (i, o) => [["Bits in a frame", `${i.slots} × ${i.bits} + ${i.framing} = ${o.frameBits}`], ["Line rate", `${o.frameBits} × ${f(+i.rate, 0)} = <b>${f(o.bps / 1e6, 3)} Mb/s</b>`], ["Frame time", `1 ÷ ${f(+i.rate, 0)} = ${f(o.frameUs, 1)} µs`], ["One channel", `${i.bits} × ${f(+i.rate, 0)} = ${f(o.channelBps / 1000, 0)} kb/s`], ["Levels a sample can take", `2<sup>${i.bits}</sup> = ${f(o.steps, 0)}`]],
+      plots: [{ title: "Line rate against time slots", x: "Time slots", y: "Line rate (Mb/s)", note: "The rate rises in a straight line, because every slot adds the same number of bits a second." }],
+      check: { q: "Four T1 lines are combined into one DS2 line. Four times 1.544 is 6.176 Mb/s, but DS2 runs at 6.312 Mb/s. What are the extra 136 kb/s for?", opts: ["Two more telephone channels", "Overhead, and filler bits that absorb clock differences", "Error correction for the speech"], right: 1, why: ["DS2 still carries 96 channels, exactly four times 24.", "The four inputs run on their own clocks, up to 50 parts per million off. The faster output leaves room for filler bits, so that no input buffer overflows (page 123).", "The extra bits are framing, control and filler. The book’s account has no speech correction in them."] },
+      differs: "", recap: "The line rate is the bits in a frame times the frames in a second. T1 and E1 differ in how they mark frames and send signaling.", next: "Filler bits hint at a deeper problem. Two exchanges never run at exactly the same speed. Next, what that costs.",
+      tags: (i, o) => ({ plate: "ONE FRAME", wheel: `${i.slots} channels`, wave: `${f(+i.rate, 0)} samples/s`, bits: `${i.bits} bits`, rate: `${f(o.bps / 1e6, 3)} Mb/s`, framing: i.signaling === "slot" ? "Framing slot" : i.framing > 0 ? `${i.framing} framing bit${i.framing > 1 ? "s" : ""}` : "No framing bit", signal: i.signaling === "slot" ? "Signaling slot" : "Borrowed bits", time: `${f(o.frameUs, 1)} µs`, alt: "A rotating sampler, a sampled wave, a stack of bits and a tray holding the time slots of one frame" }),
+    },
+    slips: {
+      nav: "Clock slips", title: "What if two exchanges count time differently?",
+      ref: "Section 6.12, pages 138 to 144, with table 6.4 on page 140.",
+      problem: "A digital exchange receives a stream timed by another exchange’s clock. It stores the bits briefly and reads them out with its own clock. A stratum 3 clock that has lost its reference drifts by 0.37 parts per million. How often will the store run a full 125 µs frame ahead or behind, so that a frame has to be dropped or repeated?",
+      predict: { q: "Both exchanges now have the best clocks in the network, off by one part in 100 billion in opposite directions. How long until a frame slips?", opts: ["About an hour", "About a day", "More than two months"], right: 2, why: "About 72 days. The book rounds this to 70 days on page 142." },
+      controls: { far: { sym: "", name: "Far exchange’s clock", unit: "", opts: { s1: "Stratum 1, 0.00001 ppm", s2: "Stratum 2, 0.016 ppm", hold3: "Stratum 3 in holdover, 0.37 ppm", s3: "Stratum 3, 4.6 ppm", s4: "Stratum 4, 32 ppm" } }, near: { sym: "", name: "Near exchange’s clock", unit: "", opts: { perfect: "Perfect", s1: "Stratum 1, 0.00001 ppm", s2: "Stratum 2, 0.016 ppm", hold3: "Stratum 3 in holdover, 0.37 ppm", s3: "Stratum 3, 4.6 ppm" } }, opposed: { sym: "", name: "Their errors point", unit: "", opts: { true: "Opposite ways", false: "The same way" } }, days: { sym: "t", name: "Time that has passed", unit: "days" }, links: { sym: "k", name: "Links in the chain", unit: "" } },
+      outputs: [["offset", "Clock difference", "ppm", 5, 1e6], ["perDay", "Slips a day, whole chain", "", 3], ["everyDays", "Days between slips", "days", 3], ["slipped", "Slips so far", "", 0], ["fill", "Drift toward the next slip", "µs", 1, 125]],
+      drawn: "The rack holds 60 frames at most. The clock dials show the size of each error on a logarithmic scale.",
+      status: (i, o) => (o.everyDays === null ? "The two clocks run at the same speed, so nothing slips." : o.everyDays > 1 ? `One slip every ${f(o.everyDays, 1)} days.` : `One slip about every ${f(o.everyDays * 1440, 1)} minutes.`),
+      theory: ["Water in a tank rises if the inflow is a little faster than the outflow. The bit store does the same. The gap between the clocks, however small, adds up every second.", "When the drift reaches one frame, the exchange throws a frame away, or repeats one if it is running dry. That is a slip. On a call it is a faint click. In a fax or a data stream it does more damage.", "Clocks are ranked in strata. Lower ones take their timing from higher ones, which makes the difference almost vanish. A table 6.4 figure is the worst case for a clock running alone. The time slider starts from a store with its full frame of room."],
+      eqs: ["slips a day = k × Δ × 8000 × 86,400", "days between slips = 1 ÷ slips a day"],
+      symbols: [["Δ", "difference between the two clocks as a fraction (0.37 ppm is 0.00000037)"], ["8000", "frames a second"], ["86,400", "seconds in a day"], ["k", "links in the chain, each with the same difference"], ["t", "time since the store was centered, in days"]],
+      work: (i, o) => [["Clock difference", `${f(o.offset * 1e6, 5)} parts per million`], ["Drift in a day", `${f(o.offset * 1e6, 5)} × 86,400 = ${f(o.driftUsPerDay, 1)} µs`], ["Slips a day", `${f(o.driftUsPerDay, 1)} ÷ 125 × ${i.links} = <b>${f(o.perDay, o.perDay < 1 ? 4 : 1)}</b>`], ["Time between slips", o.everyDays === null ? "no slips" : o.everyDays > 1 ? `${f(o.everyDays, 1)} days` : `${f(o.everyDays * 1440, 1)} minutes`]],
+      plots: [{ title: "Slips against time", x: "Days", y: "Slips so far", note: "With good clocks the line stays at zero for the whole two days on this graph." }],
+      check: { q: "A connection crosses 12 links. On each, the two clocks differ by 2 parts in 100 billion. One link slips about every 70 days. How often does the whole connection slip?", opts: ["Every 70 days", "About every 6 days", "About every 840 days"], right: 1, why: ["Each link adds its own slips, so the chain slips more often than one link.", "Twelve links slip 12 times as often: 70 ÷ 12 is 5.8 days, as on page 144.", "More links bring more slips. The time between them gets shorter."] },
+      differs: "The figure of one slip in 70 days on page 142 is given for clocks good to 1 part in 100 billion. That works only if the two are off in opposite directions. If just one is off, it takes 145 days.",
+      recap: "Any clock difference ends in slips. Better clocks and shared timing make them rare. More links make them more frequent.", next: "Slips lose a little speech. Next is echo, where you hear yourself.",
+      tags: (i, o) => ({ plate: "DRIFT OF THE BIT STORE, µs", far: "FAR", near: "NEAR", fill: `Drift ${f(o.fill * 125, 0)} µs`, links: `${i.links} link${i.links == 1 ? "" : "s"}`, full: "Slips at 125 µs", slipped: `${f(o.slipped, 0)} slipped`, alt: "Two clocks with a tray between them. A block in the tray grows until a frame slips into the lower rack" }),
+    },
+    echo: {
+      nav: "Echo", title: "How much loss keeps an echo quiet?",
+      ref: "Section 8.5, pages 187 to 193, with figure 8.19 on page 190 and equation 8.1 on page 188. The 336 Ω line was added. It gives the average return loss of 11 dB that the curve assumes.",
+      problem: "A call crosses 578 miles of carrier line. At the far exchange a hybrid joins the two one-way paths to the customer’s single pair. The match is never exact, so some of your voice comes back. Loss in the line makes the echo quieter, and it makes the conversation quieter too. The book’s curve asks for about 7 dB here. Is that enough?",
+      predict: { q: "You double the distance, and with it the delay. How much loss does the curve ask for?", opts: ["Exactly double", "More, but less than double", "The same"], right: 1, why: "It goes from about 7 dB to about 12 dB. The curve bends. A longer delay always needs more loss, but each added millisecond counts for less." },
+      controls: { miles: { sym: "d", name: "Distance", unit: "miles" }, medium: { sym: "v", name: "Line", unit: "", opts: { radio: "Radio, 186 mi/ms", fiber: "Fiber, 125 mi/ms", carrier: "Carrier system, 105 mi/ms", pair: "19 gauge pair, 50 mi/ms", loaded: "Loaded pair, 14 mi/ms" } }, loss: { sym: "L", name: "Loss each way", unit: "dB" }, zl: { sym: "Z<sub>L</sub>", name: "Impedance of the far customer’s line", unit: "Ω" } },
+      outputs: [["delay", "Round-trip delay", "ms", 1], ["rl", "Return loss at the far hybrid", "dB", 1], ["base", "Loss from the book’s curve", "dB", 1], ["need", "Loss needed with this match", "dB", 1], ["path", "How far down the echo is", "dB", 1]],
+      drawn: "Distance is to scale. The red mark on the delay dial is 45 ms, and the red line on the scale is the loss needed.",
+      status: (i, o) => ({ sing: "Under 4 dB the circuit may start to howl, which the book calls singing.", canceler: "The delay is over 45 ms. Enough loss to hide the echo would bury the voice too, so the line needs an echo canceler.", ok: "The echo is quiet enough for the average talker.", edge: "Just about enough. The gap is smaller than the error in reading the book’s curve.", echo: `The talker would be bothered by the echo. This line needs about ${f(o.need, 1)} dB.` })[o.verdict],
+      theory: ["The echo has to cross the line twice. Its delay depends on distance and on how fast signals move in that kind of line.", "A late echo is more annoying than a prompt one, so the loss you need grows with delay. The curve was found by asking people. It is for an average talker and an average hybrid with a return loss of 11 dB.", "Return loss measures the match at the hybrid. When the customer’s line has the same impedance as the balancing network, nothing comes back. The adjustment for other matches was added to the book’s curve. The echo passes the loss twice but the hybrid once, so 2 dB of return loss replace 1 dB of line loss.", "The North American plan never goes under 4 dB, to prevent singing. Beyond 45 ms, it switches to echo cancelers."],
+      eqs: ["delay = 2 d ÷ v", "RL = 20 log ( (Z<sub>N</sub> + Z<sub>L</sub>) ÷ |Z<sub>N</sub> − Z<sub>L</sub>| )", "echo path = 2 L + RL"],
+      symbols: [["d", "distance between the two exchanges"], ["v", "speed in the line, in miles per millisecond"], ["L", "loss in each direction, the plates on both rails"], ["Z<sub>N</sub>", "impedance of the balancing network, 600 Ω here"], ["Z<sub>L</sub>", "impedance of the customer’s line, the knob on the far hybrid"], ["RL", "return loss: how much weaker the reflection is than the voice"]],
+      work: (i, o) => [["Round trip", `2 × ${f(+i.miles, 0)} ÷ ${mediaSpeed[i.medium]} = <b>${f(o.delay, 1)} ms</b>`], ["Return loss", o.rl === null ? "a perfect match, so no echo" : `20 log (${f(600 + +i.zl, 0)} ÷ ${f(Math.abs(600 - i.zl), 0)}) = ${f(o.rl, 1)} dB`], ["Loss from the curve", o.base === null ? "past the end of the curve" : `${f(o.base, 1)} dB`], ["Corrected for this match", o.need === null ? "use an echo canceler" : `<b>${f(o.need, 1)} dB</b>, and the line has ${f(+i.loss, 1)} dB`]],
+      plots: [{ title: "Loss needed against distance", x: "Distance (miles)", y: "Loss needed (dB)", note: "Points were read from figure 8.19 and are good to about 0.3 dB. The line stops where the book’s curve ends, at 60 ms." }],
+      check: { q: "A fiber route has a round trip of 48 ms. The curve asks for about 20 dB of loss each way. What should the planner do?", opts: ["Add the 20 dB", "Fit an echo canceler and keep the loss low", "Use a faster line rate"], right: 1, why: ["The echo would be quiet, but so would the other person.", "Over 45 ms the echo is removed by a canceler, and the voice keeps its strength.", "A higher bit rate doesn’t make the signal cross the country sooner."] },
+      differs: "Page 632 gives a return loss of 7.36 dB for 600 Ω against 450 Ω. The fraction there is 1050 ÷ 150, which is 7, so the answer is 16.9 dB. Page 192 points to figure 8.20 for the curve that is in figure 8.19, and turns 578 miles into 925 km. It is 930 km.",
+      recap: "Delay decides how much echo people put up with. Match and loss decide how much they get.", next: "So far the line was a given. Next you plan one that goes through the air.",
+      tags: (i, o) => ({ plate: "DISTANCE, MILES", hybrid: "HYBRID", need: `Needs ${f(o.need, 1)}`, delay: `${f(o.delay, 1)} ms`, balance: `${f(+i.zl, 0)} Ω line`, talker: "You", pads: `${f(+i.loss, 1)} dB each way`, alt: "Two hybrids joined by a pair of one-way lines, with loss plates, a delay dial and a loss scale" }),
+    },
+    microwave: {
+      nav: "Radio hop", title: "Can two towers see each other well enough?",
+      ref: "Section 9.2, pages 201 to 213. Distance, frequency, power, line loss, gain and noise figure are from review exercises 9, 10 and 12 on page 247, which have no printed answers. The 48 Mb/s stream is from page 210. Joining them in one link was added.",
+      problem: "A radio link runs 21 miles at 4.1 GHz. The transmitter gives 2 W, each antenna line loses 3.5 dB, and each dish has 36 dB of gain, which takes a diameter of about 6.5 ft. The receiver’s noise figure is 2 dB. The link carries 48 Mb/s. How tall must the towers be, and how much fading can the link take?",
+      predict: { q: "You double the frequency and keep the same dishes. What happens to the received signal?", opts: ["It gets weaker", "It stays the same", "It gets stronger"], right: 2, why: "The path loses 6 dB more, but both dishes focus better and gain 6 dB each. The signal comes out 6 dB stronger. The model leaves out rain, which matters more above 10 GHz." },
+      controls: { miles: { sym: "D", name: "Path length", unit: "miles" }, ghz: { sym: "F", name: "Frequency", unit: "GHz" }, dish: { sym: "d", name: "Dish diameter", unit: "ft" }, watts: { sym: "P", name: "Transmitter power", unit: "W" }, mod: { sym: "", name: "Modulation", unit: "", opts: { qpsk: "QPSK, 2 bits", qam16: "16-QAM, 4 bits", qam64: "64-QAM, 6 bits" } }, k: { sym: "K", name: "Bending of the beam by air", unit: "", opts: { 1.33: "1.33, standard air", 1: "1, no bending", 0.66: "0.66, difficult" } } },
+      outputs: [["fsl", "Free-space loss", "dB", 1], ["gain", "Gain of each dish", "dB", 1], ["rsl", "Received signal", "dBW", 1], ["ebno", "Energy per bit over noise", "dB", 1], ["margin", "Fade margin", "dB", 1], ["avail", "Time the link works", "%", 4, 100], ["outageMin", "Outage in 30 days", "min", 1], ["tower", "Height of each tower", "ft", 0], ["bandwidth", "Bandwidth used", "MHz", 0]],
+      drawn: "Distances are to scale. Heights share one scale, about 150 times larger, so the bulge looks like a hill. Dishes are drawn larger still.",
+      status: (i, o) => `${o.avail >= 0.9999 ? "The link meets 99.99% of the time" : "The link falls short of 99.99% of the time"}. ${o.tall ? "The towers pass 300 ft, the height the book advises not to exceed." : "The towers are under 300 ft."}`,
+      theory: ["The beam spreads as it travels, so the loss grows with distance and with frequency. Work down the link in decibels: power, minus line loss, plus dish gain, minus path loss, plus the second dish, minus the second line.", "The receiver needs a certain energy per bit over the noise. The values here were read from figure 9.13 for one error in a million bits. Packing more bits into each symbol saves bandwidth and needs a stronger signal.", "What is left over is the fade margin. The signal swings as air layers shift. Each factor of ten in reliability costs about 10 dB, and the model keeps 2 dB in reserve as the book suggests.", "The dishes must clear the bulge of the earth, 60% of the first Fresnel zone around the beam, and here 50 ft of trees with 10 ft of growth. The ground is taken as flat apart from the bulge, with both towers the same height."],
+      eqs: ["path loss = 96.6 + 20 log F + 20 log D", "gain = 20 log d + 20 log F + 7.5", "bulge = 0.667 d<sub>1</sub> d<sub>2</sub> ÷ K", "Fresnel radius = 72.1 √( d<sub>1</sub> d<sub>2</sub> ÷ (F D) )"],
+      symbols: [["F", "frequency in GHz"], ["D", "path length in miles"], ["d", "dish diameter in feet"], ["d<sub>1</sub>, d<sub>2</sub>", "miles from a point on the path to each tower"], ["K", "how far the air bends the beam along the earth"], ["E<sub>b</sub>/N<sub>0</sub>", "energy per bit over noise in 1 Hz, in dB"]],
+      work: (i, o) => [["Path loss", `96.6 + 20 log ${f(+i.ghz, 1)} + 20 log ${f(+i.miles, 1)} = ${f(o.fsl, 1)} dB`], ["Radiated power", `${f(o.dbw, 1)} − 3.5 + ${f(o.gain, 1)} = ${f(o.eirp, 1)} dBW`], ["Received signal", `${f(o.eirp, 1)} − ${f(o.fsl, 1)} + ${f(o.gain, 1)} − 3.5 = ${f(o.rsl, 1)} dBW`], ["Per bit, over noise", `${f(o.rsl, 1)} − 76.8 − (${f(o.n0, 0)}) = ${f(o.ebno, 1)} dB`], ["Fade margin", `${f(o.ebno, 1)} − ${o.need} = <b>${f(o.margin, 1)} dB</b>`], ["Tower", `${f(o.bulge, 0)} bulge + ${f(o.clear, 0)} clearance + 60 trees = <b>${f(o.tower, 0)} ft</b>`]],
+      plots: [{ title: "Fade margin against distance", x: "Path length (miles)", y: "Fade margin (dB)", note: "The dashed limit is the 38 dB the book lists for 99.99%, plus 2 dB in reserve." }, { title: "Tower height against distance", x: "Path length (miles)", y: "Tower (ft)", note: "The bulge grows with the square of the distance." }],
+      check: { q: "A link works 99.9% of the time. The customer wants 99.99%. Roughly how much more fade margin is needed?", opts: ["1 dB", "3 dB", "10 dB"], right: 2, why: ["That would cut the outage by about a fifth.", "Twice the power halves the outage. You need a tenth.", "Page 213 lists 28 dB for 99.9% and 38 dB for 99.99%. A tenth of the outage takes ten times the power."] },
+      differs: "In the path profile on page 202, the table gives obstacle D a clearance of 25.2 ft and obstacle B an earth curvature of 91.7 ft. The book’s own formulas give 26.3 ft and 92.6 ft.",
+      recap: "Power budgets decide the dishes, and geometry decides the towers. The margin left over is the reliability.", next: "Fiber has no fading and no towers. Next, how far light goes before it needs help.",
+      tags: (i, o) => ({ plate: "PATH LENGTH, MILES", tower: `${f(o.tower, 0)} ft tower`, fresnel: "Fresnel zone", bulge: `Bulge ${f(o.bulge, 0)} ft`, margin: `Margin ${f(o.margin, 1)} dB`, goal: "99.99%", dish: `${f(+i.dish, 1)} ft dish`, alt: "Two radio towers over the bulge of the earth with trees at the middle, the beam between the dishes and a fade margin scale" }),
+    },
+    fiber: {
+      nav: "Fiber", title: "How far does light go before a repeater?",
+      ref: "Section 9.4, pages 237 to 244, with table 9.7 on page 238. The laser linewidth and the pulse-spread check were added, not from the book.",
+      problem: "A 140 Mb/s fiber link has a laser that puts −0.3 dBm into the fiber, an amplifier with 40 dB of gain, and a receiver that needs −46 dBm. Allow 1 dB for connectors and 4 dB as margin. Fiber loses 0.25 dB/km, and it comes in 1 km reels with a 0.25 dB splice between them. How far apart can the repeaters be?",
+      predict: { q: "You raise the bit rate from 140 to 1200 Mb/s on the same 161 km. What stops the link first?", opts: ["The light is too weak", "The pulses run into each other", "Nothing, fiber has plenty of bandwidth"], right: 1, why: "The receiver does need more light at 1200 Mb/s, which would allow 136 km. But the pulses blur together after only 25 km with this laser." },
+      controls: { km: { sym: "ℓ", name: "Length", unit: "km" }, mbps: { sym: "R", name: "Bit rate", unit: "Mb/s", opts: { 34: "34", 45: "45", 140: "140", 274: "274", 650: "650", 1200: "1200" } }, window: { sym: "λ", name: "Wavelength", unit: "", opts: { 1550: "1550 nm", 1330: "1330 nm" } }, gain: { sym: "G", name: "Amplifier gain", unit: "dB" }, margin: { sym: "M", name: "Margin", unit: "dB" }, width: { sym: "Δλ", name: "Laser linewidth", unit: "nm" } },
+      outputs: [["budget", "Power budget", "dB", 1], ["loss", "Fiber and splice loss", "dB", 1], ["rx", "Light at the receiver", "dBm", 1], ["sens", "Light the receiver needs", "dBm", 1], ["lossKm", "Longest for power", "km", 0], ["spread", "Pulse spread", "ps", 0], ["bitPs", "Length of one bit", "ps", 0], ["dispKm", "Longest for pulse spread", "km", 0]],
+      drawn: "Each reel stands for ten of the 1 km reels.",
+      status: (i, o) => `${o.ok ? "The link works" : o.spare < 0 && o.share > 0.25 ? "The link fails on power and on pulse spread" : o.spare < 0 ? "The link fails because there isn’t enough light" : "The link fails because the pulses overlap"}. ${o.first === "loss" ? "Power" : "Pulse spread"} is the first limit at these settings.${o.rx > -10 ? " On a run this short the light is strong enough to overload the receiver, so a real link would turn the amplifier down." : ""}`,
+      theory: ["Start with everything the laser and amplifier give and the receiver needs. Take off connectors and margin. What is left is spent on fiber and splices, kilometre by kilometre.", "A receiver needs more light at higher bit rates, because each bit has less time to collect it. The book’s table 9.7 lists this.", "A laser’s light isn’t one exact colour, and colours travel at slightly different speeds. A pulse spreads as it goes. This part was added. It takes 17 ps per nm of linewidth and km at 1550 nm, 2 at 1330 nm, and allows a spread of a quarter bit.", "The amplifier works only near 1550 nm (page 241), so at 1330 nm its gain counts as zero."],
+      eqs: ["budget = P<sub>laser</sub> − P<sub>receiver</sub> + G", "a ℓ + 0.25 (ℓ − 1) ≤ budget − 1 − M", "spread = 17 Δλ ℓ ≤ T ÷ 4"],
+      symbols: [["P<sub>laser</sub>, P<sub>receiver</sub>", "power into the fiber and power needed, in dBm"], ["G", "amplifier gain in dB"], ["M", "margin for aging and repairs, in dB"], ["a", "fiber loss: 0.25 dB/km at 1550 nm, 0.50 at 1330 nm"], ["ℓ", "length in km, one reel for each km"], ["Δλ", "linewidth of the laser in nanometres"], ["T", "time for one bit, in picoseconds"]],
+      work: (i, o) => [["Power budget", `−0.3 − (${f(o.sens, 1)}) + ${f(o.g, 0)} = ${f(o.budget, 1)} dB`], ["After connectors and margin", `${f(o.budget, 1)} − 1 − ${f(+i.margin, 1)} = ${f(o.left, 1)} dB`], ["Longest for power", `(${f(o.left, 1)} + 0.25) ÷ ${f(o.perKm, 2)} = <b>${o.lossKm} km</b>, whole reels`], ["Longest for pulse spread", `¼ × ${f(o.bitPs, 0)} ÷ (${i.window == 1550 ? 17 : 2} × ${f(+i.width, 1)}) = <b>${f(o.dispKm, 0)} km</b>`], ["At this length", `${f(o.rx, 1)} dBm arrives and ${f(o.sens, 1)} is needed`]],
+      plots: [{ title: "Light at the receiver against length", x: "Length (km)", y: "Power (dBm)", note: "The limit line is what the receiver needs. The margin is kept on top of it." }, { title: "Longest link against linewidth", x: "Linewidth (nm)", y: "Longest link (km)", note: "The flat part is limited by power. On the falling part, pulse spread takes over." }],
+      check: { q: "The same 140 Mb/s link has to run at 1330 nm, where fiber loses 0.50 dB/km and the amplifier doesn’t work. How far can it go?", opts: ["About 54 km", "About 107 km", "About 161 km"], right: 0, why: ["Without the amplifier, 45.7 − 5 = 40.7 dB is left. Each km costs 0.75 dB with its splice, which gives 54 km.", "That still counts some of the amplifier’s gain. At 1330 nm it has none.", "That is the answer at 1550 nm with 40 dB of gain."] },
+      differs: "The example on pages 243 and 244 takes the receiver’s sensitivity from a table for 1.3 µm, but uses the fiber loss and the amplifier of the 1550 nm band. At 1.3 µm throughout, the link would reach 54 km. The lesson keeps the book’s mix and says so here. The text gives 160 km between repeaters and the table 161 km with 160 splices. The model gives 161.",
+      recap: "A fiber link ends where the light is too weak or the pulses blur. Which comes first depends on bit rate and laser.", next: "The link can now carry anything. Next, voice cut into packets, where the main limit is delay.",
+      tags: (i, o) => ({ plate: "LENGTH, KM", laser: "LASER", amp: "AMP", rx: "RECEIVER", power: `Arrives ${f(o.rx, 1)}`, sens: `Needs ${f(o.sens, 1)}`, pulse: o.share > 0.25 ? "Pulses overlap" : "Pulses separate", lossFlag: "Power limit", dispFlag: "Spread limit", reels: `${f(+i.km, 0)} km, 10 a reel`, alt: "A laser and amplifier feeding a row of fiber reels, a receiver, a power scale and a screen with three pulses" }),
+    },
+    voip: {
+      nav: "Packets", title: "Why does internet voice lag?",
+      ref: "Section 15.4, pages 390 to 394, with table 15.1 on page 390. Fiber delay is from table 14.2, page 376. The line rate, router count, queue and distance were added.",
+      problem: "A G.711 coder makes 64 kb/s of speech. It is cut into packets of 80 bytes, 100 a second, and each packet gets 48 bytes of headers. The packets cross four routers on 1.544 Mb/s lines and 5000 km of fiber. The book aims for under 100 ms from mouth to ear and accepts up to 150 ms. Where does the time go?",
+      predict: { q: "You switch to the G.729 coder, which needs 8 kb/s instead of 64. How much does the load on the line fall?", opts: ["To an eighth", "To a little under half", "Not at all"], right: 1, why: "It falls from 102 to 46 kb/s. The headers stay the same size, and now they are most of the packet." },
+      controls: { codec: { sym: "", name: "Speech coder", unit: "", opts: { g711: "G.711, 64 kb/s", g726: "G.726, 32 kb/s", g728: "G.728, 16 kb/s", g729: "G.729, 8 kb/s" } }, frames: { sym: "k", name: "Speech in each packet", unit: "× 10 ms" }, line: { sym: "C", name: "Line rate", unit: "kb/s", opts: { 64: "64", 128: "128", 256: "256", 512: "512", 1544: "1544 (T1)" } }, routers: { sym: "n", name: "Routers on the way", unit: "" }, queue: { sym: "Q", name: "Waiting in queues, in total", unit: "ms" }, km: { sym: "d", name: "Distance", unit: "km" } },
+      outputs: [["rate", "Load on the line", "kb/s", 1], ["efficiency", "Share of the packet that is speech", "%", 0, 100], ["fill", "Time to fill a packet", "ms", 1], ["send", "Time to send it, all lines", "ms", 1], ["queue", "Time in queues", "ms", 0], ["jitter", "Held to smooth arrivals", "ms", 0], ["prop", "Travel through the fiber", "ms", 1], ["sum", "Mouth to ear", "ms", 1], ["calls", "Calls that fit on the line", "", 0]],
+      drawn: "Flags stand at 100, 150 and 400 ms. The bar stops at 420 ms.",
+      status: (i, o) => ({ overload: `One call needs ${f(o.rate, 1)} kb/s and the line carries ${i.line}. Packets pile up, so the real delay would keep growing.`, goal: "Under the 100 ms goal.", ok: "Over the 100 ms goal but still acceptable.", poor: "Over 150 ms. People start to talk over each other.", bad: "Over 400 ms, which the book calls unacceptable." })[o.verdict],
+      theory: ["A packet can’t leave until it is full of speech, so the first delay is made by the packet itself. Each line then has to send every bit of it, and each router may make it wait.", "Packets arrive unevenly. The receiver holds them for a moment, at least one packet’s worth, to play them out smoothly. Then there is the distance, which no equipment can shorten.", "Headers are the price of small packets. The same 48 bytes travel with 10 bytes of speech or with 480. Bigger packets waste less of the line, and they take longer to fill."],
+      eqs: ["load = 8 (speech + 48) ÷ fill time", "delay = fill + (n + 1) × send + Q + hold + d ÷ 200"],
+      symbols: [["k", "10 ms pieces of speech in one packet"], ["n", "routers, so there are n + 1 lines to send over"], ["C", "line rate; time to send is packet bits ÷ C"], ["Q", "total time spent waiting in routers, in ms"], ["d", "distance in km; light covers about 200 km each ms in fiber"], ["48", "header bytes: 8 link, 20 IP, 8 UDP and 12 RTP"]],
+      work: (i, o) => [["Packet", `${o.payload} + 48 = ${o.total} bytes every ${f(o.fill, 0)} ms`], ["Load on the line", `${o.total} × 8 ÷ ${f(o.fill, 0)} = <b>${f(o.rate, 1)} kb/s</b>`], ["Sending", `${f(o.total * 8, 0)} bits ÷ ${i.line} kb/s = ${f(o.ser, 2)} ms, × ${+i.routers + 1} lines = ${f(o.send, 1)} ms`], ["Mouth to ear", `${f(o.fill, 0)} + ${f(o.send, 1)} + ${f(+i.queue, 0)} + ${f(o.jitter, 0)} + ${f(o.prop, 1)} = <b>${f(o.sum, 1)} ms</b>`]],
+      plots: [{ title: "Load against packet size", x: "Speech in each packet (× 10 ms)", y: "Load (kb/s)", note: "" }, { title: "Delay against packet size", x: "Speech in each packet (× 10 ms)", y: "Delay (ms)", note: "" }],
+      check: { q: "The starting call takes 68 ms. One stretch is moved to a satellite, which adds 250 ms. How does the book rate the result?", opts: ["Still fine", "Not desirable, but possible", "Unacceptable"], right: 1, why: ["The total is 318 ms, well over the 150 ms the book accepts.", "318 ms falls between 150 and 400 ms, which the book lists as not desirable. A second satellite hop would pass 400 ms.", "The unacceptable range begins at 400 ms. This is 318 ms."] },
+      differs: "Page 393 adds 6 ms for sending the headers, counted at 64 kb/s. The stream needs 102.4 kb/s with those headers, so it wouldn’t fit on such a line. Choose 64 kb/s here to see it. The rates in table 15.1 count 40 header bytes and leave out the 8 bytes of the link layer, so G.711 is listed at 96 kb/s. Table 14.2 on page 376 prints 16.6 ms of radio delay for 2000 km. Its other rows point to 6.6 ms.",
+      recap: "Small packets waste bandwidth and large ones waste time. The sum of the delays is what people hear.", next: "The last problem returns to the air, where channels are scarce.",
+      tags: (i, o) => ({ plate: "MOUTH TO EAR, MILLISECONDS", codec: "CODER", buffer: "HOLD", codecTag: `Fills in ${f(o.fill, 0)} ms`, routers: `${i.routers} router${i.routers == 1 ? "" : "s"}`, link: `Line ${f(o.load * 100, 0)}% full`, payload: `48 B header, ${o.payload} B speech`, sum: `${f(o.sum, 0)} ms`, alt: "A coder, a row of routers and a hold buffer, a packet with its headers, and a bar that adds up the delays" }),
+      legend: [["s0", "Fill"], ["s1", "Send"], ["s2", "Queue"], ["s3", "Hold"], ["s4", "Travel"]],
+    },
+    cells: {
+      nav: "Cells", title: "How soon can a radio channel be used again?",
+      ref: "Section 18.7, pages 476 to 478, with channel counts from section 18.2, page 460. The 2% blocking target and the link between pattern size and distance were added.",
+      problem: "A mobile operator has 395 channels for calls. They are divided over a group of cells, and the pattern repeats across the city. A phone at the edge of a cell also hears the other cells that use its channel. The wanted signal must be at least 18 dB stronger than all of them together. With cells of 6 miles radius, how far apart must cells with the same channels be, and how small can the pattern be?",
+      predict: { q: "You go from a pattern of 7 cells to one of 4. What happens?", opts: ["More calls, and interference stays the same", "More calls, and more interference", "Fewer calls, and less interference"], right: 1, why: "Each cell gets 98 channels instead of 56, but the cells that share them are closer. The ratio falls from 18.7 to 13.8 dB, under the limit." },
+      controls: { n: { sym: "N", name: "Cells in a pattern", unit: "", opts: { 3: "3", 4: "4", 7: "7", 9: "9", 12: "12", 13: "13" } }, sectors: { sym: "", name: "Antennas", unit: "", opts: { 1: "All round", 3: "3 sectors", 6: "6 sectors" } }, radius: { sym: "R", name: "Cell radius", unit: "miles" }, slope: { sym: "p", name: "How fast signals fade with distance", unit: "" } },
+      outputs: [["a", "Reuse ratio D/R", "", 2], ["d", "Distance between matching cells", "miles", 1], ["interferers", "Cells that interfere", "", 0], ["ci", "Signal over interference", "dB", 1], ["perCell", "Channels in each cell", "", 0], ["erl", "Calls in progress, each cell", "erlangs", 1], ["erlPerSqMi", "Calls in progress, each square mile", "erlangs", 2]],
+      drawn: "Cells with the same number share channels. Each card in the rack is five channels.",
+      status: (i, o) => (o.meets ? "The signal is at least 18 dB over the interference." : `The signal is ${f(18 - o.ci, 1)} dB short of the 18 dB it needs. Use a larger pattern or sectors.`),
+      theory: ["Radio signals fade quickly near the ground. The book takes the fourth power of distance, so twice as far away means a sixteenth of the power. That makes reuse possible.", "The first ring around a cell has six cells with the same channels, whatever the pattern. The phone at the edge is R from its own mast and about D from the others. Only the ratio D/R counts, so shrinking every cell changes nothing in quality.", "A larger pattern moves the matching cells apart and leaves fewer channels for each. Sector antennas hear fewer of the six. The book takes one interferer for six sectors. The two used here for three sectors is an assumption.", "Channels in a cell work like the trunks of problem 3. The calls per cell come from the same formula at 2% blocking."],
+      eqs: ["C/I = (D/R)<sup>p</sup> ÷ i", "D/R = √(3N)"],
+      symbols: [["D", "distance between two cells that share channels"], ["R", "radius of a cell"], ["N", "cells in one pattern, each with its own channels"], ["p", "how fast signals fade; the book uses 4"], ["i", "number of interfering cells: 6, 2 or 1"], ["C/I", "wanted signal over all interference, in dB"]],
+      work: (i, o) => [["Ratio needed for 18 dB", `(${o.interferers} × 63.1)<sup>1/${f(+i.slope, 1)}</sup> = ${f(o.need, 2)}`], ["Ratio in this pattern", `√(3 × ${i.n}) = ${f(o.a, 2)}`], ["Distance between matching cells", `${f(o.a, 2)} × ${f(+i.radius, 1)} = <b>${f(o.d, 1)} miles</b>`], ["Signal over interference", `10 log (${f(o.a, 2)}<sup>${f(+i.slope, 1)}</sup> ÷ ${o.interferers}) = <b>${f(o.ci, 1)} dB</b>`], ["Channels in each cell", `395 ÷ ${o.sets} sets = ${o.perSet}${i.sectors > 1 ? ` in each of ${i.sectors} sectors` : ""}`]],
+      plots: [{ title: "Signal over interference by pattern", x: "Cells in a pattern", y: "C/I (dB)", note: "" }, { title: "Calls per square mile by pattern", x: "Cells in a pattern", y: "Erlangs per sq mi", note: "Pick the smallest pattern that clears the limit on the first graph." }],
+      check: { q: "An operator with a 7-cell pattern halves the radius of every cell and lowers the power to match. What changes?", opts: ["Interference gets worse", "Four times the calls fit in the same area", "Each cell gets twice the channels"], right: 1, why: ["The masts are closer, but so is the phone to its own mast. D/R stays the same, and so does C/I.", "Each cell keeps its 56 channels and covers a quarter of the area. The price is four times as many masts.", "The channels per cell depend on the pattern, and that stayed at 7."] },
+      differs: "The book needs a ratio of 4.4, so 26.4 miles for 6 mile cells. The nearest real pattern is 7 cells, with 27.5 miles. Page 477 allows 3, 4, 7, 9, 12 “and multiples”. The true rule is i² + ij + j², so 13 works and 6, 8 and 14 don’t. Page 477 also turns 87.3 ft into 26.9 m. It is 26.6 m.",
+      recap: "Distance in cell radii sets the quality. The size of the pattern sets how many calls fit.", next: "",
+      tags: (i, o) => ({ plate: "MATCHING CELLS STAND TALL", home: "Your cell", mate: `${f(o.d, 1)} mi away`, ci: `C/I ${f(o.ci, 1)} dB`, cards: `${o.perCell} channels`, alt: "A field of numbered hexagonal cells. Cells with the same channels stand taller and carry a mast" }),
+    },
+  },
+};
+
+// The drawn benches. One helper (bench) and one function per problem in FIG.
+// FIG[id](input, output, bookOutput, words) returns an SVG string. K is the anatomy kit. No formulas and no wording live here.
+const VW = 640;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function hull(points) {
+  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = (list) => { const h = []; for (const q of list) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (q[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (q[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
+  return [...half(p), ...half(p.reverse())];
+}
+
+function bench({ W = 300, D = 120, H = 92, az = 60, plate = "" } = {}) {
+  const room = K.boxCorners({ x: 0, y: 0, w: W, d: D }, -12, H), P = K.fitProjection(room, VW, 2000, { pad: 20, azimuth: az });
+  const ys = room.map((p) => K.iso(p, P)[1]), top = Math.min(...ys) - 22, VH = Math.max(...ys) - top + 16;
+  const at = (p) => K.iso(p, P), items = [], floor = [], tags = [], base = [];
+  const put = (b, svg) => { const c = K.boxCorners({ x: b[0], y: b[2], w: b[1] - b[0], d: b[3] - b[2] }, b[4], b[5]).map(at), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); items.push({ b, svg, s: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] }); };
+  const line = (pts, tone = "lo", o = {}) => K.lineSvg(K.pathOf(pts.map(at), o.closed), { tone, ...o });
+  const area = (pts, cls) => `<path class="${cls}" d="${K.pathOf(pts.map(at), true)}"/>`;
+  const text = (x, y, z, t, size = 5, tone = "mid", anchor = "middle") => K.faceTextSvg(K.sideMatrix([x, y], z, P, "left"), t, { size, tone, anchor });
+  const topText = (x, y, z, t, size = 5, tone = "mid") => K.faceTextSvg(K.topMatrix([x, y], z, P), t, { size, tone, anchor: "middle" });
+  const dots = (pts, o) => K.dotsSvg(pts.map(at), o);
+  const box = (x, y, z, w, d, h, o = {}) => put([x, x + w, y, y + d, z, z + h], K.solidSvg(K.slabOf({ x, y, w, d, r: o.r ?? Math.min(1.2, w / 4, d / 4) }, z, h, P, o.steps ?? 3, o.bevel ?? Math.min(0.7, h / 5, w / 6, d / 6)), { tone: o.tone ?? "mid", crease: o.crease ?? "faint", lit: o.lit, className: o.cls, inner: o.inner ?? "" }));
+  const cyl = (cx, cy, z, r, h, o = {}) => put([cx - r, cx + r, cy - r, cy + r, z, z + h], K.solidSvg(K.cylinder(cx, cy, r, z, h, P, o.steps ?? 20, o.bevel ?? Math.min(0.5, h / 4)), { tone: o.tone ?? "mid", crease: "faint", lit: o.lit, className: o.cls, inner: o.inner ?? "" }));
+  const poly = (x, y, z, ring, h, o = {}) => { const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]); put([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys), z, z + h], K.solidSvg(K.extrude(ring, z, h, P, { convex: true }), { tone: o.tone ?? "mid", crease: "faint", lit: o.lit, className: o.cls, inner: o.inner ?? "" })); };
+  // A convex outline pushed along x or y. The face toward the viewer is drawn light, the rim darker.
+  const prism = (axis, face, from, to, o = {}) => {
+    const p3 = (v, u, z) => (axis === "y" ? [u, v, z] : [v, u, z]), back = face.map(([u, z]) => p3(from, u, z)), front = face.map(([u, z]) => p3(to, u, z));
+    const us = face.map((p) => p[0]), zs = face.map((p) => p[1]), u = [Math.min(...us), Math.max(...us)], z = [Math.min(...zs), Math.max(...zs)];
+    const shell = K.pathOf(hull([...back, ...front].map(at)), true);
+    put(axis === "y" ? [...u, from, to, ...z] : [from, to, ...u, ...z], `<g class="iso-solid ${o.cls ?? ""}"${o.lit ? ' data-lit=""' : ""}><path class="iso-fill" d="${shell}"/><path class="iso-shade" data-shade="${o.shade ?? 1}" d="${shell}"/>${area(front, "iso-top")}${line(front, o.tone ?? "mid", { closed: true })}${o.inner ?? ""}<path class="iso-line iso-edge" data-tone="${o.tone ?? "mid"}" d="${shell}"/></g>`);
+  };
+  const circle = (cu, cz, r, n = 32) => [...Array(n)].map((_, i) => [cu + r * Math.cos((i / n) * 2 * Math.PI), cz + r * Math.sin((i / n) * 2 * Math.PI)]);
+  const wheel = (axis, cu, cz, r, from, to, o) => prism(axis, circle(cu, cz, r, r > 8 ? 32 : 18), from, to, o);
+  const cone = (x, y, z, rad, h) => { const base = K.circleRing(x, y, rad, 16).map(([a, c]) => at([a, c, z])), d = K.pathOf(hull([...base, at([x, y, z + h])]), true); put([x - rad, x + rad, y - rad, y + rad, z, z + h], `<g class="iso-solid tree"><path class="iso-shade" data-shade="1" d="${d}"/>${[0.35, 0.65].map((q) => line(K.circleRing(x, y, rad * (1 - q), 16).filter(([a, c]) => a - x + (c - y) * 1.7 > 0).sort((m, n) => m[0] - n[0]).map(([a, c]) => [a, c, z + h * q]), "lo")).join("")}<path class="iso-line iso-edge" data-tone="mid" d="${d}"/></g>`); };
+  // A cabinet with a raised front panel, screws, vents and a printed plate.
+  const unit = (x, y, w, d, h, o = {}) => {
+    const z = 2, f = y + d, m = 2.4, rect = (a, b, c, e) => [[a, f, c], [b, f, c], [b, f, e], [a, f, e]];
+    for (const [cx, cy] of K.corners({ x, y, w, d }, 3)) cyl(cx, cy, 0, 1.6, z, { tone: "lo", steps: 10 });
+    const vents = [...Array(o.vents ?? 4)].map((_, i) => line([[x + w * 0.2, f, z + h - 5 - i * 2.2], [x + w * 0.8, f, z + h - 5 - i * 2.2]], "lo")).join("");
+    const side = [0.3, 0.5, 0.7].map((s) => line([[x + w, y + d * 0.2, z + h * s], [x + w, y + d * 0.8, z + h * s]], "faint")).join("");
+    box(x, y, z, w, d, h, { bevel: 1, tone: o.tone ?? "mid", lit: o.lit, inner: line(rect(x + m, x + w - m, z + m, z + h - m), "faint", { closed: true }) + dots([[x + m + 1.4, f, z + m + 1.4], [x + w - m - 1.4, f, z + m + 1.4], [x + m + 1.4, f, z + h - m - 1.4], [x + w - m - 1.4, f, z + h - m - 1.4]], { size: 0.8 }) + vents + side + K.lineSvg(K.planOutline({ x: x + 3, y: y + 3, w: w - 6, d: d - 6, r: 1 }, z + h, P), { tone: "faint" }) + (o.name ? text(x + w / 2, f, z + 5, o.name, o.size ?? 5) : "") + (o.inner ?? "") });
+  };
+  // A round dial on the front of whatever stands at y = f. share runs from 0 to 1.
+  const dial = (cx, f, cz, r, share, o = {}) => {
+    const a = (s) => (215 - 250 * clamp(s, 0, 1)) * Math.PI / 180, on = (s, q) => [cx + q * Math.cos(a(s)), f + 1.6, cz + q * Math.sin(a(s))];
+    let inner = [...Array(11)].map((_, i) => line([on(i / 10, r * (i % 5 ? 0.82 : 0.74)), on(i / 10, r * 0.92)], i % 5 ? "lo" : "mid")).join("");
+    if (o.limit !== undefined) inner += line([on(o.limit, r * 0.55), on(o.limit, r * 0.98)], "red");
+    if (o.ghost !== undefined) inner += line([on(o.ghost, r * 0.3), on(o.ghost, r * 0.7)], "mid", { dashed: true });
+    inner += line([on(share, -r * 0.18), on(share, r * 0.8)], "lit", { className: "needle" }) + dots([[cx, f + 1.6, cz]], { size: 1.6, tone: "hi" });
+    wheel("y", cx, cz, r, f, f + 1.6, { inner, tone: "mid" });
+  };
+  // An upright scale. marks: [value, text, lit]; ghosts: book values; rungs: [value, text].
+  const column = (x, y, h, lo, hi, step, o) => {
+    const w = 12, d = 7, f = y + d, z0 = 6, zOf = (v) => z0 + ((clamp(v, lo, hi) - lo) / (hi - lo)) * h;
+    box(x - 4, y - 3, 0, w + 8, d + 7, 4, { tone: "lo" });
+    let inner = "";
+    for (let v = lo, i = 0; v <= hi + 1e-9; v += step, i++) inner += line([[x, f, zOf(v)], [x + (i % 2 ? 2.2 : 4), f, zOf(v)]], i % 2 ? "lo" : "mid") + (i % 2 ? "" : text(x + w - 0.8, f, zOf(v) - 1.3, String(Math.round(v)), 4.2, "mid", "end"));
+    for (const g of o.ghosts ?? []) inner += line([[x, f, zOf(g)], [x + w, f, zOf(g)]], "hi", { dashed: true });
+    for (const [v] of o.limits ?? []) inner += line([[x, f, zOf(v)], [x + w, f, zOf(v)]], "red");
+    box(x, y, 4, w, d, h + 6, { inner, bevel: 0.8 });
+    for (const [v, lit] of o.marks) box(x - 2, f, zOf(v) - 1.2, w + 4, 2.4, 2.4, { lit, tone: lit ? "hi" : "mid", bevel: 0.3 });
+    return zOf;
+  };
+  const lamp = (x, y, z, good) => { cyl(x, y, z, 3.4, 2, { tone: "mid", steps: 14 }); cyl(x, y, z + 2, 2.4, 3.4, { cls: good ? "good" : "bad", steps: 14, bevel: 1 }); };
+  // A ruler strip along x. scale(v) gives the x position of a value.
+  const ruler = (x0, x1, y, top, step, every, o = {}) => {
+    const scale = (v) => x0 + (clamp(v, 0, top) / top) * (x1 - x0), w = 9; let inner = "";
+    for (let v = 0, i = 0; v <= top + 1e-9; v += step, i++) inner += line([[scale(v), y + w, 3], [scale(v), y + w - (i % every ? 2 : 3.6), 3]], i % every ? "lo" : "mid") + (i % every ? "" : topText(clamp(scale(v), x0 + 3, x1 - 5), y + 4.4, 3, String(v), 4.6));
+    box(x0 - 2, y, 0, x1 - x0 + 4, w, 3, { inner, tone: "lo", bevel: 0.4 });
+    return scale;
+  };
+  const flag = (x, y, z, h, o = {}) => { box(x - 0.5, y - 0.5, z, 1, 1, h, { r: 0, bevel: 0, tone: o.tone ?? "mid" }); prism("y", [[x + 0.5, z + h], [x + 0.5, z + h - 7], [x + 9, z + h - 3.5]], y - 0.5, y + 0.5, { cls: o.cls, tone: o.tone ?? "mid", lit: o.lit }); };
+  const cable = (pts, tone = "mid") => { const d = K.pathOf(pts.map(at)); floor.push(`<path class="cable" d="${d}"/><path class="cable-core" data-tone="${tone}" d="${d}"/>`); };
+  const air = (pts, tone, o = {}) => { const g = (i) => pts.map((p) => p[i]); put([Math.min(...g(0)), Math.max(...g(0)), Math.min(...g(1)), Math.max(...g(1)), Math.min(...g(2)), Math.max(...g(2))], line(pts, tone, o)); };
+  const tag = (t, p, dx, dy) => { const [x, y] = at(p); tags.push({ t, x, y, ex: x + dx, ey: y + dy, a: Math.abs(dx) < 12 ? "middle" : dx > 0 ? "start" : "end" }); };
+  // Keeps labels inside the drawing and off each other. Text is drawn larger on phones, so the sizes depend on the page width.
+  const placeTags = () => {
+    const size = innerWidth < 600 ? 20 : 13, h = size * 1.3, right = VW - 6, bottom = top + VH - 4;
+    const list = tags.map((g) => { const w = g.t.length * size * 0.5 + 6, x = g.a === "middle" ? g.ex - w / 2 : g.a === "start" ? g.ex + 4 : g.ex - 4 - w, y = g.a === "middle" ? (g.ey < g.y ? g.ey - h - 2 : g.ey + 2) : g.ey - h / 2; return { ...g, w, bx: x, by: y }; });
+    const fit = (g) => { g.bx = clamp(g.bx, 6, right - g.w); g.by = clamp(g.by, top + 4, bottom - h); };
+    list.forEach(fit);
+    for (let n = 0; n < 60; n++) {
+      let hit = false;
+      list.forEach((g, k) => list.slice(k + 1).forEach((q) => { const ox = Math.min(g.bx + g.w, q.bx + q.w) - Math.max(g.bx, q.bx) + 4, oy = h + 1 - Math.abs(g.by - q.by); if (ox <= 0 || oy <= 0) return; hit = true; if (ox < oy * 1.5) { const m = g.bx + g.w / 2 < q.bx + q.w / 2 ? 1 : -1; g.bx -= m * (ox / 2 + 0.5); q.bx += m * (ox / 2 + 0.5); } else { const m = g.by <= q.by ? 1 : -1; g.by -= m * (oy / 2 + 0.5); q.by += m * (oy / 2 + 0.5); } fit(g); fit(q); }));
+      if (!hit) break;
+    }
+    return list.map((g) => { const cx = clamp(g.x, g.bx, g.bx + g.w), cy = clamp(g.y, g.by, g.by + h), n = (v) => v.toFixed(1); return `<g class="tag"><path d="M${n(g.x)} ${n(g.y)}L${n(cx)} ${n(cy)}"/><circle cx="${n(g.x)}" cy="${n(g.y)}" r="1.8"/><text x="${n(g.bx + g.w / 2)}" y="${n(g.by + h * 0.76)}" text-anchor="middle">${g.t}</text></g>`; }).join("");
+  };
+  // The plate itself: feet, bevelled slab, groove, screws with rings, name plate.
+  const plan = { x: 0, y: 0, w: W, d: D, r: 7 };
+  for (const [x, y] of K.corners(plan, 14)) base.push(K.solidSvg(K.cylinder(x, y, 6, -12, 5, P, 24, 0.6), { tone: "lo" }));
+  base.push(K.solidSvg(K.slabOf(plan, -7, 7, P, 8, 1.2), { tone: "lo", halo: true, inner: K.lineSvg(K.planOutline(K.insetPlan(plan, 4), 0, P), { tone: "faint" }) + K.corners(plan, 8).map(([x, y]) => K.lineSvg(K.ring(x, y, 2, 0, P, 16), { tone: "lo" })).join("") + dots(K.corners(plan, 8).map(([x, y]) => [x, y, 0]), { size: 0.9 }) + (plate ? text(W / 2, D, -5.2, plate, 4.6, "mid") : "") }));
+  const render = (label) => {
+    const n = items.length, seen = new Uint8Array(n), out = [], e = 1e-6;
+    const behind = (a, b) => a.b[1] <= b.b[0] + e || a.b[3] <= b.b[2] + e || a.b[5] <= b.b[4] + e;
+    const order = items.map((it, i) => i).sort((i, j) => K.depthOf([items[i].b[0], items[i].b[2], items[i].b[4]], P) - K.depthOf([items[j].b[0], items[j].b[2], items[j].b[4]], P));
+    const visit = (i) => { if (seen[i]) return; seen[i] = 1; const a = items[i]; for (const j of order) { if (seen[j]) continue; const c = items[j]; if (c.s[1] <= a.s[0] || c.s[0] >= a.s[1] || c.s[3] <= a.s[2] || c.s[2] >= a.s[3]) continue; if (behind(c, a) && !behind(a, c)) visit(j); } out.push(a.svg); };
+    order.forEach(visit);
+    return `<svg class="iso-svg" viewBox="0 ${top.toFixed(0)} ${VW} ${VH.toFixed(0)}" role="img" aria-label="${label}">${base.join("")}${floor.join("")}${out.join("")}${placeTags()}</svg>`;
+  };
+  return { P, box, cyl, cone, poly, prism, wheel, circle, unit, dial, column, lamp, ruler, flag, cable, air, tag, line, area, text, topText, dots, put, render, W, D };
+}
+
+const FIG = {
+  levels(i, o, b, t) {
+    const B = bench({ plate: t.plate });
+    B.cable([[36, 82, 0], [36, 96, 0], [150, 96, 0], [150, 74, 0]]); B.cable([[196, 40, 0], [196, 96, 0], [250, 96, 0], [250, 84, 0]]);
+    B.unit(12, 42, 40, 30, 36, { name: t.osc }); B.dial(32, 72, 25, 9, (i.s0 + 30) / 36, { ghost: 20 / 36 });
+    B.column(62, 22, 80, -90, 40, 10, { marks: [[i.s0, true]], ghosts: [-10] });
+    B.box(92, 52, 0, 72, 26, 6, { inner: B.dots([[96, 78, 3], [160, 78, 3]], { size: 0.8 }) + B.text(128, 78, 1.6, t.path, 4) });
+    if (i.lx < 0) { const n = Math.ceil(-i.lx / 2); for (let k = 0; k < 15; k++) if (k < n) B.box(97 + k * 4.2, 56, 6, 2.6, 18, 22, { tone: "mid", lit: k === n - 1 }); else B.box(97 + k * 4.2, 62, 6, 2.6, 6, 2, { tone: "lo" }); }
+    else { const s = 10 + i.lx * 2; B.poly(0, 0, 6, [[128 - s * 0.7, 65 - 9], [128 + s * 0.7, 65 - 1.5], [128 + s * 0.7, 65 + 1.5], [128 - s * 0.7, 65 + 9]], 12 + i.lx, { lit: i.lx > 0 }); }
+    const z = B.column(176, 22, 80, -90, 40, 10, { marks: [[o.at, true], [i.noise, false]], ghosts: [-32], limits: [] });
+    const lo = z(Math.min(i.noise, o.at)) + 1.4, hi = z(Math.max(i.noise, o.at)) - 1.4; if (hi > lo) B.box(191, 26, lo, 1.6, 1.6, hi - lo, { r: 0, cls: o.good ? "good" : "bad", bevel: 0 });
+    for (let r = 0; r < 3; r++) { B.box(212, 42 + r * 22, 0, 82, 16, 3, { tone: "lo" }); for (let k = 0; k < 20; k++) { const on = r * 20 + k < i.n; B.box(214 + k * 3.95, 44 + r * 22, 3, 2.4, 12, on ? 12 : 1.4, { tone: on ? "mid" : "lo", lit: r * 20 + k === i.n - 1 }); } }
+    B.column(262, 16, 80, -90, 40, 10, { marks: [[o.total, true]], ghosts: [b.total] });
+    B.tag(t.tone, [60, 32, z(i.s0)], -24, -24); B.tag(t.pad, [128, 65, 26], -14, -74); const up = o.at >= i.noise ? 1 : -1; B.tag(t.signal, [189, 31, z(o.at)], 18, -20 * up); B.tag(t.noise, [189, 31, z(i.noise)], 18, 18 * up); B.tag(t.cards, [250, 100, 6], 34, 46); B.tag(t.total, [270, 26, z(o.total)], 10, -34);
+    return B.render(t.alt);
+  },
+  loop(i, o, b, t) {
+    const B = bench({ H: 84, plate: t.plate }), sc = (k) => 44 + (clamp(k, 0, 60) / 60) * 240, X = sc(i.kft), y = 56;
+    B.unit(6, 34, 32, 34, 50, { name: t.office, tone: "mid" });
+    const cells = i.volts / 12; for (let k = 0; k < 8; k++) if (k < cells) { B.box(6 + (k % 4) * 8, 76 + Math.floor(k / 4) * 11, 0, 7, 9, 9, { lit: k >= 4 }); B.cyl(9.5 + (k % 4) * 8, 80 + Math.floor(k / 4) * 11, 9, 1, 1.6, { steps: 8 }); }
+    B.unit(66, 6, 34, 12, 32, { vents: 0 }); B.dial(83, 18, 19, 12, o.mA / 80, { limit: 0.25, ghost: b.mA / 80 });
+    B.unit(116, 6, 34, 12, 32, { vents: 0 }); B.dial(133, 18, 19, 12, o.loss / 16, { limit: 0.5, ghost: b.loss / 16 });
+    B.lamp(83, 11, 34, o.dialTone); B.lamp(133, 11, 34, o.loud);
+    const poles = []; for (let k = 3; k < i.kft - 0.3; k += 6) poles.push(k);
+    for (const k of poles) { const x = sc(k); B.cyl(x, y, 0, 3, 2, { tone: "lo", steps: 12 }); B.cyl(x, y, 2, 1.1, 38, { steps: 10, bevel: 0 }); B.box(x - 1, y - 7, 36, 2, 14, 1.6, { tone: "mid" }); if (i.loaded) B.cyl(x, y + 4.2, 24, 3, 9, { lit: true, steps: 14 }); }
+    const fat = { 26: 1, 24: 1.5, 22: 2.1, 19: 3 }[i.awg];
+    const hang = []; const pts = [38, ...poles.map(sc), X + 5]; for (let k = 1; k < pts.length; k++) for (let q = k === 1 ? 0 : 1; q <= 8; q++) { const s = q / 8; hang.push([pts[k - 1] + (pts[k] - pts[k - 1]) * s, 0, 38 - Math.sin(Math.PI * s) * Math.min(5, (pts[k] - pts[k - 1]) * 0.16)]); }
+    for (const dy of [-5, 5]) B.put([38, X + 5, y + dy, y + dy, 38, 40], `<g style="--anatomy-weight:${fat}px">${B.line(hang.map((p) => [p[0], y + dy, p[2]]), "hi")}</g>`);
+    B.box(X, y - 9, 0, 15, 18, 16, { inner: B.line([[X + 5, y + 9, 0.5], [X + 5, y + 9, 9], [X + 10, y + 9, 9], [X + 10, y + 9, 0.5]], "lo") });
+    B.prism("y", [[X - 1.5, 16], [X + 16.5, 16], [X + 7.5, 25]], y - 10, y + 10, { shade: 0 });
+    B.box(X + 1, y + 13, 0, 10, 8, 4, { lit: true }); B.box(X, y + 15, 4, 12, 3, 2.4, { lit: true });
+    B.ruler(44, 284, 98, 60, 1, 10);
+    B.flag(sc(o.sigLimit), 95, 0, 22, { cls: o.dialTone ? "good" : "bad" }); B.flag(sc(o.lossLimit), 91, 0, 30, { cls: o.loud ? "good" : "bad" });
+    B.air([[sc(15), 97, 3], [sc(15), 97, 12]], "hi", { dashed: true });
+    B.tag(t.mA, [83, 20, 34], -20, -46); B.tag(t.db, [133, 20, 34], 20, -46); const lr = o.sigLimit < o.lossLimit ? -1 : 1; B.tag(t.phone, [X + 11, y + 17, 6], i.kft > 48 ? -40 : 30, i.kft > 48 ? -90 : -2); B.tag(t.sig, [sc(o.sigLimit), 95, 0], 24 * lr, 50); B.tag(t.lossFlag, [sc(o.lossLimit), 91, 0], -24 * lr, 74); B.tag(t.battery, [12, 96, 2], -6, 44);
+    return B.render(t.alt);
+  },
+  trunks(i, o, b, t) {
+    const B = bench({ H: 84, plate: t.plate });
+    B.unit(6, 24, 38, 60, 52, { name: t.a, vents: 6 }); B.unit(256, 14, 38, 46, 42, { name: t.b, vents: 4 });
+    for (let r = 0; r < 3; r++) {
+      const y = 34 + r * 23; B.box(50, y - 5, 0, 200, 10, 3, { tone: "lo", inner: B.dots([[53, y + 5, 1.5], [247, y + 5, 1.5]], { size: 0.7 }) });
+      for (let k = 0; k < 20; k++) { const q = r * 20 + k, x = 60 + k * 9.5; if (q >= i.n) { B.cyl(x, y, 3, 2.2, 0.5, { tone: "lo", steps: 10, bevel: 0 }); continue; } B.cyl(x, y, 3, 3, 1.4, { tone: "mid", steps: 12 }); const h = o.each[q] * 40; if (h > 0.3) B.cyl(x, y, 4.4, 2.2, h, { tone: "mid", lit: q === i.n - 1 || o.each[q] > 0.5, steps: 12 }); }
+    }
+    B.box(104, 101, 0, 92, 15, 2, { tone: "lo" }); for (const [x, y, w, d] of [[104, 101, 92, 1.4], [104, 101, 1.4, 15], [194.6, 101, 1.4, 15]]) B.box(x, y, 2, w, d, 6, { tone: "lo", r: 0, bevel: 0 });
+    const balls = Math.min(44, Math.round(o.lost)); for (let k = 0; k < balls; k++) B.cyl(108.5 + (k % 22) * 4, 106 + Math.floor(k / 22) * 5, 2, 1.7, 3, { cls: "bad", steps: 10, bevel: 1 });
+    B.box(104, 116, 2, 92, 1.2, 4, { tone: "lo", r: 0, bevel: 0 });
+    B.unit(132, 4, 36, 12, 66, { vents: 0 }); B.dial(150, 16, 52, 14, clamp(Math.log10(Math.max(o.b, 1e-5)) + 5, 0, 5) / 5, { limit: (Math.log10(+i.target) + 5) / 5, ghost: (Math.log10(b.b) + 5) / 5 }); B.lamp(150, 10, 68, o.meets);
+    B.tag(t.block, [158, 17, 66], 40, -16); B.tag(t.first, [60, 34, 4 + o.each[0] * 40], -14, -64); const L = i.n - 1; B.tag(t.last, [60 + (L % 20) * 9.5, 34 + Math.floor(L / 20) * 23, 4], -60 - (L % 20) * 3, 56 + (L % 20) * 4.4 - Math.floor(L / 20) * 14); B.tag(t.lost, [160, 114, 3], 44, 34);
+    return B.render(t.alt);
+  },
+  frame(i, o, b, t) {
+    const B = bench({ H: 82, plate: t.plate });
+    B.box(18, 24, 0, 48, 22, 4, { tone: "lo" }); B.box(37, 30, 4, 10, 6, 34, { tone: "mid" });
+    const rim = [...Array(+i.slots)].map((_, k) => { const a = Math.PI / 2 - (k / i.slots) * 2 * Math.PI; return [42 + 24 * Math.cos(a), 42, 46 + 24 * Math.sin(a)]; });
+    B.wheel("y", 42, 46, 29, 36, 42, { inner: B.dots(rim, { size: 1.6, tone: "hi" }) + B.line(B.circle(42, 46, 19).map(([x, z]) => [x, 42, z]), "faint", { closed: true }) + B.line(B.circle(42, 46, 5, 16).map(([x, z]) => [x, 42, z]), "mid", { closed: true }) });
+    B.prism("y", [[40.6, 44], [43.4, 44], [43, 69], [41, 69]], 42, 45, { lit: true, tone: "hi" });
+    B.unit(96, 18, 88, 14, 50, { vents: 0 });
+    { const f = 32, wave = [...Array(61)].map((_, k) => [102 + k * 1.27, f, 28 + 14 * Math.sin((k / 60) * 2 * Math.PI)]), n = Math.round(i.rate / 500), s = [...Array(n)].map((_, k) => { const u = (k + 0.5) / n; return [[102 + u * 76, f, 28], [102 + u * 76, f, 28 + 14 * Math.sin(u * 2 * Math.PI)]]; }); B.put([100, 182, 32, 32.2, 10, 48], B.area([[100, f, 10], [180, f, 10], [180, f, 46], [100, f, 46]], "screen") + B.line([[102, f, 28], [178, f, 28]], "lo") + B.line(wave, "mid") + s.map((p) => B.line(p, "lit")).join("") + B.dots(s.map((p) => p[1]), { size: 1.5, tone: "hi" })); }
+    B.cyl(222, 32, 0, 13, 4, { tone: "lo" }); for (let k = 0; k < 12; k++) if (k < i.bits) B.cyl(222, 32, 4 + k * 5.4, 9 - k * 0.35, 4.6, { lit: k === i.bits - 1 }); B.cyl(222, 32, 4 + i.bits * 5.4, 1.2, (12 - i.bits) * 5.4 + 3, { tone: "lo", steps: 8 });
+    B.unit(250, 18, 38, 16, 36, { vents: 0 }); B.dial(269, 34, 23, 13, o.bps / 8e6, { ghost: b.bps / 8e6 });
+    const u = 276 / o.frameBits, sig = i.signaling === "slot"; B.box(8, 70, 0, 284, 24, 4, { tone: "lo" }); let x = 12;
+    if (i.framing > 0) { B.box(x, 74, 4, Math.max(1.3, i.framing * u - 0.3), 16, 20, { lit: true, cls: "mark", r: 0, bevel: 0 }); x += Math.max(i.framing * u, 1.4); }
+    const w = (288 - x) / i.slots; for (let s = 0; s < i.slots; s++) { const f = sig && s === 0, g = sig && s === Math.floor(i.slots / 2); let inner = ""; for (let k = 1; k < i.bits; k++) inner += B.line([[x + (w - 0.7) * k / i.bits, 90, 4.6], [x + (w - 0.7) * k / i.bits, 90, 12]], "faint"); B.box(x, 74, 4, w - 0.7, 16, f ? 20 : 12, { lit: f || g, cls: f ? "mark" : g ? "sig" : "", r: 0.4, inner }); if (!sig) B.box(x + (w - 0.7) * (1 - 1 / i.bits), 76, 16, (w - 0.7) / i.bits, 12, 2, { cls: "sig", r: 0, bevel: 0 }); x += w; }
+    { let inner = ""; for (let k = 0; k <= 20; k++) inner += B.line([[12 + k * 13.8, 98, 3], [12 + k * 13.8, k % 4 ? 100 : 102, 3]], k % 4 ? "lo" : "mid"); B.box(8, 98, 0, 284, 12, 3, { tone: "lo", inner: inner + B.topText(150, 107.5, 3, t.time, 5.4) }); }
+    B.tag(t.wheel, [42, 44, 74], -8, -28); B.tag(t.wave, [140, 32, 50], -4, -40); B.tag(t.bits, [222, 32, 4 + i.bits * 5.4], 0, -Math.max(24, 86 - i.bits * 5)); B.tag(t.rate, [269, 36, 36], 10, -58); B.tag(t.framing, [13, 82, 22], -10, -44); B.tag(t.signal, [sig ? 12 + 276 * (Math.floor(i.slots / 2) + 0.5) / i.slots : 180, 88, 14], 60, 84);
+    return B.render(t.alt);
+  },
+  slips(i, o, b, t) {
+    const B = bench({ H: 68, plate: t.plate });
+    for (const [x, name, f] of [[8, t.far, i.far], [240, t.near, i.near]]) { B.unit(x, 26, 50, 30, 54, { name, vents: 0 }); const n = M.CLOCKS[f] ? (Math.log10(M.CLOCKS[f]) + 12) / 8 : 0; B.dial(x + 25, 56, 34, 17, n); B.lamp(x + 25, 40, 56, M.CLOCKS[f] < 1e-7); }
+    B.cable([[33, 60, 0], [33, 74, 0], [74, 74, 0]]); B.cable([[226, 74, 0], [264, 74, 0], [264, 60, 0]]);
+    for (let k = 0; k < i.links; k++) { B.box(72 + k * 13, 10, 0, 10, 12, 16, { lit: k === 0, inner: B.line([[74 + k * 13, 22, 12], [80 + k * 13, 22, 12]], "lo") + B.dots([[77 + k * 13, 22, 5]], { size: 1 }) }); if (k) B.box(69 + k * 13, 15, 6, 3, 2, 2, { r: 0, tone: "lo" }); }
+    B.box(72, 60, 0, 156, 26, 4, { tone: "lo" }); B.box(72, 60, 4, 156, 2, 14, { tone: "mid", r: 0 });
+    const len = 148 * o.fill, full = [...Array(24)].map((_, k) => k * 6.17); if (len > 0.4) B.box(76, 63, 4, len, 18, 10, { lit: true, inner: full.filter((x) => x > 1 && x < len - 1).map((x) => B.line([[76 + x, 63, 14], [76 + x, 81, 14]], "faint") + B.line([[76 + x, 81, 14], [76 + x, 81, 4]], "faint")).join("") });
+    B.box(76 + len, 62, 4, 2.4, 20, 16, { cls: "mark" }); B.box(72, 82.5, 4, 156, 1.6, 4, { r: 0, tone: "lo", bevel: 0 });
+    { let inner = ""; for (let k = 0; k <= 25; k++) inner += B.line([[76 + k * 5.92, 115, 2.4], [76 + k * 5.92, k % 5 ? 113 : 111.4, 2.4]], k % 5 ? "lo" : "mid"); for (let k = 0; k <= 5; k++) inner += B.topText(78 + k * 28.8, 110.6, 2.4, String(k * 25), 4.4); B.box(72, 106, 0, 156, 9, 2.4, { tone: "lo", inner }); }
+    B.box(76, 88, 0, 148, 16, 2, { tone: "lo" }); const n = Math.min(60, o.slipped); for (let k = 0; k < n; k++) B.box(79 + (k % 30) * 4.8, 89.5 + Math.floor(k / 30) * 7, 2, 1.8, 5.6, 5, { cls: "bad", r: 0, bevel: 0 });
+    B.tag(t.fill, [76 + len, 72, 20], 0, -118 + len * 0.25); B.tag(t.links, [77, 16, 16], -20, -44); B.tag(t.full, [226, 63, 17], 26, -80); B.tag(t.slipped, [150, 103, 4], -30, 62);
+    return B.render(t.alt);
+  },
+  echo(i, o, b, t) {
+    const B = bench({ H: 78, plate: t.plate }), sc = (m) => 96 + (m / 3500) * 150, X = sc(i.miles);
+    B.unit(8, 44, 28, 38, 26, { name: t.hybrid, vents: 2 }); B.box(12, 90, 0, 16, 12, 5, { lit: true }); B.box(10, 93, 5, 20, 5, 3, { lit: true });
+    for (const [y, z] of [[50, 12], [72, 12]]) { B.box(36, y, z, X - 36, 2.6, 2.6, { r: 0, bevel: 0, tone: "mid" }); for (let x = 96; x < X; x += 25) B.box(x, y - 1, 0, 2, 4.6, z, { r: 0, tone: "lo" }); }
+    B.air([[60, 54, 24], [82, 54, 24], [78, 54, 26.5]], "lit"); B.air([[82, 76, 24], [60, 76, 24], [64, 76, 26.5]], "lit");
+    const n = Math.round(i.loss); B.box(40, 45, 0, 44, 36, 3, { tone: "lo" }); for (let k = 0; k < n; k++) for (const y of [45, 67]) B.box(42 + k * 2.7, y, 7, 1.8, 12.6, 13, { tone: "mid", r: 0, bevel: 0.3 });
+    B.unit(X, 44, 26, 38, 26, { name: t.hybrid, vents: 2 });
+    B.cyl(X + 13, 63, 28, 8, 4, { tone: "mid" }); { const a = (i.zl / 1800) * 5 - 2.5; B.box(X + 12, 62, 32, 2, 2, 5, { lit: true }); B.cyl(X + 13, 63, 32, 5.5, 3, { lit: true, inner: B.line([[X + 13, 63, 35], [X + 13 + 5 * Math.sin(a), 63 - 5 * Math.cos(a), 35]], "lit") }); }
+    B.box(X + 30, 56, 0, 12, 16, 5, { lit: true }); B.box(X + 32, 54, 5, 5, 20, 3, { lit: true });
+    const need = o.need, z = B.column(92, 8, 72, 0, 30, 2, { marks: [[i.loss, true]], ghosts: [7], limits: need === null ? [] : [[need]] });
+    B.unit(130, 8, 36, 12, 34, { vents: 0 }); B.dial(148, 20, 21, 13, o.delay / 100, { limit: 0.45, ghost: b.delay / 100 }); B.lamp(148, 14, 36, o.verdict === "ok" || o.verdict === "edge");
+    B.ruler(96, 246, 102, 3500, 100, 10);
+    if (need !== null) B.tag(t.need, [104, 16, z(need)], 16, Math.min(-10, -90 + need * 3.4)); B.tag(t.delay, [152, 21, 34], 34, -40); B.tag(t.balance, [X + 13, 82, 6], i.miles > 2600 ? -40 : 30, i.miles > 2600 ? 60 : 74); B.tag(t.talker, [20, 100, 5], -4, 52); B.tag(t.pads, [54, 50, 20], -4, -46);
+    return B.render(t.alt);
+  },
+  microwave(i, o, b, t) {
+    const B = bench({ H: 108, plate: t.plate }), zs = 0.17, x0 = 26, sc = (m) => x0 + (m / 40) * 232, X = sc(+i.miles), y = 56, g = 3, zOf = (x) => { const d1 = ((x - x0) / 232) * 40; return g + M.earthBulge(d1, Math.max(0, i.miles - d1), i.k) * zs; };
+    const n = 28; for (let k = 0; k < n; k++) { const a = x0 + ((X - x0) * k) / n, c = x0 + ((X - x0) * (k + 1)) / n; B.box(a, y - 15, 0, c - a, 30, zOf((a + c) / 2), { tone: "lo", r: 0, bevel: 0, crease: "faint" }); }
+    const mid = (x0 + X) / 2, zm = zOf(mid); for (const [dx, dy] of [[-9, -9], [0, -10], [9, -8], [-5, 9], [6, 10]]) { const zt = zOf(mid + dx); B.cyl(mid + dx, y + dy, zt, 0.7, 2.4, { steps: 8, bevel: 0, tone: "lo" }); B.cone(mid + dx, y + dy, zt + 2.4, 3.4, 60 * zs - 2.4); }
+    const top = g + o.tower * zs, r = 2.2 + i.dish * 0.55;
+    for (const [x, s] of [[x0 - 8, 1], [X + 8, -1]]) {
+      B.box(x - 6, y - 7, 0, 12, 14, g, { tone: "lo" }); const f = y + 3, h = top + 3 - g; let inner = ""; const m = Math.max(3, Math.round(h / 6)); for (let k = 0; k < m; k++) { const a = g + (h * k) / m, c = g + (h * (k + 1)) / m; inner += B.line([[x - 3, f, a], [x + 3, f, c]], "lo") + B.line([[x + 3, f, a], [x - 3, f, c]], "lo") + B.line([[x - 3, f, c], [x + 3, f, c]], "faint") + B.line([[x + 3, y - 3, a], [x + 3, f, c]], "faint"); }
+      if (o.tall) inner += B.line([[x - 3, f, g + 300 * zs], [x + 3, f, g + 300 * zs]], "red");
+      B.box(x - 3, y - 3, g, 6, 6, h, { r: 0, bevel: 0, inner }); const xa = s > 0 ? x + 3 : x - 5; B.wheel("x", y, top, r, xa, xa + 2, { lit: true, tone: "hi" });
+      B.box(x - 8, y + 16, 0, 16, 12, 11, { inner: B.line([[x - 5, y + 28, 8], [x + 2, y + 28, 8]], "lo") + B.line([[x - 5, y + 28, 6], [x + 2, y + 28, 6]], "lo") }); B.cyl(x, y - 11, 0, 2.6, 6, { steps: 12 });
+    }
+    const a = x0 - 3, c = X + 3, F = (x) => { const d1 = ((x - x0) / 232) * 40, d2 = i.miles - d1; return d1 <= 0 || d2 <= 0 ? 0 : M.fresnel(i.ghz, d1, d2) * zs; }, xs = [...Array(41)].map((_, k) => x0 + ((X - x0) * k) / 40);
+    B.air([[a, y, top], [c, y, top]], "lit"); for (const s of [1, -1]) B.air(xs.map((x) => [x, y, top + s * F(x)]), "hi", { dashed: true });
+    const z = B.column(268, 14, 78, 0, 60, 5, { marks: [[clamp(o.margin, 0, 60), true]], ghosts: [b.margin], limits: [[38 + 2]] }); B.lamp(290, 20, 0, o.avail >= 0.9999);
+    B.ruler(x0, x0 + 232, 100, 40, 1, 5);
+    B.tag(t.tower, [x0 - 8, y, top + 4], -6, -32); B.tag(t.fresnel, [mid, y, top + F(mid)], 0, -40); B.tag(t.bulge, [mid, y + 15, Math.max(1, zm * 0.5)], -40, 74); B.tag(t.margin, [270, 24, z(clamp(o.margin, 0, 60))], -34, -46 + 0.7 * clamp(o.margin, 0, 50)); B.tag(t.goal, [280, 22, z(40)], 26, -44); B.tag(t.dish, [X + 4, y, top - r * 0.6], 40, 40);
+    return B.render(t.alt);
+  },
+  fiber(i, o, b, t) {
+    const B = bench({ H: 84, plate: t.plate }), sc = (k) => 88 + (clamp(k, 0, 250) / 250) * 154;
+    B.unit(8, 44, 30, 32, 28, { name: t.laser }); B.unit(46, 44, 30, 32, 28, { name: t.amp, lit: o.g > 0, tone: o.g > 0 ? "hi" : "lo" }); B.unit(256, 44, 36, 32, 28, { name: t.rx }); B.lamp(274, 60, 30, o.ok);
+    B.box(38, 59, 14, 8, 2, 2, { r: 0 }); B.box(76, 59, 14, 180, 2, 2, { r: 0, tone: "hi" }); for (const x of [82, 248]) B.box(x, 54, 0, 3, 12, 20, { tone: "lo" });
+    const reels = Math.ceil(i.km / 10); for (let k = 0; k < reels; k++) { const x = sc(k * 10), w = 154 / 25; B.wheel("x", 60, 16, 14, x, x + 1.1, { tone: "mid" }); const full = Math.min(1, (i.km - k * 10) / 10); B.wheel("x", 60, 16, 7 + 5 * full, x + 1.1, x + w - 0.5, { tone: "lo", lit: k === reels - 1 }); }
+    const z = B.column(62, 10, 70, -60, 40, 5, { marks: [[clamp(o.rx, -60, 40), true]], limits: [[o.sens]], ghosts: [b.rx] });
+    B.unit(118, 8, 112, 12, 46, { vents: 0 });
+    { const f = 20, T = 34, sig = 0.16 + 0.5 * Math.min(1.5, o.share), ps = [0, 1, 2].map((q) => [...Array(41)].map((_, k) => { const x = (k / 40) * 3, u = (x - q - 0.5) / sig; return [123 + x * T, f, 12 + (26 * Math.exp(-u * u * 1.6)) * Math.min(1, 0.34 / sig + 0.3)]; }));
+      B.put([120, 228, 20, 20.2, 8, 46], B.area([[121, f, 8], [227, f, 8], [227, f, 45], [121, f, 45]], "screen") + [0, 1, 2, 3].map((q) => B.line([[123 + q * T, f, 12], [123 + q * T, f, 42]], "lo", { dashed: true })).join("") + B.line([[123, f, 12], [225, f, 12]], "mid") + ps.map((p) => B.line(p, o.share > 0.25 ? "red" : "lit")).join("")); }
+    const s = B.ruler(88, 242, 98, 250, 10, 5); B.flag(s(o.lossKm), 95, 0, 28, { cls: i.km <= o.lossKm ? "good" : "bad" }); B.flag(s(o.dispKm), 91, 0, 38, { cls: i.km <= o.dispKm ? "good" : "bad" });
+    B.tag(t.power, [62, 20, z(clamp(o.rx, -60, 40))], -26, -Math.max(8, 44 - (clamp(o.rx, -60, 40) + 60) * 0.5)); B.tag(t.sens, [74, 18, z(o.sens)], 14, -74); B.tag(t.pulse, [174, 20, 46], 0, -40); B.tag(t.lossFlag, [s(o.lossKm), 96, 0], -46, 62); B.tag(t.dispFlag, [s(o.dispKm), 92, 38], 40, -96); B.tag(t.reels, [sc(4), 72, 8], -44, 110);
+    return B.render(t.alt);
+  },
+  voip(i, o, b, t) {
+    const B = bench({ H: 50, plate: t.plate }), sc = (v) => 14 + (clamp(v, 0, 420) / 420) * 272;
+    B.unit(8, 12, 32, 22, 30, { name: t.codec, vents: 3 }); B.box(44, 16, 0, 12, 12, 5, { lit: true }); B.box(42, 19, 5, 16, 5, 3, { lit: true });
+    B.box(62, 22, 8, 176, 2, 2, { r: 0, tone: "lo" }); for (let k = 0; k < 12; k++) { const x = 66 + k * 14; if (k < i.routers) { B.box(x, 14, 0, 11, 17, 18, { inner: [5, 8, 11].map((q) => B.line([[x + 2, 31, q], [x + 9, 31, q]], "lo")).join("") + B.dots([[x + 3, 31, 15], [x + 5.5, 31, 15], [x + 8, 31, 15]], { size: 0.9, tone: "hi" }) }); B.cyl(x + 5.5, 22, 18, 1, 1 + i.queue / 9, { lit: true, steps: 8, bevel: 0.2 }); } else B.box(x + 2, 18, 0, 7, 10, 1.4, { tone: "lo" }); }
+    B.unit(246, 10, 40, 22, 40, { name: t.buffer, vents: 0 }); B.dial(266, 32, 26, 12, o.load / 2, { limit: 0.5 }); B.lamp(266, 21, 42, o.verdict !== "overload" && o.sum <= 150);
+    const s = 206 / 540; B.box(78, 48, 0, 212, 20, 3, { tone: "lo" }); let x = 81; [[8, "lo"], [20, "mid"], [8, "mid"], [12, "mid"]].forEach(([n], k) => { B.box(x, 51, 3, n * s - 0.5, 14, 14, { tone: "mid", r: 0, bevel: 0.3 }); x += n * s; });
+    { let inner = ""; const w = o.payload * s; for (let k = 1; k < i.frames; k++) inner += B.line([[x + (w * k) / i.frames, 51, 15], [x + (w * k) / i.frames, 65, 15], [x + (w * k) / i.frames, 65, 3]], "mid"); B.box(x, 51, 3, w, 14, 12, { lit: true, inner }); }
+    const R = B.ruler(14, 286, 104, 420, 10, 5); B.box(10, 80, 0, 280, 20, 3, { tone: "lo" });
+    let at = 0; const cls = ["s0", "s1", "s2", "s3", "s4"], parts = [o.fill, o.send, o.queue, o.jitter, o.prop], where = []; parts.forEach((v, k) => { const a = sc(at), e = sc(at + v); where.push((a + e) / 2); if (e - a > 0.5) B.box(a, 83, 3, e - a - 0.3, 14, 12, { cls: cls[k], r: 0.3, bevel: 0.3 }); at += v; });
+    if (at > 420) B.box(286, 82, 3, 4, 16, 16, { cls: "bad" });
+    B.flag(sc(100), 101, 0, 26, { cls: o.sum <= 100 ? "good" : "" }); B.flag(sc(150), 101, 0, 26, { cls: o.sum <= 150 ? "good" : "bad" }); B.flag(sc(400), 101, 0, 26, { cls: o.sum <= 400 ? "" : "bad" });
+    B.air([[sc(b.sum), 98, 3], [sc(b.sum), 98, 22]], "hi", { dashed: true });
+    B.tag(t.codecTag, [24, 23, 32], -6, -40); B.tag(t.routers, [71, 22, 18 + i.queue / 9], 30, -54); B.tag(t.link, [274, 32, 42], 6, -46); B.tag(t.payload, [98 + o.payload * s, 60, 12], 22, o.payload > 300 ? -46 : -14); B.tag(t.sum, [Math.min(286, sc(o.sum)), 97, 6], o.sum > 300 ? -40 : -16, 64);
+    return B.render(t.alt);
+  },
+  cells(i, o, b, t) {
+    const B = bench({ W: 290, D: 178, H: 62, az: 56, plate: t.plate }), s = 11.4, cx = 113, cy = 89, pos = (q, r) => [cx + s * Math.sqrt(3) * (q + r / 2), cy + s * 1.5 * r];
+    const [a, c] = { 3: [1, 1], 4: [2, 0], 7: [2, 1], 9: [3, 0], 12: [2, 2], 13: [3, 1] }[i.n], same = (q, r) => { const u = (q * (a + c) + r * c) / i.n, v = (-q * c + r * a) / i.n; return Number.isInteger(+u.toFixed(6)) && Number.isInteger(+v.toFixed(6)); };
+    const reps = [], setOf = (q, r) => { let k = reps.findIndex(([x, y]) => same(q - x, r - y)); if (k < 0) { reps.push([q, r]); k = reps.length - 1; } return k + 1; };
+    const all = []; for (let q = -4; q <= 4; q++) for (let r = -4; r <= 4; r++) if (Math.abs(q + r) <= 4) all.push([q, r]); all.sort((m, n) => Math.hypot(...pos(...m).map((v, k) => v - [cx, cy][k])) - Math.hypot(...pos(...n).map((v, k) => v - [cx, cy][k]))); all.forEach(([q, r]) => setOf(q, r));
+    B.box(5, 6, 0, 216, 166, 3, { tone: "lo", r: 4 }); const mates = [];
+    for (const [q, r] of all) { const [x, y] = pos(q, r), one = same(q, r), home = !q && !r, first = all.findIndex((m) => m[0] === q && m[1] === r) < 0 ? false : reps.some((m) => m[0] === q && m[1] === r), h = one ? 9 : first ? 5 : 3, ring = [...Array(6)].map((_, k) => [x + (s - 0.5) * Math.sin((k * Math.PI) / 3), y - (s - 0.5) * Math.cos((k * Math.PI) / 3)]);
+      let inner = B.topText(x, y + (one ? 7 : 2.4), 3 + h, String(setOf(q, r)), 6.4, one ? "hi" : first ? "mid" : "lo"); if (i.sectors > 1 && one) for (let k = 0; k < i.sectors; k++) { const an = (k * 2 * Math.PI) / i.sectors; inner += B.line([[x, y, 3 + h], [x + (i.sectors == 3 ? s * 0.86 : s * 0.95) * Math.sin(an + (i.sectors == 3 ? Math.PI / 6 : 0)), y - (i.sectors == 3 ? s * 0.86 : s * 0.95) * Math.cos(an + (i.sectors == 3 ? Math.PI / 6 : 0)), 3 + h]], "mid"); }
+      B.poly(0, 0, 3, ring, h, { tone: one ? "hi" : "lo", lit: one, inner, cls: home ? "home" : "" }); if (one) { B.cyl(x, y, 3 + h, 0.9, 18, { steps: 8, bevel: 0 }); B.cyl(x, y, 21 + h, 2.2, 2, { steps: 12 }); if (!home) mates.push([x, y, q, r]); } }
+    const ph = [cx + s * Math.sin(Math.PI / 3), cy - s * Math.cos(Math.PI / 3)]; const near = mates.map((m) => [m, Math.hypot(m[0] - cx, m[1] - cy)]).sort((m, n) => m[1] - n[1]).slice(0, 6).map((m) => m[0]).sort((m, n) => Math.atan2(m[1] - cy, m[0] - cx) - Math.atan2(n[1] - cy, n[0] - cx)).slice(0, o.interferers);
+    B.box(ph[0] - 1.6, ph[1] - 1.6, 12, 3.2, 3.2, 6, { cls: "good", r: 0.3 }); for (const [x, y] of near) B.air([[x, y, 32], [ph[0], ph[1], 19]], "red", { dashed: true }); B.air([[cx, cy, 33], [ph[0], ph[1], 19]], "lit");
+    const far = near[0] ?? mates[0]; const z = B.column(246, 34, 46, 0, 40, 2, { marks: [[clamp(o.ci, 0, 40), true]], limits: [[18]], ghosts: [b.ci] }); B.lamp(276, 38, 0, o.meets);
+    B.box(230, 84, 0, 52, 66, 3, { tone: "lo" }); const cards = Math.ceil(o.perCell / 5); for (let k = 0; k < 27; k++) { const x = 234 + (k % 9) * 5.2, y = 88 + Math.floor(k / 9) * 20; B.box(x, y, 3, 3.4, 16, k < cards ? 14 : 1.4, { tone: k < cards ? "mid" : "lo", lit: k === cards - 1 }); }
+    B.tag(t.home, [cx, cy, 32], -10, -92); B.tag(t.mate, [far[0], far[1], 33], far[0] > cx ? 60 : -50, -64); B.tag(t.ci, [246, 43, z(clamp(o.ci, 0, 40))], 22, -72); B.tag(t.cards, [256, 146, 8], 6, 64);
+    return B.render(t.alt);
+  },
+};
+
+// Builds the page from CONTROLS, the model M, the drawings FIG and the words in S.
+const PLOTS = {
+  levels: [{ x: "lx", y: (o) => o.mw }], loop: [{ x: "kft", y: (o) => o.loss, limit: () => 8 }, { x: "kft", y: (o) => o.mA, limit: () => 20 }],
+  trunks: [{ x: "calls", y: (o) => o.b * 100, limit: (i) => i.target * 100 }], frame: [{ x: "slots", y: (o) => o.bps / 1e6 }], slips: [{ x: "days", y: (o) => o.slipped, n: 200 }],
+  echo: [{ x: "miles", y: (o) => o.need, limit: (i) => i.loss, n: 120 }], microwave: [{ x: "miles", y: (o) => o.margin, limit: () => 40 }, { x: "miles", y: (o) => o.tower, limit: () => 300 }],
+  fiber: [{ x: "km", y: (o) => o.rx, limit: (i, o) => o.sens }, { x: "width", y: (o) => o.reach }], voip: [{ x: "frames", y: (o) => o.rate, limit: (i) => (i.line <= 256 ? +i.line : null) }, { x: "frames", y: (o) => o.sum, limit: () => 150 }],
+  cells: [{ x: "n", y: (o) => o.ci, limit: () => 18 }, { x: "n", y: (o) => o.erlPerSqMi }],
+};
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const digits = (c) => (String(c.step).split(".")[1] || "").length;
+const showValue = (c, w, value) => (c.options ? w.opts[value] : `${f(value, digits(c))}${w.unit ? " " + w.unit : ""}`);
+const showOut = ([key, , unit, d, by = 1], o) => (o[key] === null ? S.ui.none : `${f(o[key] * by, d)}${unit ? (unit === "%" ? "%" : " " + unit) : ""}`);
+
+function plotSvg(id, k, input, out) {
+  const spec = PLOTS[id][k], words = S.p[id].plots[k], c = CONTROLS[id].find((x) => x.key === spec.x), book = defaults(id), narrow = innerWidth < 600;
+  const W = narrow ? 340 : 480, H = 250, L = 52, R = 14, T = 16, B = 46;
+  const xs = c.options ? c.options.map((x) => x[0]) : Array.from({ length: Math.min(spec.n ?? 80, Math.round((c.max - c.min) / c.step)) + 1 }, (_, i, n = Math.min(spec.n ?? 80, Math.round((c.max - c.min) / c.step))) => c.min + ((c.max - c.min) * i) / n);
+  const value = (from, x) => spec.y(M[id]({ ...from, [spec.x]: x })), pts = xs.map((x) => [+x, value(input, x)]), bookY = value(book, book[spec.x]), y0 = spec.y(out), limit = spec.limit?.(input, out) ?? null;
+  const all = [...pts.map((p) => p[1]), y0, bookY, ...(limit === null ? [] : [limit])].filter((y) => y !== null); let lo = Math.min(...all), hi = Math.max(...all); if (lo > 0) lo = 0; if (hi < 0) hi = 0; if (hi - lo < 1e-9) hi = lo + 1;
+  const step = (() => { const raw = (hi - lo) / 4, p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw); })(); lo = Math.floor(lo / step + 1e-9) * step; hi = Math.ceil(hi / step - 1e-9) * step;
+  const x0 = +xs[0], x1 = +xs.at(-1), X = (x) => L + ((x - x0) / (x1 - x0)) * (W - L - R), Y = (y) => H - B - ((y - lo) / (hi - lo)) * (H - T - B), dy = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  const xt = (() => { if (c.options) return xs.map(Number); const raw = (x1 - x0) / 5, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].map((m) => m * p).find((q) => q >= raw), r = []; for (let x = Math.ceil(x0 / s - 1e-9) * s; x <= x1 + 1e-9; x += s) r.push(+x.toFixed(6)); return r; })();
+  let s = ""; for (let y = lo; y <= hi + step / 2; y += step) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${L - 7}" y="${Y(y) + 4}" text-anchor="end">${f(y, dy)}</text>`;
+  xt.forEach((x) => (s += `<text x="${X(x)}" y="${H - B + 18}" text-anchor="middle">${f(x, x1 - x0 < 5 ? 1 : 0)}</text>`));
+  if (limit !== null) s += `<line class="limit" x1="${L}" x2="${W - R}" y1="${Y(limit)}" y2="${Y(limit)}"/><text class="limit-text" x="${W - R}" y="${Y(limit) - 5}" text-anchor="end">${S.ui.limit}</text>`;
+  if (c.options) s += pts.map(([x, y]) => `<circle class="opt" cx="${X(x)}" cy="${Y(y)}" r="4"/>`).join("");
+  else { let d = "", pen = false; for (const [x, y] of pts) { if (y === null) { pen = false; continue; } d += `${pen ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`; pen = true; } s += `<path class="curve" d="${d}"/>`; }
+  if (bookY !== null) s += `<circle class="book" cx="${X(book[spec.x])}" cy="${Y(bookY)}" r="7"/>`;
+  if (y0 !== null) s += `<circle class="you" cx="${X(+input[spec.x])}" cy="${Y(y0)}" r="4.5"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${words.title}">${s}<text class="axis" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">${words.x}</text></svg>`;
+}
+
+function question(words, name, after) {
+  const box = el("fieldset", "quiz"), fb = el("p", "feedback"); fb.setAttribute("role", "status"); box.append(el("legend", "", words.q));
+  words.opts.forEach((o, k) => { const l = el("label", "", `<input type="radio" name="${name}"><span>${o}</span>`); l.firstChild.addEventListener("change", () => { const ok = k === words.right; fb.className = `feedback ${ok ? "yes" : "no"}`; fb.innerHTML = `<b>${ok ? S.ui.right : S.ui.wrong}</b> ${Array.isArray(words.why) ? words.why[k] : words.why}${after ? " " + after : ""}`; }); box.append(l); });
+  box.append(fb); return box;
+}
+
+function problem(id) {
+  const w = S.p[id], root = document.getElementById(id), book = defaults(id), bookOut = M[id](book), state = { ...book }, ids = Object.keys(CONTROLS); let last = null;
+  root.append(el("h2", "", w.title), el("p", "lead", w.problem), el("p", "ref", `<b>${S.ui.source}.</b> ${w.ref}`));
+  root.append(el("h3", "", S.ui.predict), question(w.predict, `${id}-p`, S.ui.guess));
+  const lab = el("div", "lab"), fig = el("div", "fig iso"), panel = el("div", "panel"); fig.dataset.theme = "light"; lab.append(fig, panel);
+  const art = el("div", "art"), status = el("p", "status"), change = el("div", "change"); change.setAttribute("aria-live", "polite"); fig.append(art); if (w.legend) fig.append(el("p", "legend", w.legend.map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join(""))); fig.append(el("p", "note drawn", w.drawn), status, change);
+  panel.append(el("h3", "", S.ui.controls)); const sync = [];
+  for (const c of CONTROLS[id]) {
+    const cw = w.controls[c.key], row = el("div", "control"), uid = `${id}-${c.key}`, set = (value) => { const was = state[c.key], before = M[id](state); state[c.key] = value; if (was !== value) last = { c, cw, was, before, value }; draw(); };
+    const label = el("label", "", `<span>${cw.name}${cw.sym ? ` <i>${cw.sym}</i>` : ""}</span>`); label.htmlFor = uid;
+    if (c.options) { const s = el("select"); s.id = uid; c.options.forEach(([o], k) => s.add(new Option(cw.opts[o], k))); s.addEventListener("change", () => set(c.options[s.value][0])); row.append(label, s); sync.push(() => (s.value = c.options.findIndex(([o]) => o === state[c.key]))); }
+    else { const s = el("input"), out = el("output"); Object.assign(s, { type: "range", id: uid, min: c.min, max: c.max, step: c.step }); s.addEventListener("input", () => set(+s.value)); label.append(out); row.append(label, s); sync.push(() => { s.value = state[c.key]; out.textContent = showValue(c, cw, state[c.key]); s.setAttribute("aria-valuetext", out.textContent); }); }
+    panel.append(row);
+  }
+  const buttons = el("div", "buttons"), button = (text, fn, cls) => { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); buttons.append(b); };
+  for (const [name, values] of w.presets ?? []) button(name, () => { Object.assign(state, values); last = null; draw(); });
+  button(S.ui.reset, () => { Object.assign(state, book); last = null; draw(); }, "reset"); panel.append(buttons); root.append(lab);
+  const table = el("table", "results"); root.append(table);
+  const plots = el("div", "plots"), figs = w.plots.map((p) => { const box = el("figure"), holder = el("div"); box.append(el("figcaption", "", `<b>${p.title}</b><span>${p.y}</span>`), holder); if (p.note) box.append(el("p", "note", p.note)); plots.append(box); return holder; });
+  const theory = el("div", "theory"), text = el("div"), eqs = el("div", "eqs", w.eqs.map((e) => `<p>${e}</p>`).join("")), dl = el("dl", "", w.symbols.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(""));
+  text.append(el("h3", "", S.ui.theory), ...w.theory.map((p) => el("p", "", p))); const side = el("div"); side.append(eqs, el("h4", "", S.ui.symbols), dl); theory.append(text, side); root.append(theory);
+  const steps = el("ol", "steps"); root.append(el("h3", "", S.ui.work), steps, el("h3", "", S.ui.graph), el("p", "note", S.ui.marks), plots, el("h3", "", S.ui.check), question(w.check, `${id}-c`));
+  if (w.differs) root.append(el("h3", "", S.ui.differs), el("p", "", w.differs));
+  const nx = ids[ids.indexOf(id) + 1]; root.append(el("h3", "", S.ui.recap), el("p", "recap", `${w.recap} ${w.next}`));
+
+  if (nx) root.append(el("p", "", `<a href="#${nx}">${S.ui.next}: ${S.p[nx].title}</a>`));
+
+  function draw() {
+    const o = M[id](state); sync.forEach((s) => s());
+    art.innerHTML = FIG[id](state, o, bookOut, w.tags(state, o)); status.textContent = w.status(state, o);
+    const isBook = CONTROLS[id].every((c) => state[c.key] === book[c.key]);
+    if (last && !isBook) {
+      const rows = { up: [], down: [], same: [] }; for (const r of w.outputs) { const a = last.before[r[0]], b = o[r[0]]; rows[showOut(r, last.before) === showOut(r, o) ? "same" : (b ?? Infinity) > (a ?? Infinity) ? "up" : "down"].push(r[1][0].toLowerCase() + r[1].slice(1)); }
+      change.innerHTML = `<p><b>${S.ui.moved(last.cw.name, showValue(last.c, last.cw, last.was), showValue(last.c, last.cw, last.value))}</b></p>` + Object.entries(rows).filter(([, l]) => l.length).map(([k, l]) => `<p>${S.ui[k]}: ${l.join(", ")}.</p>`).join("");
+    } else change.innerHTML = isBook ? `<p>${S.ui.start}</p>` : "";
+    table.innerHTML = `<thead><tr><th>${S.ui.output}</th><th>${S.ui.now}</th><th>${S.ui.book}</th></tr></thead><tbody>${w.outputs.map((r) => `<tr><th scope="row">${r[1]}</th><td>${showOut(r, o)}</td><td>${showOut(r, bookOut)}</td></tr>`).join("")}</tbody>`;
+    steps.innerHTML = w.work(state, o).map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
+    figs.forEach((h, k) => (h.innerHTML = plotSvg(id, k, state, o)));
+  }
+  draw(); return draw;
+}
+const redraw = Object.keys(CONTROLS).map(problem);
+let narrow = innerWidth < 600; addEventListener("resize", () => { if (narrow !== innerWidth < 600) { narrow = !narrow; redraw.forEach((d) => d()); } });
+const links = [...document.querySelectorAll(".tabs a")], bar = document.querySelector(".tabs");
+const spy = new IntersectionObserver((entries) => entries.forEach((e) => { const a = links.find((x) => x.hash === `#${e.target.id}`); if (!e.isIntersecting) return a.removeAttribute("aria-current"); a.setAttribute("aria-current", "true"); bar.scrollLeft = a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2; }), { rootMargin: "-20% 0px -75% 0px" }); Object.keys(CONTROLS).forEach((id) => spy.observe(document.getElementById(id)));
+
+</script></body></html>
