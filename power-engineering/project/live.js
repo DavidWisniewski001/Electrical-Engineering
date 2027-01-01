@@ -29,7 +29,7 @@ function explorer(o) {
     if (!stage.clientWidth) return; const r = stage.clientWidth / stage.clientHeight; let w = cam[2]; const need = cam[2] * (.92 - .26 * clamp((cam[2] - 330) / 670, 0, 1)) * r; if (need > w) w = need;
     const h = w / r, s = w / stage.clientWidth; svg.setAttribute("viewBox", `${(cam[0] - w / 2).toFixed(1)} ${(cam[1] - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
     for (const p of [...pinEls, ...labEls]) p.setAttribute("transform", `translate(${p.dataset.x} ${p.dataset.y}) scale(${s})`);
-    stage.classList.toggle("far", s > 1.45);
+    stage.classList.toggle("far", s > (o.far || 1.45));
   }
   const go = (v) => { from = [...cam]; to = v; k = calm.matches ? .999 : 0; if (calm.matches) { cam = [...v]; setCam(); } }, mech = () => { el("mech").innerHTML = cur.m(T, C); if (FC) FC.frame(T, playing); };
   function refresh() {
@@ -42,10 +42,10 @@ function explorer(o) {
   function pick(id, move = true) {
     cur = o.parts.find((p) => p.id === id); const i = o.parts.indexOf(cur);
     el("name").textContent = cur.name; el("sum").textContent = cur.sum; el("how").innerHTML = cur.how.map((h) => `<li>${cur.eq ? F(h) : h}</li>`).join("");
-    el("more").innerHTML = cur.more ? `<a class="go" href="#${cur.more[0]}">${cur.more[1]}</a>` : "";
+    el("more").innerHTML = cur.more ? /^https:/.test(cur.more[0]) ? `<a class="go" href="${cur.more[0]}" target="_blank" rel="noopener">${cur.more[1]}</a>` : `<a class="go" href="#${cur.more[0]}">${cur.more[1]}</a>` : "";
     if (cur.ctl) { buildCtl(el("ctl"), cur, E.refresh); FC = figCard(el("fig"), cur, i + 1, E.refresh); } if (el("deep")) el("deep").innerHTML = cur.eq ? mathHtml(cur) : deepHtml(o.deep, cur.id, C);
     el("count").textContent = `Part ${i + 1} of ${o.parts.length}`; el("prev").disabled = !i; el("next").disabled = i === o.parts.length - 1;
-    pinEls.forEach((p) => p.classList.toggle("sel", p.dataset.id === id));
+    if (o.pic) el("pic").innerHTML = o.pic(id); pinEls.forEach((p) => p.classList.toggle("sel", p.dataset.id === id));
     el("list").querySelectorAll("button").forEach((b) => { const on = b.dataset.id === id; b.setAttribute("aria-current", on); if (on) { const l = el("list"); l.scrollTo({ left: b.offsetLeft - l.clientWidth / 2 + b.clientWidth / 2, behavior: calm.matches ? "auto" : "smooth" }); } });
     if (move) go([...o.pins[id], cur.zoom]); refresh();
   }
@@ -68,22 +68,21 @@ function explorer(o) {
 }
 
 /* ---- page 1: the whole path to a house ---- */
-const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, phone: "plant",
-  areas: { all: [500, 332, 1000], plant: [174, 150, 372], corr: [507, 140, 350], sub: [826, 150, 350], hood: [500, 440, 640] },
+const home = explorer({ pre: "", view: "v-system", parts: PARTS, pins: PINS, calc: () => calc(), deep: DEEP.house, pic: partPic, phone: "plant", far: 1.75,
+  areas: { get all() { const e = $("stage"); const r = e.clientWidth / e.clientHeight; return [676, 318, Math.max(1000, 1590 / Math.max(1, .66 * r))]; }, ac: [500, 332, 1000], hvdc: [1245, 310, 500], plant: [162, 176, 345], corr: [470, 167, 325], sub: [785, 190, 400], hood: [464, 444, 592], under: [58, 500, 380] },
   refresh(C, svg) {
     const c = svg.classList; for (const l in LOADS) { c.toggle("on-" + l, S.loads[l] && S.fuse); $("ld-" + l).setAttribute("aria-pressed", S.loads[l]); }
-    c.toggle("dead", !S.fuse); c.toggle("ug", S.svc === "ug"); c.toggle("oh", S.svc === "oh"); c.toggle("idle", !C.w);
-    $("oh").setAttribute("aria-pressed", S.svc === "oh"); $("ug").setAttribute("aria-pressed", S.svc === "ug");
+    c.toggle("dead", !S.fuse); c.toggle("idle", !C.w); { const p = PM(); c.toggle("uidle", !UG().w); c.toggle("ulit", S.loads.lights && p.live); c.toggle("uno-in", !p.h1a); c.toggle("uno-nx", !p.h1b); }
     $("fuse").textContent = S.fuse ? "Blow the fuse" : "Replace the fuse"; $("fuse").classList.toggle("hot", !S.fuse);
     $("kvo").textContent = S.kv + " kV"; $("kvs").textContent = `${amps(C.iT)} per wire, ${fmt(C.lossPct, 1)}% lost as heat`;
-    $("use").textContent = S.fuse ? `House is using ${fmt(C.w / 1e3, 2)} kW` : "House is dark: the fuse has blown";
-    bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], [S.svc === "oh" ? "drop" : "pad", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
+    $("use").textContent = S.fuse ? `Each house is using ${fmt(C.w / 1e3, 2)} kW` : "The overhead house is dark: its fuse has blown";
+    bars("path", [["gen", "Generator", 20e3, C.iG, "500 MW"], ["tower", "Transmission", S.kv * 1e3, C.iT, "500 MW"], ["line", "Street line", 12470, C.iF, "one 5 MW feeder"], ["drop", "To the house", dn() * 240, C.i1, "L1"], ["outlet", "Outlet", dn() * 120, S.loads.kettle && S.fuse ? 12.5 : 0, "kettle"]], 765e3);
   },
   tick(T, dt, C, svg) { kwh += C.w / 1e3 * dt / 60; svg.getElementById("rotor").setAttribute("transform", `rotate(${(T * 180 / PI + 90).toFixed(1)})`); if (S.loads.ac && S.fuse) svg.querySelector(".fan").setAttribute("transform", `rotate(${(T * 200) % 360})`); } });
+$("pics").innerHTML = frontPics();
 /* voltage at each stage, one bar per stage on a log scale */
 function bars(id, st, top) { const hi = Math.log10(top), lo = 1.2; $(id).innerHTML = st.map(([i, n, v, a, nt]) => `<button data-id="${i}"><b>${n}</b><span class="bar"><i style="width:${v ? ((Math.log10(v) - lo) / (hi - lo) * 100).toFixed(1) : 0}%"></i></span><span class="big">${v >= 1e3 ? fmt(v / 1e3, v === 12470 ? 2 : 0) + " kV" : v + " V"}</span><span class="cur">${amps(a)}<small>${nt}</small></span></button>`).join(""); }
 for (const l in LOADS) $("ld-" + l).onclick = () => { S.loads[l] = !S.loads[l]; home.refresh(); };
-$("oh").onclick = () => { S.svc = "oh"; home.refresh(); }; $("ug").onclick = () => { S.svc = "ug"; home.refresh(); };
 $("fuse").onclick = () => { S.fuse = !S.fuse; home.pick("cut"); };
 const KV = [69, 138, 230, 345, 500, 765]; $("kv").oninput = (e) => { S.kv = KV[+e.target.value]; if (home.cur().id !== "tower") home.pick("tower"); else home.refresh(); };
 
@@ -198,10 +197,11 @@ $("sdeep").innerHTML = deepHtml(DEEP.board, "bus");
 const magPage = (pre, view, parts, pins, areas) => { for (const p of parts) p.s = Object.fromEntries(p.ctl.map((c) => [c.k, c.v])); return explorer({ pre, view: "v-" + view, parts, pins, areas, phone: "near", calc: (p) => (p || parts[0]).s, refresh() {}, tick(T, dt, C, svg) { const f = svg.querySelectorAll(".fan"), n = svg.querySelectorAll(".needle"); f.forEach((e) => e.setAttribute("transform", `rotate(${(T * 200) % 360})`)); n.forEach((e) => e.setAttribute("transform", `rotate(${(sin(T) * 34).toFixed(1)})`)); } }); };
 const mag1 = magPage("m-", "magnetics", MP1, MPINS[0], { all: [500, 330, 1000], near: [500, 340, 560] }), mag2 = magPage("d-", "design", MP2, MPINS[1], { all: [500, 330, 1000], near: [500, 340, 560] }), mag3 = magPage("h-", "highfreq", MP3, MPINS[2], { all: [500, 330, 1000], near: [500, 340, 560] });
 /* page 8 (Electrical machines) is MACHINES, from emlive.js. Its links name a chapter: #machines-induction */
+padPage(bench, home);
 /* pages */
-const VIEWS = { system: home, connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
+const VIEWS = { system: home, yard: yardPage(), hvdc: hvPage(), connections: bench, commercial: shop, switchboard: board, magnetics: mag1, design: mag2, highfreq: mag3, machines: MACHINES }, begun = {}; let view = null;
 function show(first) {
-  const [h, sub] = location.hash.slice(1).split("-"), id = VIEWS[h] ? h : "system", jump = () => { const v = VIEWS[id]; if (v.route) return v.route(sub) && first !== true && scrollTo(0, 0); if (sub && v.pick && v.has(sub)) { v.pick(sub); v.stage.scrollIntoView({ block: "start" }); return true; } }; if (id === view) return void jump(); view = id;
+  const [h, sub] = location.hash.slice(1).split("-"), id = VIEWS[h] ? h : "system", jump = () => { const v = VIEWS[id]; if (v.route) return v.route(sub) && first !== true && scrollTo(0, 0); if (sub && v.pick && v.has(sub)) { v.pick(sub); v.stage.scrollIntoView({ block: "start" }); return true; } }; if (id === view) return void (sub || first === true ? jump() : (VIEWS[id].route && jump(), scrollTo(0, 0))); view = id;
   for (const v in VIEWS) $("v-" + v).hidden = v !== id; document.querySelectorAll("#pages a").forEach((a) => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); { const b = document.querySelector("#pages [aria-current]"), l = b.parentNode; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.clientWidth / 2; }
   if (!begun[id]) { begun[id] = 1; VIEWS[id].start(); } if (first !== true) scrollTo(0, 0); jump();
 }

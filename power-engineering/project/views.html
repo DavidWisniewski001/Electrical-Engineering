@@ -8,15 +8,16 @@
 .types td button{min-height:44px;margin:2px 6px 2px 0}
 @media(max-width:640px){.types thead{display:none}.types tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.types td{display:block;border:0;padding:2px 0}.types td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
 </style>
-<header class="in"><h1>How transformers are connected</h1><p>Three identical transformers can be wired many ways. Pick a connection and watch the jumpers move on the bench. Every voltage is worked out from where the wires land.</p></header>
+<header class="in"><h1>Transformers and how they are connected</h1><p>Three identical transformers can be wired many ways. Pick a connection and watch the jumpers move on the bench. Below it, open the green box that feeds a home from buried cable.</p></header>
 <div id="bstage" class="stage"><div class="scene">{{BENCH}}</div><div class="tools"><button id="bplay">Pause</button></div></div>
 <nav id="clist" class="list" aria-label="Connections"></nav>
+<nav class="in" aria-label="On this page" style="margin-top:14px"><div class="jump"><a href="#connections-types">Which type uses which connection</a><a href="#connections-padfront">Inside a residential pad-mount</a><a href="#connections-padwiring">Work its switch, fuse and taps</a></div></nav>
 <section class="part in"><div><h2 id="cname" aria-live="polite"></h2><p id="ctag" class="tag"></p><p id="csum" class="sum"></p><dl id="cnums" class="nums"></dl><ul id="cwhy" class="how"></ul></div>
 <div><svg id="cdiag" viewBox="0 0 364 226" role="img" aria-label="Winding diagram of the primary and secondary"></svg><p class="soft" style="margin-top:8px">Each coil is drawn along the direction of its own voltage. Coils of the same color share one core, so they always point the same way. Pink is T1, green T2, copper T3. On the bench, the bars are phase A red, B yellow, C blue and neutral white.</p><div id="cdeep"></div></div>
 <div class="scs"><div class="sc"><h3>Primary voltage (kV)</h3><canvas id="bvc" role="img" aria-label="Primary voltage waveforms"></canvas><div class="key" id="bvk"></div></div><div class="sc"><h3>Secondary voltage (V)</h3><canvas id="bic" role="img" aria-label="Secondary voltage waveforms"></canvas><div class="key" id="bik"></div></div><p class="soft">Compare where the same phase peaks on the two graphs to see the phase shift. Drag across a graph to move through time.</p></div></section>
-<section class="types in"><h2>Which transformer uses which connection</h2><table><thead><tr><th>Type</th><th>Where you find it</th><th>Usual connection</th></tr></thead><tbody>
+<section class="types in" id="b-types"><h2>Which transformer uses which connection</h2><table><thead><tr><th>Type</th><th>Where you find it</th><th>Usual connection</th></tr></thead><tbody>
 <tr><td>Pole-mounted can</td><td data-l="Where">Overhead lines to homes and small shops. Two or three can be grouped for three-phase.</td><td><button data-conn="sp">Single-phase</button><button data-conn="hl">High-leg delta</button><button data-conn="oo">Open wye–open delta</button></td></tr>
-<tr><td>Single-phase pad-mount</td><td data-l="Where">Underground neighborhoods. Same circuit as the pole can.</td><td><button data-conn="sp">Single-phase</button></td></tr>
+<tr><td>Single-phase pad-mount</td><td data-l="Where">Underground neighborhoods. Same circuit as the pole can. <a href="#connections-padfront" style="color:var(--sun)">See inside one.</a></td><td><button data-conn="sp">Single-phase</button></td></tr>
 <tr><td>Three-phase pad-mount</td><td data-l="Where">Stores, schools, offices and small plants.</td><td><button data-conn="yy">Wye–wye</button><button data-conn="dy">Delta–wye</button></td></tr>
 <tr><td>Dry-type</td><td data-l="Where">Inside buildings, 480 V down to 208Y/120 V.</td><td><button data-conn="dy">Delta–wye</button></td></tr>
 <tr><td>Substation unit</td><td data-l="Where">Transmission or subtransmission down to 12.47 kV.</td><td><button data-conn="dy">Delta–wye</button><button data-conn="yy">Wye–wye</button></td></tr>
@@ -24,6 +25,7 @@
 <tr><td>Autotransformer</td><td data-l="Where">Small voltage changes, such as 208 V up to 240 V, and between transmission voltages. Input and output share one winding, so it is smaller but gives no isolation.</td><td>One tapped winding, or three in wye</td></tr>
 <tr><td>Instrument transformers</td><td data-l="Where">Metering and relays. Voltage transformers sit across the phases. Current transformers go around the conductor.</td><td><button data-conn="od">Open delta</button><button data-conn="yy">Wye–wye</button></td></tr>
 </tbody></table></section>
+{{PAD}}
 <footer><div class="in"><p>The bench uses three 25 kVA cans on a 12,470 V line. The output voltages are common US values. Winding polarity is chosen so the output lags by 30° where US practice calls for it. Real nameplates vary, so always go by the nameplate and check phase rotation and voltage before connecting anything.</p></div></footer>
 </div>
 

@@ -1,6 +1,6 @@
 ---
 name: power-lesson-builder
-description: Rebuilds, edits or extends David's interactive lesson "Power Engineering" (house path, transformer connections, commercial customer, UL 891 main-tie-gen-tie-main board, three magnetics pages on transformers and inductors, and an electrical machines course with a test bench, practice and an exam). Use when the user asks to change that lesson, add a page, part, connection or waveform to it, export it as HTML, or make a similar electrical power lesson in the same style.
+description: Rebuilds, edits or extends David's interactive lesson "Power Engineering" (house path, substation equipment in pictures, AC and DC transmission, transformer connections, commercial customer, UL 891 main-tie-gen-tie-main board, three magnetics pages on transformers and inductors, and an electrical machines course with a test bench, practice and an exam). Use when the user asks to change that lesson, add a page, part, connection or waveform to it, export it as HTML, or make a similar electrical power lesson in the same style.
 ---
 
 # Power lesson builder
@@ -11,7 +11,7 @@ The full source of the lesson is in `project/`. Change the source and rebuild. N
 
 ```bash
 cp -r <this skill>/project ./lesson && cd lesson
-node test.mjs && node build.mjs          # writes index.html, about 3.8 MB, one self-contained file
+node test.mjs && node build.mjs          # writes index.html, about 5 MB, one self-contained file
 ```
 
 Needs Node 20 or later and nothing else. The source here is a snapshot. If the lesson also lives as an artifact, find it by its title and compare it with a fresh build before replacing it. If the live page is newer, tell the user, and carry its changes into the source first.
@@ -28,6 +28,9 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `scene.mjs`, `shop.mjs`, `bench.mjs`, `swbd.mjs` | The four isometric scenes and the pin positions |
 | `iso.mjs`, `mats.mjs`, `kit/` | Drawing helpers, material colors, the Anatomy toolkit (MIT, keep its LICENSE) |
 | `views.html` | HTML and styles of pages 2 to 4 |
+| `yard.html`, `yard.js`, `img/` | The Substation page (`#yard`): its HTML, its data and behavior, and the pictures. `viewer()` is the picture with zooming pins, also used by the AC or DC page. `YARD` holds the ten items, `YPHOTO` the pins on the transformer picture, `YQUIZ` the questions |
+| `hvmodel.js` | AC or DC page: the example DC link, converter waves and harmonics, skin effect, long-line voltage rise, cable charging, cost curves. `HV.OFF` holds the separate HVDC system on page 1 |
+| `hvparts.js`, `hvscene.mjs`, `hvdc.html`, `hvdc.js` | The AC or DC page (`#hvdc`): eight parts, their scene, the HTML, and the behavior. `ACDC`, `CONVS`, `LINKPICS` and `CABLES` hold the notes on its four pictures, `HROWS` the comparison table, `HREAL` the real links (dated, with sources), `HQUIZ` the questions |
 | `mviews.html`, `mag.css` | HTML and styles of pages 5 to 7: Magnetics, Magnetics design, High frequency |
 | `mag.js` | The magnetics model `MG`: fields, cores, gaps, design rules, skin and proximity effect, core loss, capacitance, planar coils, variable inductors |
 | `mparts1.js`, `mparts2.js`, `mparts3.js` | The 11, 13 and 15 numbered parts of those pages: words, sliders, graphs, drawing, formulas, worked example |
@@ -44,6 +47,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 | `refs.mjs` | The reference tables and design steps at the foot of pages 5 to 7 |
 | `mlib.js`, `mlive.js` | Drawing helpers for circuits and cores. Graphs with their own axes, sliders, the math block |
 | `live.js` | Behavior: viewer, graphs, page tabs |
+| `padbox.js`, `padbox.html` | The residential pad-mounted transformer on the Transformers page (`#connections-padfront`, `#connections-padwiring`): its switch, fuse and tap model (`PM`), front panel, working wiring diagram, and notes on David’s two pictures. The scene’s box follows the front-panel picture |
 | `build.mjs` | Page 1 HTML, shared styles, assembly |
 | `test.mjs`, `magtest.mjs`, `emtest.mjs`, `clickall.json`, `tools/` | Checks. `magtest.mjs` and `emtest.mjs` hold the models to worked examples from the literature |
 
@@ -57,7 +61,12 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 - **A magnetics figure:** every part needs one, under its id in `FIGS`: `t` title, `h` hint, `x: [half width, half depth, top]`, `r(s, t)` readout and `b(o, s)`, which draws it. `s` holds the same slider values as the part, and numbers come from `MG`. Use `put` for still solids and `live` for anything that moves with time. Dragging changes the first slider, and clicking steps the first row of buttons. Raise `top` if something is cut off at the top. Keep the flat diagram (`m`) too. Then look at the figure at each end of every slider, because parts grow into each other there.
 - **A deeper note on an older part:** add it to `DEEP` in `deeper.js` under `house`, `shop` or `conn`, with the part's id. Work every figure out from a model there.
 - **Something in the machines course:** a chapter is one entry in `COURSE`. `kind` names its simulator in `sims`, `goals` are the experiments (`init` sets the bench, `ok` decides when it is solved), `calcs` make a new problem from `r(min, max, step)`, and the first answer in `quiz` is the right one. In text, `[[a|b]]` is a fraction, `_` a subscript and `^` a superscript. Write units as N⋅m with ⋅ (U+22C5), because the page font draws · as nothing. When you change an experiment, change its solution in `emtest.mjs`. Never renumber or reorder goals, calcs or questions: saved progress is stored by chapter id and position.
+- **A pin or view on the Substation page:** positions are on a 2000 by 1125 grid laid over each picture, whatever its real size. `at` is the pin, `box` is center and width to move in on, `pic` is a second view cut from another picture, and `mech` borrows a moving drawing from `parts.js`. The pictures come from an image generator, so check what they show before teaching from it. Known faults: the “Reconnector” label, two arrows that miss their equipment, and the arc on the disconnect. The page says so.
+- **A picture beside a part on page 1:** `YARDOF` in `yard.js` maps the part to an item on the Substation page. `ACOF` does the same for the AC or DC page. `YCROP` is the crop used when that item has no second view. Any new substation item goes in both places: a part in `parts.js` with its drawing in `scene.mjs`, and an entry in `YARD`.
 - **A link between a part and a machine:** `more` at the end of `deeper.js` for a part on pages 1 to 4, `also` in `COURSE` for the way back.
+- **New material goes on page 1 too.** David wants every addition to show on the clickable overview, not only behind its tab.
+- **Put detail on the page that suits it.** Page 1 gets the numbered part, its picture and a link. Longer sections, picture notes and experiments go on the topic’s own page. If a separate lesson in the repository covers it better, link to that lesson instead of repeating it. Look in his other repositories too: house wiring past the service panel belongs to `home-wiring` in the Construction repository, and motor design to Electric-Motor-Design-Tools. An outside link in a part’s `more` must also be listed in `OUTSIDE` in `test.mjs`.
+- **Page 1 shows three separate systems** and they never share wires: AC (`plant`, `corr`, `sub`, `hood`), the underground supply (`under`) and HVDC (`hvdc`). David asked for this so that it does not look as if AC and DC are always used together. Each has its own heading, its own button above the drawing, and its own run of parts in `parts.js`. The underground house has its own fuse, so it uses `calc(true)`.
 - **A new page:** a `<div id="v-name" hidden>` in `views.html`, a tab in `build.mjs`, a scene file built on `iso.mjs`, and an entry in `VIEWS` in `live.js` with `start()` and `frame(now)`. Use `explorer({...})` when the page is a scene with numbered parts.
 
 ## Rules that keep the lesson right
@@ -68,7 +77,7 @@ Needs Node 20 or later and nothing else. The source here is a snapshot. If the l
 4. **Say what is an example.** Ratings and delays that were chosen, not given, are called example values in the page footer.
 5. **Check standards facts** (UL 67, 845, 891, 1558, 508A, NEC) against a current source before adding or changing one. Do not quote section numbers from memory or copy text from a standard.
 6. **Original drawings and words.** Use reference pictures, videos and books for ideas and content, not to copy. The magnetics pages follow the topics of Hurley and Wölfle, *Transformers and Inductors for Power Electronics* (Wiley, 2013), and credit it in the footer. Do not paste its text or figures. Three of its printed results don't follow from its own formulas (examples 2.4, 7.1 and 7.7), so the model uses the corrected values. The machines page follows J. F. Gieras, *Electrical Machines: Fundamentals of Electromechanical Energy Conversion*, on the same terms. Its machines keep the book’s 50 Hz and 60 Hz ratings, and the footer says so.
-7. **Colors carry meaning.** Phase A red, B yellow, C blue, neutral white, L2 violet. Breakers: red closed, green open. On the machines page, violet is where flux leaves the rotor and teal where it enters. On the magnetics pages, copper is current, blue is field or flux, red is loss.
+7. **Colors carry meaning.** Phase A red, B yellow, C blue, neutral white, L2 violet. DC positive pink, DC negative mint. Breakers: red closed, green open. On the machines page, violet is where flux leaves the rotor and teal where it enters. On the magnetics pages, copper is current, blue is field or flux, red is loss.
 8. **Plain words.** Short sentences for a reader who isn't an engineer, and US spelling. Each part answers what it does, how it works and why it matters.
 9. **Private data stays out.** Real job names, customers and one-lines go in only when the user asks, and the user is told the page would show them.
 
