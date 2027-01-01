@@ -1,0 +1,6 @@
+{
+  "name": "telecommunications-lesson",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node tests/book-values.mjs", "test:browser": "node tests/browser.mjs 1280 && node tests/browser.mjs 390" }
+}

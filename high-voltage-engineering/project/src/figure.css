@@ -1,0 +1,45 @@
+/* Colours of the drawings. Amber: high voltage at work. Red: a limit or a failure. */
+.stage {
+  --hot: #ffb454; --bad: #ff6b5e; --cool: #7cc7ff;
+  --anatomy-paper: #20252b; --anatomy-face: #2d333b; --anatomy-top: #38404a;
+  --anatomy-shade-0: #171b20; --anatomy-shade-1: #1e2329; --anatomy-shade-2: #262c33; --anatomy-shade-3: #2f363e;
+  --anatomy-lit-top: #4a4335; --anatomy-lit-shade: #3a3529;
+  --anatomy-hi: #d9dee4; --anatomy-mid: #8b949e; --anatomy-lo: #59626c; --anatomy-faint: #3a424b; --anatomy-lit: #ffb454;
+  --anatomy-halo: #08090b; --anatomy-dot: #dfe4ea; --anatomy-weight: .9px;
+}
+.stage .tag circle { fill: #15181c; stroke: #aeb7c0; stroke-width: 1.1; }
+.stage .tag text { fill: #eef1f4; font: 600 11.5px/1 var(--sans, system-ui, sans-serif); text-anchor: middle; }
+.stage .tag[data-change] circle { fill: var(--hot); stroke: var(--hot); }
+.stage .tag[data-change] text { fill: #15181c; }
+.stage .limit .iso-line { stroke: var(--bad); }
+.stage .limit .iso-top, .stage .limit .iso-shade { fill: #6d2f2a; }
+.stage .needle .iso-line { stroke: var(--hot); stroke-width: 2.2; }
+.stage .hub { fill: var(--hot); }
+.stage .glass { fill: #0b1512; stroke: var(--anatomy-mid); stroke-width: .9; }
+.stage .trace { fill: none; stroke: #7ff0b8; stroke-width: 1.8; stroke-linejoin: round; }
+.stage .trace.pale { stroke: #6d7f78; stroke-width: 1.1; }
+.stage .trace.level { stroke: var(--bad); stroke-width: 1; stroke-dasharray: 3 3; }
+.stage .arc path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.stage .arc-glow { stroke: #8f7bff; stroke-width: 6; opacity: .35; }
+.stage .arc-core { stroke: #f1edff; stroke-width: 1.8; }
+.stage .arc.thin .arc-glow { stroke-width: 4; } .stage .arc.thin .arc-core { stroke-width: 1.2; }
+.stage .glow { fill: #9a86ff; opacity: .22; filter: blur(7px); }
+.stage .glow.hot { fill: var(--bad); opacity: .34; filter: blur(12px); }
+.stage .flow .iso-line { stroke: var(--hot); stroke-width: 2; }
+.stage .bore { fill: #101318; }
+.stage .stress { fill: color-mix(in oklab, #ff5a48 var(--e), #1b2a3a); }
+.stage .vessel-fill { fill: #9ecbe8; opacity: .07; }
+.stage .gas circle { fill: var(--cool); opacity: .75; }
+.stage .void { fill: #0a0b0d; }
+.stage .lamp { fill: #2b2422; stroke: var(--anatomy-mid); } .stage .lamp.on { fill: var(--hot); }
+.stage .pane { fill: #9ecbe8; opacity: .05; }
+.stage .oilfloor { fill: #6b5520; opacity: .4; } .stage .oiltop { fill: #e0b040; opacity: .1; } .stage .oilfront { fill: #e0b040; opacity: .07; }
+.stage .dust circle { fill: #f0e2bd; stroke: #15181c; stroke-width: .4; }
+.stage .target .iso-line { stroke: #7ff0b8; } .stage .null circle { fill: var(--hot); } .stage .null.on circle { fill: #7ff0b8; }
+.stage .null .iso-line { stroke: var(--hot); }
+.stage .surge { fill: none; stroke: var(--hot); stroke-width: 2.4; }
+.stage .surgeflow .iso-line { stroke: var(--hot); stroke-width: var(--w); stroke-dasharray: 5 7; opacity: .85; }
+@keyframes flicker { 0%, 100% { opacity: 1 } 40% { opacity: .55 } 60% { opacity: .9 } }
+.stage .arc { animation: flicker .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .stage .arc, .stage .iso-line[data-flow] { animation: none; } }
+@media (max-width: 600px) { .stage .tag circle { r: 14px; } .stage .tag text { font-size: 17.5px; transform: translateY(2px); } }

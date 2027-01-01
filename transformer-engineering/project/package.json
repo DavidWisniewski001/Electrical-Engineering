@@ -1,0 +1,1 @@
+{ "name": "transformer-engineering", "private": true, "type": "module", "scripts": { "build": "node build.mjs", "test": "node tests/book-values.mjs", "test:browser": "node tests/browser.mjs desktop && node tests/browser.mjs phone" } }

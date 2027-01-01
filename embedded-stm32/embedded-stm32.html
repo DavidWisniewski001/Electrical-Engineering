@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a microcontroller</title>
+<link rel="icon" href="data:,">
+<style>
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+:root{color-scheme:light dark;--page:#eef1ec;--sheet:#fbfcfa;--ink:#1b211d;--soft:#4f5a53;--rule:#c9d0c9;--key:#0b6a4c;--key-ink:#fff;--tint:#dcebe2;--warn:#8a3a06;--warn-bg:#fbe9da;--bad:#b3261e;--second:#8a5a00;--led:#ff3b2f;--ok:#12855c;
+  font:17px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+@media (prefers-color-scheme:dark){:root{--page:#121614;--sheet:#1a1f1c;--ink:#e6ebe7;--soft:#a5b0a9;--rule:#3a433d;--key:#58c79c;--key-ink:#08130e;--tint:#1f3a2e;--warn:#ffb98a;--warn-bg:#3a2415;--bad:#ff8a80;--second:#e3b04b;--led:#ff5b4d;--ok:#58c79c}}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--page);color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--sheet);padding:8px;z-index:2}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 56px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px 40px}
+.top{grid-column:1/-1;max-width:70ch}
+h1{font-size:2rem;line-height:1.15;margin:0 0 8px;font-weight:650;letter-spacing:-.015em}
+.top p{margin:0;color:var(--soft)}
+h2{font-size:1.7rem;line-height:1.2;margin:0 0 10px;font-weight:650;letter-spacing:-.01em;text-wrap:balance}h2:focus{outline:none}
+h3{font-size:1.06rem;margin:0 0 8px;font-weight:650}
+p{margin:0 0 10px}
+var,i{font-style:italic}
+sub,sup{line-height:0;font-size:.75em}
+#menu{align-self:start;position:sticky;top:20px}
+#menu summary{display:none}
+#nav ol{margin:0;padding:0;list-style:none;counter-reset:n}
+#nav li{counter-increment:n}
+#nav a{display:flex;gap:10px;padding:8px 10px;color:var(--ink);text-decoration:none;border-radius:4px;font-size:.95rem;line-height:1.35}
+#nav a::before{content:counter(n);width:1.3em;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+#nav a:hover{background:var(--tint)}
+#nav a[aria-current]{background:var(--key);color:var(--key-ink)}#nav a[aria-current]::before{color:inherit}
+main{min-width:0}
+main>section{margin-top:30px}
+.lead{max-width:68ch;font-size:1.06rem}
+.ref,.small{color:var(--soft);font-size:.88rem;max-width:76ch}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.quiz legend{max-width:68ch;margin-bottom:8px}
+.quiz label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:4px;max-width:60ch;cursor:pointer}
+.quiz label:hover{background:var(--tint)}
+.quiz input{margin:.32em 0 0;accent-color:var(--key);width:17px;height:17px;flex:none}
+.feedback{min-height:1.6em;margin:6px 0 0 12px;max-width:66ch}
+.feedback[data-ok="1"]{color:var(--ok)}.feedback[data-ok="0"]{color:var(--warn)}
+.bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);background:var(--sheet);border-radius:6px}
+.view{padding:18px 20px 20px;min-width:0}
+.panel{padding:20px 22px 22px;border-left:1px solid var(--rule);min-width:0}
+#cause{font-size:.93rem;margin:6px 0 8px;min-height:4.7em;color:var(--soft)}
+#cause span{display:inline-block;margin-right:14px}
+#cause b{color:var(--ink);font-weight:650}#cause b.up::before{content:"▲ "}#cause b.down::before{content:"▼ "}
+#limit{background:var(--warn-bg);color:var(--warn);padding:9px 12px;border-radius:4px;font-size:.93rem}
+#limit[hidden]{display:none}
+.control{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin-bottom:12px}
+.control label,.control legend{font-size:.95rem}
+.control var{color:var(--soft);font-size:.86rem;margin-left:4px;font-style:normal}
+.control input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--key)}
+.num{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--soft)}
+.num input,select{font:inherit;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--page);border:1px solid var(--rule);border-radius:4px;padding:4px 8px;min-height:34px}
+.num input{width:5.6em;text-align:right;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{display:none}
+select{max-width:100%}
+.seg{display:block}.seg legend{margin-bottom:5px}
+.seg>div{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg label{flex:1;position:relative;text-align:center;cursor:pointer}
+.seg label+label{border-left:1px solid var(--rule)}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;height:100%;padding:6px 5px;font-size:.88rem;line-height:1.2;min-height:36px}
+.seg input:checked+span{background:var(--key);color:var(--key-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--second);outline-offset:-3px}
+:focus-visible{outline:3px solid var(--second);outline-offset:2px}
+button{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:4px;padding:6px 12px;min-height:38px;cursor:pointer}
+button:hover{background:var(--tint)}
+.actions,.presets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.presets span{flex-basis:100%;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.35}
+th{text-align:left;font-weight:400}thead th{color:var(--soft);font-size:.85rem;padding-bottom:5px}
+tbody tr{border-top:1px solid var(--rule)}
+td,tbody th{padding:7px 0;vertical-align:top}td,thead th+th{text-align:right;padding-left:12px;font-variant-numeric:tabular-nums}
+td{white-space:nowrap}[data-out=got] td,[data-out=code] td,[data-out=trial] td{white-space:normal}.now{font-weight:650}.was{color:var(--soft)}
+.moved .now{color:var(--key)}
+.plot{margin:14px 0 0}
+.plot svg{display:block;width:100%;height:auto}
+.plot text{font-size:12px;fill:var(--soft)}
+.plot path{fill:none}
+.grid{stroke:var(--rule);stroke-width:.7}.axis{stroke:var(--soft)}
+.mark{stroke:var(--second);stroke-width:1.5;stroke-dasharray:6 4}
+.s0{stroke:var(--key);stroke-width:2.2;stroke-linejoin:round;fill:none}.s1{stroke:var(--second);stroke-width:2.2;fill:none}.s2{stroke:var(--soft);stroke-width:1.4;stroke-dasharray:3 3;fill:none}
+.dot{fill:var(--sheet);stroke:var(--key);stroke-width:2.4}.dot.wrong{stroke:var(--bad);fill:var(--bad)}
+figcaption{font-size:.88rem;color:var(--soft)}
+.keys{display:inline-flex;flex-wrap:wrap;gap:2px 14px;margin-left:8px}.keys svg{display:inline;width:22px;margin-right:5px;vertical-align:middle}
+.explain{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px}
+.eq{font-size:1.1rem;padding:10px 0;border-block:1px solid var(--rule)}
+dl{margin:0;font-size:.93rem}dl div{display:grid;grid-template-columns:5.2em 1fr;gap:8px;padding:3px 0}dt{font-weight:650}dd{margin:0;color:var(--soft)}
+#steps{margin:0 0 10px;padding-left:1.3em}#steps li{margin-bottom:7px;overflow-wrap:anywhere}
+.caution{border-top:1px solid var(--rule);padding-top:10px;color:var(--warn)}
+.differs p{max-width:76ch}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule)}
+.foot nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--key);padding:8px 0}
+.about{grid-column:2;font-size:.88rem;color:var(--soft);max-width:76ch}
+/* figure */
+.iso.figure{--anatomy-paper:var(--sheet);--anatomy-ease:ease;--anatomy-weight:.75px;--anatomy-mono:ui-monospace,Consolas,monospace;--anatomy-face:#fff;--anatomy-top:#fff;--anatomy-shade-0:#d3d8d3;--anatomy-shade-1:#dee2de;--anatomy-shade-2:#e8ebe7;--anatomy-shade-3:#f1f3f0;--anatomy-lit-top:#d6efe2;--anatomy-lit-shade:#b4dcc8;--anatomy-hi:#2a312d;--anatomy-mid:#7d8780;--anatomy-lo:#a5ada7;--anatomy-faint:#cdd3ce;--anatomy-lit:#0b6a4c;--anatomy-halo:#7f8a82;--anatomy-halo-opacity:.3;--anatomy-dot:#2f3632;margin:0 -8px}
+@media (prefers-color-scheme:dark){.iso.figure{--anatomy-face:#262d29;--anatomy-top:#28302b;--anatomy-shade-0:#141816;--anatomy-shade-1:#191e1b;--anatomy-shade-2:#1e2421;--anatomy-shade-3:#232a26;--anatomy-lit-top:#2c5f49;--anatomy-lit-shade:#1d4434;--anatomy-hi:#d5ddd8;--anatomy-mid:#7c8881;--anatomy-lo:#57615b;--anatomy-faint:#3b443f;--anatomy-lit:#58c79c;--anatomy-halo:#000;--anatomy-halo-opacity:.7;--anatomy-dot:#dfe6e1}}
+.iso .iso-face-text{font-weight:600}
+.tag path{fill:none;stroke:var(--soft);stroke-width:.8}.tag circle{fill:var(--ink)}
+.tag text{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:3.5px;stroke-linejoin:round}
+.gr0{stop-color:var(--led);stop-opacity:.75}.gr1{stop-color:var(--led);stop-opacity:0}.gg0{stop-color:var(--ok);stop-opacity:.6}.gg1{stop-color:var(--ok);stop-opacity:0}
+.glow{pointer-events:none}
+.led-red>.iso-top,.led-red>.iso-shade{fill:var(--led)}.led-red>.iso-shade[data-shade="0"],.led-red>.iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--led) 78%,#400)}
+.led-on>.iso-top,.led-on>.iso-shade{fill:var(--ok)}
+.blink.dark .glow{opacity:0}.blink.dark .led-red>.iso-top{fill:var(--anatomy-top)}.blink.dark .led-red>.iso-shade{fill:var(--anatomy-shade-2)}
+.bad>.iso-top,.bad>.iso-shade,.hot>.iso-top,.hot>.iso-shade{fill:color-mix(in srgb,var(--bad) 45%,var(--sheet))}.bad>.iso-edge{stroke:var(--bad)}
+.wait>.iso-top{fill:color-mix(in srgb,var(--second) 30%,var(--sheet))}.wait>.iso-shade{fill:color-mix(in srgb,var(--second) 42%,var(--sheet))}
+.frame-bit>.iso-top{fill:var(--anatomy-shade-2)}
+.glass{fill:var(--anatomy-shade-1);stroke:var(--anatomy-mid);stroke-width:.7}
+.needle{stroke-width:2.2!important}
+@media (max-width:860px){.bench{display:flex;flex-direction:column}.view{display:contents}.iso.figure{position:sticky;top:0;z-index:1;background:var(--sheet);margin:0;padding:4px 8px;border-radius:6px 6px 0 0;border-bottom:1px solid var(--rule)}.iso.figure svg{max-height:44vh}#cause,#limit{margin:10px 14px 0}#cause{order:1;min-height:6.2em}#limit{order:2}.panel{order:3;border-left:0}.plot{order:4;margin:0 14px 18px}}
+@media (max-width:999px){.wrap{grid-template-columns:minmax(0,1fr);gap:18px}.about{grid-column:1}#menu{position:static;background:var(--sheet);border-radius:4px}#menu summary{display:list-item;list-style-position:inside;padding:11px 14px;cursor:pointer}#nav{padding:0 6px 8px}#nav a{padding:11px 10px}}
+@media (max-width:760px){.explain{grid-template-columns:1fr;gap:26px}}
+@media (max-width:560px){.wrap{padding:18px 14px 40px}h1{font-size:1.65rem}h2{font-size:1.42rem}.panel{padding:16px 14px}.tag text{font-size:15.5px}.plot text{font-size:16px}.num input,select{min-height:44px;font-size:16px}.control input[type=range]{height:36px}.seg span{min-height:44px}button{min-height:44px}.eq{font-size:1rem;overflow-wrap:anywhere}.keys{margin-left:0}}
+
+</style>
+</head>
+<body>
+<a class="skip" id="skip" href="#main"></a>
+<div class="wrap">
+<header class="top"><h1 id="title"></h1><p id="intro"></p></header>
+<details id="menu"><summary></summary><nav id="nav"></nav></details>
+<main id="main"><noscript>This lesson needs JavaScript.</noscript></main>
+<footer class="about"><p id="book"></p><p id="safety"></p></footer>
+</div>
+<script>
+'use strict';
+/* Drawing kit: anatomy, MIT licence. */
+const KIT = (() => {
+
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return { AZIMUTH, ELEVATION, ISO_CSS, SHADES, axisVector, boxCorners, cameraOf, circleRing, coil, corners, cylinder, depthOf, dotGrid, dotsSvg, extrude, faceTextSvg, fadeLineSvg, fadedSvg, figureSvg, fitProjection, groupSvg, haloOf, holdStill, insetPlan, iso, joinPaths, knurl, lineOnTop, lineSvg, onTop, pageHtml, pathOf, planOutline, plateHtml, pointsAt, radialTicks, ring, ringOf, ringSeam, rise, roundedPlan, screenRise, segment, sideArc, sideMatrix, sideRing, sideSeam, sideTicks, slabOf, solidSvg, topMatrix, topTicks, towardViewer, translateAlong, wireSvg };
+})();
+const MODEL = (() => {
+
+// Every formula in the lesson, as plain functions: inputs in, all outputs out.
+// References are to chapters and sections of the book; it is an EPUB with no printed pages.
+
+const VDD = 3.3;
+
+// ---------- 1. Output pin (Chapter 5, "GPIO Pin Hardware" and "LED Test Demonstration") ----------
+const MODER_RESET_A = 0x0C000000, MODER_RESET_B = 0x00000280;
+const PIN_LED = 10, V_LED = 1.8, I_PIN_MAX = 25; // V_LED and the 25 mA limit are not in the book
+const modeOf = (word, pin) => Math.floor(word / 4 ** pin) % 4;
+const setMode = (word, pin, mode) => word + (mode - modeOf(word, pin)) * 4 ** pin;
+function outputPin({ pin, mode, level, r }) {
+  const word = setMode(MODER_RESET_A, pin, mode);
+  const drives = modeOf(word, PIN_LED) === 1;
+  const mA = drives && level ? (VDD - V_LED) / r * 1000 : 0;
+  return { word, drives, mA, lit: mA > 0, over: mA > I_PIN_MAX, debug: (pin === 13 || pin === 14) && mode !== 2, mW: mA * mA * r / 1000 };
+}
+
+// ---------- 2. Input pin (Chapter 5, "GPIO Pin Hardware" and "Push-Button Test Demonstration") ----------
+function inputPin({ pull, pressed, rk, cpF }) {
+  const floating = pull === 0 && !pressed;
+  const v = pressed ? 0 : pull === 1 ? VDD : pull === 2 ? 0 : null;
+  const uA = pressed && pull === 1 ? VDD / rk * 1000 : 0;
+  // time for the pull-up to charge the wire to 0.7 VDD after release: -ln(0.3) RC
+  const riseUs = pull === 1 ? -Math.log(0.3) * rk * 1e3 * cpF * 1e-12 * 1e6 : null;
+  return { v, reads: floating ? null : v > VDD / 2 ? 1 : 0, uA, riseUs, floating, lamp: floating ? null : v < VDD / 2, detects: pull === 1 };
+}
+
+// ---------- 3. Timer (Chapter 7, "Update Event Calculation") ----------
+function timer({ mhz, psc, arr }) {
+  const f = mhz * 1e6, tick = f / (psc + 1), stopped = arr === 0;
+  const rate = stopped ? 0 : tick / (arr + 1);
+  return { tick, tickUs: 1e6 / tick, rate, periodS: stopped ? null : 1 / rate, blinkS: stopped ? null : 2 / rate, stopped, clocks: (psc + 1) * (arr + 1) };
+}
+
+// ---------- 4. Interrupt (Chapter 6, "Interrupt Process", Figure 6-2) ----------
+const PUSH = 12, POP = 12;
+function interrupt({ mhz, isr, rate, loop, irq }) {
+  const wait = irq ? PUSH : loop;            // worst case, in clock cycles
+  const service = irq ? PUSH + isr + POP : isr;
+  const load = rate * service / (mhz * 1e6) * 100;
+  // polling can only take one event per pass of the loop, and the pass grows by the service time
+  const maxRate = mhz * 1e6 / (irq ? service : loop + isr);
+  return { wait, latencyUs: wait / mhz, service, serviceUs: service / mhz, load: Math.min(load, 100), rawLoad: load, maxRate, lost: rate > maxRate };
+}
+
+// ---------- 5. UART frame (Chapter 8, "UARTs and USARTs", "USART Configuration") ----------
+const BAUDS = [2400, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600, 2000000, 3000000];
+const PCLK1 = 32e6; // the listings set HCLK to 64 MHz and divide APB1 by 2
+function uart({ baud, byte, parity, stop, err }) {
+  const data = Array.from({ length: 8 }, (_, i) => byte >> i & 1);
+  const ones = data.reduce((a, b) => a + b, 0);
+  const bits = [0, ...data, ...(parity ? [parity === 1 ? ones % 2 : 1 - ones % 2] : []), ...Array(stop).fill(1)];
+  const n = bits.length;
+  const samples = bits.map((_, i) => (i + 0.5) / (1 + err / 100));       // in sender bit times; a fast receiver samples early
+  const seen = samples.map(t => t >= n ? 1 : bits[Math.floor(t)]);
+  const got = seen.slice(1, 9).reduce((a, b, i) => a + b * 2 ** i, 0);
+  const gotOnes = seen.slice(1, 9).reduce((a, b) => a + b, 0);
+  const parityBad = parity > 0 && seen[9] !== (parity === 1 ? gotOnes % 2 : 1 - gotOnes % 2);
+  const last = 9 + (parity ? 1 : 0);                                      // first stop bit, the last one checked
+  const framing = seen[last] !== 1 || seen[0] !== 0;
+  const brr = Math.round(PCLK1 / baud), real = PCLK1 / brr;
+  return { bits, n, samples, seen, got, framing, parityBad, ok: got === byte && !framing && !parityBad, last,
+    bitUs: 1e6 / baud, frameUs: n * 1e6 / baud, bytesPerS: baud / n, efficiency: 800 / n,
+    drift: Math.abs(samples[last] - (last + 0.5)), brr, real, baudErr: (real / baud - 1) * 100, needs8: brr < 16,
+    limitSlow: 100 * ((last + 0.5) / (last + 1) - 1), limitFast: 100 * ((last + 0.5) / last - 1) };
+}
+
+// ---------- 6. Three buses (Chapter 1, "Bit Serial Ports"; message length from Chapter 9) ----------
+function buses({ bytes, baud, i2ck, spiM, rk, cpF }) {
+  const uartBits = bytes * 10, i2cBits = 2 + 9 * (bytes + 1), spiBits = bytes * 8;
+  const uartUs = uartBits / baud * 1e6, i2cUs = i2cBits / i2ck * 1e3, spiUs = spiBits / spiM;
+  const riseNs = Math.log(0.7 / 0.3) * rk * cpF;                          // kohm x pF = ns, 0.3 to 0.7 VDD
+  const riseMax = i2ck <= 100 ? 1000 : i2ck <= 400 ? 300 : 120;
+  return { uartBits, i2cBits, spiBits, uartUs, i2cUs, spiUs, riseNs, riseMax, edgesOk: riseNs <= riseMax,
+    sinkMA: (VDD - 0.4) / rk, uartEff: 80, i2cEff: 800 * bytes / i2cBits, ratio: uartUs / spiUs };
+}
+
+// ---------- 7. Successive approximation (Chapter 9, "ADC Functions") ----------
+const PROC = { 12: 12, 10: 11, 8: 9, 6: 7 };                       // processing cycles stated under SamplingTime
+const SAMPLE_CYCLES = [1.5, 3, 15, 28, 56, 84, 112, 144, 480];
+function sar({ vin, vref, bits, cycles, adcMHz = 64 }) {
+  const trials = []; let code = 0;
+  for (let k = bits - 1; k >= 0; k--) {
+    const tryCode = code + 2 ** k, vdac = tryCode * vref / 2 ** bits, keep = vin >= vdac;
+    if (keep) code = tryCode;
+    trials.push({ bit: k, tryCode, vdac, keep, code, held: code * vref / 2 ** bits });
+  }
+  const lsb = vref / 2 ** bits, back = code * lsb, proc = PROC[bits] ?? null;
+  return { trials, code, lsbMV: lsb * 1000, back, errMV: (vin - back) * 1000, saturated: vin >= vref,
+    totalCycles: proc === null ? null : proc + cycles, timeUs: proc === null ? null : (proc + cycles) / adcMHz,
+    ksps: proc === null ? null : adcMHz * 1000 / (proc + cycles) };
+}
+
+// ---------- 8. TMP36 and averaging (Chapter 9, "ADC Demonstration", Figure 9-10) ----------
+const READINGS_F = [72.32, 74.12, 74.84, 72.50, 74.12, 71.60, 73.58, 73.94, 74.30, 73.76, 75.02, 69.98, 73.40, 74.30, 72.14];
+const fToC = f => (f - 32) * 5 / 9, cToF = c => 9 * c / 5 + 32;
+const mvToC = mv => (mv - 500) / 10, cToMv = c => 10 * c + 500;
+const MEAN_C = READINGS_F.reduce((a, f) => a + fToC(f), 0) / READINGS_F.length;
+const JITTER_C = READINGS_F.map(f => fToC(f) - MEAN_C);            // the scatter the book's own sensor showed
+const SCALE_TRUE = 3300 / 4096, SCALE_BOOK = 0.452;
+const sd = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length); };
+const STEP_AT = 7;
+function temperature({ t, window, scale, jump }) {
+  const k = scale ? SCALE_BOOK : SCALE_TRUE;
+  const truth = JITTER_C.map((_, i) => t + (jump && i >= STEP_AT ? 5 : 0));
+  const codes = truth.map((c, i) => Math.max(0, Math.min(4095, Math.floor(cToMv(c + JITTER_C[i]) / SCALE_TRUE))));
+  const raw = codes.map(c => mvToC(c * k));
+  const avg = raw.map((_, i) => { const a = raw.slice(Math.max(0, i - window + 1), i + 1); return a.reduce((x, y) => x + y, 0) / a.length; });
+  const full = avg.slice(window - 1);                                     // only averages over a full window
+  return { truth, codes, raw, avg, mv: cToMv(t), code: Math.floor(cToMv(t) / SCALE_TRUE), shown: mvToC(Math.floor(cToMv(t) / SCALE_TRUE) * k),
+    spreadRaw: Math.max(...raw) - Math.min(...raw), spreadAvg: Math.max(...full) - Math.min(...full), sdRaw: sd(raw), sdAvg: sd(full),
+    last: avg[avg.length - 1], lagS: (window - 1) / 2, k, stepC: k / 10, hot: t > 125 };
+}
+
+// ---------- 9. PWM and servo (Chapter 10, Demonstrations One and Four) ----------
+const F_TIM = 64e6;
+function pwm({ psc, arr, ccr, mode }) {
+  const tickUs = (psc + 1) / F_TIM * 1e6, total = arr + 1;
+  const high = mode === 1 ? Math.min(ccr, total) : Math.max(total - ccr, 0);
+  const periodMs = tickUs * total / 1000, highMs = tickUs * high / 1000;
+  const ask = (highMs - 1.5) * 120;                                       // Table 10-2: 1.0, 1.5, 2.0 ms give -60, 0, +60 degrees
+  const servoOk = periodMs >= 15 && periodMs <= 25;
+  return { tickUs, periodMs, hz: 1000 / periodMs, highMs, duty: high / total * 100, high, ask, angle: Math.max(-60, Math.min(60, ask)),
+    beyond: Math.abs(ask) > 60 + 3, stepDeg: tickUs / 1000 * 120, servoOk, avgV: VDD * high / total };
+}
+
+// ---------- 10. DAC sine (Chapter 11, "DAC Principles" and Demonstration Three) ----------
+const PERIOD_MIN = 105;                                            // the lowest TIM6 period that worked for the book
+const dacOut = (value, bits, vref = VDD) => vref * value / 2 ** bits;
+function sineTable(n, bits) {
+  const full = 2 ** bits;
+  return Array.from({ length: n }, (_, i) => Math.min(full - 1, Math.max(0, Math.round((Math.sin(i * 2 * Math.PI / n) + 1) * full / 2))));
+}
+function dacSine({ bits, n, arr, dma, body }) {
+  const table = sineTable(n, bits), rate = F_TIM / (arr + 1), hz = rate / n;
+  const cycles = dma ? 0 : PUSH + body + POP;
+  const load = rate * cycles / F_TIM * 100;
+  let jump = 0; for (let i = 0; i < n; i++) jump = Math.max(jump, Math.abs(table[i] - table[(i + 1) % n]));
+  return { table, volts: table.map(v => dacOut(v, bits)), rate, hz, periodMs: 1000 / hz, stepMV: VDD * 1000 / 2 ** bits, jumpMV: jump * VDD * 1000 / 2 ** bits,
+    load: Math.min(load, 100), rawLoad: load, late: load > 100, tooFast: arr < PERIOD_MIN, sampleUs: 1e6 / rate };
+}
+
+return { BAUDS, F_TIM, I_PIN_MAX, JITTER_C, MODER_RESET_A, MODER_RESET_B, PCLK1, PERIOD_MIN, PIN_LED, POP, PROC, PUSH, READINGS_F, SAMPLE_CYCLES, SCALE_BOOK, SCALE_TRUE, STEP_AT, VDD, V_LED, buses, cToF, cToMv, dacOut, dacSine, fToC, inputPin, interrupt, modeOf, mvToC, outputPin, pwm, sar, setMode, sineTable, temperature, timer, uart };
+})();
+const TEXT = (() => {
+
+// All wording, in one object, so another language can replace it without touching the logic.
+const n = (x, s = 4) => { if (x === null || x === undefined) return 'none'; if (x === 0) return '0'; const a = Math.abs(x); if (a >= 1e7 || a < 1e-3) return x.toPrecision(3).replace(/e([+-])(\d+)/, (_, g, e) => ` × 10${(g === '-' ? '−' : '') + e}`.replace(/10(−?\d+)/, '10<sup>$1</sup>')); return Number(x.toPrecision(s)).toLocaleString('en-US', { maximumFractionDigits: 6 }).replace('-', '−'); };
+const time = us => us === null ? 'never' : us >= 1e6 ? n(us / 1e6) + ' s' : us >= 1000 ? n(us / 1000) + ' ms' : us >= 1 ? n(us) + ' µs' : n(us * 1000) + ' ns';
+const freq = hz => hz >= 1e6 ? n(hz / 1e6) + ' MHz' : hz >= 1000 ? n(hz / 1000) + ' kHz' : n(hz) + ' Hz';
+const hex = w => { const s = w.toString(16).toUpperCase().padStart(8, '0'); return '0x' + s.slice(0, 4) + ' ' + s.slice(4); };
+const bin = (v, w) => v.toString(2).padStart(w, '0');
+const fmt = { n, time, freq, hex, bin };
+const MODES = ['input', 'output', 'alternate function', 'analog'];
+
+const T = {
+  title: 'Inside a microcontroller',
+  intro: 'Ten problems on how an STM32 chip behaves: its pins, timers, interrupts, serial lines, converters and DMA. You need no board and no tools. Guess first, then move a control and watch the parts respond.',
+  book: 'Problems from Donald Norris, <cite>Programming with STM32: Getting Started with the Nucleo Board and C/C++</cite> (McGraw-Hill Education, 2018), restated in new words. References give the chapter and the section or demonstration title, because the electronic edition has no printed page numbers.',
+  safety: 'This lesson is for learning. Before you wire a real board, check the current and voltage limits in its data sheet.',
+  ui: {
+    problems: 'Problems', where: 'In the book', predict: 'Predict', setup: 'Change it', reset: 'Reset to the starting values', now: 'Now', start: 'At the start', quantity: 'Quantity',
+    theory: 'What you just saw', worked: 'With your numbers', differs: 'Where the book differs', check: 'Check', next: 'Next', prev: 'Previous', right: 'Correct.', wrong: 'Not quite.',
+    up: 'up', down: 'down', same: 'No change', idle: 'Move a control. This line will say what changed.', limit: 'Limit', presets: 'Settings from the book', on: 'On', off: 'Off', pause: 'Pause the timer', play: 'Run the timer', slowed: 'Drawn slower than it runs.', menu: 'All ten problems', noScript: 'This lesson needs JavaScript.', skip: 'Skip to the problem', changed: (a, b) => `${a}: ${b}.`, plot: 'Plot',
+  },
+  fig: { led: 'LED on PA10', resistor: 'series resistor', board: 'microcontroller board', moder: 'mode register', button: 'push button', pullup: 'pull-up', pulldown: 'pull-down', reads: 'pin reads', volts: 'pin voltage, V', lamp: 'LED', clock: 'clock', prescaler: 'prescaler', counter: 'counter',
+    seg: { main: 'main', wait: 'rest of loop', push: '', isr: 'handler', pop: '' }, event: 'event', stack: 'eight saved registers', push: 'save, 12', pop: 'restore, 12', wait: 'waiting', isr: 'handler', sender: 'sender', receiver: 'receiver', start: 'start bit', sampler: 'receiver samples here',
+    master: 'controller', devices: 'three devices', time: 'time to send', trays: ['rejected', 'to try', 'kept'], vin: 'input', vdac: 'trial level', comparator: 'comparator', register: 'register', sensor: 'sensor', raw: 'single readings', avg: 'moving average', servo: 'servo', supply: 'separate supply', pulse: 'pulse (strip is one period)', bypass: 'DMA channel', memory: 'sine table', dac: 'to pin PA4', load: 'CPU load', wave: 'one cycle out' },
+  problems: [
+  { id: 'output-pin', nav: 'Output pin', title: 'Which two bits turn on the LED?', ref: 'Chapter 5, “GPIO Pin Hardware” and “LED Test Demonstration”; Figures 5-6, 5-7 and 5-11', kind: 'Register codes and reset value are the book’s. The LED current is based on the project.',
+    problem: 'An LED and a 330 Ω resistor hang between pin PA10 and ground. After reset, port A’s mode register holds 0x0C00 0000. Each pin owns two bits of that register: 00 input, 01 output, 10 alternate function, 11 analog. What must change before the program can light the LED?',
+    predict: { q: 'The output level is already set to high, but PA10 is still an input. Is the LED lit?', a: [['Yes, the level is high', 0, 'The level only reaches the pin when the output driver is connected. An input pin does not drive.'], ['No, the pin does not drive', 1, 'The output level waits in its own register. Nothing reaches the LED until the two mode bits are 01.'], ['Dimly', 0, 'An input pin supplies almost no current, so there is no glow to see.']] },
+    controls: { pin: ['Pin to set up', 'pin'], mode: ['Mode', 'MODER'], level: ['Output level', 'ODR'], r: ['Series resistor', 'R'] }, options: { mode: ['00 input', '01 output', '10 alternate', '11 analog'], level: ['low', 'high'] },
+    outputs: { word: 'Mode register', drives: 'PA10 drives the pin', mA: 'LED current', mW: 'Heat in the resistor' },
+    limit: (i, o) => o.over ? 'More than 25 mA. That is the maximum the data sheet of this chip family allows for one pin. On a real board the pin could be damaged.' : o.debug ? `PA${i.pin} is one of the two pins the debugger uses (the book’s main.h lists PA13 and PA14). Change its mode in a real program and the debugger loses its connection.` : i.pin !== 10 ? `You are setting up PA${i.pin}, but the LED is wired to PA10.` : '',
+    theory: 'Every pin has its own pair of bits in the <strong>mode register</strong>, MODER. The pair for pin <i>p</i> starts at bit 2<i>p</i>. To change one pin, clear its pair, then write the new code. The other thirty bits must stay as they were. Once the pin drives, Ohm’s law sets the LED current: the resistor takes whatever voltage the LED does not.',
+    eq: 'bits 2p + 1 and 2p of MODER = mode code &nbsp; and &nbsp; I = (3.3 V − V<sub>LED</sub>) / R', symbols: [['p', 'pin number, 0 to 15'], ['MODER', 'port A’s mode register, 32 bits'], ['V<sub>LED</sub>', 'voltage across the lit LED, taken as 1.8 V for a red one (added, not from the book)'], ['R', 'series resistor'], ['I', 'current through the pin, the LED and the resistor']],
+    worked: (i, o) => [`Pin ${i.pin} owns bits ${2 * i.pin + 1} and ${2 * i.pin}.`, `Write ${bin(i.mode, 2)} (${MODES[i.mode]}) into that pair: the register becomes ${hex(o.word)}.`, o.drives ? i.level ? `PA10 drives high, so I = (3.3 − 1.8) / ${n(i.r)} = ${n(o.mA)} mA.` : 'PA10 drives low. Both ends of the LED circuit are near 0 V, so no current flows.' : 'PA10 is not an output, so no current flows.'],
+    check: { q: 'You store 0x0010 0000 in the whole register instead of changing only PA10’s pair. The LED works. What else happened?', a: [['Nothing else', 0, 'The other thirty bits were overwritten with zeros.'], ['PA13’s bits changed from 11 to 00', 1, 'The reset value has a pair set for PA13. Writing the whole word erased it. That is why code clears and sets one pair.'], ['PA10 became analog', 0, 'Bits 21 and 20 are 01, which is output.']] },
+    recap: 'A pin does nothing until its mode bits connect a driver to it.', bridge: 'Next, the same pin in the other direction: reading a button.', plot: 'LED current against resistor value. The upper line is the 25 mA pin limit.', px: 'Series resistor, Ω', py: 'Current, mA',
+    alt: 'A bench with the microcontroller board, a breadboard carrying a resistor and an LED, and a row of 32 levers for the bits of the mode register.' },
+
+  { id: 'input-pin', nav: 'Input pin', title: 'What does a pin read when nothing is connected?', ref: 'Chapter 5, “GPIO Pin Hardware” and “Push-Button Test Demonstration”', kind: 'Based on the project. The book gives the high and low states. The resistor and capacitance values are added.',
+    problem: 'The board’s blue button sits between pin PC13 and ground, and the pin is always pulled up toward 3.3 V. The program lights an LED on PA10 whenever the pin reads low. What would the pin read without the pull-up?',
+    predict: { q: 'With the pull-up in place, what does the pin read while you hold the button down?', a: [['1, because it is active', 0, 'The button connects the pin to ground, so the voltage falls.'], ['0, because the button shorts it to ground', 1, 'The pull-up is weak and the button is a direct path, so ground wins. Pressed means low.'], ['It flickers between 0 and 1', 0, 'Contacts can bounce for a few milliseconds, but a held button is a steady short to ground.']] },
+    controls: { pressed: ['Button', 'B1'], pull: ['Pull resistor', 'PUPDR'], rk: ['Resistor value', 'R'], cpF: ['Wire and pin capacitance', 'C'] }, options: { pressed: ['released', 'pressed'], pull: ['none', 'pull-up', 'pull-down'] },
+    outputs: { v: 'Pin voltage', reads: 'Pin reads', lamp: 'LED', uA: 'Current through the pull-up', riseUs: 'Time to read high after release' },
+    limit: (i, o) => o.floating ? 'The pin is floating. Nothing sets its voltage, so noise, a finger or a nearby wire decides whether it reads 0 or 1. The drawing shows no level because there is none to trust.' : i.pull === 2 ? 'A pull-down holds the pin at ground, and the button also connects it to ground. The program can never see a press.' : '',
+    theory: 'An input takes almost no current, so it cannot set its own voltage. A <strong>pull-up</strong> resistor gives it a default of 1, and the button overrides it with 0. The resistor has to be large enough to waste little current while pressed. It also has to be small enough to recharge the wire quickly after release.',
+    eq: 'I = 3.3 V / R &nbsp; and &nbsp; t = −ln(0.3) × R × C', symbols: [['R', 'pull-up resistor; 40 kΩ is typical inside this chip family (added)'], ['C', 'capacitance of the pin and its wire (added)'], ['t', 'time from release until the pin passes 70% of 3.3 V, the usual level for a sure 1']],
+    worked: (i, o) => o.floating ? ['No resistor and an open button: there is no path to 3.3 V or to ground.', 'The voltage cannot be calculated.'] : [i.pressed ? 'The button connects the pin straight to ground: 0 V.' : i.pull === 1 ? 'No current flows in the pull-up, so it drops no voltage: the pin sits at 3.3 V.' : 'The pull-down holds the pin at 0 V.', o.uA ? `While pressed, the pull-up passes 3.3 V / ${n(i.rk)} kΩ = ${n(o.uA)} µA.` : 'The pull resistor carries no current now.', o.riseUs !== null ? `After release: t = 1.204 × ${n(i.rk)} kΩ × ${n(i.cpF)} pF = ${time(o.riseUs)}.` : 'With no pull-up, nothing brings the pin back to 3.3 V.', `The program lights the LED on a low reading, so the LED is ${o.lamp ? 'on' : 'off'}.`],
+    check: { q: 'A battery device has a button that is held down for hours. How do you save power?', a: [['Use a larger pull-up', 1, 'The current while pressed is 3.3 V / R. Twice the resistance halves the drain. The pin recovers more slowly, which hardly matters for a button.'], ['Use a smaller pull-up', 0, 'A smaller resistor passes more current while the button is down.'], ['Remove the pull-up', 0, 'Then the released pin floats and its reading means nothing.']] },
+    recap: 'An input needs something to set its idle level.', bridge: 'The LED can now be switched by hand. Next, a timer switches it.', plot: 'Pin voltage after the button is released. The upper line is 70% of 3.3 V.', px: 'Time after release, µs', py: 'Pin voltage, V',
+    alt: 'Three metal rails for 3.3 volts, the pin and ground. A push button joins the pin rail to ground, a resistor can join the pin rail to 3.3 volts or to ground, and a column shows the pin voltage.' },
+
+  { id: 'timer', nav: 'Timer', title: 'How do two registers make one second?', ref: 'Chapter 7, “Update Event Calculation” and the polled and interrupt-driven blink demonstrations', kind: 'Book answer: 1.0 s.',
+    problem: 'A timer’s clock runs at 80 MHz, far too fast to blink an LED. A prescaler divides the clock, then a counter counts the slower ticks and starts again at a set number. The book uses a prescaler of 39,999 and a period of 1,999. How often does the counter restart?',
+    predict: { q: 'You change the period register from 1,999 to 999. What happens to the time between restarts?', a: [['It halves', 1, 'The counter now needs 1,000 ticks instead of 2,000, and each tick lasts as long as before.'], ['It doubles', 0, 'A smaller target is reached sooner.'], ['Each tick gets shorter', 0, 'The tick length comes from the prescaler, which you did not touch.']] },
+    controls: { mhz: ['Timer clock', 'f'], psc: ['Prescaler register', 'PSC'], arr: ['Period register', 'ARR'] }, presets: ['Sample calculation', 'Polled demonstration', 'Interrupt demonstration'],
+    outputs: { tick: 'Counter clock', tickUs: 'One tick', periodS: 'Time between restarts', rate: 'Restarts per second', blinkS: 'Full blink, LED toggled each restart' },
+    limit: (i, o) => o.stopped ? 'A period of 0 stops the timer. The book says so too.' : '',
+    theory: 'Both registers count from zero, so each divides by one more than the number stored. A prescaler of 39,999 divides by 40,000. A counter that runs from 0 to 1,999 passes through 2,000 values. Multiply the two and you have the number of clock pulses between restarts, which are called <strong>update events</strong>.',
+    eq: 'T = (PSC + 1) × (ARR + 1) / f', symbols: [['f', 'timer clock'], ['PSC', 'number in the prescaler register, 0 to 65,535'], ['ARR', 'number in the period register, 0 to 65,535 on a 16-bit timer'], ['T', 'time between update events']],
+    worked: (i, o) => [`Counter clock: ${n(i.mhz)} MHz / (${n(i.psc, 6)} + 1) = ${freq(o.tick)}, so one tick is ${time(o.tickUs)}.`, `One pass counts ${n(i.arr, 6)} + 1 = ${n(i.arr + 1, 6)} ticks.`, o.stopped ? 'With a period of 0 the counter does not run.' : `T = ${n(i.arr + 1, 6)} × ${time(o.tickUs)} = ${time(o.periodS * 1e6)}.`],
+    differs: ['The book’s formula divides the clock by the two factors, which gives restarts per second, yet it writes the result as 1.0 s. For this example both are 1. For any other setting, turn the result over to get the time.', 'The polled demonstration stores a period of 500, which counts 501 ticks: 0.501 s, not 0.5 s. The interrupt demonstration stores 250 and blinks every 0.502 s. Storing 499 and 249 would be exact.'],
+    check: { q: 'The polled demonstration turns the LED on when it reads a count of exactly 150. Ticks last 1 ms. What if the main loop sometimes takes 3 ms?', a: [['Nothing changes', 0, 'The count can go from 149 to 152 between two reads.'], ['The LED can miss its moment', 1, 'If no read happens during count 150, the comparison never succeeds in that pass. Test for “at least 150”, or let the timer interrupt the program.'], ['The timer slows down', 0, 'The timer is separate hardware. It keeps counting whatever the program does.']] },
+    recap: 'Prescaler sets the tick. Period sets how many ticks.', bridge: 'The timer can also call the program instead of waiting to be read.', plot: 'The counter climbs one step per tick and restarts at the period.', px: 'Time', py: 'Count',
+    alt: 'A crystal drives a small gear, which turns a larger prescaler gear, which advances a counter dial with a needle. An LED changes each time the needle passes zero.' },
+
+  { id: 'interrupt', nav: 'Interrupt', title: 'How long until the handler starts?', ref: 'Chapter 6, “Interrupt Process”, Figure 6-2', kind: 'The 12 cycles are the book’s. Its time in microseconds does not follow from them.',
+    problem: 'When an interrupt arrives, the processor saves some registers, jumps to the handler, and restores them afterward. Saving takes 12 clock cycles and restoring takes 12. At 80 MHz, how long does the event wait? How does that compare with a main loop that looks for events once per pass?',
+    predict: { q: 'You make the main loop ten times longer. What happens to the delay of an interrupt?', a: [['It grows ten times', 0, 'That is what happens with polling. An interrupt does not wait for the loop to come round.'], ['It stays the same', 1, 'The hardware suspends the loop wherever it is. The delay is still 12 cycles.'], ['It gets shorter', 0, 'The loop length plays no part in it.']] },
+    controls: { irq: ['Method', ''], mhz: ['Processor clock', 'f'], isr: ['Handler length', 'N'], loop: ['Main loop length', 'L'], rate: ['Events per second', 'r'] }, options: { irq: ['polling', 'interrupt'] },
+    outputs: { latencyUs: 'Longest wait before the handler', serviceUs: 'Processor time per event', load: 'Processor load', maxRate: 'Highest event rate it can follow' },
+    limit: (i, o) => o.lost ? 'Events arrive faster than they can be handled, so some are lost.' : '',
+    theory: 'Polling finds an event only when the loop comes round, so the worst wait is one whole pass. An <strong>interrupt</strong> makes the hardware suspend the program, save its registers on the stack and start the handler. The wait is short and fixed. The price is 24 extra cycles for every event.',
+    eq: 't = 12 / f &nbsp; and &nbsp; load = r × (12 + N + 12) / f', symbols: [['f', 'processor clock'], ['N', 'cycles the handler itself takes (added)'], ['L', 'cycles in one pass of the main loop (added); with polling, t = L / f'], ['r', 'events per second (added)']],
+    worked: (i, o) => [i.irq ? `Wait: 12 cycles / ${n(i.mhz)} MHz = ${time(o.latencyUs)}.` : `Longest wait: ${n(i.loop)} cycles / ${n(i.mhz)} MHz = ${time(o.latencyUs)}.`, i.irq ? `Per event: 12 + ${n(i.isr)} + 12 = ${n(o.service)} cycles, or ${time(o.serviceUs)}.` : `Per event: ${n(i.isr)} cycles, or ${time(o.serviceUs)}. Polling saves no registers.`, `Load: ${n(i.rate, 6)} events × ${time(o.serviceUs)} = ${n(o.rawLoad)}% of each second.`],
+    differs: ['The book gives the wait as about 1.5 µs. Twelve cycles at 80 MHz are 0.15 µs, ten times shorter.', 'The text says 12 registers are saved. Figure 6-2 in the book lists eight, and eight is what this processor family saves. The 12 is the number of cycles.'],
+    check: { q: 'A handler ends with a 5 ms delay loop “to be safe”. What suffers?', a: [['Only that handler', 0, 'The interrupted program and every handler of equal or lower priority wait as well.'], ['Everything of equal or lower priority', 1, 'They all wait out the 5 ms. The book’s advice is to keep handlers short and never put a wait loop in one.'], ['Nothing, the hardware takes over', 0, 'The hardware does the saving and jumping. The delay loop still occupies the processor.']] },
+    recap: 'An interrupt’s delay does not depend on how busy the main loop is.', bridge: 'Next, two chips that share no clock at all.', plot: 'Processor load against event rate, at your clock and handler length.', px: 'Events per second', py: 'Load, %', series: ['interrupt', 'polling'],
+    alt: 'Blocks on a rail show what the processor does over time: the main program, saving registers, the handler and restoring. A flag marks the event, and eight stacked plates are the saved registers.' },
+
+  { id: 'uart', nav: 'UART frame', title: 'How far apart can two clocks drift?', ref: 'Chapter 8, “UARTs and USARTs” and “USART Configuration”; Figure 8-1 and Table 8-1', kind: 'The byte, 9600 baud and the 8-N-1 format are the book’s. The timing is based on the project.',
+    problem: 'One board sends the bits 1 0 0 1 0 1 1 0 to another at 9600 baud. No clock wire joins them. The receiver sees the line fall at the start bit, then uses its own clock to look at the middle of each bit. How wrong can its clock be before it reads the wrong byte?',
+    predict: { q: 'The receiver’s clock runs 7% fast. Which bit goes wrong first?', a: [['The first data bit', 0, 'After one and a half bits the error is only about a tenth of a bit.'], ['One near the end', 1, 'The error adds up from the start bit. Late in the frame the receiver is looking at the bit before.'], ['All of them equally', 0, 'Every frame restarts the timing at its start bit, so the first samples are always close.']] },
+    controls: { baud: ['Baud rate', 'B'], byte: ['Byte', ''], parity: ['Parity', ''], stop: ['Stop bits', ''], err: ['Receiver clock error', 'e'] }, options: { parity: ['none', 'even', 'odd'], stop: ['1', '2'] },
+    outputs: { got: 'Byte received', frameUs: 'Frame time', drift: 'Sample off center at the stop bit', bytesPerS: 'Bytes per second', real: 'Baud rate the divider gives' },
+    limit: (i, o) => (o.framing ? 'Framing error: the receiver expected the line high at the stop bit. ' : '') + (o.parityBad ? 'Parity error: the count of ones does not match. ' : '') + (!o.ok && !o.framing && !o.parityBad ? 'The byte is wrong and nothing in the frame reveals it. ' : '') + (o.needs8 ? 'With a 32 MHz serial clock this rate needs a divider below 16, so 16-times oversampling cannot make it.' : ''),
+    theory: 'A <strong>UART</strong> sends a low start bit, the data with the lowest bit first, and a high stop bit. The receiver restarts its timing at every start bit. Its error then grows through the frame. The last sample must still land inside the stop bit, which allows a total error of roughly 5% shared between both ends.',
+    eq: 't<sub>frame</sub> = n / B &nbsp; and &nbsp; sample k lands at (k + ½) / (1 + e)', symbols: [['B', 'baud rate, bits per second'], ['n', 'bits in the frame: start, data, parity and stop'], ['e', 'receiver clock error (added)'], ['k', 'bit number, with the start bit as 0']],
+    worked: (i, o) => [`Frame: 1 start + 8 data${i.parity ? ' + 1 parity' : ''} + ${i.stop} stop = ${o.n} bits. ${o.n} / ${n(i.baud, 7)} = ${time(o.frameUs)}.`, `The stop bit is sampled at ${n(o.last + .5)} / ${n(1 + i.err / 100)} = ${n(o.samples[o.last])} bit times.`, `It has to fall between ${o.last} and ${o.last + 1}, so the clock may be ${n(-o.limitSlow, 3)}% slow or ${n(o.limitFast, 3)}% fast.`, `Divider: 32 MHz / ${n(i.baud, 7)} rounds to ${n(o.brr, 6)}, which gives ${n(o.real, 6)} baud, ${n(o.baudErr, 2)}% off.`],
+    differs: ['The book draws the start and stop bits 1.5 bits long and says that is how a UART recognizes them. In the standard format, and in the setting the book’s own listing uses, both are one bit long. The receiver finds the start by the falling edge. The model uses 10 bit times, not 11.'],
+    note: 'The 32 MHz serial clock follows from the listings, which run the processor at 64 MHz and halve it for this bus.',
+    check: { q: 'Two boards each have a clock up to 3% off. Is an 8-N-1 link safe?', a: [['Yes, 3% is under 5%', 0, 'One may be 3% fast and the other 3% slow, which makes 6% between them.'], ['Not always', 1, 'In the worst case they differ by 6%, more than the frame can absorb.'], ['Yes, the stop bit fixes it', 0, 'The next start bit resets the timing, but only after the damage in this frame is done.']] },
+    recap: 'Each start bit resets the timing. The error grows until the stop bit.', bridge: 'Next, two buses that carry their own clock.', plot: 'The line during one frame, with a mark where the receiver looks.', px: 'Time, bit lengths', py: 'Line',
+    alt: 'A sending board, a receiving screen, and a row of tall and short blocks for the bits of one frame. Pins in front show where the receiver samples each bit.' },
+
+  { id: 'buses', nav: 'Three buses', title: 'Which bus sends a reading fastest?', ref: 'Chapter 1, “Bit Serial Ports”; message length from Chapter 9, “ADC Demonstration Software”', kind: 'Based on the project. The clock rates are the book’s. The bit counts follow from each protocol.',
+    problem: 'The temperature program sends 20 characters to a screen. The same 20 bytes could go by UART at 9600 baud, by I2C at 100 kHz, or by SPI at up to 25 Mbit/s. How long does each take, and what stops I2C from going as fast as SPI?',
+    predict: { q: 'You raise I2C from 100 kHz to 400 kHz and keep the same pull-up resistors. What may fail?', a: [['The data becomes longer', 0, 'The number of bits stays the same. Only their length changes.'], ['The line may not rise fast enough', 1, 'No chip drives an I2C line high. The resistor has to charge the whole wire, and at 400 kHz it has less time.'], ['Nothing', 0, 'It works only if the pull-ups are small enough for the wire.']] },
+    controls: { bytes: ['Message length', 'N'], baud: ['UART baud rate', 'B'], i2ck: ['I2C clock', ''], spiM: ['SPI clock', ''], rk: ['I2C pull-up', 'R'], cpF: ['I2C wire capacitance', 'C'] }, options: { baud: ['9,600', '115,200'], i2ck: ['100 kHz', '400 kHz', '1 MHz'] },
+    outputs: { uartUs: 'UART', i2cUs: 'I2C', spiUs: 'SPI', riseNs: 'I2C rise time', sinkMA: 'Current to pull an I2C line low' },
+    limit: (i, o) => !o.edgesOk ? `The I2C line needs ${n(o.riseNs, 3)} ns to rise and the bus allows ${o.riseMax} ns. Use a smaller pull-up or a shorter wire.` : o.sinkMA > 3 ? 'The pull-up asks a chip to sink more than 3 mA, the usual I2C limit. Use a larger one.' : '',
+    theory: 'A UART adds a start and a stop bit to each byte. <strong>I2C</strong> adds an acknowledge bit to each byte and spends one extra byte on the address, because all devices share two wires. <strong>SPI</strong> adds nothing, but needs a clock wire, two data wires and one select wire per device. On I2C, resistors pull the lines up, so the wire’s capacitance limits the speed.',
+    eq: 'UART: 10N / B &nbsp;&nbsp; I2C: (9(N + 1) + 2) / f &nbsp;&nbsp; SPI: 8N / f &nbsp;&nbsp; rise = 0.847 × R × C', symbols: [['N', 'bytes in the message'], ['f', 'clock of that bus'], ['R', 'pull-up resistor (added)'], ['C', 'capacitance of the wire and all devices (added)'], ['rise', 'time from 30% to 70% of the supply. The I2C standard allows 1000, 300 and 120 ns at the three clock rates (added)']],
+    worked: (i, o) => [`UART: 10 × ${i.bytes} = ${n(o.uartBits)} bits at ${n(i.baud, 6)} baud take ${time(o.uartUs)}.`, `I2C: 9 × (${i.bytes} + 1) + 2 = ${n(o.i2cBits)} clocks at ${n(i.i2ck)} kHz take ${time(o.i2cUs)}.`, `SPI: 8 × ${i.bytes} = ${n(o.spiBits)} bits at ${n(i.spiM)} MHz take ${time(o.spiUs)}.`, `I2C rise time: 0.847 × ${n(i.rk)} kΩ × ${n(i.cpF)} pF = ${n(o.riseNs)} ns. Allowed: ${o.riseMax} ns.`],
+    differs: ['The book calls 1 MHz nonstandard for I2C. The current I2C specification includes 1 MHz as Fast-mode Plus, with stronger drivers.'],
+    check: { q: 'You need to connect six slow temperature sensors with as few wires as possible. Which bus?', a: [['SPI', 0, 'SPI needs three shared wires and six select wires, nine in all.'], ['I2C', 1, 'All six share two signal wires and answer to their own addresses. The slower speed is plenty for temperature.'], ['UART', 0, 'A UART joins two devices. Six sensors would need six of them.']] },
+    recap: 'Fewer wires cost extra bits and slower edges.', bridge: 'The bytes to send have to come from somewhere. Next, measuring a voltage.', plot: 'An I2C line rising after a chip lets go. The two lines mark 30% and 70% of the supply.', px: 'Time, ns', py: 'Line voltage, V',
+    alt: 'Three lanes for UART, I2C and SPI on a bench. The length of the block in each lane is the time to send the message, on a scale where each large tick is ten times longer.' },
+
+  { id: 'adc', nav: 'ADC', title: 'How does a chip weigh a voltage?', ref: 'Chapter 9, “ADC Functions”, Figures 9-2 and 9-3; “ADC Module with HAL” for the cycle counts', kind: 'Book answer: 0101.',
+    problem: 'The converter compares the input with a trial voltage, starting at half the reference. If the input is at least as high, the bit is kept. If not, it is dropped. Then the next bit, worth half as much, is tried. With four bits and an input a little above 5/16 of the reference, which code comes out?',
+    predict: { q: 'You go from 4 bits to 12. How many more comparisons does the converter need?', a: [['256 times as many', 0, 'It does not try every level. Each comparison halves the range that is left.'], ['8 more', 1, 'One comparison per bit. Eight more bits make the steps 256 times finer.'], ['None', 0, 'Each bit has to be decided by its own comparison.']] },
+    controls: { vin: ['Input voltage', 'V<sub>IN</sub>'], vref: ['Reference', 'V<sub>REF</sub>'], bits: ['Resolution', 'n'], step: ['Trials done', 'k'], cycles: ['Sampling time', 's'] }, options: { bits: ['4 bits (example)', '6 bits', '8 bits', '10 bits', '12 bits'] },
+    outputs: { trial: 'Last trial done', code: 'Final code', lsbMV: 'One step', errMV: 'Input minus code', timeUs: 'Conversion time at 64 MHz', ksps: 'Conversions per second' },
+    limit: (i, o) => o.saturated ? `The input is at or above the reference, so the code stays at its maximum.${i.vin > 3.3 ? ' More than 3.3 V on an analog input can also damage the chip. The book warns about this.' : ''}` : '',
+    theory: 'This is <strong>successive approximation</strong>. It works like weighing with a set of weights, each half the one before. Try the heaviest, keep it if the scale allows, and go on to the next. The result is rounded down to a whole step. A lower reference makes each step smaller, but anything above it reads as full scale.',
+    eq: 'step = V<sub>REF</sub> / 2<sup>n</sup> &nbsp; and &nbsp; time = (s + c) / f<sub>ADC</sub>', symbols: [['n', 'bits of resolution'], ['s', 'clock cycles spent copying the input before the trials start'], ['c', 'cycles for the trials: the book gives 12, 11, 9 and 7 for 12, 10, 8 and 6 bits'], ['f<sub>ADC</sub>', 'converter clock, 64 MHz from the setup in the book’s listing']],
+    worked: (i, o) => [...o.trials.slice(0, i.step).slice(0, 4).map((t, j) => `Trial ${j + 1}: ${n(t.vdac)} V. The input ${t.keep ? 'is at least that, so the bit is 1' : 'is lower, so the bit is 0'}.`), ...(Math.min(i.step, i.bits) > 4 ? [`Trials 5 to ${Math.min(i.step, i.bits)} work the same way.`] : []), `Complete code: ${bin(o.code, i.bits)} = ${o.code}. It stands for ${o.code} × ${n(o.lsbMV)} mV = ${n(o.back)} V.`, o.timeUs === null ? 'The four-bit case only shows the method. The real converter offers 6 to 12 bits.' : `Time: (${n(i.cycles)} + ${n(o.totalCycles - i.cycles)}) cycles / 64 MHz = ${time(o.timeUs)}.`],
+    differs: ['The text says the third comparison gives 0 and the code is 0101. Under Figure 9-3 the same step is labelled “bit 1 = 1”. The text and the drawn input line agree with 0.', 'The processing times come from a list with sampling times of 3 to 480 cycles. The book’s own program uses 1.5 cycles, which is not in that list. The data sheet for your chip has the final word.'],
+    check: { q: 'Your sensor never goes above 2.0 V. How can you get finer steps without a better converter?', a: [['Lower the reference to 2.5 V', 1, 'The same 4,096 codes now cover 2.5 V, so each step shrinks by about a quarter.'], ['Raise the reference to 5 V', 0, 'That makes the steps coarser, and it is above what the chip allows.'], ['Sample for longer', 0, 'A longer sampling time helps a weak source settle. It does not change the step size.']] },
+    recap: 'One comparison per bit, each half the size of the last.', bridge: 'Next, a real sensor, and what to do when its readings jump about.', plot: 'The trial voltage after each comparison closes in on the input.', px: 'Trial', py: 'Voltage, V',
+    alt: 'Two bars compare the input voltage with the trial voltage. In front, blocks of halving size sit in trays marked rejected, to try and kept.' },
+
+  { id: 'temperature', nav: 'Sensor and filter', title: 'Is the room really changing temperature?', ref: 'Chapter 9, “ADC Demonstration”, “Analog Devices TMP36 Temperature Sensor” and Figure 9-10', kind: 'The sensor equation and the scatter are the book’s. The averaging filter is added, not from the book.',
+    problem: 'A TMP36 sensor gives 500 mV at 0 °C and 10 mV more per degree. The book prints one reading per second. In Figure 9-10, 15 readings in a quiet room range from 69.98 to 75.02 °F. Here the same scatter rides on a temperature you choose. How many readings should you average?',
+    predict: { q: 'You average the last 5 readings instead of showing each one. What do you lose?', a: [['Nothing', 0, 'The display gets steadier, but it now reports the past few seconds.'], ['Speed: it follows real changes later', 1, 'Old readings stay in the average for a while, so a real change arrives slowly.'], ['The average temperature', 0, 'Averaging does not shift a steady temperature.']] },
+    controls: { t: ['True temperature', 'T'], window: ['Readings averaged', 'M'], jump: ['5 °C jump at reading 8', ''], scale: ['Millivolts per count', 'q'] }, options: { jump: ['off', 'on'], scale: ['0.8057 (3.3 V reference)', '0.452 (the book’s program)'] },
+    outputs: { mv: 'Sensor voltage', code: 'Converter count', shown: 'Temperature worked out from the count', spreadRaw: 'Spread of single readings', spreadAvg: 'Spread after averaging', lagS: 'Delay added by averaging' },
+    limit: (i, o) => i.scale ? 'With a 3.3 V reference, this factor turns the count into the wrong temperature. The book found 0.452 by measuring its own board.' : o.hot ? 'Above 125 °C the sensor becomes less accurate, as the book notes.' : '',
+    theory: 'The count becomes millivolts, and the millivolts become degrees. Then a <strong>moving average</strong> adds the last <i>M</i> readings and divides by <i>M</i>. Random jumps partly cancel, so the spread shrinks. The same memory delays a real change by about (<i>M</i> − 1) / 2 readings.',
+    eq: 'T = (count × q − 500) / 10 &nbsp; and &nbsp; average = (x<sub>1</sub> + … + x<sub>M</sub>) / M', symbols: [['q', 'millivolts per count, 3300 / 4096 with a 3.3 V reference'], ['M', 'number of readings averaged'], ['x', 'the last M readings']],
+    worked: (i, o) => [`The sensor gives 500 + 10 × ${n(i.t)} = ${n(o.mv)} mV.`, `The converter counts ${n(o.mv)} / 0.8057 = ${n(o.code)}, rounded down.`, `The program shows (${n(o.code)} × ${n(o.k)} − 500) / 10 = ${n(o.shown)} °C.`, `Averaging ${i.window} ${i.window === 1 ? 'reading changes nothing' : `readings takes the spread from ${n(o.spreadRaw, 3)} to ${n(o.spreadAvg, 3)} °C`}, and adds ${n(o.lagS)} s of delay.`],
+    differs: ['The book says 4,095 is roughly 5 V, but it also gives 3.3 V as the reference. Neither fits its measured factor of 0.452 mV per count, which would mean full scale at 1.85 V. The book does not explain the difference.', 'Every reading in Figure 9-10 converts to a whole number of millivolts. Counts multiplied by 0.452 would not land on whole millivolts like that, so the picture may come from another version of the program.'],
+    check: { q: 'The sensor guards against a sudden overheating that must be caught within 2 seconds. Readings come once per second. What average?', a: [['The last 15 readings', 0, 'The average would still contain mostly old readings long after 2 seconds.'], ['The last 2 or 3, or sample faster', 1, 'A short window reacts in time. If you sample faster you can average more readings in the same 2 seconds.'], ['No reading at all until it settles', 0, 'The guard has to watch all the time.']] },
+    recap: 'Averaging trades noise for delay.', bridge: 'So far the chip has listened. Next, it moves something.', plot: 'Fifteen readings, one per second.', px: 'Reading', py: 'Temperature, °C', series: ['single reading', 'moving average', 'true temperature'],
+    alt: 'A sensor in its three-legged case on a breadboard. In front, two rows of fifteen blocks show the single readings and the moving average.' },
+
+  { id: 'pwm', nav: 'PWM and servo', title: 'What pulse centers a servo?', ref: 'Chapter 10, Demonstrations One and Four; Tables 10-1 and 10-2', kind: 'Book answer: a compare value of 148 for 1.5 ms.',
+    problem: 'A hobby servo turns to an angle set by the length of a pulse that repeats about every 20 ms: 1.0 ms for −60°, 1.5 ms for the middle, 2.0 ms for +60°. The timer clock is 64 MHz, the prescaler register holds 655 and the period register 1960. Which compare value makes a 1.5 ms pulse?',
+    predict: { q: 'You raise the compare value by one, from 148 to 149. How far does the servo turn?', a: [['About 0.01°', 0, 'One count is 10.25 µs, and the whole 120° takes only 1,000 µs.'], ['About 1°', 1, 'One count adds 10.25 µs, which is 1.23°. That is the finest step this setting can make.'], ['About 10°', 0, 'Ten degrees need about 83 µs, eight counts.']] },
+    controls: { ccr: ['Compare register', 'CCR'], psc: ['Prescaler register', 'PSC'], arr: ['Period register', 'ARR'], mode: ['PWM mode', ''] }, options: { mode: ['1: high first', '2: high last'] },
+    outputs: { highMs: 'Pulse length', periodMs: 'Period', duty: 'Duty cycle', angle: 'Servo angle', stepDeg: 'Smallest turn' },
+    limit: (i, o) => !o.servoOk ? 'The pulses no longer repeat about every 20 ms, so a real servo may ignore them. The angle shown only follows the pulse length.' : o.beyond ? 'The pulse is outside 1.0 to 2.0 ms. The drawing stops at 60°. A real servo may push against its end stop, overheat and strip its gears.' : '',
+    theory: 'This is <strong>pulse-width modulation</strong>. The counter runs from 0 to the period value again and again. In mode 1 the pin is high while the count is below the compare value, so that value sets the pulse length. The program changes one register and the timer does the rest. An LED would show the duty cycle as brightness. A servo cares only about the pulse length.',
+    eq: 't<sub>high</sub> = CCR × (PSC + 1) / f &nbsp; and &nbsp; duty = CCR / (ARR + 1)', symbols: [['CCR', 'compare value'], ['PSC, ARR', 'prescaler and period, as in the timer problem'], ['f', 'timer clock, 64 MHz'], ['t<sub>high</sub>', 'pulse length']],
+    worked: (i, o) => [`One tick: (${n(i.psc)} + 1) / 64 MHz = ${time(o.tickUs)}.`, `Period: (${n(i.arr)} + 1) × ${time(o.tickUs)} = ${n(o.periodMs)} ms.`, i.mode === 1 ? `High for ${n(o.high)} ticks: ${n(o.highMs)} ms, or ${n(o.duty)}% of the period.` : `In mode 2 the pin is high for ${n(i.arr + 1)} − ${n(i.ccr)}, so ${n(o.high)} ticks: ${n(o.highMs)} ms.`, `Angle: (${n(o.highMs)} − 1.5) × 120 = ${n(o.ask)}°${Math.abs(o.ask) > 60 ? ', held at the 60° stop in the drawing' : ''}.`],
+    differs: ['The book gives the prescaled clock as about 977 kHz. It is 97.6 kHz. The book’s tick length of 10.23 µs has the right size, but it divides by 655 instead of 656. The model gives 10.25 µs.', 'With the +1 in both registers the period is 20.10 ms, not 20.05 ms. A compare value of 148 gives 1.517 ms and 2.0°. A value of 146 gives 1.497 ms, closer to the middle.', 'The book’s duty formula, (MAX − CCR) / MAX, and its Figure 10-2 describe mode 2. Its program sets mode 1, and Table 10-1 follows mode 1.'],
+    caution: 'The book powers the servo from a separate 5 V supply, because the board cannot provide enough current. The two grounds must be joined.',
+    check: { q: 'You want steps of about 0.1° at the same 20 ms period. What do you change?', a: [['A smaller prescaler and a larger period value', 1, 'Shorter ticks give a finer pulse length. The period value grows by the same factor to keep 20 ms. A 16-bit counter has room for it.'], ['A larger prescaler', 0, 'Longer ticks make the steps coarser.'], ['Only the compare value', 0, 'It can only move by whole ticks.']] },
+    recap: 'The compare register sets the pulse. The tick sets how finely.', bridge: 'Last, a true analog output, and a way to feed it without the processor.', plot: 'Servo angle against compare value. The flat ends are the servo’s stops.', px: 'Compare value', py: 'Angle, degrees',
+    alt: 'A servo with its horn over a dial of ticks, the microcontroller board and a separate supply. A long strip in front shows one PWM period with the pulse as a raised block.' },
+
+  { id: 'dac', nav: 'DAC and DMA', title: 'Who carries 13,333 samples a second?', ref: 'Chapter 11, “DAC Principles”, Demonstrations Two and Three; Table 11-1', kind: 'Book answer: 66.67 Hz, 15 ms.',
+    problem: 'A table holds one cycle of a sine wave in 200 steps. A timer with a 64 MHz clock and a period register of 4799 sends the next step to the digital-to-analog converter each time it restarts. What frequency comes out? And what does the processor have to do for it?',
+    predict: { q: 'DMA carries the samples. You make the wave ten times faster. What happens to the processor load?', a: [['It rises ten times', 0, 'That is true when the processor carries each sample itself.'], ['It stays at zero', 1, 'The DMA controller moves each sample from memory to the converter. The processor only set it up.'], ['It rises a little', 0, 'The DMA controller shares the memory bus, but the processor runs no instructions for the samples.']] },
+    controls: { dma: ['Samples carried by', ''], arr: ['Timer period register', 'ARR'], n: ['Steps per cycle', 'N'], bits: ['Converter bits', 'b'], body: ['Handler length, if the processor does it', ''] }, options: { dma: ['processor', 'DMA'] },
+    outputs: { hz: 'Sine frequency', rate: 'Samples per second', load: 'Processor load', stepMV: 'Smallest voltage step', jumpMV: 'Largest jump between samples' },
+    limit: (i, o) => o.late ? 'The handler takes longer than the gap between samples. The processor falls behind and the wave breaks up.' : o.tooFast ? 'The book found 105 to be the lowest period that still worked. Below it, the output on its board stayed high.' : '',
+    theory: 'The converter turns a number into a fraction of 3.3 V. A timer sets the rhythm. The samples can be carried by an interrupt handler, which costs 24 cycles of saving and restoring plus its own work each time. Or <strong>DMA</strong>, direct memory access, copies each sample from memory to the converter without running any program.',
+    eq: 'f<sub>out</sub> = f / ((ARR + 1) × N) &nbsp; and &nbsp; V<sub>out</sub> = 3.3 V × value / 2<sup>b</sup>', symbols: [['f', 'timer clock, 64 MHz'], ['N', 'steps in one cycle'], ['b', 'bits; the real converter has 12, and the book explains it with 3'], ['ARR', 'timer period register']],
+    worked: (i, o) => [`Samples: 64 MHz / (${n(i.arr)} + 1) = ${n(o.rate, 6)} per second, one every ${time(o.sampleUs)}.`, `Frequency: ${n(o.rate, 6)} / ${i.n} = ${n(o.hz)} Hz, a period of ${n(o.periodMs)} ms.`, `Voltage step: 3.3 V / 2<sup>${i.bits}</sup> = ${n(o.stepMV)} mV.`, i.dma ? 'The processor runs no code for the samples, so its load is 0%.' : `Processor: (12 + ${i.body} + 12) cycles × ${n(o.rate, 6)} = ${n(o.rawLoad)}% of its time.`],
+    differs: ['The text says the timer period must be 13,334. That is the sample rate. The period register holds 4799, as the listing shows.', 'Demonstration Two draws a triangle in 1,000 steps and says each waits 1 ms. That would take 1 s per cycle, but the book measured 1.626 ms. The listing asks for a delay of 0.001 in a function that takes whole milliseconds, so it asks for zero. What the scope shows is how fast the processor can loop: about 1.6 µs per step.', 'The same triangle peaks at 4000 / 4096 × 3.3 V = 3.22 V, not quite the 3.3 V in the text.'],
+    check: { q: 'Your program also has to run a control loop that uses 70% of the processor. You need a 3 kHz sine with 200 steps. How?', a: [['Interrupt handler, 40 cycles', 0, 'It would use about 60% on top of the 70%.'], ['DMA', 1, 'The samples cost no processor time, so the control loop keeps its 70%.'], ['Poll the timer in the main loop', 0, 'A sample is due every 1.7 µs. The control loop would miss most of them.']] },
+    recap: 'A timer sets the pace and DMA does the carrying.', bridge: '', plot: 'One cycle at the output, with the ideal sine behind it.', px: 'Time, ms', py: 'Voltage, V', series: ['output', 'ideal sine'],
+    alt: 'Blocks for memory, processor and converter. Samples travel either along a rail past the processor or through it. In front, a row of blocks forms one cycle of the sine wave.' },
+  ],
+};
+
+return { T, fmt };
+})();
+const FIG = (() => {
+const k = KIT, { T } = TEXT;
+// All drawing code. figures[id](v) takes plain numbers and returns the SVG as a string.
+// x runs along the bench to the right, y toward the reader, z up. Rows are painted from small y to large y.
+
+
+
+const W = 520, H = 340;
+const PLATE = { x: -132, y: -82, w: 264, d: 164, r: 8 };
+const P = k.fitProjection([...k.boxCorners(PLATE, -15, 0), [-100, -60, 66]], W, H, { pad: 14, azimuth: 62 });
+const at = p => k.iso(p, P);
+const S = (paths, o) => k.solidSvg(paths, o);
+const ln = (d, tone = 'lo', extra = {}) => k.lineSvg(d, { tone, ...extra });
+const dots = (pts, size = .7, tone = 'mid') => k.dotsSvg(pts.map(at), { size, tone });
+const box = (x, y, w, d, z, h, o = {}) => S(k.slabOf({ x, y, w, d, r: o.r ?? 1 }, z, Math.max(h, .2), P, 3, o.bevel ?? .5), { tone: 'mid', ...o });
+const cyl = (x, y, r, z, h, o = {}) => S(k.cylinder(x, y, r, z, Math.max(h, .2), P, o.steps ?? 28, o.bevel ?? .4), { tone: 'mid', ...o });
+const topText = (x, y, z, s, size = 6, tone = 'mid', anchor = 'middle') => k.faceTextSvg(k.topMatrix([x, y], z, P, 'x'), s, { size, tone, anchor });
+const frontText = (x, y, z, s, size = 7, tone = 'mid', anchor = 'middle') => k.faceTextSvg(k.sideMatrix([x, y], z, P, 'left'), s, { size, tone, anchor });
+const wire = (pts, tone = 'lo') => k.wireSvg(at(pts[0]), at(pts[pts.length - 1]), { via: pts.slice(1, -1).map(at), tone, size: 1.5 });
+const screw = (x, y, z, r = 2) => ln(k.ring(x, y, r, z, P, 14)) + dots([[x, y, z]], .6);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const part = (name, svg) => `<g data-part="${name}">${svg}</g>`;
+const glow = (p, r, on, id = 'red') => `<circle class="glow glow-${id}" cx="${at(p)[0].toFixed(1)}" cy="${at(p)[1].toFixed(1)}" r="${r}" fill="url(#g-${id})" opacity="${on.toFixed(3)}"/>`;
+// A label sits off the part and points at it. dx, dy are in drawing units.
+const label = (text, p, dx, dy, anchor = 'middle') => {
+  const [x, y] = at(p), tx = x + dx, ty = y + dy, up = dy < 0;
+  return `<g class="tag"><path d="M${x.toFixed(1)} ${y.toFixed(1)}L${tx.toFixed(1)} ${(ty + (up ? 3 : -10)).toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${text}</text></g>`;
+};
+
+function bench(ruler = true) {
+  const o = [`<path class="iso-halo" d="${k.haloOf(PLATE, -15, 10, P)}"/>`];
+  for (const [x, y] of k.corners(PLATE, 20).sort((a, b) => k.depthOf([...a, 0], P) - k.depthOf([...b, 0], P)))
+    o.push(cyl(x, y, 7, -15, 1.6, { tone: 'lo' }), cyl(x, y, 5.4, -13.4, 3.6));
+  o.push(S(k.slabOf(PLATE, -10, 10, P, 8, 1.6), { tone: 'mid', inner: ln(k.sideSeam(PLATE, -3.4, P, 8), 'faint') }));
+  o.push(ln(k.planOutline(k.insetPlan(PLATE, 3.5), 0, P), 'faint'));
+  for (const [x, y] of k.corners(PLATE, 8)) o.push(screw(x, y, 0));
+  if (ruler) {
+    const s = { x: -120, y: 70, w: 240, d: 6, r: .8 };
+    o.push(S(k.slabOf(s, 0, .7, P, 3), { tone: 'lo', crease: 'none' }));
+    const t = k.topTicks(-116, 116, 4, 5, 70.6, .7, [1.8, 3.6], P);
+    o.push(ln(t.minor), ln(t.major, 'mid'));
+  }
+  return part('bench', o.join(''));
+}
+
+// The microcontroller board, shared by most problems.
+function board(x, y, { lamp = 0 } = {}) {
+  const o = [], z = 5;
+  for (const [cx, cy] of [[6, 6], [90, 6], [6, 50], [90, 50]]) o.push(cyl(x + cx, y + cy, 2.4, 0, z - 2, { tone: 'lo', steps: 14 }));
+  o.push(box(x, y, 96, 56, 3, 2.4, { r: 3, tone: 'hi', className: 'pcb' }));
+  const t = 5.4;
+  o.push(ln(k.planOutline({ x: x + 2, y: y + 2, w: 92, d: 52, r: 2 }, t, P, 4), 'faint'));
+  const header = hy => { o.push(box(x + 16, y + hy, 70, 5, t, 6, { r: .5, bevel: 0 })); const p = []; for (let i = 0; i < 17; i++) p.push([x + 19 + i * 4, y + hy + 2.5, t + 6]); o.push(dots(p, .75, 'hi')); };
+  header(3);
+  o.push(box(x - 3, y + 22, 13, 12, t, 6, { r: .8 }), ln(k.planOutline({ x: x - 1, y: y + 24, w: 9, d: 8, r: .5 }, t + 6, P, 2), 'lo'));
+  o.push(box(x + 16, y + 16, 11, 11, t, 1.8, { r: .5 }), dots([[x + 18, y + 18, t + 1.8]], .6, 'hi'));
+  o.push(box(x + 16, y + 34, 10, 5, t, 3, { r: 2.2 }));
+  for (const [cx, cy] of [[30, 14], [30, 19], [30, 38], [35, 40]]) o.push(box(x + cx, y + cy, 3, 1.8, t, 1.2, { r: .2, bevel: 0, tone: 'lo' }));
+  // main chip with its pins
+  const cx = x + 44, cy = y + 16, q = 22, pins = [];
+  for (let i = 0; i < 9; i++) { const a = 2 + i * 2.25; pins.push([[cx + a, cy + q], [cx + a, cy + q + 2.4]], [[cx + q, cy + a], [cx + q + 2.4, cy + a]], [[cx + a, cy], [cx + a, cy - 2.4]], [[cx, cy + a], [cx - 2.4, cy + a]]); }
+  o.push(ln(pins.map(([a, b]) => k.lineOnTop(a, b, t + .3, P)).join(''), 'mid', { free: true }));
+  o.push(box(cx, cy, q, q, t, 3, { r: .8, tone: 'hi', className: 'chip' }), dots([[cx + 3, cy + 3, t + 3]], .9, 'hi'), topText(cx + 11, cy + 13, t + 3, 'STM32', 5, 'hi'));
+  o.push(cyl(x + 79, y + 22, 4, t, 3, { steps: 20 }), cyl(x + 79, y + 22, 2.4, t + 3, 1.6, { tone: 'hi', steps: 16 }));
+  o.push(box(x + 76, y + 34, 5, 3, t, 1.8, { r: .4, tone: 'hi', className: lamp > .5 ? 'led-on' : '' }));
+  header(47);
+  return part('board', o.join('') + glow([x + 78.5, y + 35.5, t + 2], 13, lamp, 'green'));
+}
+function breadboard(x, y, w, d) {
+  const o = [box(x, y, w, d, 0, 6, { r: 1.5, tone: 'mid' })], n = Math.floor((w - 8) / 5);
+  o.push(ln(k.planOutline({ x: x + 3, y: y + d / 2 - 1.2, w: w - 6, d: 2.4, r: .6 }, 6, P, 2), 'lo'));
+  const p = []; for (let i = 0; i <= n; i++) for (const dy of [5, 9, d - 9, d - 5]) p.push([x + 4 + i * 5, y + dy, 6]);
+  o.push(dots(p, .55, 'mid'));
+  return o.join('');
+}
+function led(x, y, z, on, r = 5) {
+  return ln(k.rise([x - 1.6, y], z - 5, z, P) + k.rise([x + 1.6, y], z - 5, z, P), 'mid') + cyl(x, y, r + 1, z, 1.6, { tone: 'hi' }) +
+    cyl(x, y, r, z + 1.6, 6, { tone: 'hi', className: on > .02 ? 'led-red' : '' }) + cyl(x, y, r * .66, z + 7.6, 2.4, { tone: 'hi', className: on > .02 ? 'led-red' : '' }) +
+    glow([x, y, z + 6], 15 + 22 * on, on, 'red');
+}
+function resistorX(x, y, z, w, o = {}) { // body along x with colour-band seams
+  const seams = [.22, .4, .58, .8].map(f => k.segment([x + w * f, y + 6, z], [x + w * f, y + 6, z + 6], P) + k.lineOnTop([x + w * f, y], [x + w * f, y + 6], z + 6, P)).join('');
+  return ln(k.segment([x - 6, y + 3, z + 3], [x, y + 3, z + 3], P) + k.segment([x + w, y + 3, z + 3], [x + w + 6, y + 3, z + 3], P), 'mid') + box(x, y, w, 6, z, 6, { r: .4, bevel: 0, tone: 'hi', ...o, inner: ln(seams, 'mid') });
+}
+
+// ---------- 1 ----------
+function f1(v) {
+  const o = [bench(), board(-122, -74)];
+  o.push(part('breadboard', breadboard(14, -66, 104, 42)));
+  o.push(part('resistor', resistorX(40, -54, 7, 14 + v.rlen, { className: v.over > .5 ? 'hot' : '' })));
+  o.push(part('led', led(98, -46, 11, v.glow)));
+  o.push(wire([[-20, -24.5, 11], [-4, -16, 1], [8, -40, 1], [18, -38, 6]], v.glow > .02 ? 'lit' : 'lo'));
+  o.push(box(-124, 8, 248, 50, 0, 6, { r: 2, tone: 'mid', bevel: 1 }), ln(k.planOutline({ x: -121, y: 11, w: 242, d: 44, r: 1 }, 6, P, 3), 'faint'));
+  o.push([-122, 122].map(x => screw(x > 0 ? 119 : -119, 55, 6, 1.2)).join(''));
+  let lv = '';
+  for (let b = 31; b >= 0; b--) {
+    const i = 31 - b, pin = b >> 1, x = -118 + i * 7.35 + pin % 1 + (i % 2 ? -.7 : .7), on = v.bits[b], sel = pin === v.pin;
+    lv += box(x, 16, 5, 15, 6, 3, { r: .6, tone: 'lo', bevel: 0 }) + box(x + .6, 18, 3.8, 9, 9, 1.5 + on * 13, { r: .5, bevel: 0, tone: 'hi', lit: sel }) ;
+    if (i % 2) lv += topText(x - .9, 45, 6, String(pin), 7, sel ? 'hi' : 'mid');
+  }
+  o.push(part('levers', lv));
+  const L = T.fig;
+  o.push(label(L.led, [98, -46, 22], 0, -26), label(L.resistor, [52, -51, 13], -14, -44), label(L.board, [-70, -50, 9], -20, -52), label(L.moder, [-60, 58, 3], -40, 40));
+  return o.join('');
+}
+
+// ---------- 2 ----------
+function f2(v) {
+  const o = [bench(false)], bar = (y, name, on) => box(-120, y, 176, 9, 0, 5, { r: 1.5, tone: 'hi', lit: on }) + screw(-114, y + 4.5, 5, 1.6) + screw(50, y + 4.5, 5, 1.6) + topText(-92, y + 7, 5, name, 6, 'hi');
+  o.push(part('rail33', bar(-70, '3.3 V', v.vn > 3)));
+  if (v.pull === 1) o.push(part('pullup', upright(16, -58, 1)));
+  o.push(part('node', bar(-12, 'pin node', v.vn > 1.65)));
+  if (v.pull === 2) o.push(part('pulldown', upright(16, 0, 0)));
+  // chip that reads the node
+  o.push(wire([[56, -8, 4], [68, -8, .5], [96, -20, .5], [96, -32, 3]], 'mid'));
+  o.push(part('chip', box(76, -72, 40, 40, 0, 5, { r: 1.5 }) + box(82, -66, 28, 28, 5, 4, { r: 1, tone: 'hi' }) + dots([[86, -62, 9]], .9, 'hi') + topText(96, -47, 9, v.read, 13, 'hi') +
+    ln(Array.from({ length: 7 }, (_, i) => k.lineOnTop([84 + i * 4, -38], [84 + i * 4, -35], 5.1, P)).join(''), 'mid', { free: true })));
+  // voltage column
+  const zv = 52 * v.vn / 3.3;
+  // button: posts, spring, plunger
+  const x = -66, y = 18, gap = 9 * (1 - v.press);
+  o.push(box(x - 26, y - 6, 52, 22, 0, 5, { r: 2 }), ln(k.planOutline({ x: x - 23, y: y - 3, w: 46, d: 16, r: 1 }, 5, P, 3), 'faint'));
+  for (const px of [x - 14, x + 14]) o.push(cyl(px, y + 5, 3.6, 5, 9), cyl(px, y + 5, 4.2, 14, 1.6, { tone: 'hi' }));
+  o.push(box(x - 26, y + 1, 5, 9, 5, 34, { r: .8 }));
+  o.push(part('plunger', box(x - 18, y + 2, 36, 6, 15.6 + gap, 2.4, { r: .8, tone: 'hi', lit: true }) + cyl(x, y + 5, 2, 18 + gap, 34, { tone: 'hi', bevel: 0, steps: 16 })));
+  o.push(box(x + 21, y + 1, 5, 9, 5, 34, { r: .8 }), box(x - 27, y - 2, 54, 14, 39, 4, { r: 1.6 }), screw(x - 21, y + 5, 43, 1.5), screw(x + 21, y + 5, 43, 1.5));
+  let sp = ''; for (let i = 0; i < 6; i++) sp += k.ring(x, y + 5, 4.6, 43.5 + (i + .5) * (9 + gap) / 6, P, 22);
+  o.push(cyl(x, y + 5, 2, 43, 9 + gap, { tone: 'hi', bevel: 0, steps: 16 }), ln(sp, 'mid'), part('cap', cyl(x, y + 5, 9, 52 + gap, 6, { tone: 'hi', className: 'cap', bevel: .8 }) + ln(k.knurl(x, y + 5, 9, 52.6 + gap, 57 + gap, 40, P, .3))));
+  o.push(wire([[x - 14, 4, 0], [x - 14, 14, 5]], 'mid'));
+  o.push(part('gnd', bar(52, 'ground', false)));
+  o.push(wire([[x + 14, 34, 5], [x + 14, 52, 3]], 'mid'));
+  // meter
+  o.push(part('meter', box(74, 26, 44, 22, 0, 4, { r: 1.5 }) + box(92, 32, 22, 4, 4, 56, { r: .6, tone: 'mid' }) +
+    ln(k.sideTicks(95, 111, 4, 4, 36, 56, [0, 0], P).minor, 'faint') + [0, 1, 2, 3].map(n => ln(k.segment([92, 36, 5 + 52 * n / 3.3], [97, 36, 5 + 52 * n / 3.3], P), 'mid') + frontText(103, 36, 4 + 52 * n / 3.3, String(n), 6, 'mid')).join('') +
+    box(80, 33, 8, 8, 4, 1 + zv, { r: .8, tone: 'hi', lit: true }) + (v.floating ? box(80, 33, 8, 8, 4 + zv, 8, { r: .8, tone: 'faint' }) : '')));
+  o.push(cyl(66, 50, 5, 0, 3), led(66, 50, 6, v.lamp, 4.4));
+  const L = T.fig;
+  o.push(label(L.button, [x, y + 5, 60], -26, -16), v.pull ? label(v.pull === 1 ? L.pullup : L.pulldown, [19, v.pull === 1 ? -36 : 27, 14], 24, v.pull === 1 ? -46 : -112) : '', label(L.reads, [106, -62, 9], 0, -34), label(L.volts, [84, 41, 6], 20, 54), label(L.lamp, [66, 50, 10], -60, 30));
+  return o.join('');
+}
+function upright(x, y) { // pull resistor bridging two rails, along y
+  const L = 44, seams = [.25, .42, .59, .8].map(f => k.segment([x + 7, y + 8 + (L - 16) * f, 6], [x + 7, y + 8 + (L - 16) * f, 13], P) + k.lineOnTop([x, y + 8 + (L - 16) * f], [x + 7, y + 8 + (L - 16) * f], 13, P)).join('');
+  return ln(k.segment([x + 3.5, y - 3, 6], [x + 3.5, y + 8, 9], P), 'hi') + box(x, y + 8, 7, L - 16, 6, 7, { r: .4, bevel: 0, tone: 'hi', lit: true, inner: ln(seams, 'mid') }) + ln(k.segment([x + 3.5, y + L - 8, 9], [x + 3.5, y + L + 4, 5], P), 'hi');
+}
+
+// ---------- 3 ----------
+const DIAL = { x: 34, y: 12, r: 42, z: 14 };
+const gear = (cx, cy, r, n, a = 0) => Array.from({ length: n * 4 }, (_, i) => { const t = a + i / (n * 4) * 2 * Math.PI, q = i % 4 < 2 ? r + 1.6 : r - 1.6; return [cx + q * Math.cos(t), cy + q * Math.sin(t)]; });
+const needlePath = frac => { const a = frac * 2 * Math.PI - Math.PI / 2, c = Math.cos(a), s = Math.sin(a); return k.lineOnTop([DIAL.x - 9 * c, DIAL.y - 9 * s], [DIAL.x + 34 * c, DIAL.y + 34 * s], DIAL.z + .4, P); };
+function f3(v) {
+  const o = [bench()], D = DIAL, R = v.gear, gx = D.x - D.r - R - 2, px = gx - R - 10;
+  o.push(part('regs', [[-60, 'PSC ' + v.psc], [8, 'ARR ' + v.arr]].map(([x, s]) => box(x, -74, 62, 5, 0, 24, { r: .8 }) + box(x + 3, -69, 56, 1, 4, 16, { r: .3, bevel: 0, tone: 'hi' }) + frontText(x + 31, -68, 9, s, 8.4, 'hi') + dots([[x + 1.6, -69, 22], [x + 60.4, -69, 22]], .5)).join('')));
+  o.push(box(-122, -66, 26, 18, 0, 5, { r: 2 }), part('crystal', box(-118, -62, 18, 10, 5, 13, { r: 4.6, tone: 'hi', bevel: .8 }) + topText(-109, -54.6, 18, v.mhz, 5.6, 'hi')));
+  o.push(wire([[-109, -48, 3], [-109, D.y - 26, .4], [px, D.y - 20, .4], [px, D.y - 8, 3]], 'mid'));
+  o.push(cyl(px, D.y, 12, 0, 3, { tone: 'lo' }), part('pinion', S(k.extrude(gear(px, D.y, 8, 10), 3, 9, P, { convex: false }), { tone: 'hi' }) + ln(k.ring(px, D.y, 3, 12, P, 16), 'mid')));
+  const teeth = Math.round(R * 1.35);
+  o.push(cyl(gx, D.y, R * .6, 0, 4, { tone: 'lo' }), part('prescaler', S(k.extrude(gear(gx, D.y, R, teeth, .06), 4, 7, P, { convex: false }), { tone: 'hi', lit: true }) + ln(k.ring(gx, D.y, R * .72, 11, P, 40), 'lo') + cyl(gx, D.y, 4.4, 11, 4, { tone: 'hi' }) + screw(gx, D.y, 15, 2)));
+  const t = k.radialTicks(D.x, D.y, D.r - 3, 40, 10, D.z, [2.6, 5.6], P);
+  o.push(cyl(D.x, D.y, D.r + 2, 0, 4, { tone: 'lo', steps: 56 }), part('counter', cyl(D.x, D.y, D.r, 4, 10, { tone: 'hi', steps: 64, bevel: .8 }) + ln(k.knurl(D.x, D.y, D.r, 5, 11, 96, P, .3)) + ln(k.sideArc(D.x, D.y, D.r, 11, P, 44), 'faint') + ln(t.minor) + ln(t.major, 'mid') +
+    topText(D.x, D.y - 22, D.z, '0', 8, 'hi') + [[1, D.x + 27, D.y + 3], [2, D.x, D.y + 32], [3, D.x - 27, D.y + 3]].map(([q, a, b]) => topText(a, b, D.z, String(Math.round((v.arr + 1) * q / 4)), 6)).join('') +
+    `<path class="iso-line needle" data-tone="lit" d="${needlePath(v.frac)}"/>` + ln(k.ring(D.x, D.y, 3, D.z + .4, P, 18), 'hi')));
+  o.push(part('reload', box(D.x - 2.4, D.y - D.r - 7, 4.8, 8, 0, 21, { r: .8, tone: 'hi' })));
+  o.push(wire([[D.x + D.r + 2, D.y, 4], [92, D.y, .4], [98, D.y, 3]], 'mid'), cyl(106, D.y, 9, 0, 4), `<g class="blink">${led(106, D.y, 8, v.on, 6)}</g>`);
+  const L = T.fig;
+  o.push(label(L.clock, [-116, -57, 18], -20, -22), label(L.prescaler, [gx, D.y + R, 7], -34, 42), label(L.counter, [D.x + 18, D.y + 38, 8], 20, 40), label(L.lamp, [106, D.y, 16], 12, -42));
+  return o.join('');
+}
+
+// ---------- 4 ----------
+function f4(v) {
+  const o = [bench(), board(-122, -74, { lamp: v.irq })];
+  // eight stacked words, on a tray
+  o.push(part('stack', box(38, -66, 66, 40, 0, 4, { r: 2 }) + [[42, -62], [98, -62]].map(([x, y]) => cyl(x, y, 1.8, 4, 40, { steps: 14 })).join('') +
+    (v.stack > .05 ? Array.from({ length: 8 }, (_, i) => box(47, -58, 46, 24, 4 + i * 4.4 * v.stack, 3.4, { r: 1, tone: 'hi', lit: true, bevel: 0 })).join('') : '')));
+  o.push(box(-124, 22, 248, 30, 0, 4, { r: 2 }), box(-122, 25, 244, 3, 4, 2, { r: .6, tone: 'lo', bevel: 0 }), box(-122, 46, 244, 3, 4, 2, { r: .6, tone: 'lo', bevel: 0 }));
+  const ex = -92;
+  o.push(part('event', cyl(ex, 15, 4, 0, 3) + cyl(ex, 15, 1.3, 3, 44, { steps: 12 }) + S(k.extrude([[ex, 14.4], [ex + 18, 14.4], [ex + 18, 15.6], [ex, 15.6]], 34, 12, P), { tone: 'hi', className: 'flag' })));
+  const kinds = { main: { tone: 'mid', h: 8 }, wait: { tone: 'hi', h: 14, className: 'wait' }, push: { tone: 'hi', h: 20, lit: true }, isr: { tone: 'hi', h: 26 }, pop: { tone: 'hi', h: 20, lit: true } };
+  let x = -121; const mid = {};
+  const seg = (kind, w) => { if (w < .3) return; const s = kinds[kind]; o.push(part(kind, box(x, 29, w, 16, 4, s.h, { ...s, r: Math.min(.8, w / 3), bevel: 0 }) + (w > 30 ? frontText(x + w / 2, 45, 7, T.fig.seg[kind], 7, 'hi') : ''))); mid[kind] ??= [x + w / 2, 37, 4 + s.h]; x += w; };
+  seg('main', ex + 121); seg('wait', v.wWait); seg('push', v.wPush); seg('isr', v.wIsr); seg('pop', v.wPop); seg('main', 121 - x);
+  const L = T.fig;
+  o.push(label(L.event, [ex + 9, 15, 46], 22, -10, 'start'), v.stack > .5 ? label(L.stack, [70, -46, 40], 8, -18) : '');
+  if (mid.push) o.push(label(L.push, mid.push, -8, -30)); if (mid.pop) o.push(label(L.pop, mid.pop, 14, -34)); if (mid.wait) o.push(label(L.wait, mid.wait, 10, -38)); if (mid.isr && !mid.wait && v.wIsr <= 30) o.push(label(L.isr, [mid.isr[0], 45, 14], 0, 62)); if (mid.isr && mid.wait) o.push(label(L.isr, mid.isr, 14, -30));
+  return o.join('');
+}
+
+// ---------- 5 ----------
+const PITCH = 18.6;
+function f5(v) {
+  const o = [bench(), board(-122, -74)];
+  o.push(part('screen', box(40, -58, 40, 18, 0, 3, { r: 2 }) + box(55, -54, 10, 6, 3, 8, { r: 1 }) + box(24, -56, 74, 7, 9, 46, { r: 1.5, tone: 'hi', bevel: 1 }) +
+    `<path class="glass" d="${k.pathOf([[28, -49, 14], [94, -49, 14], [94, -49, 51], [28, -49, 51]].map(at), true)}"/>` + frontText(61, -49, 34, v.hex, 14, 'hi') + frontText(61, -49, 20, v.status, 8, v.ok ? 'mid' : 'hi')));
+  o.push(wire([[-26, -24, 8], [-10, -14, .5], [10, -34, .5], [45, -40, 1.5]], 'mid'));
+  const x0 = -121;
+  o.push(box(-125, 4, 250, 24, 0, 4, { r: 2 }));
+  let b = '';
+  v.bits.forEach((h, i) => { const s = i === 0 || i >= v.dataEnd; b += box(x0 + i * PITCH, 8, PITCH - .8, 15, 4, 6.5 + 24 * h, { r: .7, bevel: 0, tone: 'hi', className: s ? 'frame-bit' : '' }) + frontText(x0 + (i + .5) * PITCH - .4, 23, 3.8 + .4, v.names[i], 5.6, 'mid'); });
+  o.push(part('bits', b));
+  o.push(box(-125, 38, 250, 18, 0, 3, { r: 2 }), ln(v.bits.map((_, i) => k.lineOnTop([x0 + i * PITCH, 38], [x0 + i * PITCH, 56], 3, P)).join(''), 'lo'));
+  let s = '';
+  v.samples.forEach((t, i) => { const x = Math.min(x0 + t * PITCH, 122); s += box(x - 3, 43, 6, 8, 3, 3, { r: 1, tone: 'hi', className: v.wrong[i] ? 'bad' : '', lit: !v.wrong[i] }) + cyl(x, 47, 1.6, 6, 7, { tone: 'hi', steps: 12, bevel: 0, className: v.wrong[i] ? 'bad' : '', lit: !v.wrong[i] }); });
+  o.push(part('samplers', s));
+  const L = T.fig;
+  o.push(label(L.sender, [-68, -47, 9], -20, -46), label(L.receiver, [61, -53, 55], 10, -14), label(L.start, [x0 + 9, 14, 8], -4, -40), label(L.sampler, [x0 + v.samples[4] * PITCH, 51, 4], -10, 44));
+  return o.join('');
+}
+
+// ---------- 6 ----------
+const LX = -84, DEC = 27;
+const logLen = us => clamp((Math.log10(us) + 1) * DEC, 1, 7.4 * DEC);
+function f6(v) {
+  const o = [bench(false), board(-122, -78)];
+  o.push(part('devices', [[14, 'UART'], [54, 'I2C'], [94, 'SPI']].map(([x, s], i) => box(x, -70, 30, 26, 0, 5, { r: 1.5 }) + (i === 1 ? box(x + 3, -66, 24, 5, 5, 20, { r: 1, tone: 'hi' }) : i ? box(x + 6, -64, 18, 14, 5, 5, { r: 1, tone: 'hi' }) : cyl(x + 15, -57, 8, 5, 7, { tone: 'hi' })) + topText(x + 15, -46, 5, s, 6, 'hi')).join('')));
+  const names = ['UART', 'I2C', 'SPI'], ys = [-12, 16, 44];
+  ys.forEach((y, i) => {
+    o.push(box(-124, y, 248, 20, 0, 3, { r: 2 }), topText(-105, y + 13, 3, names[i], 8, 'hi'), box(LX - 3, y + 2, 3, 16, 3, 12, { r: .6 }));
+    if (i === 1) o.push(part('pullups', [-116, -96].map(x => cyl(x, y + 4, 2, 3, 4 + v.rk * 1.6, { steps: 14, tone: 'hi' })).join('')));
+    o.push(part('bar' + i, box(LX, y + 4, v.len[i], 12, 3, 9, { r: Math.min(1.5, v.len[i] / 3), tone: 'hi', lit: i === v.focus, className: i === 1 && v.bad ? 'bad' : '' })));
+    o.push(box(121, y + 2, 3, 16, 3, 12, { r: .6 }));
+  });
+  o.push(box(LX - 2, 68, 206, 10, 0, 1, { r: .8, tone: 'lo' }));
+  const maj = [], min = []; for (let d = 0; d <= 7; d++) { maj.push(k.lineOnTop([LX + d * DEC, 68.4], [LX + d * DEC, 73], 1, P)); if (d < 7) for (let q = 2; q < 10; q++) min.push(k.lineOnTop([LX + (d + Math.log10(q)) * DEC, 68.4], [LX + (d + Math.log10(q)) * DEC, 70.4], 1, P)); }
+  o.push(ln(min.join('')), ln(maj.join(''), 'mid'));
+  const names2 = ['0.1 µs', '1 µs', '10 µs', '100 µs', '1 ms', '10 ms', '100 ms', '1 s'];
+  o.push(names2.map((s, d) => topText(LX + d * DEC, 79.4, 0, s, 6.4, 'hi')).join(''));
+  const L = T.fig;
+  o.push(label(L.master, [-68, -51, 9], -20, -46), label(L.devices, [66, -61, 25], 10, -22), label(L.time, [LX + v.len[0] * .55, -2, 12], 26, -34));
+  return o.join('');
+}
+
+// ---------- 7 ----------
+function f7(v) {
+  const o = [bench(false)], z = V => 4 + V * 17;
+  o.push(part('chipblock', box(-122, -72, 60, 46, 0, 5, { r: 2 }) + box(-114, -66, 44, 34, 5, 6, { r: 1, tone: 'hi' }) + dots([[-110, -62, 11]], .9, 'hi') + topText(-92, -46, 11, v.codeText, v.codeText.length > 8 ? 5.4 : 8, 'hi') +
+    ln(Array.from({ length: 11 }, (_, i) => k.lineOnTop([-112 + i * 4, -32], [-112 + i * 4, -28], 5.1, P)).join(''), 'mid', { free: true })));
+  o.push(part('scale', box(-44, -74, 98, 18, 0, 4, { r: 1.5 }) + box(-42, -72, 94, 4, 4, 63, { r: .8, tone: 'mid' }) +
+    [0, 1, 2, 3].map(n => ln(k.segment([-42, -68, z(n)], [52, -68, z(n)], P), 'lo') + frontText(-37, -68, z(n) + 1.4, String(n), 6, 'hi')).join('') + ln(k.segment([-42, -68, z(v.vref)], [52, -68, z(v.vref)], P), 'hi')));
+  o.push(part('vin', box(-22, -66, 20, 8, 4, z(v.vin) - 4, { r: .8, tone: 'hi' })));
+  o.push(part('vdac', box(16, -66, 20, 8, 4, z(v.vdac) - 4, { r: .8, tone: 'hi', lit: true })));
+  o.push(part('comparator', box(74, -66, 44, 34, 0, 8, { r: 2 }) + topText(96, -37, 8, v.keep > .5 ? 'keep' : 'reject', 8, 'hi') + cyl(96, -54, 7, 8, 3) + cyl(96, -54, 5, 11, 4, { tone: 'hi', className: v.keep > .5 ? 'led-on' : '' }) + glow([96, -54, 13], 18, v.keep, 'green')));
+  // three trays: rejected, still to try, kept
+  const rows = [[-20, 'rejected'], [12, 'waiting'], [44, 'kept']];
+  const n = v.n, p = Math.min(30, 204 / n), x0 = -84 + (204 - p * n) / 3;
+  rows.forEach(([y, name], r) => {
+    o.push(box(-124, y, 248, 26, 0, 3, { r: 2 }), topText(-121, y + 22, 3, T.fig.trays[r], 6, 'hi', 'start'));
+    for (let i = 0; i < n; i++) { const st = v.state[i]; if (st !== r && !(st === 3 && r === 1)) continue; const h = 5 + 22 * 2 ** (-i * .55);
+      o.push(part('w' + i, box(x0 + i * p + p * .12, y + 5, p * .76, 14, 3, h, { r: .8, tone: 'hi', lit: r === 2, bevel: 0, className: st === 3 ? 'wait' : '' }) + (p > 17 ? topText(x0 + (i + .5) * p, y + 15, 3 + h, String(2 ** (n - 1 - i)), Math.min(7, p * .32), 'hi') : ''))); }
+  });
+  const L = T.fig;
+  o.push(label(L.vin, [-12, -62, z(v.vin)], -26, -30 - (v.vin < 1 ? 28 : 0) + (v.vin > 2.6 ? 12 : 0)), label(L.vdac, [26, -62, z(v.vdac)], 30, v.vdac > 2.6 ? -14 : -40), label(L.comparator, [104, -54, 14], 12, -34), label(L.register, [-92, -58, 11], -14, -40));
+  return o.join('');
+}
+
+// ---------- 8 ----------
+function f8(v) {
+  const o = [bench(), board(-122, -74)];
+  const sx = 70, sy = -46, D = Array.from({ length: 23 }, (_, i) => { const a = (-20 + i * 220 / 22) * Math.PI / 180; return [sx + 11 * Math.cos(a), sy - 11 * Math.sin(a)]; });
+  o.push(part('breadboard', breadboard(22, -66, 96, 42)));
+  o.push(ln([-5, 0, 5].map(d => k.rise([sx + d, sy + 1], 6, 18, P)).join(''), 'hi'));
+  o.push(part('sensor', S(k.extrude(D, 18, 22, P), { tone: 'hi', lit: true }) + frontText(sx, sy + 4, 28, 'TMP36', 5.4, 'hi')));
+  o.push(wire([[-26, -24, 11], [-12, -14, .5], [10, -44, .5], [22, -44, 4]], 'mid'));
+  const row = (y, vals, lit, name) => { let s = box(-124, y, 248, 20, 0, 3, { r: 2 }); vals.forEach((h, i) => { s += box(-119 + i * 15.9, y + 4, 12, 11, 3, h, { r: .8, bevel: 0, tone: 'hi', lit }); }); return part(name, s); };
+  o.push(row(-2, v.raw, false, 'raw'), row(40, v.avg, true, 'avg'));
+  const L = T.fig;
+  o.push(label(L.sensor, [sx, sy - 3, 40], 10, -18), label(L.board, [-70, -50, 9], -20, -46), label(L.raw, [-119 + 15.9 * 8.4, 4, 3 + v.raw[8]], 30, -28), label(L.avg, [-119 + 15.9 * 5.4, 55, 8], -20, 58));
+  return o.join('');
+}
+
+// ---------- 9 ----------
+function f9(v) {
+  const o = [bench(), part('supply', box(-16, -78, 34, 26, 0, 20, { r: 2, tone: 'mid', bevel: 1 }) + frontText(1, -52, 7, '5 V', 8, 'hi') + cyl(-8, -64, 2.4, 20, 4, { steps: 14 }) + cyl(10, -64, 2.4, 20, 4, { steps: 14 })), board(-122, -74)];
+  const cx = 74, cy = -34, zt = 40;
+  o.push(wire([[18, -64, 6], [30, -64, .5], [42, -50, 3]], 'mid'), wire([[-26, -24, 11], [-14, -10, .5], [22, -10, .5], [42, -24, 3]], 'lit'));
+  o.push(part('servo', box(36, -40, 76, 12, 24, 4, { r: 1.5 }) + box(42, -50, 64, 32, 0, zt - 2, { r: 2.5, tone: 'hi', bevel: 1, inner: ln(k.sideSeam({ x: 42, y: -50, w: 64, d: 32, r: 2.5 }, 10, P, 3) + k.sideSeam({ x: 42, y: -50, w: 64, d: 32, r: 2.5 }, 30, P, 3), 'faint') }) + frontText(74, -18, 16, 'SERVO', 8, 'hi')));
+  const t = k.radialTicks(cx, cy, 33, 24, 4, zt + 1, [3, 5.5], P);
+  o.push(part('protractor', cyl(cx, cy, 35, zt - 2, 3, { tone: 'mid', steps: 56 }) + ln(t.minor) + ln(t.major, 'mid')));
+  // zero points away from the reader; positive is clockwise from above
+  const a = v.angle * Math.PI / 180 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a), rot = pts => pts.map(([x, y]) => [cx + x * c - y * s, cy + x * s + y * c]);
+  const arm = (L, w) => rot([[-7, -w], [L * .5, -w * .8], [L, -2], [L + 2, 0], [L, 2], [L * .5, w * .8], [-7, w]]);
+  o.push(cyl(cx, cy, 8, zt + 1, 4), part('horn', S(k.extrude(rot([[-3, -17], [3, -17], [4, 0], [3, 17], [-3, 17], [-4, 0]]), zt + 5, 3, P, { convex: false }), { tone: 'mid' }) + S(k.extrude(arm(29, 5), zt + 5, 3.2, P), { tone: 'hi', lit: true }) + cyl(cx, cy, 4.4, zt + 8.2, 2, { tone: 'hi' }) + screw(cx, cy, zt + 10.2, 2)));
+  o.push(box(-124, 32, 248, 26, 0, 3, { r: 2 }));
+  const w = 240 * v.duty / 100, x1 = v.mode === 1 ? -120 : 120 - w;
+  const hi = box(x1, 37, Math.max(w, .4), 15, 3, 24, { r: .5, bevel: 0, tone: 'hi', lit: true }), lo = (x, wd) => wd > .4 ? box(x, 37, wd, 15, 3, 3, { r: .5, bevel: 0, tone: 'hi' }) : '';
+  o.push(part('pulse', v.mode === 1 ? hi + lo(-120 + w, 240 - w) : lo(-120, 240 - w) + hi));
+  const L = T.fig;
+  o.push(label(L.servo, [cx + 10, cy - 22, zt + 1], 26, -34), label(L.supply, [1, -66, 20], 0, -40), label(L.board, [-70, -50, 9], -20, -46), label(L.pulse, [clamp(x1 + w / 2, -112, 112), 52, 14], v.mode === 1 ? 28 : -20, 56));
+  return o.join('');
+}
+
+// ---------- 10 ----------
+function f10(v) {
+  const o = [bench()], tone = v.dma > .5;
+  const rail = (x1, x2, y, on) => box(x1, y, x2 - x1, 7, 0, 5, { r: 1, tone: on ? 'hi' : 'lo', lit: on }) + (on ? Array.from({ length: 5 }, (_, i) => box(x1 + 6 + i * (x2 - x1 - 18) / 4, y + 1, 6, 5, 5, 5, { r: .6, tone: 'hi', bevel: 0 })).join('') : '');
+  o.push(part('bypass', rail(-72, 72, -74, tone)));
+  const chip = (x, y, w, d, h, s) => box(x, y, w, d, 0, 5, { r: 2 }) + box(x + 5, y + 5, w - 10, d - 10, 5, h, { r: 1.2, tone: 'hi' }) + topText(x + w / 2, y + d / 2 + 3, 5 + h, s, 8, 'hi');
+  o.push(part('memory', chip(-124, -78, 52, 56, 7, 'SRAM') + ln([0, 1, 2, 3].map(i => k.segment([-119, -27, 6.4 + i * 1.4], [-77, -27, 6.4 + i * 1.4], P)).join(''), 'faint')));
+  o.push(part('viacpu1', rail(-72, -28, -45, !tone)));
+  o.push(part('cpu', chip(-28, -56, 56, 38, 7, 'CPU')));
+  o.push(part('viacpu2', rail(28, 72, -45, !tone)));
+  o.push(part('dac', chip(72, -78, 52, 56, 7, 'DAC')));
+  // load gauge standing beside the CPU
+  o.push(part('load', box(32, -14, 26, 12, 0, 3, { r: 1.5 }) + box(36, -11, 8, 6, 3, 34, { r: .6, tone: 'lo', bevel: 0 }) + box(46, -11, 8, 6, 3, .5 + 34 * v.load / 100, { r: .6, tone: 'hi', bevel: 0, className: v.late ? 'bad' : '', lit: !v.late })));
+  o.push(box(-124, 26, 248, 28, 0, 5, { r: 2 }), ln(k.sideSeam({ x: -124, y: 26, w: 248, d: 28, r: 2 }, 2.5, P, 3), 'faint'));
+  const m = v.h.length, w = 238 / m; let s = '';
+  for (let i = 0; i < m; i++) s += box(-119 + i * w, 34, w * (m > 40 ? .8 : .86), 12, 5, 1 + v.h[i] * 46, { r: Math.min(.6, w / 5), bevel: 0, tone: 'hi' });
+  o.push(part('wave', s));
+  const L = T.fig;
+  o.push(label(L.bypass, [20, -70, tone ? 10 : 5], 0, -36), label(L.memory, [-98, -60, 12], -16, -36), label(L.dac, [98, -60, 12], 10, -40), label(L.load, [50, -8, 4 + 34 * v.load / 100], 62, 26, 'start'), label(L.wave, [-119 + 238 * .3, 46, 10], -20, 66));
+  return o.join('');
+}
+
+const list = [f1, f2, f3, f4, f5, f6, f7, f8, f9, f10];
+const DEFS = '<defs><radialGradient id="g-red"><stop offset="0" class="gr0"/><stop offset="1" class="gr1"/></radialGradient><radialGradient id="g-green"><stop offset="0" class="gg0"/><stop offset="1" class="gg1"/></radialGradient></defs>';
+const figure = (i, v, desc) => k.figureSvg({ width: W, height: H, label: desc, body: DEFS + list[i](v) });
+
+return { H, W, figure, logLen, needlePath };
+})();
+const PROB = (() => {
+const M = MODEL, { logLen } = FIG, { fmt } = TEXT;
+// Controls, starting values, drawing inputs and plots for each problem. Wording lives in strings.js.
+
+
+
+const { n, time, freq, hex, bin } = fmt;
+const R = (min, max, step, unit = '', dp) => ({ type: 'range', min, max, step, unit, dp }), O = values => ({ type: 'pick', values });
+const curve = (f, a, b, c = 80) => Array.from({ length: c + 1 }, (_, i) => { const x = a + (b - a) * i / c; return [x, f(x)]; });
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PERIOD = (us) => us >= 1e6 ? [1e6, 's'] : us >= 1e3 ? [1e3, 'ms'] : [1, 'µs'];
+
+const PROBLEMS = [
+{ id: 'output-pin', model: M.outputPin, start: { pin: 10, mode: 1, level: 1, r: 330 },
+  controls: { pin: R(0, 15, 1), mode: O([0, 1, 2, 3]), level: O([0, 1]), r: R(47, 1000, 1, 'Ω') },
+  out: { word: o => hex(o.word), drives: o => o.drives ? 'yes' : 'no', mA: o => n(o.mA) + ' mA', mW: o => n(o.mW) + ' mW' }, num: { drives: o => +o.drives },
+  tween: ['bits', 'glow', 'rlen'], view: (i, o) => ({ pin: i.pin, bits: Array.from({ length: 32 }, (_, b) => Math.floor(o.word / 2 ** b) % 2), glow: o.lit ? clamp(o.mA / 12, .3, 1) : 0, rlen: 8 * Math.log10(i.r / 47), over: +o.over }),
+  plot: (i, o) => ({ x: [0, 1000], y: [0, 35], lines: [curve(r => 1500 / r, 47, 1000)], marks: [25], dots: [[i.r, o.mA]] }) },
+{ id: 'input-pin', model: M.inputPin, start: { pressed: 0, pull: 1, rk: 40, cpF: 100 },
+  controls: { pressed: O([0, 1]), pull: O([0, 1, 2]), rk: R(10, 100, 1, 'kΩ'), cpF: R(10, 500, 10, 'pF') },
+  out: { v: o => o.v === null ? 'unknown' : n(o.v) + ' V', reads: o => o.reads === null ? '0 or 1' : String(o.reads), lamp: o => o.lamp === null ? 'unknown' : o.lamp ? 'on' : 'off', uA: o => n(o.uA) + ' µA', riseUs: o => time(o.riseUs) }, num: { lamp: o => o.lamp === null ? null : +o.lamp },
+  tween: ['press', 'vn', 'lamp'], view: (i, o) => ({ pull: i.pull, press: i.pressed, vn: o.v ?? 0, read: o.reads === null ? '?' : String(o.reads), lamp: o.lamp ? 1 : 0, floating: o.floating }),
+  plot: i => { const rc = i.rk * i.cpF / 1000; return { x: [0, 20], y: [0, 3.5], lines: i.pull === 1 ? [curve(t => 3.3 * (1 - Math.exp(-t / rc)), 0, 20)] : i.pull === 2 ? [[[0, 0], [20, 0]]] : [], marks: [2.31], dots: i.pull === 1 && 1.204 * rc <= 20 ? [[1.204 * rc, 2.31]] : [] }; } },
+{ id: 'timer', model: M.timer, start: { mhz: 80, psc: 39999, arr: 1999 }, live: true,
+  presets: [{ mhz: 80, psc: 39999, arr: 1999 }, { mhz: 64, psc: 63999, arr: 500 }, { mhz: 64, psc: 63999, arr: 250 }],
+  controls: { mhz: R(8, 80, 1, 'MHz'), psc: R(0, 65535, 1), arr: R(0, 65535, 1) },
+  out: { tick: o => freq(o.tick), tickUs: o => time(o.tickUs), periodS: o => o.periodS === null ? 'never' : time(o.periodS * 1e6), rate: o => n(o.rate), blinkS: o => o.blinkS === null ? 'never' : time(o.blinkS * 1e6) },
+  tween: ['gear'], view: (i, o) => ({ psc: String(i.psc), arr: i.arr, mhz: i.mhz + 'M', gear: 9 + 17 * Math.log10(i.psc + 1) / 4.816, frac: .3, on: 1 }),
+  plot: (i, o) => { if (o.stopped) return { x: [0, 1], y: [0, 1], lines: [[[0, 0], [1, 0]]] }; const T = o.periodS * 1e6, [d, u] = PERIOD(T), t = T / d, top = i.arr; return { x: [0, 3 * t], y: [0, top * 1.1], xUnit: u, lines: [[0, 1, 2].flatMap(k => [[k * t, 0], [(k + 1) * t, top], [(k + 1) * t, 0]])], marks: [top] }; } },
+{ id: 'interrupt', model: M.interrupt, start: { irq: 1, mhz: 80, isr: 100, loop: 2000, rate: 10000 },
+  controls: { irq: O([0, 1]), mhz: R(8, 80, 1, 'MHz'), isr: R(10, 400, 10, 'cycles'), loop: R(50, 2000, 50, 'cycles'), rate: R(1000, 500000, 1000, 'per s') },
+  out: { latencyUs: o => time(o.latencyUs), serviceUs: o => time(o.serviceUs), load: o => n(o.load, 3) + '%', maxRate: o => n(o.maxRate, 4) + ' per s' },
+  tween: ['wWait', 'wPush', 'wIsr', 'wPop', 'stack', 'irq'], view: (i, o) => { const s = 165 / (i.irq ? 24 + i.isr : i.loop + i.isr); return { irq: i.irq, stack: i.irq, wWait: i.irq ? 0 : i.loop * s, wPush: i.irq ? 12 * s : 0, wIsr: i.isr * s, wPop: i.irq ? 12 * s : 0 }; },
+  plot: (i, o) => { const X = 5e5, a = (24 + i.isr) / i.mhz / 1e4, b = i.isr / i.mhz / 1e4; return { x: [0, X], y: [0, 105], lines: [curve(r => Math.min(100, a * r), 0, X, 200), curve(r => Math.min(100, b * r), 0, X, 200)], dots: [[i.rate, o.load]] }; } },
+{ id: 'uart', model: M.uart, start: { byte: 0x69, err: 0, baud: 9600, parity: 0, stop: 1 },
+  controls: { byte: R(0, 255, 1), err: R(-8, 8, .1, '%', 1), baud: O(M.BAUDS), parity: O([0, 1, 2]), stop: O([1, 2]) },
+  out: { got: o => `0x${o.got.toString(16).toUpperCase().padStart(2, '0')} (${bin(o.got, 8)})`, frameUs: o => time(o.frameUs), drift: o => n(o.drift, 3) + ' bit', bytesPerS: o => n(o.bytesPerS, 6), real: o => n(o.real, 6) },
+  tween: ['samples'], view: (i, o) => ({ bits: o.bits, samples: o.samples, dataEnd: 9, names: o.bits.map((_, k) => k === 0 ? 'start' : k < 9 ? 'D' + (k - 1) : i.parity && k === 9 ? 'par' : 'stop'), wrong: o.seen.map((s, k) => s !== o.bits[k]), hex: '0x' + o.got.toString(16).toUpperCase().padStart(2, '0'), status: o.ok ? 'byte good' : o.framing ? 'framing error' : o.parityBad ? 'parity error' : 'wrong byte', ok: o.ok }),
+  plot: (i, o) => { const p = [[-.8, 1], [0, 1]]; o.bits.forEach((b, k) => p.push([k, b], [k + 1, b])); p.push([o.n + 1.2, 1]); return { x: [-.8, 13.2], y: [-.25, 1.25], yTicks: [0, 1], xTicks: [0, 2, 4, 6, 8, 10, 12], lines: [p], dots: o.samples.map((t, k) => [t, o.seen[k], o.seen[k] !== o.bits[k]]) }; } },
+{ id: 'buses', model: M.buses, start: { bytes: 20, baud: 9600, i2ck: 100, spiM: 25, rk: 4.7, cpF: 100 },
+  controls: { bytes: R(1, 100, 1, 'bytes'), baud: O([9600, 115200]), i2ck: O([100, 400, 1000]), spiM: R(1, 25, 1, 'MHz'), rk: R(1, 10, .1, 'kΩ', 1), cpF: R(20, 400, 10, 'pF') },
+  out: { uartUs: o => time(o.uartUs), i2cUs: o => time(o.i2cUs), spiUs: o => time(o.spiUs), riseNs: o => n(o.riseNs, 3) + ' ns', sinkMA: o => n(o.sinkMA, 3) + ' mA' },
+  tween: ['len', 'rk'], view: (i, o) => { const t = [o.uartUs, o.i2cUs, o.spiUs]; return { len: t.map(logLen), rk: i.rk, bad: !o.edgesOk, focus: t.indexOf(Math.max(...t)) }; },
+  plot: (i, o) => { const rc = i.rk * i.cpF, X = 1500; return { x: [0, X], y: [0, 3.5], lines: [curve(t => 3.3 * (1 - Math.exp(-t / rc)), 0, X)], marks: [.99, 2.31], dots: [[-Math.log(.7) * rc, .99], [-Math.log(.3) * rc, 2.31]].filter(d => d[0] <= X) }; } },
+{ id: 'adc', model: M.sar, start: { vin: 1.1, bits: 4, step: 4, vref: 3.3, cycles: 1.5 },
+  controls: { vin: R(0, 3.6, .01, 'V', 2), bits: O([4, 6, 8, 10, 12]), step: R(1, 12, 1), vref: R(2, 3.3, .1, 'V', 1), cycles: O(M.SAMPLE_CYCLES) },
+  fix: i => ({ ...i, step: Math.min(i.step, i.bits) }), changed: (k, i) => k === 'bits' ? { ...i, step: i.bits } : i,
+  out: { trial: (o, i) => { const t = o.trials[i.step - 1]; return n(t.vdac) + ' V, ' + (t.keep ? 'kept' : 'rejected'); }, code: (o, i) => `${bin(o.code, i.bits)} (${o.code})`, lsbMV: o => n(o.lsbMV) + ' mV', errMV: o => n(o.errMV, 3) + ' mV', timeUs: o => o.timeUs === null ? 'example only' : time(o.timeUs), ksps: o => o.ksps === null ? 'example only' : n(o.ksps * 1000, 3) },
+  tween: ['vin', 'vdac', 'vref', 'keep'], view: (i, o) => { const s = i.step, t = o.trials[s - 1]; return { vin: i.vin, vdac: t.vdac, vref: i.vref, keep: +t.keep, n: i.bits, state: o.trials.map((q, k) => k < s ? q.keep ? 2 : 0 : k === s ? 3 : 1), codeText: o.trials.map((q, k) => k < s ? +q.keep : '·').join('') }; },
+  plot: (i, o) => { const p = []; o.trials.slice(0, i.step).forEach((t, k) => p.push([k, t.vdac], [k + 1, t.vdac])); return { x: [0, i.bits], y: [0, 3.7], xTicks: Array.from({ length: i.bits + 1 }, (_, k) => k).filter(k => i.bits <= 6 || k % 2 === 0), lines: [p], marks: [i.vin] }; } },
+{ id: 'temperature', model: M.temperature, start: { window: 1, jump: 0, t: 23, scale: 0 },
+  controls: { window: R(1, 8, 1), jump: O([0, 1]), t: R(-40, 150, 1, '°C'), scale: O([0, 1]) },
+  out: { mv: o => n(o.mv) + ' mV', code: o => n(o.code), shown: o => n(o.shown, 4) + ' °C', spreadRaw: o => n(o.spreadRaw, 3) + ' °C', spreadAvg: o => n(o.spreadAvg, 3) + ' °C', lagS: o => n(o.lagS) + ' s' },
+  tween: ['raw', 'avg'], view: (i, o) => { const m = o.raw.slice(0, 7).reduce((a, b) => a + b, 0) / 7, h = x => clamp(16 + (x - m) * 5, 1, 48); return { raw: o.raw.map(h), avg: o.avg.map(h) }; },
+  plot: (i, o) => { const a = [...o.raw, ...o.truth], lo = Math.floor(Math.min(...a) - 1), hi = Math.ceil(Math.max(...a) + 1), xs = v => v.map((y, k) => [k + 1, y]); return { x: [1, 15], y: [lo, hi], xTicks: [1, 5, 10, 15], lines: [xs(o.raw), xs(o.avg), xs(o.truth)] }; } },
+{ id: 'pwm', model: M.pwm, start: { ccr: 148, psc: 655, arr: 1960, mode: 1 },
+  controls: { ccr: R(0, 1960, 1), psc: R(0, 2000, 1), arr: R(100, 4000, 1), mode: O([1, 2]) },
+  out: { highMs: o => n(o.highMs) + ' ms', periodMs: o => n(o.periodMs) + ' ms', duty: o => n(o.duty) + '%', angle: o => n(o.angle, 3) + '°', stepDeg: o => n(o.stepDeg, 3) + '°' },
+  tween: ['angle', 'duty'], view: (i, o) => ({ angle: o.angle, duty: o.duty, mode: i.mode }),
+  plot: (i, o) => { const f = c => M.pwm({ ...i, ccr: c }).angle; return { x: [0, 300], y: [-75, 75], yTicks: [-60, -30, 0, 30, 60], lines: [curve(f, 0, 300, 300)], dots: i.ccr <= 300 ? [[i.ccr, o.angle]] : [] }; } },
+{ id: 'dac', model: M.dacSine, start: { dma: 1, arr: 4799, n: 200, bits: 12, body: 40 },
+  controls: { dma: O([0, 1]), arr: R(20, 9999, 1), n: R(8, 200, 1), bits: R(3, 12, 1), body: R(10, 200, 5, 'cycles') },
+  out: { hz: o => freq(o.hz), rate: o => n(o.rate, 6), load: o => n(o.load, 3) + '%', stepMV: o => n(o.stepMV) + ' mV', jumpMV: o => n(o.jumpMV) + ' mV' },
+  tween: ['load', 'h'], view: (i, o) => { const m = Math.min(60, i.n); return { dma: i.dma, load: o.load, late: o.late, h: Array.from({ length: m }, (_, k) => o.volts[Math.floor(k * i.n / m)] / 3.3) }; },
+  plot: (i, o) => { const T = o.periodMs, d = T / i.n, p = []; o.volts.forEach((v, k) => p.push([k * d, v], [(k + 1) * d, v])); return { x: [0, T], y: [0, 3.5], lines: [p, curve(t => 1.65 * (1 + Math.sin(2 * Math.PI * t / T)), 0, T)] }; } },
+];
+
+return { PROBLEMS };
+})();
+(() => {
+const { T } = TEXT, { PROBLEMS } = PROB, { figure, needlePath } = FIG;
+
+
+
+
+const $ = (s, r = document) => r.querySelector(s), U = T.ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const state = PROBLEMS.map(p => ({ ...p.start })), answers = {};
+let cur = 0, shown = null, raf = 0, prev = null, running = !calm.matches;
+
+// ---- page ----
+$('#title').textContent = T.title; $('#intro').textContent = T.intro; $('#book').innerHTML = T.book; $('#safety').textContent = T.safety; $('#skip').textContent = U.skip;
+document.title = T.title;
+$('#menu summary').textContent = U.menu;
+$('#nav').setAttribute('aria-label', U.problems);
+$('#nav').innerHTML = `<ol>${T.problems.map(t => `<li><a href="#${t.id}">${t.nav}</a></li>`).join('')}</ol>`;
+$('#menu').addEventListener('click', e => { if (e.target.closest('a') && !wide.matches) $('#menu').open = false; });
+const wide = matchMedia('(min-width: 1000px)'); const fold = () => { $('#menu').open = wide.matches; }; wide.addEventListener('change', fold); fold();
+
+const quiz = (key, q, i) => `<fieldset class="quiz" data-quiz="${key}"><legend>${q.q}</legend>${q.a.map(([t], a) => `<label><input type="radio" name="${key}${i}" value="${a}"${answers[key + i] === a ? ' checked' : ''}><span>${t}</span></label>`).join('')}<p class="feedback" role="status"></p></fieldset>`;
+const control = (k, c, t, v) => {
+  const [name, sym] = t.controls[k], lab = name + (sym ? ` <var>${sym}</var>` : '');
+  if (c.type === 'range') return `<div class="control"><label for="c-${k}">${lab}</label><span class="num"><input type="number" id="n-${k}" aria-label="${name}" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}">${c.unit ? `<span>${c.unit}</span>` : ''}</span><input type="range" id="c-${k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}"></div>`;
+  const names = t.options?.[k] ?? c.values.map(x => x.toLocaleString('en-US'));
+  if (names.length > 4 || names.join('').length > 34) return `<div class="control"><label for="c-${k}">${lab}</label><select id="c-${k}">${c.values.map((x, i) => `<option value="${x}"${x === v ? ' selected' : ''}>${names[i]}</option>`).join('')}</select></div>`;
+  return `<fieldset class="control seg"><legend>${lab}</legend><div>${c.values.map((x, i) => `<label><input type="radio" name="c-${k}" value="${x}"${x === v ? ' checked' : ''}><span>${names[i]}</span></label>`).join('')}</div></fieldset>`;
+};
+
+function open(i, focus) {
+  cur = i; prev = null; shown = null;
+  const p = PROBLEMS[i], t = T.problems[i], s = state[i];
+  document.querySelectorAll('#nav a').forEach((a, j) => j === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#main').innerHTML = `
+  <header class="head"><h2 id="h" tabindex="-1">${t.title}</h2><p class="lead">${t.problem}</p><p class="ref">${U.where}: ${t.ref}. ${t.kind}</p></header>
+  <section class="predict"><h3>${U.predict}</h3>${quiz('p', t.predict, i)}</section>
+  <section class="bench" aria-label="${U.setup}">
+    <div class="view"><div class="iso figure" id="fig"></div><p id="cause" role="status">${U.idle}</p><p id="limit" role="alert"></p>
+      <figure class="plot"><div id="plot"></div><figcaption>${t.plot}${t.series ? ` <span class="keys">${t.series.map((x, k) => `<span><svg width="22" height="8" aria-hidden="true"><path class="s${k}" d="M1 4H21"/></svg>${x}</span>`).join('')}</span>` : ''}</figcaption></figure></div>
+    <div class="panel"><h3>${U.setup}</h3><form id="controls">${Object.entries(p.controls).map(([k, c]) => control(k, c, t, s[k])).join('')}</form>
+      ${p.presets ? `<div class="presets"><span>${U.presets}</span>${t.presets.map((x, k) => `<button type="button" data-preset="${k}">${x}</button>`).join('')}</div>` : ''}
+      <div class="actions"><button type="button" id="reset">${U.reset}</button>${p.live ? `<button type="button" id="play"></button>` : ''}</div>
+      <table><thead><tr><th scope="col">${U.quantity}</th><th scope="col">${U.now}</th><th scope="col">${U.start}</th></tr></thead><tbody>${Object.keys(p.out).map(k => `<tr data-out="${k}"><th scope="row">${t.outputs[k]}</th><td class="now"></td><td class="was"></td></tr>`).join('')}</tbody></table></div>
+  </section>
+  <section class="explain"><div class="theory"><h3>${U.theory}</h3><p>${t.theory}</p><p class="eq">${t.eq}</p><dl>${t.symbols.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
+    <div class="worked"><h3>${U.worked}</h3><ol id="steps"></ol>${t.note ? `<p class="small">${t.note}</p>` : ''}${t.caution ? `<p class="caution">${t.caution}</p>` : ''}</div></section>
+  ${t.differs ? `<section class="differs"><h3>${U.differs}</h3>${t.differs.map(x => `<p>${x}</p>`).join('')}</section>` : ''}
+  <section class="check"><h3>${U.check}</h3>${quiz('c', t.check, i)}</section>
+  <footer class="foot"><p>${t.recap} ${t.bridge}</p><nav>${i ? `<a href="#${T.problems[i - 1].id}">${U.prev}: ${T.problems[i - 1].nav}</a>` : '<span></span>'}${i < PROBLEMS.length - 1 ? `<a class="next" href="#${T.problems[i + 1].id}">${U.next}: ${T.problems[i + 1].nav}</a>` : ''}</nav></footer>`;
+  for (const [key, q] of [['p', t.predict], ['c', t.check]]) if (answers[key + i] !== undefined) feedback(key, q, answers[key + i]);
+  update(true); playLabel();
+  if (focus) { scrollTo(0, wide.matches ? 0 : $('#main').offsetTop - 8); $('#h').focus({ preventScroll: true }); }
+}
+function feedback(key, q, a) { const el = $(`[data-quiz="${key}"] .feedback`), [, ok, why] = q.a[a]; el.textContent = `${ok ? U.right : U.wrong} ${why}`; el.dataset.ok = ok; }
+
+// ---- state to screen ----
+function update(first) {
+  const p = PROBLEMS[cur], t = T.problems[cur], raw = state[cur], s = p.fix ? p.fix(raw) : raw, o = p.model(s), base = p.model(p.start);
+  for (const k of Object.keys(p.controls)) { const r = $('#c-' + k), nn = $('#n-' + k); if (nn) { if (k === 'step') { r.max = nn.max = s.bits; } r.value = s[k]; if (document.activeElement !== nn) nn.value = s[k]; } else if (r) r.value = s[k]; else document.getElementsByName('c-' + k).forEach(x => { x.checked = +x.value === s[k]; }); }
+  const val = (q, k) => { const f = p.num?.[k]; const v = f ? f(q) : q[k]; return typeof v === 'number' ? v : null; };
+  const up = [], down = [], same = [], other = [];
+  for (const [k, f] of Object.entries(p.out)) {
+    const row = $(`[data-out="${k}"]`), now = f(o, s), was = f(base, p.start);
+    row.children[1].innerHTML = now; row.children[2].innerHTML = was; row.classList.toggle('moved', now !== was);
+    if (prev) { const name = t.outputs[k], a = val(prev.o, k), b = val(o, k); if (f(prev.o, prev.s) === now) same.push(name); else if (a === null || b === null || k === 'word' || k === 'got' || k === 'code' && p.id === 'adc') other.push(`${name}: ${now}`); else (b > a ? up : down).push(name); }
+  }
+  if (first) $('#cause').textContent = U.idle;
+  else if (prev) { const bits = []; if (up.length) bits.push(`<b class="up">${U.up}</b> ${up.join(', ')}`); if (down.length) bits.push(`<b class="down">${U.down}</b> ${down.join(', ')}`); bits.push(...other); if (same.length) bits.push(`${U.same}: ${same.join(', ')}`); $('#cause').innerHTML = bits.map(b => `<span>${b}</span>`).join(' '); }
+  const lim = t.limit(s, o).trim(); if ($('#limit').textContent !== lim) $('#limit').textContent = lim; $('#limit').hidden = !lim;
+  $('#steps').innerHTML = t.worked(s, o).map(x => `<li>${x}</li>`).join('');
+  $('#plot').innerHTML = plot(p.plot(s, o), t);
+  const v = p.view(s, o); rate = o.rate ?? 0;
+  tween(v, first);
+}
+let rate = 0;
+const mix = (a, b, f) => Array.isArray(b) ? Array.isArray(a) && a.length === b.length ? b.map((x, i) => a[i] + (x - a[i]) * f) : b : a + (b - a) * f;
+function paint(v) { shown = v; $('#fig').innerHTML = figure(cur, v, T.problems[cur].alt); if (PROBLEMS[cur].live) liveDraw(); }
+function tween(to, jump) {
+  cancelAnimationFrame(raf);
+  if (jump || !shown || calm.matches) { paint(to); return; }
+  const from = shown, t0 = performance.now(), keys = PROBLEMS[cur].tween, id = cur;
+  const step = t => { if (id !== cur) return; const f = Math.min(1, (t - t0) / 260), e = 1 - (1 - f) ** 3, v = { ...to }; for (const k of keys) v[k] = mix(from[k], to[k], e); paint(f < 1 ? v : to); if (f < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+
+// ---- the running timer ----
+let phase = .3, lamp = true, last = 0;
+function liveDraw() { const n = $('#fig .needle'), b = $('#fig .blink'); if (n) n.setAttribute('d', needlePath(phase)); if (b) b.classList.toggle('dark', !lamp); }
+function playLabel() { const b = $('#play'); if (b) b.textContent = running ? U.pause : U.play; }
+requestAnimationFrame(function loop(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (PROBLEMS[cur].live && running && rate > 0 && !document.hidden) { phase += dt * Math.min(rate, 1.5); if (phase >= 1) { phase %= 1; lamp = !lamp; } liveDraw(); }
+  requestAnimationFrame(loop);
+});
+
+// ---- plots ----
+function ticks(a, b) { const raw = (b - a) / 4, m = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(x => x * m).find(x => x >= raw); const r = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + st * 1e-6; v += st) r.push(+v.toPrecision(10)); return r; }
+function plot(p, t) {
+  const W = 520, H = 210, L = 58, Rr = 24, Tt = 12, B = 42, X = x => L + (x - p.x[0]) / (p.x[1] - p.x[0]) * (W - L - Rr), Y = y => H - B - (y - p.y[0]) / (p.y[1] - p.y[0]) * (H - B - Tt), q = v => v.toFixed(1);
+  const lab = v => Math.abs(v) >= 1e6 ? v / 1e6 + 'M' : Math.abs(v) >= 1e4 ? v / 1e3 + 'k' : String(v).replace('-', '−');
+  const xt = p.xTicks ?? ticks(...p.x), yt = p.yTicks ?? ticks(...p.y);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.plot} ${t.px}; ${t.py}."><defs><clipPath id="pc"><rect x="${L}" y="${Tt - 4}" width="${W - L - Rr + 4}" height="${H - B - Tt + 6}"/></clipPath></defs>` +
+    yt.map(v => `<path class="grid" d="M${L} ${q(Y(v))}H${W - Rr}"/><text x="${L - 7}" y="${q(Y(v) + 4)}" text-anchor="end">${lab(v)}</text>`).join('') +
+    xt.map(v => `<path class="axis" d="M${q(X(v))} ${H - B}v4"/><text x="${q(X(v))}" y="${H - B + 17}" text-anchor="middle">${lab(v)}</text>`).join('') +
+    `<path class="axis" d="M${L} ${H - B}H${W - Rr}"/><text x="${(L + W - Rr) / 2}" y="${H - 6}" text-anchor="middle">${t.px}${p.xUnit ? ', ' + p.xUnit : ''}</text><text transform="translate(13 ${(H - B + Tt) / 2})rotate(-90)" text-anchor="middle">${t.py}</text><g clip-path="url(#pc)">` +
+    (p.marks ?? []).map(v => `<path class="mark" d="M${L} ${q(Y(v))}H${W - Rr}"/>`).join('') +
+    p.lines.map((l, i) => [l, i]).reverse().map(([l, i]) => `<path class="s${i}" d="M${l.map(([x, y]) => q(X(x)) + ' ' + q(Y(y))).join('L')}"/>`).join('') + '</g>' +
+    (p.dots ?? []).map(([x, y, bad]) => `<circle class="dot${bad ? ' wrong' : ''}" cx="${q(X(x))}" cy="${q(Y(y))}" r="4.5"/>`).join('') + '</svg>';
+}
+
+// ---- input ----
+function set(k, v) { const p = PROBLEMS[cur], s = p.fix ? p.fix(state[cur]) : state[cur]; prev = { s, o: p.model(s) }; let nx = { ...state[cur], [k]: v }; if (p.changed) nx = p.changed(k, nx); state[cur] = nx; update(); }
+function load(v) { const p = PROBLEMS[cur], s = p.fix ? p.fix(state[cur]) : state[cur]; prev = { s, o: p.model(s) }; state[cur] = { ...v }; update(); }
+$('#main').addEventListener('input', e => {
+  const el = e.target, m = (el.id || el.name || '').match(/^[cn]-(\w+)$/);
+  if (m) { const c = PROBLEMS[cur].controls[m[1]]; if (el.value === '' || !Number.isFinite(+el.value)) return; let v = +el.value; if (c.type === 'range') { v = Math.min(c.max, Math.max(c.min, v)); v = +(c.min + Math.round((v - c.min) / c.step) * c.step).toFixed(c.dp ?? 0); } set(m[1], v); return; }
+  const quizEl = el.closest('[data-quiz]'); if (quizEl) { const key = quizEl.dataset.quiz, t = T.problems[cur]; answers[key + cur] = +el.value; feedback(key, key === 'p' ? t.predict : t.check, +el.value); }
+});
+$('#main').addEventListener('change', e => { if (e.target.type === 'number') { const k = e.target.id.slice(2), p = PROBLEMS[cur]; e.target.value = (p.fix ? p.fix(state[cur]) : state[cur])[k]; } });
+$('#main').addEventListener('submit', e => e.preventDefault());
+$('#main').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'reset') load(PROBLEMS[cur].start); else if (b.id === 'play') { running = !running; playLabel(); } else if (b.dataset.preset) load(PROBLEMS[cur].presets[+b.dataset.preset]); });
+const route = focus => { const i = T.problems.findIndex(t => t.id === location.hash.slice(1)); open(i < 0 ? 0 : i, focus); };
+addEventListener('hashchange', () => { if (location.hash !== '#main') route(true); });
+route(false);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Paint for the bench drawings, on top of kit/iso.css. */
+.iso{--sig:#b4470f;--ref:#1f6fb2;--alt:#6f7a1e;--sig-pale:#f3c9b1;--ref-pale:#c3dbef;--alt-pale:#dde0b4;--screen:#17211d;--scr-sig:#ff9d5c;--scr-ref:#7ab8ee;--scr-alt:#c9d466;--scr-dim:#33423b;--scr-text:#d5e0da;--copper:#a35a25;--board:#dbe5da}
+.iso[data-theme="dark"]{--sig:#e07a3c;--ref:#4a95d6;--alt:#8f9a35;--sig-pale:#5a2f17;--ref-pale:#1d3e5a;--alt-pale:#3a3f1a;--screen:#0a100d;--copper:#c98452;--board:#1f2b24;
+  --anatomy-paper:#1b211f;--anatomy-card:#1b211f;--anatomy-face:#262e2b;--anatomy-top:#2b3431;--anatomy-shade-0:#141918;--anatomy-shade-1:#181e1c;--anatomy-shade-2:#1f2624;--anatomy-shade-3:#242c29;--anatomy-lit-top:#35403c;--anatomy-lit-shade:#28302d;--anatomy-hi:#cfd8d4;--anatomy-mid:#7d8984;--anatomy-lo:#52605a;--anatomy-faint:#37423e;--anatomy-dot:#dfe6e3}
+.iso[data-theme="light"]{--anatomy-card:#f7f8f5;--anatomy-paper:#f7f8f5;--anatomy-halo:#7f887f;--anatomy-shade-0:#d3d8d2;--anatomy-shade-1:#dde1db;--anatomy-shade-2:#e7eae4;--anatomy-shade-3:#f0f2ed;--anatomy-mid:#7b857f;--anatomy-lo:#a5aea8;--anatomy-faint:#cbd1cb}
+.sigc .iso-solid[data-lit]>.iso-edge{stroke:var(--sig)}.sigc .iso-solid[data-lit]>.iso-top,.sigc .iso-solid[data-lit]>.iso-fill{fill:var(--sig-pale)}.sigc .iso-solid[data-lit]>.iso-shade{fill:var(--sig);opacity:.72}
+.refc .iso-solid>.iso-edge{stroke:var(--ref)}.refc .iso-solid>.iso-top,.refc .iso-solid>.iso-fill{fill:var(--ref-pale)}.refc .iso-solid>.iso-shade{fill:var(--ref);opacity:.7}
+.altc .iso-solid>.iso-edge{stroke:var(--alt)}.altc .iso-solid>.iso-top{fill:var(--alt-pale)}
+.board .iso-top{fill:var(--board)}
+.copper .iso-line{stroke:var(--copper);stroke-width:1.5px}
+.iso-svg .mark{fill:none;stroke:#fff;stroke-width:1.2}
+.iso-svg :is(.sigwire,.refwire,.altwire,.buswire,.thinwire,.mastline,.mastbrace,.wave,.track,.ribbon,.arm,.spoke,.rimline,.pointerline,.scrgrid,.scrline,.scrsig,.scrref,.scralt,.scrimg,.scrghost,.speaker,.cable-edge,.cable-body,.cable-shine,.fiberlight){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sigwire{stroke:var(--sig);stroke-width:2.2px}.refwire{stroke:var(--ref);stroke-width:1.4px}.altwire{stroke:var(--alt);stroke-width:2px}
+.buswire{stroke:var(--anatomy-mid);stroke-width:3.4px}.thinwire{stroke:var(--copper);stroke-width:1.6px}
+.mastline{stroke:var(--anatomy-hi);stroke-width:1.1px}.mastbrace{stroke:var(--anatomy-mid);stroke-width:.7px}
+.wave{stroke:var(--sig);stroke-width:1.8px}
+.track{stroke:var(--copper);stroke-width:1.8px}.ribbon{stroke:var(--anatomy-mid);stroke-width:1.4px}
+.arm{stroke:var(--sig);stroke-width:4px}
+.spoke{stroke:var(--anatomy-hi);stroke-width:1.6px}.rimline{stroke:var(--anatomy-hi);stroke-width:1.2px}
+.pointerline{stroke:var(--anatomy-hi);stroke-width:1.7px}
+.bezel{fill:var(--anatomy-shade-0);stroke:var(--anatomy-mid);stroke-width:.7px}.screen{fill:var(--screen);stroke:none}
+.slot{fill:var(--anatomy-shade-0);stroke:var(--anatomy-mid);stroke-width:.6px}.speaker{stroke:var(--anatomy-mid);stroke-width:.8px}
+.scrgrid{stroke:var(--scr-dim);stroke-width:.8px}.scrline{stroke:var(--scr-text);stroke-width:1px;opacity:.7}
+.scrsig{stroke:var(--scr-sig);stroke-width:2.2px}.scrsig.thin{stroke-width:1.1px}.scrref{stroke:var(--scr-ref);stroke-width:1.4px}.scralt{stroke:var(--scr-alt);stroke-width:1.8px}
+.scrimg{stroke:var(--scr-ref);stroke-width:2.2px}.scrghost{stroke:var(--scr-ref);stroke-width:1.2px;stroke-dasharray:2 4;opacity:.8}.fat{stroke-width:4px}
+.scrband{fill:var(--scr-ref);opacity:.2;stroke:none}
+.ft.scr text{fill:var(--scr-text)}.ft text{font-weight:600}.ft.onb text{fill:#111}
+.lampon{fill:#3fa35c;stroke:#1c5a30;stroke-width:.8px}.lampoff{fill:#c8372d;stroke:#6d1712;stroke-width:.8px}
+.cable-edge{stroke:var(--anatomy-hi);stroke-width:5.4px}.cable-body{stroke:var(--anatomy-shade-1);stroke-width:4px}.cable-shine{stroke:var(--anatomy-top);stroke-width:1px;transform:translateY(-1px)}
+.fiberlight{stroke:var(--sig);stroke-width:2.4px}
+.lab{font:500 13px/1 system-ui,"Segoe UI",sans-serif;fill:var(--anatomy-text);paint-order:stroke;stroke:var(--anatomy-card);stroke-width:4px;stroke-linejoin:round}
+.lab .val{font-weight:650;fill:var(--anatomy-strong);font-variant-numeric:tabular-nums}
+.pin{display:none}.pin circle{fill:var(--anatomy-strong)}.pin text{font:650 19px/1 system-ui,"Segoe UI",sans-serif;fill:var(--anatomy-card)}
+@media (max-width:700px){.pin{display:block}.lab.named{display:none}.lab{font-size:21px;stroke-width:5px}}

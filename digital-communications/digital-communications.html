@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital communications in ten problems</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12h3V4h4v8h3V4h4' fill='none' stroke='%230b5a50' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+:root { color-scheme: light; --page: #f2f5f3; --sheet: #fbfcfb; --ink: #15211d; --soft: #4d5d57; --line: #c9d2cd; --key: #0b5a50; --key-tint: #d9e8e3; --wrong: #a3260c; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif; }
+::selection { background: var(--key); color: #fff; }
+a { color: var(--key); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+h1:focus, h2:focus { outline: none; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; z-index: 2; background: var(--sheet); padding: 10px; }
+h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.6rem); line-height: 1.15; font-weight: 600; letter-spacing: -.015em; margin: 0 0 .6em; text-wrap: balance; max-width: 22em; }
+h2 { font-size: 1.3rem; line-height: 1.3; font-weight: 600; margin: 0 0 .5em; }
+p { margin: 0 0 .9em; } p, dl, .steps ol { max-width: 68ch; }
+sub, sup { line-height: 0; font-size: .74em; } i { font-family: Cambria, "Times New Roman", serif; font-size: 1.06em; }
+button, select, input { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 8px 14px; background: var(--sheet); border: 1px solid #8b9a93; border-radius: 4px; cursor: pointer; text-align: start; touch-action: manipulation; }
+button:hover { border-color: var(--ink); } button[aria-pressed="true"] { background: var(--key); border-color: var(--key); color: #fff; }
+.plain { background: none; border: 0; padding-inline: 0; color: var(--key); text-decoration: underline; text-underline-offset: 3px; }
+a.button { display: inline-block; background: var(--key); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 4px; min-height: 44px; } a.button:hover { background: var(--ink); }
+[hidden] { display: none !important; }
+
+.page { display: grid; grid-template-columns: 190px minmax(0, 1fr); max-width: 1360px; margin: 0 auto; }
+.page > nav { position: sticky; top: 0; align-self: start; padding: 34px 0 20px 24px; font-size: .94rem; }
+.page > nav ol { list-style: none; margin: 8px 0 0; padding: 0; } .page > nav a { display: block; padding: 7px 10px; color: var(--soft); text-decoration: none; border-radius: 4px; }
+.page > nav a:hover { color: var(--ink); text-decoration: underline; } .page > nav a[aria-current] { color: var(--ink); font-weight: 600; background: var(--key-tint); }
+.page > nav label { display: none; }
+main { padding: 34px 32px 64px; min-width: 0; }
+.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: center; margin-bottom: 28px; }
+.lead { font-size: 1.12rem; } .place, .source { color: var(--soft); font-size: .94rem; margin-bottom: .4em; }
+.contents { margin: 0; padding: 0; list-style: none; counter-reset: n; border-top: 1px solid var(--line); max-width: 860px; }
+.contents li { display: grid; grid-template-columns: 2em minmax(0, 1fr) 11em; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: n; align-items: baseline; }
+.contents li::before { content: counter(n); color: var(--soft); } .contents a { padding: 8px 0; } .contents span { color: var(--soft); font-size: .94rem; }
+.about { margin-top: 36px; font-size: .97rem; }
+article section { margin-top: 40px; }
+.guess { background: var(--key-tint); padding: 22px 24px 14px; border-radius: 6px; } article .guess { margin-top: 24px; }
+.options { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 12px; } .feedback:empty { display: none; }
+
+.rig { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+figure { margin: 0; } figcaption { color: var(--soft); font-size: .92rem; max-width: 68ch; }
+.figure { position: relative; } .figure svg { display: block; width: 100%; height: auto; }
+.labels span { position: absolute; transform: translate(-50%, -50%); font-size: 13px; line-height: 1.1; white-space: nowrap; font-weight: 500; text-shadow: 0 0 3px var(--page), 0 0 3px var(--page), 0 0 2px var(--page); }
+.labels .end { transform: translate(-100%, -50%); } .labels .bad { color: var(--wrong); }
+.iso { background: none; }
+.iso .bad { --anatomy-face: #f6c4b4; --anatomy-lit-top: #f4b09b; --anatomy-lit-shade: #e07a5a; --anatomy-lit: #a3260c; --anatomy-hi: #a3260c; --anatomy-dot: #c22d0f; }
+.iso .winner { stroke-width: 2.6; } .iso .kept { stroke-width: 1.1; } .iso .truth { stroke-width: 2.2; stroke-dasharray: 5 4; } .iso .thick { stroke-width: 2.5; }
+
+.controls { display: grid; gap: 16px; }
+.control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; border: 0; margin: 0; padding: 0; min-width: 0; font-size: .97rem; }
+.control output { font-weight: 600; font-variant-numeric: tabular-nums; } .control input[type="range"] { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--key); }
+.control legend { padding: 0; margin-bottom: 6px; } .choice, .bits { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice label { position: relative; } .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.choice span { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid #8b9a93; border-radius: 4px; background: var(--sheet); }
+.choice input:checked + span { background: var(--key); border-color: var(--key); color: #fff; } .choice input:focus-visible + span { outline: 3px solid var(--key); outline-offset: 2px; }
+.bits button { width: 44px; padding: 0; text-align: center; font-variant-numeric: tabular-nums; } .bits [data-bit="errors"][aria-pressed="true"] { background: var(--wrong); border-color: var(--wrong); }
+.presets-name { margin: 18px 0 6px; font-size: .97rem; } .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; } .presets button { padding: 6px 11px; font-size: .94rem; }
+.cause { margin: 18px 0 20px; min-height: 3.1em; font-weight: 600; max-width: 80ch; }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; } caption { text-align: start; color: var(--soft); font-size: .92rem; padding-bottom: 8px; }
+th, td { text-align: start; font-weight: 400; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; } thead th { color: var(--soft); font-size: .92rem; } th:last-child, td:last-child { padding-right: 0; }
+.results { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px 40px; align-items: start; } .readouts { width: 100%; } .readouts td { white-space: nowrap; } .readouts td[data-book] { color: var(--soft); } .readouts .differs [data-now] { font-weight: 600; }
+.plots { display: grid; gap: 24px 32px; min-width: 0; } .plots[data-cols="2"] { grid-template-columns: 1fr 1fr; } .plots figcaption { color: var(--ink); }
+.plots svg { display: block; max-width: 100%; } .plots text { font-size: 12px; fill: var(--soft); } .plots .tag { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--page); stroke-width: 3px; }
+.keys { list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; padding: 0; margin: 2px 0 0; font-size: .88rem; } .keys svg { display: inline-block; margin-right: 6px; vertical-align: middle; }
+.grid { stroke: #dde4e0; } .rule { stroke: var(--wrong); stroke-width: 2; } .bar { fill: var(--key); }
+.curve { fill: none; stroke: var(--key); stroke-width: 2.4; stroke-linejoin: round; } .curve.soft { stroke: #7b8a84; stroke-width: 1.8; } .curve.dash { stroke: #7b8a84; stroke-width: 1.8; stroke-dasharray: 7 5; } .curve.dots { stroke: #55655f; stroke-width: 2; stroke-dasharray: 2 4; } .curve.long { stroke: #55655f; stroke-width: 2; stroke-dasharray: 12 4 2 4; } .curve.thread { stroke-width: 1; opacity: .5; }
+.mark { fill: var(--wrong); stroke: var(--page); stroke-width: 2; } .mark.soft { fill: var(--soft); }
+
+.equation { font-size: 1.2rem; margin: 1.1em 0; max-width: none; overflow-x: auto; padding: 4px 0 8px; line-height: 2.4; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.35; margin: 0 .2em; } .frac > span { padding: 0 .25em; } .frac > span + span { border-top: 1px solid; }
+.root { white-space: nowrap; } .root > span { border-top: 1px solid; padding: .08em .15em 0; display: inline-block; line-height: 1.3; vertical-align: middle; }
+dl { margin: 0; } dl div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); padding: 5px 0; } dd { margin: 0; }
+.steps ol { padding-left: 1.3em; margin: 0; } .steps li { padding: 4px 0 4px 6px; }
+.wide { overflow-x: auto; } .book p { font-size: .97rem; }
+.turn { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); } .turn a:not(.button) { padding: 10px 0; }
+
+@media (max-width: 1100px) { .rig { grid-template-columns: minmax(0, 1fr); } .drawn { max-width: 720px; } .side { max-width: 620px; } .results { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) and (min-height: 740px) { .drawn { position: sticky; top: 0; z-index: 1; background: var(--page); padding-bottom: 8px; } }
+@media (max-width: 760px) {
+  body { font-size: 16px; } .page { display: block; } main { padding: 18px 16px 48px; }
+  .page > nav { position: static; padding: 14px 16px 0; } .page > nav ol, .page > nav .home { display: none; } .page > nav label { display: grid; gap: 4px; font-size: .92rem; color: var(--soft); }
+  select { min-height: 44px; width: 100%; font-size: 16px; padding: 0 10px; background: var(--sheet); color: var(--ink); border: 1px solid #8b9a93; border-radius: 4px; }
+  .opening { grid-template-columns: minmax(0, 1fr); } .contents li { grid-template-columns: 2em minmax(0, 1fr); } .contents span { display: none; }
+  .guess { margin-inline: -16px; padding-inline: 16px; border-radius: 0; } .options { flex-direction: column; } .drawn { margin-inline: -10px; } .drawn figcaption { margin-inline: 10px; }
+  .labels span { font-size: 11px; } .labels .tile { font-size: 9px; } .cause { min-height: 6.2em; } th, td { padding-right: 10px; } .live-table table { width: 100%; font-size: .92rem; } .live-table th, .live-table td { padding-right: 4px; } dl div { grid-template-columns: 6.5em minmax(0, 1fr); } .equation { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#"></a>
+<div class="page"><nav aria-label="Problems"></nav><main></main></div>
+<noscript><p>Digital communications in ten problems. JavaScript has to be on for this lesson.</p></noscript>
+<script>
+(() => {
+'use strict';
+const m = (() => {
+// Every formula in the lesson: inputs in, outputs out. No drawing, no wording.
+// Comments give the equation or section of the book each function follows.
+// Values marked "derived" are not printed in the book.
+
+/* ---------- shared maths ---------- */
+
+/** Complementary error function: Taylor series near zero, continued fraction further out. */
+function erfc(x) {
+  if (x < 0) return 2 - erfc(-x);
+  if (x > 27) return 0;
+  if (x < 2.2) {
+    let term = x, sum = x;
+    for (let n = 1; n < 80; n++) { term *= -x * x / n; const add = term / (2 * n + 1); sum += add; if (Math.abs(add) < 1e-17) break; }
+    return 1 - 2 / Math.sqrt(Math.PI) * sum;
+  }
+  let f = 0;
+  for (let n = 80; n > 0; n--) f = (n / 2) / (x + f);
+  return Math.exp(-x * x) / Math.sqrt(Math.PI) / (x + f);
+}
+/** Area of the standard normal curve above x. */
+const Q = (x) => 0.5 * erfc(x / Math.SQRT2);
+const fromDb = (db) => 10 ** (db / 10);
+const toDb = (ratio) => 10 * Math.log10(ratio);
+const sinc = (x) => (Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/** Small repeatable random source, so every drawing and test sees the same noise. */
+function randomSource(seed) {
+  let a = seed >>> 0;
+  const uniform = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const normal = () => Math.sqrt(-2 * Math.log(1 - uniform())) * Math.cos(2 * Math.PI * uniform());
+  return { uniform, normal };
+}
+
+/** Eb/N0 in dB that gives a target error rate, for a falling curve ber(gamma). */
+function requiredDb(ber, target, lo = -20, hi = 80) {
+  if (ber(fromDb(hi)) > target) return null;
+  for (let i = 0; i < 70; i++) { const mid = (lo + hi) / 2; if (ber(fromDb(mid)) > target) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+
+/* ---------- 1. Sampling (Section 7.3) ---------- */
+
+const VOICE_BAND = 4; // kHz, one-sided bandwidth B of the book's sound signal
+/** Weight of the nth copy of the spectrum: Fourier coefficient of a unit pulse train, eq. (7.1). Derived. */
+const copyWeight = (n, duty) => duty * sinc(n * duty);
+const triangle = (f) => Math.max(0, 1 - Math.abs(f) / VOICE_BAND);
+
+function sampling({ fs, duty, tone }) {
+  const B = VOICE_BAND, copies = Math.ceil(2 * B / fs) + 1;
+  const alias = (f) => { let s = 0; for (let n = -copies; n <= copies; n++) if (n) s += copyWeight(n, duty) * triangle(f - n * fs); return s; };
+  let wrong = 0, wanted = 0;
+  const steps = 800;
+  for (let i = 0; i <= steps; i++) {
+    const f = -B + 2 * B * i / steps, w = i === 0 || i === steps ? 0.5 : 1;
+    wanted += w * (duty * triangle(f)) ** 2; wrong += w * alias(f) ** 2;
+  }
+  // Tones left after the low-pass filter. The cosine has lines at +tone and -tone.
+  const found = new Map();
+  for (let n = -60; n <= 60; n++) {
+    const f = Math.abs(tone - n * fs);
+    if (f <= B + 1e-9) { const key = f.toFixed(4); found.set(key, (found.get(key) || 0) + copyWeight(n, duty)); }
+  }
+  const tones = [...found].map(([f, amplitude]) => ({ f: +f, amplitude })).filter((t) => Math.abs(t.amplitude) > 1e-9).sort((a, b) => a.f - b.f);
+  return {
+    minimumRate: 2 * B, clean: fs >= 2 * B - 1e-9, gain: duty, spacing: fs, highestSafe: fs / 2,
+    overlap: Math.max(0, 2 * B - fs), aliasPercent: 100 * wrong / wanted, tones,
+    falseTones: tones.filter((t) => Math.abs(t.f - tone) > 1e-6),
+    spectrum: (f) => { let s = 0; const near = Math.round(f / fs); for (let n = near - copies; n <= near + copies; n++) s += Math.abs(copyWeight(n, duty)) * triangle(f - n * fs); return s; },
+    ownCopy: (f) => duty * triangle(f),
+    input: (t) => Math.cos(2 * Math.PI * tone * t),
+    gate: (t) => { const u = t * fs - Math.round(t * fs); return Math.abs(u) <= duty / 2 ? 1 : 0; },
+    output: (t) => tones.reduce((s, c) => s + c.amplitude * Math.cos(2 * Math.PI * c.f * t), 0),
+  };
+}
+
+/* ---------- 2. Deciding a bit (Sections 16.1 and 16.2) ---------- */
+
+const bell = (z, mean, variance) => Math.exp(-((z - mean) ** 2) / (2 * variance)) / Math.sqrt(2 * Math.PI * variance);
+function detection({ a1, a2, variance, p1, rule }) {
+  const sigma = Math.sqrt(variance), middle = (a1 + a2) / 2;
+  const best = middle + variance / (a1 - a2) * Math.log((1 - p1) / p1); // derived from eqs. (16.5) and (16.7)
+  const errorAt = (T) => p1 * Q((a1 - T) / sigma) + (1 - p1) * Q((T - a2) / sigma);
+  const threshold = rule === "best" ? best : middle;                       // eq. (16.9) when "middle"
+  return { sigma, middle, best, threshold, missed: Q((a1 - threshold) / sigma), falseOne: Q((threshold - a2) / sigma),
+    ber: errorAt(threshold), berMiddle: errorAt(middle), berBest: errorAt(best), argument: (a1 - a2) / (2 * sigma),
+    equalPriorBer: Q((a1 - a2) / (2 * sigma)), errorAt }; // eq. (16.11)
+}
+
+/* ---------- 3. Pulse shaping (Sections 20.1 and 20.2) ---------- */
+
+/** Raised cosine pulse, T = 1. */
+function raisedCosine(t, r) {
+  const edge = 2 * r * t;
+  if (r > 0 && Math.abs(Math.abs(edge) - 1) < 1e-7) return Math.PI / 4 * sinc(1 / (2 * r));
+  return sinc(t) * Math.cos(Math.PI * r * t) / (1 - edge * edge);
+}
+/** Its spectrum, 1 at the centre, f in units of the symbol rate. */
+function raisedCosineSpectrum(f, r) {
+  const a = Math.abs(f), lo = (1 - r) / 2, hi = (1 + r) / 2;
+  if (r === 0) return a < 0.5 ? 1 : a === 0.5 ? 0.5 : 0;
+  return a <= lo ? 1 : a >= hi ? 0 : 0.5 * (1 + Math.cos(Math.PI / r * (a - lo)));
+}
+const NEIGHBOURS = 6;
+function pulseShaping({ rolloff, offset, levels }) {
+  const own = raisedCosine(offset, rolloff), neighbours = [];
+  for (let k = -NEIGHBOURS; k <= NEIGHBOURS; k++) if (k) neighbours.push(Math.abs(raisedCosine(offset - k, rolloff)));
+  const isi = neighbours.reduce((s, v) => s + v, 0), top = levels - 1;
+  // Half the gap between levels is 1. An outer neighbour is worth `top`.
+  // Worst case shift: neighbours at full swing, plus this symbol's own droop.
+  const opening = levels === 2 ? own - isi : 1 - top * Math.abs(1 - own) - top * isi;
+  const edge = (1 + rolloff) / 2;
+  const at20 = rolloff === 0 ? 0.5 : (1 - rolloff) / 2 + rolloff / Math.PI * Math.acos(-0.8);
+  return { own, isi, opening, eyePercent: 100 * clamp(opening, 0, 1), bandwidth: edge, sixDb: 0.5, twentyDb: at20,
+    atHalfRate: raisedCosineSpectrum(0.5, rolloff), neighbours };
+}
+function eyeTraces({ rolloff, levels }, count = 48, points = 49) {
+  const rnd = randomSource(20), size = count + 2 * NEIGHBOURS + 3;
+  const data = Array.from({ length: size }, () => 2 * Math.floor(rnd.uniform() * levels) - (levels - 1));
+  return Array.from({ length: count }, (_, c) => Array.from({ length: points }, (_, i) => {
+    const t = -1 + 2 * i / (points - 1); let v = 0;
+    for (let k = -NEIGHBOURS; k <= NEIGHBOURS; k++) v += data[c + NEIGHBOURS + 1 + k] * raisedCosine(t - k, rolloff);
+    return [t, v];
+  }));
+}
+
+/* ---------- 4. Matched filter and timing (Sections 20.3, 21.1 and 21.4) ---------- */
+
+const PER_SYMBOL = 16; // samples per symbol, L in the book
+/** Square-root raised cosine pulse, T = 1. */
+function rootRaisedCosine(t, r) {
+  if (Math.abs(t) < 1e-9) return 1 - r + 4 * r / Math.PI;
+  if (r > 0 && Math.abs(Math.abs(4 * r * t) - 1) < 1e-7) return r / Math.SQRT2 * ((1 + 2 / Math.PI) * Math.sin(Math.PI / (4 * r)) + (1 - 2 / Math.PI) * Math.cos(Math.PI / (4 * r)));
+  const x = 4 * r * t;
+  return (Math.sin(Math.PI * t * (1 - r)) + x * Math.cos(Math.PI * t * (1 + r))) / (Math.PI * t * (1 - x * x));
+}
+const pulseCache = new Map();
+/** The book's sampled pulse, cut at three symbols each side, scaled to unit energy. */
+function sampledPulse(r) {
+  const key = r.toFixed(4);
+  if (!pulseCache.has(key)) {
+    const raw = Array.from({ length: 6 * PER_SYMBOL + 1 }, (_, i) => rootRaisedCosine(i / PER_SYMBOL - 3, r));
+    const size = Math.sqrt(raw.reduce((s, v) => s + v * v, 0) / PER_SYMBOL);
+    if (pulseCache.size > 200) pulseCache.clear();
+    pulseCache.set(key, raw.map((v) => v / size));
+  }
+  return pulseCache.get(key);
+}
+/** Pulse after the matched filter, at a lag in samples. */
+function filteredPulse(lag, r) {
+  const p = sampledPulse(r), m = Math.abs(Math.round(lag)); let s = 0;
+  for (let i = 0; i + m < p.length; i++) s += p[i] * p[i + m];
+  return s / PER_SYMBOL;
+}
+const pulseAt = (lag, r) => sampledPulse(r)[Math.round(lag) + 3 * PER_SYMBOL] ?? 0;
+const timingCache = new Map();
+function matchedFilter({ ebn0, rolloff, offset, filter }) {
+  const key = [ebn0, rolloff, offset, filter].join();
+  if (timingCache.has(key)) return timingCache.get(key);
+  const matched = filter === "matched", gamma = fromDb(ebn0), at = matched ? filteredPulse : pulseAt;
+  const own = at(offset, rolloff), taps = [];
+  for (let k = -6; k <= 6; k++) if (k) { const v = at(offset - k * PER_SYMBOL, rolloff); if (Math.abs(v) > 1e-12) taps.push(v); }
+  // Noise standard deviation with Eb = 1: N0/2 after a unit-energy matched filter,
+  // N0/(2 t_step) for raw samples, eq. (21.1).
+  const sigma = Math.sqrt((matched ? 1 : PER_SYMBOL) / (2 * gamma));
+  // Exact average over every pattern of neighbouring bits.
+  let total = 0; const patterns = 1 << taps.length;
+  for (let bits = 0; bits < patterns; bits++) { let mean = own; for (let i = 0; i < taps.length; i++) mean += bits >> i & 1 ? taps[i] : -taps[i]; total += Q(mean / sigma); }
+  const out = { own, taps, isi: taps.reduce((s, v) => s + Math.abs(v), 0), sigma, ber: total / patterns, ideal: Q(Math.sqrt(2 * gamma)),
+    snrDb: toDb(own * own / (sigma * sigma)), offsetFraction: offset / PER_SYMBOL };
+  if (timingCache.size > 4000) timingCache.clear();
+  timingCache.set(key, out);
+  return out;
+}
+
+/* ---------- 5. PSK and carrier phase (Sections 21.5 and 22.1 to 22.5) ---------- */
+
+const QPSK_POINTS = [ // Table 22.1
+  { bits: "11", i: 1, q: 1 }, { bits: "10", i: 1, q: -1 }, { bits: "01", i: -1, q: 1 }, { bits: "00", i: -1, q: -1 },
+];
+const BPSK_POINTS = [{ bits: "1", i: 1, q: 0 }, { bits: "0", i: -1, q: 0 }];
+const qpskBer = (gamma, theta) => { const a = Math.sqrt(2 * gamma), c = Math.cos(theta), s = Math.sin(theta); return 0.5 * (Q(a * (c + s)) + Q(a * (c - s))); }; // derived, asked for in 5.C-5
+const bpskBer = (gamma, theta = 0) => Q(Math.sqrt(2 * gamma) * Math.cos(theta));
+function psk({ ebn0, phase, scheme }) {
+  const gamma = fromDb(ebn0), theta = phase * Math.PI / 180, quad = scheme === "qpsk";
+  const Eb = 16, N0 = Eb / gamma; // the book's Eb and 1/256 s sample step
+  const points = (quad ? QPSK_POINTS : BPSK_POINTS).map((p) => ({ ...p, x: p.i * Math.cos(theta) - p.q * Math.sin(theta), y: p.q * Math.cos(theta) + p.i * Math.sin(theta) }));
+  const margin = quad ? Math.cos(theta) - Math.abs(Math.sin(theta)) : Math.cos(theta);
+  return { gamma, points, sigma: 1 / Math.sqrt(2 * gamma), margin, ber: quad ? qpskBer(gamma, theta) : bpskBer(gamma, theta), berAligned: bpskBer(gamma),
+    lossDb: margin > 1e-9 ? -20 * Math.log10(margin) : null, sampleVariance: N0 / (2 / 256) };
+}
+const maxBpskLoss = (phase) => -20 * Math.log10(Math.cos(phase * Math.PI / 180));
+
+/* ---------- 6. QAM (Section 23.1 and 23.4) ---------- */
+
+const gray = (i) => i ^ (i >> 1);
+const ones = (n) => { let c = 0; while (n) { c += n & 1; n >>>= 1; } return c; };
+const averageSymbolEnergy = (M) => 2 * (M - 1) / 3; // printed in 1.B-4(b)
+function qam({ ebn0, gain, order }) {
+  const side = Math.sqrt(order), perAxis = Math.log2(side), bits = Math.log2(order);
+  const Es = averageSymbolEnergy(order), Eb = Es / bits, gamma = fromDb(ebn0), N0 = Eb / gamma, sigma = Math.sqrt(N0 / 2);
+  const level = (i) => 2 * i - (side - 1);
+  const fences = Array.from({ length: side - 1 }, (_, i) => 2 * i - (side - 2));
+  // The gain comes after the noise is added, so it scales both. The fences stay put.
+  let wrong = 0, symbolRight = 0;
+  for (let i = 0; i < side; i++) for (let j = 0; j < side; j++) {
+    const lo = j === 0 ? -Infinity : fences[j - 1], hi = j === side - 1 ? Infinity : fences[j];
+    const chance = (lo === -Infinity ? 1 : Q((lo / gain - level(i)) / sigma)) - (hi === Infinity ? 0 : Q((hi / gain - level(i)) / sigma));
+    wrong += chance * ones(gray(i) ^ gray(j)); if (i === j) symbolRight += chance;
+  }
+  const points = [];
+  for (let i = 0; i < side; i++) for (let j = 0; j < side; j++) {
+    const x = level(i), y = level(j);
+    const bitsI = gray(i).toString(2).padStart(perAxis, "0"), bitsQ = gray(side - 1 - j).toString(2).padStart(perAxis, "0"); // 0000 sits at (-3, 3)
+    const read = (v) => clamp(Math.floor((v * gain + side) / 2), 0, side - 1);
+    points.push({ x: x * gain, y: y * gain, bits: bitsI + bitsQ, energy: x * x + y * y, correct: read(x) === i && read(y) === j });
+  }
+  return { Es, Eb, N0, sigma, gamma, points, fences, ber: wrong / side / perAxis, symbolError: 1 - (symbolRight / side) ** 2, bitsPerSymbol: bits,
+    sampleVariance: N0 / (2 / 100), efficiency: bits, bookEfficiency: 2 * bits, reach: (side - 1) * gain };
+}
+
+/* ---------- 7. Convolutional code (Sections 24.1 and 24.3) ---------- */
+
+/** Encoder of Figure 24.1: u1 = D1+D3, u2 = D1+D2+D3 (modulo 2). */
+const branchOutput = (input, d2, d3) => [input ^ d3, input ^ d2 ^ d3];
+function encode(bits) { let d2 = 0, d3 = 0; const out = []; for (const b of bits) { out.push(...branchOutput(b, d2, d3)); d3 = d2; d2 = b; } return out; }
+const STATES = [[0, 0], [1, 0], [0, 1], [1, 1]]; // a, b, c, d as [D2, D3]
+/** Viterbi decoding with hard decisions, following 3.B-3. Ties keep the second branch, as the book's code does. */
+function viterbi(z, { end = "smallest" } = {}) {
+  let metric = [0, Infinity, Infinity, Infinity], path = [[], [], [], []];
+  const history = [metric], steps = [];
+  for (let k = 0; k < z.length / 2; k++) {
+    const nextMetric = [Infinity, Infinity, Infinity, Infinity], nextPath = [[], [], [], []], from = [null, null, null, null];
+    for (let s = 0; s < 4; s++) for (const input of [0, 1]) {
+      if (metric[s] === Infinity) continue;
+      const [d2, d3] = STATES[s], out = branchOutput(input, d2, d3), to = input + 2 * d2;
+      const total = metric[s] + (out[0] ^ z[2 * k]) + (out[1] ^ z[2 * k + 1]);
+      if (total <= nextMetric[to]) { nextMetric[to] = total; nextPath[to] = [...path[s], input]; from[to] = s; }
+    }
+    metric = nextMetric; path = nextPath; history.push(metric); steps.push(from);
+  }
+  const last = end === "zero" ? 0 : metric.indexOf(Math.min(...metric));
+  const states = [last]; for (let k = steps.length - 1; k >= 0; k--) states.unshift(steps[k][states[0]]);
+  return { decoded: path[last], states, metric: metric[last], history, steps, last };
+}
+const correctable = (freeDistance) => Math.floor((freeDistance - 1) / 2); // 1.D-9
+/** Smallest weight of any path that leaves state 00 and comes back to it. */
+function freeDistance(maxLength = 14) {
+  let best = Infinity, metric = [Infinity, 2, Infinity, Infinity];
+  for (let k = 0; k < maxLength; k++) {
+    const next = [Infinity, Infinity, Infinity, Infinity];
+    for (let s = 1; s < 4; s++) for (const input of [0, 1]) { const [d2, d3] = STATES[s], o = branchOutput(input, d2, d3), to = input + 2 * d2; next[to] = Math.min(next[to], metric[s] + o[0] + o[1]); }
+    best = Math.min(best, next[0]); metric = next;
+  }
+  return best;
+}
+function coding({ message, errors }) {
+  const data = [...message, 0, 0], sent = encode(data), received = sent.map((b, i) => b ^ errors[i]);
+  const result = viterbi(received, { end: "zero" }), bookResult = viterbi(received);
+  const wrongBits = message.filter((b, i) => b !== result.decoded[i]).length;
+  return { data, sent, received, result, bookResult, trueStates: data.reduce((s, b) => [...s, b + 2 * STATES[s[s.length - 1]][0]], [0]),
+    flipped: errors.reduce((s, e) => s + e, 0), wrongBits, bookWrongBits: message.filter((b, i) => b !== bookResult.decoded[i]).length, rate: 1 / 2, freeDistance: 5, correctable: correctable(5) };
+}
+
+/* ---------- 8. Rayleigh fading (Section 25.1) ---------- */
+
+const fadingBer = (gamma) => 0.5 / (1 + gamma) / (1 + Math.sqrt(gamma / (1 + gamma))); // eq. (25.7), rearranged so it stays exact at high gamma
+/** Fraction of all errors that happen while |h|^2 is below c. Integrates eq. (25.6). */
+function errorShareBelow(c, gamma) {
+  const n = 600, top = Math.sqrt(c); let s = 0; // c = u^2 removes the square-root corner at zero
+  for (let i = 0; i <= n; i++) { const u = top * i / n, w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2; s += w * 2 * u * Math.exp(-u * u) * Q(Math.sqrt(2 * gamma) * u); }
+  return clamp(s * top / n / 3 / fadingBer(gamma), 0, 1);
+}
+function fading({ ebn0, strength }) {
+  const gamma = fromDb(ebn0), average = fadingBer(gamma), steady = bpskBer(gamma);
+  const need = requiredDb((g) => bpskBer(g), average);
+  return { gamma, average, steady, now: bpskBer(gamma * strength), nowDb: strength > 0 ? toDb(strength * gamma) : null, ratio: average / steady, gapDb: ebn0 - need,
+    chanceBelow: 1 - Math.exp(-strength), shareBelow: errorShareBelow(strength, gamma),
+    density: (c) => Math.exp(-c), errorDensity: (c) => Math.exp(-c) * bpskBer(gamma * c) / average };
+}
+
+/* ---------- 9. Diversity (Sections 25.3 and 25.4) ---------- */
+
+const choose = (n, k) => { let v = 1; for (let i = 1; i <= k; i++) v = v * (n - k + i) / i; return v; };
+/** Maximum ratio combining, exact. gc is the mean Eb/N0 on one branch. Derived. */
+function mrcBer(gc, L) { const p = fadingBer(gc), q = 1 - p; let s = 0; for (let k = 0; k < L; k++) s += choose(L - 1 + k, k) * q ** k; return p ** L * s; }
+/** Selection combining: average of eq. (25.6) over the largest of L strengths. Derived. */
+function sdcBer(gc, L) {
+  const n = 1200, top = 6.5; let s = 0;
+  for (let i = 1; i < n; i++) { const u = top * i / n, tail = Math.exp(-u * u); s += (i % 2 ? 4 : 2) * L * (-Math.expm1(-u * u)) ** (L - 1) * 2 * u * tail * Q(Math.sqrt(2 * gc) * u); }
+  return s * top / n / 3;
+}
+const sumCache = new Map(), STEP = 0.01;
+/** Density of the sum of L Rayleigh amplitudes, eq. (25.4), by repeated convolution. */
+function amplitudeSum(L) {
+  if (sumCache.has(L)) return sumCache.get(L);
+  const one = Array.from({ length: 461 }, (_, i) => 2 * i * STEP * Math.exp(-((i * STEP) ** 2)));
+  if (L === 1) { sumCache.set(1, one); return one; }
+  const prev = amplitudeSum(L - 1), out = new Array(prev.length + one.length - 1).fill(0);
+  for (let i = 0; i < prev.length; i++) for (let j = 0; j < one.length; j++) out[i + j] += prev[i] * one[j] * STEP;
+  sumCache.set(L, out); return out;
+}
+/** Equal gain combining, numerical average. Derived. */
+function egcBer(gc, L) { const f = amplitudeSum(L); let s = 0; for (let i = 1; i < f.length; i++) s += f[i] * Q(Math.sqrt(2 * gc / L) * i * STEP) * STEP; return s; }
+const COMBINERS = ["sdc", "egc", "mrc"];
+function combinedBer(method, gamma, L, same = false) {
+  if (L === 1) return fadingBer(gamma);
+  const gc = gamma / L; // the book splits the energy: each copy carries Es/L
+  if (same) return fadingBer(method === "sdc" ? gc : gamma);
+  return method === "sdc" ? sdcBer(gc, L) : method === "egc" ? egcBer(gc, L) : mrcBer(gc, L);
+}
+function branchDraw(index, L, same) {
+  const rnd = randomSource(500 + index), all = Array.from({ length: 5 }, () => Math.hypot(rnd.normal(), rnd.normal()) / Math.SQRT2);
+  return Array.from({ length: L }, (_, k) => (same ? all[0] : all[k]));
+}
+function diversity({ ebn0, branches, method, same, draw }) {
+  const gamma = fromDb(ebn0), h = branchDraw(draw, branches, same), power = h.map((v) => v * v), L = branches;
+  const bestIndex = power.indexOf(Math.max(...power));
+  const weights = h.map((v, k) => (method === "sdc" ? (k === bestIndex ? 1 : 0) : method === "egc" ? 1 : v));
+  const signal = weights.reduce((s, w, k) => s + w * h[k], 0), noise = weights.reduce((s, w) => s + w * w, 0);
+  const factor = noise > 0 ? signal * signal / noise / L : 0; // multiplies Eb/N0
+  return { gamma, h, power, weights, bestIndex, factor, now: bpskBer(gamma * factor), ber: combinedBer(method, gamma, L, same),
+    all: Object.fromEntries(COMBINERS.map((m) => [m, combinedBer(m, gamma, L, same)])), single: fadingBer(gamma), steady: bpskBer(gamma), order: same ? 1 : L };
+}
+
+/* ---------- 10. OFDM with a cyclic prefix (Chapters 26 and 27) ---------- */
+
+const PATHS = 5; // L in the book
+function channelDraw(index) { // equal-strength paths, first at zero delay, energy normalised (Section 27.1, decay_base = 1)
+  const rnd = randomSource(900 + index), delays = [0, ...Array.from({ length: PATHS - 1 }, rnd.uniform).sort((a, b) => a - b)];
+  return delays.map((d) => ({ delay: d, phase: 2 * Math.PI * rnd.uniform(), size: 1 / Math.sqrt(PATHS) }));
+}
+/** Gain and interference on every subcarrier for one channel. Lengths are fractions of the symbol time T. */
+function subcarriers(paths, guard, delay, Nc, step = 1) {
+  const table = paths.map((p) => {
+    const d = p.delay * delay, e = clamp(d - guard, 0, 1), cos = [], sin = [], now = [], before = [];
+    // Correlation of two carriers q apart over the late part [0, e] of the window.
+    for (let q = -(Nc - 1); q < Nc; q++) { const w = 2 * Math.PI * q; cos.push(q ? Math.sin(w * e) / w : e); sin.push(q ? (1 - Math.cos(w * e)) / w : 0); }
+    for (let m = 0; m < Nc; m++) {
+      const a = p.phase - 2 * Math.PI * m * d, b = a + 2 * Math.PI * m * guard;
+      now.push([p.size * Math.cos(a), p.size * Math.sin(a)]); before.push([p.size * Math.cos(b), p.size * Math.sin(b)]);
+    }
+    return { e, cos, sin, now, before };
+  });
+  const late = table.some((p) => p.e > 0), out = [];
+  for (let k = 0; k < Nc; k += step) {
+    let gr = 0, gi = 0, interference = 0;
+    for (let m = late ? 0 : k; m < (late ? Nc : k + 1); m++) {
+      let cr = 0, ci = 0, pr = 0, pi = 0; const full = m === k ? 1 : 0, at = m - k + Nc - 1;
+      for (const p of table) {
+        const x = p.cos[at], y = p.sin[at], [ar, ai] = p.now[m], [br, bi] = p.before[m];
+        cr += ar * (full - x) + ai * y; ci += ai * (full - x) - ar * y; // this symbol, minus its missing start
+        pr += br * x - bi * y; pi += bi * x + br * y;                   // tail of the symbol before
+      }
+      if (full) { gr = cr; gi = ci; } else interference += cr * cr + ci * ci;
+      interference += pr * pr + pi * pi;
+    }
+    out.push({ gain: Math.hypot(gr, gi), interference });
+  }
+  return out;
+}
+const CHANNELS = 240; // random channels averaged for the error rate
+const ofdmCache = new Map();
+function ofdmAverage(gamma, guard, delay, Nc, count = CHANNELS) {
+  const key = [guard, delay, Nc, count].join();
+  if (!ofdmCache.has(key)) { if (ofdmCache.size > 60) ofdmCache.clear(); ofdmCache.set(key, Array.from({ length: count }, (_, i) => subcarriers(channelDraw(i), guard, delay, Nc, Math.max(1, Nc / 16))).flat()); }
+  const all = ofdmCache.get(key); let ber = 0, leak = 0;
+  for (const s of all) { ber += Q(Math.sqrt(s.gain ** 2 / (1 / (2 * gamma) + s.interference))); leak += s.interference; }
+  return { ber: ber / all.length, leak: leak / all.length };
+}
+function ofdm({ guard, delay, carriers, ebn0 }) {
+  const T = 100 * carriers / 16; // microseconds; keeps the bandwidth fixed, 3.E-4 of Section 27.3
+  const g = guard / 100, d = delay / T, gamma = fromDb(ebn0), average = ofdmAverage(gamma, g, d, carriers), paths = channelDraw(0);
+  return { T, guardTime: g * T, delay, spacing: 1000 / T, highest: (carriers - 1) * 1000 / T, bandwidth: carriers * 1000 / T, covered: g >= d - 1e-12, spill: Math.max(0, delay - g * T),
+    overhead: 100 * g / (1 + g), paths: paths.map((p) => ({ ...p, time: p.delay * delay })), perCarrier: subcarriers(paths, g, d, carriers),
+    ber: average.ber, leakPercent: 100 * average.leak, floor: ofdmAverage(1e12, g, d, carriers).ber, rayleigh: fadingBer(gamma), noFade: bpskBer(gamma) };
+}
+/** Only what the drawing needs: arrival times as fractions of the symbol. */
+ofdm.scene = ({ delay, carriers }) => ({ paths: channelDraw(0).map((p) => ({ d: p.delay * delay / (100 * carriers / 16) })) });
+
+return { erfc, Q, fromDb, toDb, sinc, randomSource, requiredDb, VOICE_BAND, copyWeight, sampling, bell, detection, raisedCosine, raisedCosineSpectrum, NEIGHBOURS, pulseShaping, eyeTraces, PER_SYMBOL, rootRaisedCosine, sampledPulse, filteredPulse, matchedFilter, QPSK_POINTS, BPSK_POINTS, qpskBer, bpskBer, psk, maxBpskLoss, averageSymbolEnergy, qam, branchOutput, encode, STATES, viterbi, correctable, freeDistance, coding, fadingBer, errorShareBelow, fading, mrcBer, sdcBer, egcBer, COMBINERS, combinedBer, branchDraw, diversity, PATHS, channelDraw, subcarriers, CHANNELS, ofdmAverage, ofdm };
+})();
+/* Drawing kit:
+MIT License
+
+Copyright (c) 2026 Ryan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const k = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+})();
+const FIGURE_MODULE = (() => {
+// The drawn benches. Each function takes a plain state and returns { svg, labels }.
+// Labels are placed by the page as HTML, so they stay readable on a phone.
+
+
+
+const W = 640, H = 400;
+const S = (paths, style = {}) => k.solidSvg(paths, style);
+const L = (d, style) => k.lineSvg(d, style);
+const D = (points, style) => k.dotsSvg(points, style);
+const bad = (svg) => (svg ? `<g class="bad">${svg}</g>` : '');
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+/** Heavy base on feet, with a groove, corner screws, a ruler and an engraved plate. */
+function base(P, plan, { height = 10, ruler = true, from, to, step = 5, every = 4, plate = true } = {}) {
+  const out = [`<path class="iso-halo" d="${k.haloOf(plan, -height - 5, height, P)}"/>`];
+  const feet = k.corners(plan, 16).sort((a, b) => k.depthOf([...a, 0], P) - k.depthOf([...b, 0], P));
+  for (const [x, y] of feet) {
+    out.push(S(k.cylinder(x, y, 6.5, -height - 5, 1.6, P, 24), { tone: 'lo' }), S(k.cylinder(x, y, 5, -height - 3.4, 3.4, P, 24), { tone: 'mid' }));
+  }
+  const seam = L(k.sideSeam(plan, -height + 3, P, 8), { tone: 'faint' });
+  out.push(S(k.slabOf(plan, -height, height, P, 8, 1.4), { tone: 'mid', inner: seam }));
+  out.push(L(k.planOutline(k.insetPlan(plan, 4), 0, P), { tone: 'faint' }));
+  const screws = k.corners(plan, 9);
+  out.push(L(screws.map(([x, y]) => k.ring(x, y, 2, 0, P, 14)).join(''), { tone: 'lo' }), D(screws.map(([x, y]) => k.iso([x, y, 0], P)), { size: 0.5 }));
+  if (ruler) {
+    const a = from ?? plan.x + 18, b = to ?? plan.x + plan.w - 18, strip = { x: a - 4, y: plan.y + plan.d - 16, w: b - a + 8, d: 7, r: 1 };
+    out.push(S(k.slabOf(strip, 0, 0.8, P, 3), { tone: 'lo', crease: 'none' }));
+    const t = k.topTicks(a, b, step, every, strip.y + 0.3, 0.8, [2.2, 4], P);
+    out.push(L(t.minor, { tone: 'lo' }), L(t.major, { tone: 'mid' }));
+  }
+  if (plate) {
+    const tag = { x: plan.x + plan.w - 40, y: plan.y + 6, w: 24, d: 9, r: 1.2 };
+    out.push(S(k.slabOf(tag, 0, 0.8, P, 4), { tone: 'lo' }), D([k.iso([tag.x + 2.4, tag.y + 4.5, 0.8], P), k.iso([tag.x + 21.6, tag.y + 4.5, 0.8], P)], { size: 0.45 }));
+  }
+  return out.join('');
+}
+function knob(P, x, y, z, r = 5, turn = 0) {
+  return S(k.cylinder(x, y, r + 1.6, z, 1.2, P, 28), { tone: 'mid' }) + S(k.cylinder(x, y, r, z + 1.2, 4.6, P, 28), { tone: 'mid' }) +
+    L(k.knurl(x, y, r, z + 1.2, z + 5.8, 26, P), { tone: 'lo' }) + L(k.lineOnTop([x, y], [x + Math.sin(turn) * r, y - Math.cos(turn) * r], z + 5.8, P), { tone: 'hi' });
+}
+const wrap = (P, label, parts, labels) => ({
+  svg: k.figureSvg({ width: W, height: H, label, body: parts }),
+  labels: labels.map(({ at, text, tone, align = 'middle' }) => { const [x, y] = k.iso(at, P); return { x: 100 * x / W, y: 100 * y / H, text, tone, align }; }),
+});
+
+/* ---------- Pin gauge: rows of pins whose tips trace a curve ---------- */
+
+const PIN_BASE = { x: -140, y: -52, w: 280, d: 104, r: 8 };
+const PIN_FROM = -112, PIN_TO = 112, PIN_FLOOR = 7;
+const PIN_VIEW = k.fitProjection([...k.boxCorners(PIN_BASE, -15, 0), [-120, -30, 78], [120, -30, 78]], W, H, { pad: 26, azimuth: 66, elevation: 31 });
+/**
+ * rows: back to front, each { values: 0..1 per pin, bad: (i) => bool, lit: bool, zero: height of the zero line 0..1 }
+ * frames: upright frames across the rows, each { at: 0..1 along the gauge, tone }
+ */
+function pinGauge({ label, rows, frames = [], labels = [], ticks = {}, turn = 0 }) {
+  const P = PIN_VIEW, out = [base(P, PIN_BASE, { from: PIN_FROM, to: PIN_TO, ...ticks })];
+  const n = rows[0].values.length, pitch = (PIN_TO - PIN_FROM) / n, gap = rows.length > 2 ? 21 : 27, first = -34;
+  const rowY = rows.map((_, i) => first + i * gap), rise = 60;
+  const alongX = (t) => PIN_FROM + t * (PIN_TO - PIN_FROM);
+  const backY = first - 9, frontY = rowY[rows.length - 1] + 12;
+  // End blocks that hold the guide bars.
+  const block = (x) => S(k.slabOf({ x: x - 5, y: backY, w: 10, d: frontY - backY, r: 1.6 }, 0, 11, P, 4, 0.7), { tone: 'mid' }) +
+    rowY.map((y) => L(k.ring(x, y + 1, 2.2, 11, P, 14), { tone: 'lo' }) + D([k.iso([x, y + 1, 11], P)], { size: 0.45 })).join('');
+  const post = (f, y) => { const x = alongX(f.at); return S(k.slabOf({ x: x - 2.4, y: y - 2.4, w: 4.8, d: 4.8, r: 1 }, 0, 4, P, 3), { tone: 'mid' }) + S(k.slabOf({ x: x - 1.1, y: y - 1.1, w: 2.2, d: 2.2, r: 0.4 }, 4, 70, P, 2), { lit: true }); };
+  out.push(block(PIN_FROM - 9), frames.map((f) => post(f, backY - 1)).join(''));
+  rows.forEach((row, r) => {
+    const y = rowY[r];
+    out.push(S(k.slabOf({ x: PIN_FROM - 4, y: y - 5, w: PIN_TO - PIN_FROM + 8, d: 12, r: 1.4 }, 0, PIN_FLOOR, P, 3, 0.6), { tone: 'mid' }));
+    out.push(D(range(9).map((i) => k.iso([alongX(i / 8), y + 7, 3.5], P)), { size: 0.45 }));
+    row.values.forEach((v, i) => {
+      const h = Math.max(0.25, Math.min(1.12, v) * rise), x = PIN_FROM + pitch * i;
+      const pin = S(k.slabOf({ x: x + pitch * 0.11, y: y - 2.2, w: pitch * 0.78, d: 5.4, r: 0.7 }, PIN_FLOOR, h, P, 2), { tone: row.lit ? 'hi' : 'mid', lit: row.lit });
+      out.push(row.bad?.(i) ? bad(pin) : pin);
+    });
+    if (row.zero !== undefined) {
+      const z = PIN_FLOOR + row.zero * rise;
+      out.push(L(k.segment([PIN_FROM - 4, y + 4, z], [PIN_TO + 4, y + 4, z], P), { tone: 'hi', className: 'zero' }), D([k.iso([PIN_FROM - 4, y + 4, z], P), k.iso([PIN_TO + 4, y + 4, z], P)], { size: 1, tone: 'hi' }));
+    }
+  });
+  out.push(block(PIN_TO + 9), knob(P, PIN_TO + 9, frontY - 7, 11, 4, turn));
+  for (const f of frames) {
+    const x = alongX(f.at);
+    out.push(post(f, frontY), S(k.slabOf({ x: x - 1.5, y: backY - 2.6, w: 3, d: frontY - backY + 4.2, r: 0.6 }, 74, 3, P, 2), { lit: true }), D([k.iso([x, backY - 1, 77], P), k.iso([x, frontY, 77], P)], { size: 0.5 }));
+  }
+  const spots = labels.map((l) => l.row !== undefined
+    ? { at: [PIN_FROM - 16, rowY[l.row] + 2, 14], text: l.text, tone: l.tone, align: 'end' }
+    : l.frame !== undefined ? { at: [alongX(frames[l.frame].at), backY, 86], text: l.text, tone: l.tone }
+    : { at: [alongX(l.along), PIN_BASE.y + PIN_BASE.d + 2, -4], text: l.text, tone: l.tone });
+  return wrap(P, label, out, spots);
+}
+
+function samplingFigure(s, words) {
+  const r = m.sampling(s), n = 73, span = 12, peak = r.gain, at = (i) => -span + 2 * span * (i + 0.5) / n;
+  const all = range(n).map((i) => r.spectrum(at(i)) / peak * 0.72), own = range(n).map((i) => r.ownCopy(at(i)) / peak * 0.72);
+  return pinGauge({
+    label: words.figure, turn: s.fs / 3, ticks: { step: 224 / 24, every: 4 },
+    rows: [{ values: own }, { values: all, lit: true, bad: (i) => Math.abs(at(i)) < 4 && all[i] - own[i] > 1e-3 }],
+    frames: [{ at: (span - 4) / (2 * span) }, { at: (span + 4) / (2 * span) }],
+    labels: [{ frame: 0, text: '−4 kHz' }, { frame: 1, text: '+4 kHz' }, { along: 0.5, text: '0' }, { along: 0.5 + s.fs / 24, text: s.fs <= 12 ? words.copyAt(s.fs) : '' }].filter((l) => l.text),
+  });
+}
+function detectionFigure(s, words) {
+  const r = m.detection(s), n = 61, lo = s.a2 - 3.4 * r.sigma, hi = s.a1 + 3.4 * r.sigma, z = (i) => lo + (hi - lo) * (i + 0.5) / n;
+  const zero = range(n).map((i) => (1 - s.p1) * m.bell(z(i), s.a2, s.variance)), one = range(n).map((i) => s.p1 * m.bell(z(i), s.a1, s.variance));
+  const top = Math.max(...zero, ...one, 1e-9) / 0.8, at = Math.min(1, Math.max(0, (r.threshold - lo) / (hi - lo)));
+  return pinGauge({
+    label: words.figure, turn: r.threshold,
+    rows: [{ values: zero.map((v) => v / top), lit: true, bad: (i) => z(i) > r.threshold }, { values: one.map((v) => v / top), lit: true, bad: (i) => z(i) < r.threshold }],
+    frames: [{ at }], labels: [{ row: 0, text: words.sentZero }, { row: 1, text: words.sentOne }, { frame: 0, text: words.threshold }],
+  });
+}
+function pulseFigure(s, words) {
+  const n = 57, t = (i) => -3.5 + 7 * (i + 0.5) / n, lift = 0.24, scale = 0.66;
+  const row = (shift) => ({ values: range(n).map((i) => lift + scale * m.raisedCosine(t(i) - shift, s.rolloff)), zero: lift });
+  const near = (i) => Math.abs(t(i) - s.offset) < 3.6 / n;
+  const wrongAt = (shift) => (i) => near(i) && Math.abs(m.raisedCosine(s.offset - shift, s.rolloff)) > 0.01;
+  return pinGauge({
+    label: words.figure, turn: s.offset * 6, ticks: { step: 8, every: 4 },
+    rows: [{ ...row(-1), bad: wrongAt(-1) }, { ...row(1), bad: wrongAt(1) }, { ...row(0), lit: true }],
+    frames: [{ at: (3.5 + s.offset) / 7 }],
+    labels: [{ row: 0, text: words.before }, { row: 1, text: words.after }, { row: 2, text: words.current }, { frame: 0, text: words.sampleHere }],
+  });
+}
+const noiseDraw = (() => { const rnd = m.randomSource(41); return range(220).map(() => rnd.normal()); })();
+function filterFigure(s, words) {
+  const n = 49, p = m.sampledPulse(s.rolloff), size = Math.sqrt(m.PER_SYMBOL / 2 / m.fromDb(s.ebn0));
+  const received = range(97 + 96).map((i) => (p[i - 48] ?? 0) + noiseDraw[i] * size);
+  const cleaned = range(97).map((i) => { let v = 0; for (let j = 0; j < 97; j++) v += (received[i + j] ?? 0) * p[j]; return v / m.PER_SYMBOL; });
+  const lift = 0.36, scale = 0.42, third = s.filter === 'matched' ? cleaned : received.slice(48, 145);
+  const pick = (list, g) => range(n).map((i) => Math.max(0.01, lift + g * scale * list[2 * i])), at = (48 + s.offset) / 96;
+  const centre = (at * 96) / 2;
+  return pinGauge({
+    label: words.figure, turn: s.offset / 3, ticks: { step: 224 / 24, every: 4 },
+    rows: [{ values: pick(p, 0.8), zero: lift }, { values: pick(received.slice(48, 145), 0.45), zero: lift, bad: () => false },
+      { values: pick(third, s.filter === 'matched' ? 1.05 : 0.45), zero: lift, lit: true, bad: (i) => Math.abs(i - centre) <= 0.75 && third[Math.round(2 * centre)] < 0 }],
+    frames: [{ at }], labels: [{ row: 0, text: words.sent }, { row: 1, text: words.received }, { row: 2, text: words.output }, { frame: 0, text: words.sampleHere }],
+  });
+}
+function fadingFigure(s, words) {
+  const r = m.fading(s), n = 60, c = (i) => 2 * (i + 0.5) / n, peak = r.errorDensity(0);
+  return pinGauge({
+    label: words.figure, turn: s.strength,
+    rows: [{ values: range(n).map((i) => 0.95 * r.density(c(i))) }, { values: range(n).map((i) => 0.95 * r.errorDensity(c(i)) / peak), lit: true, bad: (i) => c(i) <= s.strength }],
+    frames: [{ at: s.strength / 2 }], ticks: { step: 224 / 20, every: 5 },
+    labels: [{ row: 0, text: words.howOften }, { row: 1, text: words.errors }, { frame: 0, text: words.now }, { along: 0, text: '0' }, { along: 0.5, text: '1' }, { along: 1, text: '2' }],
+  });
+}
+
+/* ---------- Constellation table: studs on a plate, fences between decisions ---------- */
+
+const TABLE = { x: -96, y: -96, w: 192, d: 192, r: 9 }, FIELD = 74;
+const TABLE_VIEW = k.fitProjection([...k.boxCorners(TABLE, -15, 0), [0, 0, 22]], W, H, { pad: 22, azimuth: 52, elevation: 43 });
+const cloud = (() => { const rnd = m.randomSource(77); return range(320).map(() => [rnd.normal(), rnd.normal()]); })();
+/** I runs along +x, Q runs away from the reader (-y). */
+function table({ label, points, fencesI, fencesQ, reach, sigma, dial, words, decide }) {
+  const P = TABLE_VIEW, out = [base(P, TABLE, { ruler: false })], unit = FIELD / reach;
+  const spot = (i, q) => [i * unit, -q * unit], inside = ([x, y]) => Math.abs(x) <= FIELD + 6 && Math.abs(y) <= FIELD + 6;
+  const top = 5;
+  if (dial !== null) {
+    out.push(S(k.cylinder(0, 0, 84, 0, 2, P, 72), { tone: 'mid' }), S(k.cylinder(0, 0, 81, 2, top - 2, P, 72, 0.8), { tone: 'mid' }));
+    const t = k.radialTicks(0, 0, 79.5, 72, 6, top, [2, 4.2], P, -dial); out.push(L(t.minor, { tone: 'lo' }), L(t.major, { tone: 'mid' }));
+    const a = -dial; out.push(L(k.lineOnTop([75 * Math.cos(a), 75 * Math.sin(a)], [81 * Math.cos(a), 81 * Math.sin(a)], top, P), { tone: 'lit', className: 'thick' }));
+  } else {
+    out.push(S(k.slabOf({ x: -84, y: -84, w: 168, d: 168, r: 4 }, 0, top, P, 5, 0.9), { tone: 'mid' }));
+    const lines = range(9).map((i) => -80 + i * 20);
+    out.push(L(lines.map((v) => k.lineOnTop([v, -84], [v, 84], top, P) + k.lineOnTop([-84, v], [84, v], top, P)).join(''), { tone: 'faint' }));
+  }
+  // Received symbols: the same noise every time, so only the settings move them.
+  const fine = [], wrong = [];
+  cloud.forEach(([a, b], i) => {
+    const p = points[(i * 7) % points.length], xy = spot(p.x + a * sigma, p.y + b * sigma);
+    if (inside(xy)) (decide(p, p.x + a * sigma, p.y + b * sigma) ? fine : wrong).push(k.iso([...xy, top], P));
+  });
+  out.push(D(fine, { size: 1.25, tone: 'hi' }), bad(D(wrong, { size: 1.7, tone: 'hi' })));
+  const items = [];
+  for (const f of fencesI) items.push({ depth: k.depthOf([f * unit, 0, 0], P), svg: S(k.slabOf({ x: f * unit - 0.8, y: -88, w: 1.6, d: 176, r: 0.4 }, top, 5, P, 2), { tone: 'hi' }) });
+  for (const f of fencesQ) items.push({ depth: k.depthOf([0, -f * unit, 0], P), svg: S(k.slabOf({ x: -88, y: -f * unit - 0.8, w: 176, d: 1.6, r: 0.4 }, top, 5, P, 2), { tone: 'hi' }) });
+  out.push(items.sort((a, b) => a.depth - b.depth).map((i) => i.svg).join(''));
+  const r = Math.min(3.6, unit * 0.42);
+  [...points].map((p) => ({ p, xy: spot(p.x, p.y) })).filter(({ xy }) => inside(xy)).sort((a, b) => k.depthOf([...a.xy, 0], P) - k.depthOf([...b.xy, 0], P)).forEach(({ p, xy }) => {
+    const stud = S(k.cylinder(xy[0], xy[1], r, top, 1.4, P, 20), { tone: 'mid' }) + S(k.cylinder(xy[0], xy[1], r * 0.62, top + 1.4, 9, P, 18), { lit: true });
+    out.push(p.correct === false ? bad(stud) : stud);
+  });
+  // Four fence clamps and a lock knob on the plate.
+  for (const [x, y] of [[-91, -91], [91, -91], [-91, 91]]) out.push(S(k.slabOf({ x: x - 3, y: y - 3, w: 6, d: 6, r: 1 }, 0, 3, P, 3), { tone: 'lo' }));
+  const names = points.length <= 16 ? points.filter((p) => inside(spot(p.x, p.y))).map((p) => ({ at: [...spot(p.x, p.y), top + 21], text: p.bits, tone: p.correct === false ? 'bad' : undefined })) : [];
+  return wrap(P, label, out, [...names, { at: [112, 4, 0], text: words.axisI }, { at: [4, -114, 0], text: words.axisQ }]);
+}
+function pskFigure(s, words) {
+  const r = m.psk(s), quad = s.scheme === 'qpsk';
+  return table({ label: words.figure, points: r.points.map((p) => ({ ...p, correct: quad ? (p.x > 1e-9) === (p.i > 0) && (p.y > 1e-9) === (p.q > 0) : (p.x > 1e-9) === (p.i > 0) })), fencesI: [0], fencesQ: quad ? [0] : [], reach: quad ? 1.75 : 1.6, sigma: r.sigma, dial: s.phase * Math.PI / 180, words,
+    decide: (p, x, y) => (x > 0) === (p.i > 0) && (!quad || (y > 0) === (p.q > 0)) });
+}
+function qamFigure(s, words) {
+  const r = m.qam(s), side = Math.sqrt(s.order), cell = (v) => Math.min(side - 1, Math.max(0, Math.floor((v + side) / 2)));
+  return table({ label: words.figure, points: r.points, fencesI: r.fences, fencesQ: r.fences, reach: Math.max(side, r.reach + 1), sigma: r.sigma * s.gain, dial: null, words,
+    decide: (p, x, y) => cell(x) === cell(p.x / s.gain) && cell(y) === cell(p.y / s.gain) });
+}
+
+/* ---------- Trellis board: posts for states, cords for paths ---------- */
+
+const BOARD = { x: -146, y: -72, w: 292, d: 144, r: 8 };
+const BOARD_VIEW = k.fitProjection([...k.boxCorners(BOARD, -15, 0), [-120, -50, 20]], W, H, { pad: 26, azimuth: 68, elevation: 42 });
+function trellisFigure(s, words) {
+  const P = BOARD_VIEW, r = m.coding(s), out = [base(P, BOARD, { ruler: false, plate: false })];
+  const px = (t) => -104 + t * 33, py = (st) => -50 + st * 24, top = 13;
+  for (let st = 0; st < 4; st++) out.push(S(k.slabOf({ x: -112, y: py(st) - 6, w: 247, d: 12, r: 2 }, 0, 3, P, 4, 0.6), { tone: 'mid' }));
+  const live = (t, st) => r.result.history[t][st] !== Infinity;
+  for (let st = 0; st < 4; st++) for (let t = 0; t <= 7; t++) {
+    const on = r.result.states[t] === st;
+    if (!live(t, st)) { out.push(L(k.ring(px(t), py(st), 2, 3, P, 14), { tone: 'lo' })); continue; }
+    out.push(S(k.cylinder(px(t), py(st), 4.2, 3, 1.6, P, 20), { tone: 'mid' }), S(k.cylinder(px(t), py(st), 2.5, 4.6, top - 4.6, P, 18), { tone: 'mid', lit: on }));
+  }
+  const cord = (t, a, b) => k.segment([px(t), py(a), top], [px(t + 1), py(b), top], P), all = [], kept = [], truth = [], chosen = [];
+  for (let t = 0; t < 7; t++) {
+    for (let a = 0; a < 4; a++) if (live(t, a)) for (const bit of [0, 1]) all.push(cord(t, a, bit + 2 * m.STATES[a][0]));
+    r.result.steps[t].forEach((a, b) => { if (a !== null) kept.push(cord(t, a, b)); });
+    chosen.push(cord(t, r.result.states[t], r.result.states[t + 1]));
+    if (r.trueStates[t] !== r.result.states[t] || r.trueStates[t + 1] !== r.result.states[t + 1]) truth.push(cord(t, r.trueStates[t], r.trueStates[t + 1]));
+  }
+  out.push(L(all.join(''), { tone: 'faint' }), L(kept.join(''), { tone: 'mid', className: 'kept' }), bad(L(truth.join(''), { tone: 'lit', className: 'truth' })), L(chosen.join(''), { tone: 'lit', className: 'winner' }));
+  out.push(D(range(8).map((t) => k.iso([px(t), py(r.result.states[t]), top], P)), { size: 2, tone: 'hi' }));
+  // Received pairs as tiles on the front rail. A flipped bit stands up.
+  out.push(S(k.slabOf({ x: -104, y: 46, w: 239, d: 16, r: 2 }, 0, 3, P, 4, 0.6), { tone: 'mid' }));
+  const tags = [];
+  r.received.forEach((bit, i) => {
+    const x = px(Math.floor(i / 2)) + 10.5 + (i % 2) * 12, tile = S(k.slabOf({ x: x - 5, y: 48.5, w: 10, d: 11, r: 1.4 }, 3, s.errors[i] ? 13 : 2, P, 3, 0.5), { lit: true });
+    out.push(s.errors[i] ? bad(tile) : tile); tags.push({ at: [x, 54, s.errors[i] ? 16 : 5], text: String(bit), tone: s.errors[i] ? 'bad tile' : 'tile' });
+  });
+  return wrap(P, words.figure, out, [...m.STATES.map((st, i) => ({ at: [-124, py(i), 4], text: st.join(''), align: 'end' })), ...tags]);
+}
+
+/* ---------- Mast bench: one aerial per copy, feeding a combiner ---------- */
+
+const YARD = { x: -146, y: -70, w: 292, d: 140, r: 8 };
+const YARD_VIEW = k.fitProjection([...k.boxCorners(YARD, -15, 0), [-110, -44, 104], [110, -44, 104]], W, H, { pad: 22, azimuth: 63, elevation: 28 });
+function mastFigure(s, words) {
+  const P = YARD_VIEW, r = m.diversity(s), out = [base(P, YARD, { ruler: false })], gap = Math.min(52, 212 / s.branches), x0 = -14 - gap * (s.branches - 1) / 2, labels = [];
+  const box = { x: -112, y: 22, w: 164, d: 30, r: 3 };
+  r.h.forEach((h, i) => {
+    const x = x0 + i * gap, y = -46, used = r.weights[i] > 0;
+    out.push(S(k.slabOf({ x: x - 11, y: y - 8, w: 22, d: 16, r: 2 }, 0, 6, P, 4, 0.6), { tone: 'mid' }), D(k.corners({ x: x - 11, y: y - 8, w: 22, d: 16 }, 2.6).map(([a, b]) => k.iso([a, b, 6], P)), { size: 0.45 }));
+    out.push(S(k.cylinder(x - 4, y, 3.2, 6, 4, P, 20), { tone: 'mid' }), S(k.cylinder(x - 4, y, 1.4, 10, 82, P, 14), { tone: 'mid', crease: 'none' }));
+    for (const [z, w] of [[72, 11], [80, 8.5], [88, 6]]) out.push(S(k.slabOf({ x: x - 4 - w, y: y - 0.7, w: 2 * w, d: 1.4, r: 0.4 }, z, 1.4, P, 2), { tone: 'mid' }));
+    // Level column: 60 units tall at |h|^2 = 3.
+    const level = Math.min(60, r.power[i] * 20), col = S(k.slabOf({ x: x + 3, y: y + 1, w: 6, d: 6, r: 1 }, 6, Math.max(0.6, level), P, 3, 0.4), { lit: true });
+    out.push(r.power[i] < 0.3 ? bad(col) : col);
+    const route = [[x + 1, y + 8, 0], [x + 1, 6, 0], [-92 + i * 124 / Math.max(1, s.branches - 1 || 1) * (s.branches > 1 ? 1 : 0) + 0, 6, 0]], port = [route[2][0], box.y, 0];
+    out.push(k.wireSvg(k.iso(route[0], P), k.iso(port, P), { via: [k.iso(route[1], P), k.iso(route[2], P)].slice(0, 2), tone: used ? 'hi' : 'faint', size: 1.6 }));
+    labels.push({ at: [x + 6, y + 4, Math.max(8, level) + 13], text: r.power[i].toFixed(2), tone: r.power[i] < 0.3 ? 'bad' : undefined });
+  });
+  out.push(S(k.slabOf(box, 0, 14, P, 5, 0.9), { tone: 'mid', inner: L(k.sideSeam(box, 5, P, 5), { tone: 'faint' }) }), L(k.planOutline(k.insetPlan(box, 2.4), 14, P), { tone: 'faint' }));
+  const largest = Math.max(...r.weights);
+  r.h.forEach((h, i) => { // one slider per copy; its travel is the weight given to that copy
+    const x = -92 + (s.branches > 1 ? i * 124 / (s.branches - 1) : 0), slot = { x: x - 1.2, y: box.y + 5, w: 2.4, d: 20, r: 1.2 }, y = box.y + 22 - 14 * (r.weights[i] / largest);
+    out.push(L(k.planOutline(slot, 14, P), { tone: 'lo' }), S(k.slabOf({ x: x - 4.5, y: y - 2, w: 9, d: 5, r: 1 }, 14, 3.4, P, 3, 0.5), { tone: 'hi', lit: r.weights[i] > 0 }));
+  });
+  // Result column.
+  const tall = Math.min(64, r.factor * 20), cx = 104, cy = 36;
+  out.push(k.wireSvg(k.iso([box.x + box.w, cy, 0], P), k.iso([cx - 12, cy, 0], P), { tone: 'hi', size: 1.6 }));
+  out.push(S(k.slabOf({ x: cx - 12, y: cy - 11, w: 24, d: 22, r: 3 }, 0, 8, P, 4, 0.7), { tone: 'mid' }));
+  const column = S(k.slabOf({ x: cx - 6, y: cy - 5, w: 12, d: 10, r: 1.6 }, 8, Math.max(0.6, tall), P, 4, 0.6), { lit: true });
+  out.push(r.factor < 0.3 ? bad(column) : column);
+  labels.push({ at: [cx, cy, Math.max(4, tall) + 18], text: words.total(r.factor), tone: r.factor < 0.3 ? 'bad' : undefined }, { at: [-34, 64, 0], text: words.weights });
+  return wrap(P, words.figure, out, labels);
+}
+
+/* ---------- Delay rails: the same block arriving over several paths ---------- */
+
+const RAILS = { x: -152, y: -66, w: 304, d: 132, r: 8 };
+const RAIL_VIEW = k.fitProjection([...k.boxCorners(RAILS, -15, 0), [-60, -50, 50], [130, -50, 50]], W, H, { pad: 24, azimuth: 66, elevation: 34 });
+function railFigure(s, words) {
+  const P = RAIL_VIEW, r = m.ofdm.scene(s), out = [base(P, RAILS, { from: -130, to: 130, step: 5, every: 4 })], g = s.guard / 100;
+  const lo = -0.62, hi = 1.06, x = (t) => -132 + 264 * (Math.min(hi, Math.max(lo, t)) - lo) / (hi - lo);
+  const y = (i) => -46 + i * 19, windowPost = (t, yy) => S(k.slabOf({ x: x(t) - 2.4, y: yy - 2.4, w: 4.8, d: 4.8, r: 1 }, 0, 4, P, 3), { tone: 'mid' }) + S(k.slabOf({ x: x(t) - 1.1, y: yy - 1.1, w: 2.2, d: 2.2, r: 0.4 }, 4, 40, P, 2), { lit: true });
+  out.push(windowPost(0, -58), windowPost(1, -58));
+  r.paths.forEach((p, i) => {
+    const d = p.d, piece = (a, b, h, style) => (x(b) - x(a) < 0.05 ? '' : S(k.slabOf({ x: x(a) + 0.25, y: y(i) - 5.5, w: x(b) - x(a) - 0.5, d: 11, r: 0.8 }, 4, h, P, 2, 0.4), style));
+    out.push(S(k.slabOf({ x: -138, y: y(i) - 3, w: 276, d: 6, r: 1 }, 0, 4, P, 3, 0.4), { tone: 'mid' }));
+    const cut = d - g; // where the block before ends on this path
+    out.push(piece(lo, Math.min(cut, 0), 8, { tone: 'lo' }), cut > 0 ? bad(piece(0, cut, 8, { lit: true })) : '', piece(cut, d, 11, { tone: 'hi' }), piece(d, hi, 15, { tone: 'hi', lit: true }));
+  });
+  for (const t of [0, 1]) out.push(windowPost(t, 47), S(k.slabOf({ x: x(t) - 1.5, y: -59.6, w: 3, d: 108.2, r: 0.6 }, 44, 3, P, 2), { lit: true }));
+  return wrap(P, words.figure, out, [{ at: [x(0.5), -58, 54], text: words.window }, { at: [x(lo) - 8, y(0), 12], text: words.first, align: 'end' }, { at: [x(lo) - 8, y(4), 12], text: words.last, align: 'end' }]);
+}
+
+const FIGURES = { sampling: samplingFigure, detection: detectionFigure, pulse: pulseFigure, filter: filterFigure, psk: pskFigure, qam: qamFigure, coding: trellisFigure, fading: fadingFigure, diversity: mastFigure, ofdm: railFigure };
+
+return { samplingFigure, detectionFigure, pulseFigure, filterFigure, fadingFigure, pskFigure, qamFigure, trellisFigure, mastFigure, railFigure, FIGURES };
+})();
+const { FIGURES } = FIGURE_MODULE;
+const STRING_MODULE = (() => {
+// Every word on the page. Translate this file; nothing else needs to change.
+// Helpers passed to the functions: f.n(value, digits), f.ber(rate), f.oneIn(rate), f.db(value).
+const eb = '<i>E</i><sub>b</sub>/<i>N</i><sub>0</sub>';
+const ebPlot = 'E<tspan dy="3" font-size="9">b</tspan><tspan dy="-3">/N</tspan><tspan dy="3" font-size="9">0</tspan>', back = '<tspan dy="-3">, dB</tspan>';
+const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const root = (a) => `<span class="root">√<span>${a}</span></span>`;
+
+const STRINGS = {
+  lang: 'en',
+  title: 'Digital communications in ten problems',
+  intro: 'How does a bit survive a noisy radio link? Ten problems follow it from sampling a voice to repairing its errors. In each one you guess first, then move a control and watch the bench. The theory comes after, to explain what you saw.',
+  needs: 'You need basic algebra. You do not need MATLAB or Simulink.',
+  credit: 'The problems come from K. Choi and H. Liu, <cite>Problem-Based Learning in Communication Systems Using MATLAB and Simulink</cite> (IEEE Press/Wiley, 2016), retold in new words. The book is a lab manual and leaves most results blank for the student. Each problem here says which numbers the book prints and which ones this lesson worked out.',
+  learning: 'For learning only. It is not a design tool, and radio transmitters need a licence in most places.',
+  missing: 'The book does not cover quantization, frequency shift keying (FSK) or spread spectrum, so neither does this lesson.',
+  ui: {
+    start: 'Start', contents: 'Problems', choose: 'Choose a problem', of: (i, n) => `Problem ${i} of ${n}`, predict: 'Make a guess', bench: 'Try it', theory: 'Why it happens', steps: 'Work it through', stepsNote: 'These numbers follow the controls.',
+    check: 'One more question', book: 'What the book prints', symbols: 'Symbols', right: 'Right.', wrong: 'Not quite.', reset: 'Reset to the book’s values', presets: 'Settings to try', now: 'Now', atBook: 'At book settings',
+    next: (t) => `Next: ${t}`, previous: (t) => `Back: ${t}`, end: 'Back to the list', up: 'up', down: 'down', same: 'unchanged',
+    atReset: 'Everything is at the book’s values. Move a control to see what responds.', skip: 'Skip to the problem', bit: (i) => `Bit ${i}`, showBench: 'Go to the bench without guessing', home: 'All problems', result: 'Result', control: 'Control', recap: 'In short',
+    changed: (what, dir, ups, downs) => `${what}${dir && ' ' + dir}${[ups.length ? `, so ${list(ups)} ${ups.length > 1 ? 'go' : 'goes'} up` : '', downs.length ? `${ups.length ? ' and' : ', so'} ${list(downs)} ${downs.length > 1 ? 'go' : 'goes'} down` : ''].join('')}.`,
+    nothing: (what) => `${what} changed. None of the results below moved.`, sameList: (l) => ` No change in ${list(l)}.`, preset: (n) => `Now showing "${n}"`, tooSmall: 'below 10<sup>−30</sup>', noErrors: 'no errors',
+    oneIn: (n) => `about 1 bit in ${n}`, overHalf: 'more than half of the bits', changedWord: 'changed',
+    names: { fs: 'Sampling rate', duty: 'Closing time', tone: 'Test tone', a1: 'Level for a 1', a2: 'Level for a 0', variance: 'Noise variance', p1: 'Share of 1s', rule: 'Threshold rule', rolloff: 'Roll-off', offset: 'Sampling error', levels: 'Levels', ebn0: 'Energy per bit', filter: 'Receive filter', phase: 'Phase error', scheme: 'Scheme', gain: 'Received size', order: 'Grid size', message: 'Data', errors: 'Flipped bits', strength: 'Power gain', branches: 'Number of paths', method: 'Combining method', same: 'Kind of fading', draw: 'Fading', guard: 'Guard', delay: 'Longest echo', carriers: 'Number of carriers' },
+  },
+  problems: {
+    sampling: {
+      title: 'How often must you sample a voice?', short: 'Sampling',
+      source: 'Chapter 7, problems 3.A and 3.E, pages 68 to 75',
+      situation: 'A voice signal holds nothing above 4 kHz. A switch closes 8,000 times a second and lets the signal through for a tenth of each period. A low-pass filter then keeps everything below 4 kHz and should rebuild the voice. The book asks for the slowest switching rate that still works.',
+      question: 'A 3 kHz test tone goes in. You slow the switch from 8 kHz to 5 kHz. What comes out of the filter?',
+      options: ['The same tone, but quieter', 'The 3 kHz tone and a false 2 kHz tone', 'Nothing at all'], answer: 1,
+      why: 'Sampling puts copies of the signal around 5 kHz. One copy of the tone lands at 5 − 3 = 2 kHz, inside the filter, and no later filter can tell it from a real 2 kHz sound.',
+      controls: { fs: '<i>F</i><sub>s</sub>, sampling rate', duty: '<i>d</i>, share of time the switch is closed', tone: '<i>f</i>, test tone (added, not from the book)' },
+      presets: { b8: '8 kHz', b64: '6.4 kHz', b5: '5 kHz', b4: '4 kHz', b10: '10 kHz' },
+      readouts: { overlap: 'Overlap of the copies', aliasPercent: 'False energy in the band', highestSafe: 'Highest safe frequency', gain: 'Size of the wanted output' },
+      words: { figure: 'Two rows of pins. The back row is the voice spectrum. The front row is the spectrum after sampling, with copies either side. Two frames mark the filter edges at minus 4 and plus 4 kilohertz.', copyAt: (v) => `copy at ${v.toFixed(1)} kHz` },
+      caption: 'Pin height is the strength at each frequency. Back row: the voice alone. Front row: after the switch. Red pins inside the frames are false. Both rows are scaled to the same height.',
+      plot: { time: 'Time, ms', value: 'Signal', input: 'in', output: 'out, ÷ d' },
+      equation: `<i>S</i>(<i>f</i>) = Σ<sub><i>n</i></sub> <i>P<sub>n</sub></i> <i>X</i>(<i>f</i> − <i>nF</i><sub>s</sub>), &nbsp; <i>P<sub>n</sub></i> = <i>d</i> · ${frac('sin(π<i>nd</i>)', 'π<i>nd</i>')}`,
+      symbols: [['<i>X</i>', 'the voice spectrum, the back row of pins'], ['<i>S</i>', 'the spectrum after the switch, the front row'], ['<i>n</i>', 'which copy: 0 is the voice itself, 1 is the copy around <i>F</i><sub>s</sub>'], ['<i>P<sub>n</sub></i>', 'the size of copy <i>n</i>; <i>P</i><sub>0</sub> is just <i>d</i>']],
+      theory: 'Switching a signal on and off copies its spectrum to every multiple of the switching rate. If the band is <i>B</i> wide, copies stay apart when <i>F</i><sub>s</sub> is at least 2<i>B</i>. That is the sampling theorem. Below that rate the copies overlap, which is called aliasing. A shorter closing time makes the output weaker, but it loses no information.',
+      steps: (s, r, f) => [`The band is <i>B</i> = 4 kHz, so the slowest safe rate is 2 × 4 = ${f.n(r.minimumRate, 0)} kHz.`, `The first copy is centred on ${f.n(s.fs, 1)} kHz and reaches down to ${f.n(s.fs, 1)} − 4 = ${f.n(s.fs - 4, 1)} kHz. ${r.clean ? 'That is at or above 4 kHz, so nothing false gets in.' : `That is ${f.n(r.overlap, 1)} kHz inside the band.`}`, `The voice comes out multiplied by <i>P</i><sub>0</sub> = <i>d</i> = ${f.n(s.duty, 2)}.`, r.falseTones.length ? `The ${f.n(s.tone, 1)} kHz tone also appears at ${r.falseTones.slice(0, 3).map((t) => `${f.n(t.f, 1)} kHz`).join(' and ')}.` : `The ${f.n(s.tone, 1)} kHz tone comes out as itself only.`],
+      check: { question: 'A recorder samples music at 32 kHz with no filter before the switch. An 18 kHz tone reaches it. Where does the tone show up below 16 kHz?', options: ['2 kHz', '14 kHz', 'It vanishes'], answer: 1, why: '32 − 18 = 14 kHz. This is why real recorders filter out everything above half the sampling rate first.' },
+      recap: 'Sample at least twice as fast as the highest frequency, or false tones appear that no filter can remove. The samples then travel as bits, and the next problem asks how a receiver tells the bits apart.',
+      book: ['Printed: the output is the input scaled by 1/10 (problem 3.C-7, page 73). The model agrees.', 'Left blank: the two missing terms in equation (7.1) and the minimum rate. The equation above and the 8 kHz limit were worked out here.', 'A slip: Figure 7.5 on page 69 is marked <i>F</i><sub>s</sub> = 1<i>B</i>. The text beside it says 2<i>B</i> = 8 kHz, which is what the problem needs.'],
+    },
+    detection: {
+      title: 'Is it a 1 or a 0?', short: 'Deciding a bit',
+      source: 'Chapter 16, problems 1.A to 1.F, 2.A and 2.D, pages 175 to 181',
+      situation: 'A receiver ends up with one number, <i>z</i>, for each bit. Without noise it would be +1 for a 1 and −1 for a 0. Noise with a variance of 1.5 blurs both. The receiver compares <i>z</i> with a threshold and has to choose.',
+      question: 'Suppose only one bit in ten is a 1. Where should the threshold go to make the fewest mistakes?',
+      options: ['Up, towards the 1 level', 'It should stay halfway', 'Down, towards the 0 level'], answer: 0,
+      why: 'When 1s are rare, a borderline value is more likely to be a noisy 0. The receiver should want stronger evidence before it says 1.',
+      controls: { a1: '<i>a</i><sub>1</sub>, level for a 1', a2: '<i>a</i><sub>2</sub>, level for a 0', variance: '<i>σ</i><sup>2</sup>, noise variance', p1: '<i>p</i><sub>1</sub>, share of bits that are 1', rule: 'Threshold' },
+      choices: { rule: { middle: 'Halfway', best: 'Best for this mix' } },
+      presets: { c0: '2.A', c1: 'Case 1', c2: 'Case 2', c3: 'Case 3', c4: 'Case 4', c5: 'Case 5', d: '2.D, rare 1s' },
+      readouts: { ber: 'Bit error rate', threshold: 'Threshold', missed: '1s read as 0', falseOne: '0s read as 1' },
+      words: { figure: 'Two rows of pins shaped like bells, one for a sent 0 and one for a sent 1. A frame marks the threshold. Pins on the wrong side are red.', sentZero: 'sent 0', sentOne: 'sent 1', threshold: 'threshold' },
+      caption: 'Pin height is how often each value of <i>z</i> arrives. Red pins are on the wrong side of the threshold, so those bits are read wrongly. If the best threshold is beyond the pins, the frame stops at the end.',
+      plot: { x: 'Threshold', y: 'Bit error rate', curve: 'error rate', here: 'now', best: 'best' },
+      equation: `BER = <i>Q</i>(${frac('<i>a</i><sub>1</sub> − <i>a</i><sub>2</sub>', '2<i>σ</i>')}) &nbsp; for equal shares and a halfway threshold`,
+      symbols: [['<i>Q</i>(<i>x</i>)', 'the chance that a normal random number is more than <i>x</i> standard deviations above its mean'], ['<i>a</i><sub>1</sub> − <i>a</i><sub>2</sub>', 'the distance between the two bells'], ['<i>σ</i>', 'the width of each bell, the square root of the variance'], ['BER', 'bit error rate, the share of bits read wrongly']],
+      theory: 'Only the gap between the levels, measured in noise widths, sets the error rate. The best threshold is where the two rows of pins are equally tall. With equal shares that is halfway. With unequal shares it moves by <i>σ</i><sup>2</sup> ln(<i>p</i><sub>0</sub>/<i>p</i><sub>1</sub>) / (<i>a</i><sub>1</sub> − <i>a</i><sub>2</sub>), away from the more common bit.',
+      steps: (s, r, f) => [`The noise width is <i>σ</i> = √${f.n(s.variance, 2)} = ${f.n(r.sigma, 3)}.`, `Halfway between the levels is (${f.n(s.a1, 2)} + ${f.n(s.a2, 2)}) / 2 = ${f.n(r.middle, 2)}. The best threshold for this mix is ${f.n(r.best, 2)}.`, `With the threshold at ${f.n(r.threshold, 2)}, a 1 is missed with chance ${f.ber(r.missed)} and a 0 is misread with chance ${f.ber(r.falseOne)}.`, `Weighted by how often each is sent: ${f.n(s.p1, 2)} × ${f.ber(r.missed)} + ${f.n(1 - s.p1, 2)} × ${f.ber(r.falseOne)} = ${f.ber(r.ber)}, ${f.oneIn(r.ber)}.`],
+      check: { question: 'Link A uses levels 4 and 0. Link B uses 2 and −2. Both have a noise variance of 0.25. Which makes fewer errors?', options: ['Link A, its 1 is stronger', 'Link B, it is balanced around zero', 'They make the same number'], answer: 2, why: 'Both gaps are 4, so both error rates are 3.17 × 10<sup>−5</sup>. Link B does it with half the average energy, which is why real links use balanced levels.' },
+      recap: 'The error rate depends on the gap between levels measured in noise widths. So far each bit stood alone. Next, bits follow each other closely and run together.',
+      book: ['Printed: the error formula, equation (16.11) on page 177.', 'Left blank: the answers to the five cases in problem 1.E. From the formula, cases 1, 2, 4 and 5 all give 3.17 × 10<sup>−5</sup> and case 3 gives 0.0786.', 'Also left blank: the threshold for unequal bits in 2.D. The rule above was worked out here. For <i>a</i><sub>1</sub> = 1 and one 1 in ten, it cuts the error rate from 0.207 to 0.0839.'],
+    },
+    pulse: {
+      title: 'What shape should a pulse be?', short: 'Pulse shaping',
+      source: 'Chapter 20, problems 1.A to 1.C, 2.B and 2.E, pages 209 to 216',
+      situation: 'Bits leave as a stream of pulses, one every <i>T</i> seconds. Sharp pulses need a lot of bandwidth, so real ones are rounded and spill over their neighbours. The raised cosine family spills in a careful way. A roll-off factor from 0 to 1 sets its shape, and the book starts at 0.25.',
+      question: 'You raise the roll-off from 0.25 to 1. The receiver samples a little late. What do you get?',
+      options: ['Less interference, for more bandwidth', 'Less interference, for the same bandwidth', 'More interference, for less bandwidth'], answer: 0,
+      why: 'A high roll-off makes the tails die away quickly, so a late sample picks up less from the neighbours. The price is a wider spectrum.',
+      controls: { rolloff: '<i>r</i>, roll-off factor', offset: '<i>τ</i>, sampling error', levels: 'Levels per pulse' },
+      choices: { levels: { 2: '2 (one bit)', 4: '4 (two bits)' } },
+      presets: { r0: 'r = 0', r25: 'r = 0.25', r50: 'r = 0.5', r75: 'r = 0.75', r100: 'r = 1' },
+      readouts: { eyePercent: 'Eye opening', isi: 'Worst spill from neighbours', bandwidth: 'Bandwidth', twentyDb: '20 dB bandwidth', sixDb: '6 dB bandwidth' },
+      words: { figure: 'Three rows of pins showing the pulse before, the pulse after and the current pulse. A frame marks the moment of sampling. Neighbour pins under the frame turn red when they are not zero.', before: 'before', current: 'this one', after: 'after', sampleHere: 'sample here' },
+      caption: 'Three pulses in a row, all drawn as 1s, one symbol apart. The thin wires mark zero. A neighbour that is not at zero under the frame shows red.',
+      plot: { x: 'Time from the ideal sample, symbols', y: 'Signal', fx: 'Frequency, multiples of the symbol rate', fy: 'Power, dB', here: 'sample', curve: 'spectrum', six: '−6 dB' },
+      equation: `<i>p</i>(<i>t</i>) = ${frac('sin(π<i>t</i>/<i>T</i>)', 'π<i>t</i>/<i>T</i>')} · ${frac('cos(π<i>rt</i>/<i>T</i>)', '1 − (2<i>rt</i>/<i>T</i>)<sup>2</sup>')} , &nbsp; <i>W</i> = ${frac('1 + <i>r</i>', '2<i>T</i>')}`,
+      symbols: [['<i>p</i>(<i>t</i>)', 'the pulse, one row of pins'], ['<i>T</i>', 'time between symbols'], ['<i>r</i>', 'roll-off factor'], ['<i>W</i>', 'the highest frequency used']],
+      theory: 'The first factor of the pulse is zero at every whole symbol except its own. So if you sample at exactly the right moment, the neighbours add nothing: there is no intersymbol interference. The second factor makes the tails die faster. The plot overlays many stretches of signal. The clear gap in the middle is the eye, and its height is the room left for noise.',
+      steps: (s, r, f) => [`At a sampling error of ${f.n(s.offset, 2)} <i>T</i> the pulse itself is ${f.n(r.own, 3)} of its peak.`, `Six neighbours on each side can add up to ${f.n(r.isi, 3)} against it.`, s.levels === 2 ? `The worst-case opening is ${f.n(r.own, 3)} − ${f.n(r.isi, 3)} = ${f.n(r.opening, 3)}${r.opening < 0 ? ', so the eye is shut' : ''}.` : `With four levels the outer pulses are three times as tall, so the worst-case opening is 1 − 3 × ${f.n(Math.abs(1 - r.own), 3)} − 3 × ${f.n(r.isi, 3)} = ${f.n(r.opening, 3)}${r.opening < 0 ? ', so the eye is shut' : ''}.`, `The spectrum ends at (1 + ${f.n(s.rolloff, 2)}) / 2 = ${f.n(r.bandwidth, 3)} of the symbol rate.`],
+      check: { question: 'A cable passes frequencies up to 0.6 of your symbol rate. What is the largest roll-off you can use?', options: ['0.2', '0.6', '1'], answer: 0, why: '(1 + <i>r</i>)/2 = 0.6 gives <i>r</i> = 0.2.' },
+      recap: 'A raised cosine pulse is zero at its neighbours’ sampling moments. A higher roll-off forgives bad timing and costs bandwidth. Next, the noise comes back.',
+      book: ['Printed: the 6 dB bandwidth is 0.5 of the symbol rate for every roll-off (problem 2.E-4, page 216). The model agrees: the spectrum is exactly half its peak there. At <i>r</i> = 0 the spectrum is a sharp edge at 0.5, so "half" holds only as a limit.', 'Left blank: the eye openings and the 20 dB bandwidths. The numbers here come from the raised cosine formula. They count six neighbours on each side. The book’s program cuts its pulse at three.'],
+    },
+    filter: {
+      title: 'How do you hear a pulse under noise?', short: 'Matched filter',
+      source: 'Chapters 20 and 21, problems 20.3 and 21.4.A to 4.C, pages 216 to 218 and 226 to 235',
+      situation: `The received signal is buried in noise. A filter whose shape matches the pulse adds up all of the pulse’s energy before the bit is read. The book uses 16 samples per symbol and ${eb} = 4 dB, then asks what happens when the receiver reads 2, 4 or 8 samples late. Its Table 21.1 is an empty grid.`,
+      question: 'The receiver reads each bit 4 samples late, a quarter of a symbol. What happens to the error rate?',
+      options: ['Nothing you would notice', 'It grows about four times', 'It grows about a hundred times'], answer: 1,
+      why: 'At a roll-off of 0.5 it goes from 0.0126 to 0.0488. The pulse is a little past its peak, and the neighbours are no longer at zero.',
+      controls: { offset: '<i>τ</i>, samples late', rolloff: '<i>r</i>, roll-off factor', ebn0: `${eb}, energy per bit over noise`, filter: 'Receive filter' },
+      choices: { filter: { matched: 'Matched to the pulse', none: 'None, read one sample' } },
+      presets: { t0: 'On time', t2: '2 late', t4: '4 late', t8: '8 late' },
+      readouts: { ber: 'Bit error rate', own: 'Signal at the sample', isi: 'Worst spill from neighbours', sigma: 'Noise at the sample' },
+      words: { figure: 'Three rows of pins: the pulse as sent, the pulse with noise, and the output that the receiver reads. A frame marks the moment of sampling.', sent: 'sent', received: 'received', output: 'read', sampleHere: 'sample here' },
+      caption: 'One pulse and one draw of noise. The noisy row is drawn smaller to fit. The thin wires mark zero.',
+      plot: { x: 'Samples late', y: 'Bit error rate', here: 'now' },
+      equation: `SNR = ${frac('2<i>E</i><sub>b</sub>', '<i>N</i><sub>0</sub>')} , &nbsp; BER = <i>Q</i>( ${root(`2<i>E</i><sub>b</sub>/<i>N</i><sub>0</sub>`)} ) &nbsp; when read on time`,
+      symbols: [['<i>E</i><sub>b</sub>', 'energy in one bit: the squared pulse, added up'], ['<i>N</i><sub>0</sub>', 'noise power in each hertz of bandwidth'], ['SNR', 'squared signal over noise variance, at the sample']],
+      theory: 'A matched filter multiplies the signal by a copy of the pulse and adds. Signal parts add in step; noise parts partly cancel. No other linear filter gives a better ratio against white noise. Because the pulse passes through two filters, each one is a <em>square-root</em> raised cosine, and the pair makes the raised cosine that is free of interference.',
+      steps: (s, r, f) => [`${eb} = ${f.n(s.ebn0, 1)} dB is a ratio of ${f.n(10 ** (s.ebn0 / 10), 3)}.`, s.filter === 'matched' ? `With <i>E</i><sub>b</sub> = 1, the noise at the filter output has width ${f.n(r.sigma, 3)}.` : `Without the filter, one raw sample holds 16 times as much noise power. Its width is ${f.n(r.sigma, 3)}.`, `${f.n(s.offset, 0)} samples late, this bit reads ${f.n(r.own, 3)} and its neighbours can add or remove up to ${f.n(r.isi, 3)}.`, `Averaged over every pattern of neighbours, the error rate is ${f.ber(r.ber)}, ${f.oneIn(r.ber)}. The best possible is ${f.ber(r.ideal)}.`],
+      check: { question: 'Someone removes the matched filter but keeps perfect timing. The pulse peak is still there. Why do errors shoot up?', options: ['The pulse arrives later', 'One sample carries all the wide-band noise', 'The neighbours now interfere more than the noise'], answer: 1, why: 'A single raw sample takes in noise from the whole band and uses little of the pulse’s energy. At 4 dB about one bit in four is wrong.' },
+      table: { caption: 'Table 21.1, filled in here from the exact formula. The book prints the grid empty.', row: 'Roll-off', column: (n) => (n ? `${n} late` : 'On time') },
+      recap: 'A matched filter gathers all of a pulse’s energy before the decision, and it needs good timing. Next, the pulses ride on a carrier wave.',
+      book: ['Printed: the noise power per sample, equation (21.1) on page 226, and the empty Table 21.1 on page 235.', 'Like the book’s program, this model cuts the pulse three symbols either side of its peak. That leaves a small spill even with perfect timing.', 'The book expects the error rate to improve as the roll-off grows, whenever there is a timing error. That holds at 2 and 4 samples. At 8 samples, half a symbol, it does not quite hold: 0.255, 0.253 and 0.253, with 0.75 very slightly worse than 0.5.'],
+    },
+    psk: {
+      title: 'What if the carrier is out of step?', short: 'PSK and phase',
+      source: 'Chapters 21 and 22, problems 21.5.G, 22.1.A to 1.F, 22.4 and 22.5.C, pages 237 to 249',
+      situation: `Phase shift keying (PSK) puts bits into the phase of a carrier wave. QPSK uses four phases, so each symbol carries two bits. The receiver multiplies by its own copy of the carrier. If that copy is out of phase, the whole pattern turns. The book starts at ${eb} = 13 dB and tries errors of 15°, 30°, 45° and 60°.`,
+      question: 'The noise is very low, but the phase is off by 45°. What does a QPSK receiver do?',
+      options: ['It works, because the noise is low', 'It gets one bit in four wrong', 'It gets every bit wrong'], answer: 1,
+      why: 'All four points land exactly on a fence. For each symbol one of the two bits becomes a coin toss, so a quarter of all bits are wrong. More power does not help.',
+      controls: { phase: '<i>θ</i>, phase error', ebn0: `${eb}, energy per bit over noise`, scheme: 'Scheme' },
+      choices: { scheme: { qpsk: 'QPSK, 2 bits', bpsk: 'BPSK, 1 bit' } },
+      presets: { p0: '0°', p15: '15°', p30: '30°', p45: '45°', p60: '60°' },
+      readouts: { ber: 'Bit error rate', margin: 'Distance to nearest fence', lossDb: 'Equivalent power loss', berAligned: 'Error rate in step' },
+      words: { figure: 'A round table with a stud for each symbol and dots for received symbols. Fences divide the table into decision areas. The phase error turns the table under the fences.', axisI: 'in phase', axisQ: 'quadrature' },
+      caption: 'Studs are the sent symbols, dots are 320 noisy arrivals. The fences stay still while the phase error turns the studs. Red dots fall in a wrong area.',
+      plot: { x: `${ebPlot}${back}`, y: 'Bit error rate', aligned: 'in step', now: 'with this error' },
+      equation: `BER = ½ <i>Q</i>( ${root('2<i>γ</i>')} (cos <i>θ</i> + sin <i>θ</i>) ) + ½ <i>Q</i>( ${root('2<i>γ</i>')} (cos <i>θ</i> − sin <i>θ</i>) )`,
+      symbols: [['<i>γ</i>', `${eb} as a plain ratio, not in dB`], ['<i>θ</i>', 'phase error, the turn of the table'], ['cos <i>θ</i> − sin <i>θ</i>', 'distance from the worse bit to its fence, as a share of its distance when in step']],
+      theory: 'QPSK is two BPSK signals at right angles, so with no phase error it has the same bit error rate as BPSK and carries twice the bits. A turn mixes the two: one bit moves towards its fence, the other moves away. The bit that moves closer dominates. BPSK has only one fence, so it falls more slowly, as cos <i>θ</i>.',
+      steps: (s, r, f) => [`${eb} = ${f.n(s.ebn0, 1)} dB is a ratio of ${f.n(r.gamma, 2)}.`, s.scheme === 'qpsk' ? `The closer bit is at cos ${f.n(s.phase, 0)}° − sin ${f.n(s.phase, 0)}° = ${f.n(r.margin, 3)} of its normal distance.` : `The bit is at cos ${f.n(s.phase, 0)}° = ${f.n(r.margin, 3)} of its normal distance.`, r.lossDb === null ? 'It is on or past the fence, so more power cannot repair it.' : `That costs −20 log ${f.n(r.margin, 3)} = ${f.n(r.lossDb, 2)} dB.`, `The error rate is ${f.ber(r.ber)}, ${f.oneIn(r.ber)}. In step it would be ${f.ber(r.berAligned)}.`],
+      check: { question: 'A BPSK receiver has a phase error of 60°. How much more power does it need to get its error rate back?', options: ['Half as much again', 'Twice as much', 'Four times as much'], answer: 2, why: 'cos 60° = 0.5, so the signal is half as tall. Power goes as the square, so it needs four times as much, or 6 dB.' },
+      recap: 'QPSK carries two bits per symbol at the error rate of BPSK, as long as the receiver’s carrier stays in step. Next, the size of the wave carries bits too.',
+      book: ['Printed: the phase and bit table (22.1, page 240), and that QPSK and BPSK share one error curve (problem 5.C-3, page 249).', 'Left blank: the loss from a phase error in BPSK. The formula gives 3.01 dB at 45° and 0.69 dB at 22.5°. The QPSK formula above answers problem 5.C-5 and was worked out here.', 'Left blank: the noise setting for 13 dB in problem 4.A. With the book’s <i>E</i><sub>b</sub> = 16 and 256 samples a second it is 102.6.'],
+    },
+    qam: {
+      title: 'Can one symbol carry four bits?', short: 'QAM',
+      source: 'Chapter 23, problems 1.B to 1.D, 4.A, 4.D and 4.F, pages 255 to 266',
+      situation: `Quadrature amplitude modulation (QAM) uses both the size and the phase of the carrier. 16-QAM sets 16 points on a grid, so each symbol carries four bits. The points sit at ±1 and ±3, and the receiver’s fences at −2, 0 and 2. The book works at ${eb} = 10 dB.`,
+      question: 'There is no noise at all, but the signal arrives 10 times too strong and the fences do not move. What share of the bits is wrong?',
+      options: ['None, there is no noise', 'A quarter', 'Half'], answer: 1,
+      why: 'Every point still falls on the correct side of the centre fences, so two of the four bits are right. The other two ask "inner or outer?", and now everything looks outer. Half of those answers are wrong.',
+      controls: { gain: 'Received size, times the correct size', ebn0: `${eb}, energy per bit over noise`, order: 'Points in the grid' },
+      choices: { order: { 4: '4 (QPSK)', 16: '16', 64: '64' } },
+      presets: { g1: 'Correct size', g10: '10 times too strong', q4: '4 points', q64: '64 points' },
+      readouts: { ber: 'Bit error rate', symbolError: 'Symbol error rate', bitsPerSymbol: 'Bits per symbol', Eb: 'Energy per bit' },
+      words: { figure: 'A square table with a grid of studs and dots for received symbols. Fences separate the grid cells. When the received size is wrong, studs sit on the wrong side of the fences and turn red.', axisI: 'in phase', axisQ: 'quadrature' },
+      caption: 'The table zooms out to fit the studs, so a stronger signal looks like fences closing in. Red studs are read wrongly even without noise.',
+      plot: { x: `${ebPlot}${back}`, y: 'Bit error rate', q: (n) => `${n} points`, now: 'now' },
+      equation: `BER ≈ ${frac('3', '4')} <i>Q</i>( ${root('4<i>γ</i>/5')} ) &nbsp; for 16 points at the correct size`,
+      symbols: [['<i>γ</i>', `${eb} as a plain ratio`], ['<i>E</i><sub>s</sub>', 'average energy per symbol, 2(<i>M</i> − 1)/3 for this spacing'], ['<i>M</i>', 'number of points']],
+      theory: 'More points carry more bits in the same bandwidth, but for the same energy they stand closer together, so noise crosses the fences more often. Neighbours differ in only one bit, a rule called Gray mapping, so one slip costs one bit and not four. The receiver must also know how strong the signal is. QPSK does not: its fences run through the centre.',
+      steps: (s, r, f) => [`Average symbol energy: 2 × (${s.order} − 1) / 3 = ${f.n(r.Es, 2)}. Shared by ${r.bitsPerSymbol} bits, <i>E</i><sub>b</sub> = ${f.n(r.Eb, 2)}.`, `<i>N</i><sub>0</sub> = ${f.n(r.Eb, 2)} / ${f.n(r.gamma, 2)} = ${f.n(r.N0, 4)}, so the noise on each axis has width √(<i>N</i><sub>0</sub>/2) = ${f.n(r.sigma, 3)}.`, `The gap from a point to a fence is 1, before the gain of ${f.n(s.gain, 1)}.`, `Counting every way to cross a fence, the error rate is ${f.ber(r.ber)}, ${f.oneIn(r.ber)}.`],
+      check: { question: 'You switch from 16 to 64 points and keep the same symbol rate and error rate. What changes?', options: ['1.5 times the bits, and more energy per bit', '4 times the bits, and more energy per bit', '1.5 times the bits, for free'], answer: 0, why: '64 points carry 6 bits and 16 points carry 4, so the gain is 1.5 times. The points are packed closer, so each bit needs more energy, a little over 4 dB.' },
+      recap: 'A bigger grid carries more bits per symbol, needs more energy for each, and needs the right received size. Next, the receiver repairs errors by itself.',
+      book: ['Printed: <i>E</i><sub>b</sub> = 2.5 (page 256), a noise setting of 12.5 for 10 dB (page 263) and an error rate of about 1/4 at ten times the size (page 265). The model matches all three.', 'Left blank: the error rate at 10 dB. The exact value is 1.75 × 10<sup>−3</sup>.', 'A disagreement: page 266 gives the bandwidth on the carrier as half the symbol rate when the roll-off is 0. Page 306 gives <i>R</i><sub>s</sub>(1 + <i>α</i>), which is the full symbol rate. The second is right for a signal on a carrier. So 4, 16 and 64 points carry 2, 4 and 6 bits a second per hertz, not 4, 8 and 12.'],
+    },
+    coding: {
+      title: 'Can a receiver repair its own errors?', short: 'Error correction',
+      source: 'Chapter 24, problems 1.B to 1.D, 3.A and 3.B, pages 269 to 280',
+      situation: 'A convolutional code sends two bits for every data bit. Each pair mixes the new bit with the two before it, so every data bit leaves traces in three pairs. The message is five bits, followed by two 0s that empty the memory. The book flips the first two of the 14 sent bits and asks you to recover the message by hand. The book uses a random message; this one, 10110, was picked here.',
+      question: 'Two of the 14 bits arrive wrong, and nobody tells the receiver which. Can it recover all five data bits?',
+      options: ['Yes', 'No, the first data bit is lost', 'Only if it asks for a repeat'], answer: 0,
+      why: 'Only certain sequences of 14 bits can leave this encoder, and any two of them differ in at least five places. With two flips, the true one is still the closest.',
+      controls: { message: 'Data bits', errors: 'Flip a sent bit' },
+      presets: { e2: 'Book: first two', e0: 'No errors', far: 'Two far apart', three: 'Three close together' },
+      readouts: { flipped: 'Bits flipped', metric: 'Mismatches on the chosen path', wrongBits: 'Data bits wrong after repair', decodedText: 'Repaired message' },
+      words: { figure: 'A board with four rows of posts, one row for each encoder memory state, and eight columns for time. A dark cord marks the path the decoder chose. Below it, 14 tiles show the received bits. Flipped tiles stand up in red.' },
+      caption: 'Rows are the two bits in the encoder’s memory. Time runs left to right. The dark cord is the decoder’s choice; grey cords are the runners-up it kept. A dashed red cord shows the true path when the decoder misses it.',
+      table: { caption: 'Mismatches of the best path into each state. The chosen path is in bold.', state: 'State', time: (t) => `t${t + 1}` },
+      equation: '<i>u</i><sub>1</sub> = <i>D</i><sub>1</sub> ⊕ <i>D</i><sub>3</sub>, &nbsp; <i>u</i><sub>2</sub> = <i>D</i><sub>1</sub> ⊕ <i>D</i><sub>2</sub> ⊕ <i>D</i><sub>3</sub>, &nbsp; errors repaired = ⌊(<i>d</i><sub>free</sub> − 1)/2⌋',
+      symbols: [['<i>D</i><sub>1</sub>', 'the new data bit'], ['<i>D</i><sub>2</sub>, <i>D</i><sub>3</sub>', 'the two bits before it, which name the row on the board'], ['⊕', 'add and keep only odd or even: 1 ⊕ 1 = 0'], ['<i>d</i><sub>free</sub>', 'the fewest places in which two valid sequences differ, 5 for this code'], ['⌊ ⌋', 'round down']],
+      theory: 'The decoder walks along the board and counts mismatches with the received pairs. Two paths meet at every post. It keeps the one with fewer mismatches and drops the other, because the worse one can never catch up. This is the Viterbi algorithm. It finds the closest valid sequence without trying all 32 messages.',
+      steps: (s, r) => [`Data with its two tail bits: ${r.data.join('')}.`, `Sent pairs: ${pairs(r.sent)}.`, `Received pairs: ${pairs(r.received)}. ${r.flipped === 1 ? 'One bit is' : `${r.flipped} bits are`} flipped.`, `The best path ends in state 00 with ${r.result.metric} mismatches and reads ${r.result.decoded.slice(0, 5).join('')}. ${r.wrongBits === 0 ? 'That is the message.' : `${r.wrongBits === 1 ? 'One data bit is' : `${r.wrongBits} data bits are`} wrong.`}`],
+      check: { question: 'Another encoder in the chapter has a free distance of 3. How many flipped bits can it always repair?', options: ['One', 'Two', 'Three'], answer: 0, why: '⌊(3 − 1)/2⌋ = 1. With two flips, a wrong sequence can be closer than the true one.' },
+      recap: 'Extra bits let a decoder find the closest valid sequence and undo a limited number of errors. Next comes a channel whose errors arrive in bursts, when the signal fades.',
+      book: ['Printed: a single 1 produces the pattern 110111 (page 272), and the repair formula. The model agrees, and gives a free distance of 5 and two repairable errors, which the book leaves blank. Page 272 calls 110111 a "5-bit pattern"; it has six bits, five of them 1s.', 'A weak spot in step 5 on page 280: it picks the smallest count among all four final states. The two tail bits force the true path to end in state 00. This lesson uses that fact. All 3,360 cases with one or two flips then decode correctly. The book’s rule, with its way of breaking ties, gets 96 of them wrong, all with flips near the end.'],
+    },
+    fading: {
+      title: 'Why does a moving phone lose bits?', short: 'Fading',
+      source: 'Chapter 25, problems 1.A to 1.D and 2.G, pages 289 to 294',
+      situation: `Radio waves reach a phone by many routes. Sometimes they add up, sometimes they cancel, so the received power swings as the phone moves. In the Rayleigh model the power gain |<i>h</i>|<sup>2</sup> averages exactly 1, but it is often far below that. The book compares this with a steady channel of the same average power, for ${eb} from 0 to 20 dB.`,
+      question: 'At an average of 10 dB, how does the error rate with fading compare with a steady channel?',
+      options: ['The same, the average power is the same', 'About twice as high', 'Thousands of times higher'], answer: 2,
+      why: 'A steady channel makes about 4 errors in a million bits. The fading one makes about 1 in 43. Nearly all of them happen during short, deep fades.',
+      controls: { ebn0: `Average ${eb}`, strength: '|<i>h</i>|<sup>2</sup>, power gain right now (added, not from the book)' },
+      presets: { d0: '0 dB', d10: '10 dB', d20: '20 dB' },
+      readouts: { average: 'Error rate with fading', steady: 'Error rate when steady', now: 'Error rate right now', shareBelow: 'Errors that happen below this gain', chanceBelow: 'Time spent below this gain', gapDb: 'Extra power fading costs' },
+      words: { figure: 'Two rows of pins against power gain. The back row shows how often each gain happens. The front row shows where the errors come from. A frame marks the gain right now.', howOften: 'how often', errors: 'errors', now: 'gain now' },
+      caption: 'Along the ruler: power gain from 0 to 2. Back row: how often each gain occurs. Front row: where the errors come from, scaled to its own peak. Red: errors at or below the gain now.',
+      plot: { x: `Average ${ebPlot}${back}`, y: 'Bit error rate', fading: 'fading', steady: 'steady' },
+      equation: `BER = ${frac('1', '2')} ( 1 − ${root(frac('<i>γ</i>', '1 + <i>γ</i>'))} ) ≈ ${frac('1', '4<i>γ</i>')} &nbsp; for large <i>γ</i>`,
+      symbols: [['<i>γ</i>', `average ${eb} as a plain ratio`], ['|<i>h</i>|<sup>2</sup>', 'power gain at one moment, the place of the frame']],
+      theory: 'On a steady channel, extra power makes errors vanish quickly. With fading, the error rate falls only as 1/<i>γ</i>: ten times the power for ten times fewer errors. Errors come from the moments when the gain is close to zero, and more average power only makes those moments a little shorter.',
+      steps: (s, r, f) => [`An average of ${f.n(s.ebn0, 1)} dB is <i>γ</i> = ${f.n(r.gamma, 2)}.`, `With fading: ½ (1 − √(${f.n(r.gamma, 2)} / ${f.n(1 + r.gamma, 2)})) = ${f.ber(r.average)}, ${f.oneIn(r.average)}.`, `Steady: <i>Q</i>(√(2 × ${f.n(r.gamma, 2)})) = ${f.ber(r.steady)}. Fading is ${f.big(r.ratio)} times worse.`, `The gain is below ${f.n(s.strength, 2)} for ${f.n(100 * r.chanceBelow, 1)}% of the time, and ${f.n(100 * r.shareBelow, 1)}% of the errors happen then.`],
+      check: { question: 'A fading link at 20 dB makes too many errors. You want ten times fewer. About how much more power do you need?', options: ['1 dB', '3 dB', '10 dB'], answer: 2, why: 'The error rate goes as 1/(4<i>γ</i>), so ten times fewer errors needs ten times the power, which is 10 dB. The next problem shows a cheaper way.' },
+      recap: 'With fading, errors come from rare moments of deep loss, and more power is a poor cure. Next, a better one.',
+      book: ['Printed: the closed formula, equation (25.7) on page 292. Adding up equation (25.6) numerically gives the same values.', 'Left blank: the comparison with the steady channel. At 10 dB the two rates are 0.0233 and 3.87 × 10<sup>−6</sup>.', 'Read with care: page 289 gives the noise a variance of <i>N</i><sub>0</sub>/2. That is the variance of each of its two parts, as the program on the next pages shows.'],
+    },
+    diversity: {
+      title: 'Are three weak copies better than one strong one?', short: 'Diversity',
+      source: 'Chapter 25, problems 3.A and 4.A to 4.E, pages 295 to 300',
+      situation: 'A deep fade ruins one path but rarely all of them at once. So the same bit arrives over <i>L</i> separate paths. To keep it fair, each copy carries only 1/<i>L</i> of the energy. The receiver can use the strongest copy, add all copies equally, or weight each by its strength. The book compares one, three and five paths.',
+      question: 'You split the energy over three paths and combine them by strength. The average is 9 dB. What happens to the error rate?',
+      options: ['It gets worse, each copy is weaker', 'It stays the same, the energy is the same', 'It falls about eight times'], answer: 2,
+      why: 'It falls from 0.029 to 0.0036. All three paths have to fade together to lose the bit, and that is rare.',
+      controls: { branches: '<i>L</i>, number of paths', method: 'How to combine', ebn0: `Total ${eb}`, same: 'Paths fade', draw: 'New fading' },
+      choices: { method: { sdc: 'Strongest only', egc: 'Equal weights', mrc: 'By strength' }, same: { false: 'Separately', true: 'All together' } },
+      presets: { l1: 'One path', l3: 'Three paths', l5: 'Five paths', one: 'Five, fading together' },
+      readouts: { ber: 'Average error rate', factor: 'Combined gain right now', now: 'Error rate right now', single: 'Average with one path' },
+      words: { figure: 'A bench with one mast per path. A column beside each mast shows its power gain. Sliders on the combiner box show the weight given to each path. A column at the end shows the combined gain.', total: (v) => `total ${v.toFixed(2)}`, weights: 'weights' },
+      caption: 'Columns show the power gain of each path, 1 on average. A red column is a fade below 0.3. The total includes the 1/<i>L</i> split of the energy.',
+      plot: { x: `Total ${ebPlot}${back}`, y: 'Average bit error rate', sdc: 'strongest', egc: 'equal', mrc: 'by strength', single: 'one path' },
+      equation: `Combined gain = ${frac('(Σ <i>w<sub>k</sub></i> |<i>h<sub>k</sub></i>|)<sup>2</sup>', '<i>L</i> Σ <i>w<sub>k</sub></i><sup>2</sup>')}`,
+      symbols: [['|<i>h<sub>k</sub></i>|', 'size of path <i>k</i>; its square is the column by the mast'], ['<i>w<sub>k</sub></i>', 'weight of path <i>k</i>, the slider on the box'], ['<i>L</i>', 'number of paths']],
+      theory: 'Weighting by strength, called maximum ratio combining, always gives the largest combined gain: it trusts good copies more and adds little noise from bad ones. At high power each extra path steepens the curve, because errors fall roughly as 1/<i>γ<sup>L</sup></i>. Equal weights come close. Using only the strongest path is simplest but throws energy away.',
+      steps: (s, r, f) => [`Power gains now: ${r.power.map((p) => f.n(p, 2)).join(', ')}.`, `Weights: ${r.weights.map((w) => f.n(w, 2)).join(', ')}.`, `Combined gain, with the energy split ${s.branches === 1 ? 'one way' : `${s.branches} ways`}: ${f.n(r.factor, 3)}.`, `Right now the error rate is ${f.ber(r.now)}. Averaged over all fading it is ${f.ber(r.ber)}, against ${f.ber(r.single)} with one path.`],
+      check: { question: 'A phone has two aerials 1 mm apart. The radio wave is 15 cm long. How much does the second aerial help against fades?', options: ['It squares the error rate', 'Hardly at all', 'It halves the error rate every time'], answer: 1, why: 'So close together, both aerials fade at the same moment. The gain comes from paths that fade separately. Try "All together" on the bench.' },
+      recap: 'Several paths that fade separately rarely all fail at once. The last problem turns to echoes that arrive late.',
+      book: ['Printed: the three combining rules, equations (25.9) to (25.12), and that the strongest-only method gets slightly worse at low power as <i>L</i> grows (problem 4.A-4). The model agrees: at 0 dB it gives 0.146, 0.159 and 0.184 for one, three and five paths.', 'Left blank: every error rate. "By strength" and "strongest" are worked out from exact averages here, and "equal" by adding up the distribution numerically.'],
+    },
+    ofdm: {
+      title: 'How do you outrun an echo?', short: 'OFDM',
+      source: 'Chapters 26 and 27, problems 26.2.A to 2.B, 26.3.B, 27.2 and 27.3.C to 3.E, pages 303 to 323',
+      situation: 'Echoes make each symbol run into the next. OFDM (orthogonal frequency division multiplexing) sends 16 slow streams side by side in place of one fast one. Each symbol then lasts 100 µs, far longer than the 12.5 µs echoes. A guard in front of each symbol, filled with a copy of its own end, soaks up what is left. The book starts with a guard of 1/4 of the symbol.',
+      question: 'The guard is cut to 1/32 of the symbol, shorter than the longest echo. Can more transmit power remove the errors?',
+      options: ['Yes, with enough power', 'No, some errors always remain', 'There are no extra errors'], answer: 1,
+      why: 'The interference is made of the signal itself, so it grows with the power. The error rate stops falling at a floor.',
+      controls: { guard: 'Guard, share of the symbol', delay: 'Longest echo', carriers: '<i>N</i><sub>c</sub>, carriers in the same bandwidth', ebn0: `Average ${eb}` },
+      choices: { carriers: { 4: '4', 16: '16', 64: '64' } },
+      presets: { g25: 'Guard 1/4', g125: 'Guard 1/8', g3: 'Guard 1/32', g0: 'No guard', n4: '4 carriers, 1/16', n64: '64 carriers, 1/16' },
+      readouts: { ber: 'Bit error rate', floor: 'Error rate with no noise', leakPercent: 'Signal leaked as interference', T: 'Symbol length', spacing: 'Carrier spacing', overhead: 'Time spent on guards' },
+      words: { figure: 'Five rails, one for each path. On each rail lie the end of the last symbol, the guard and the current symbol, shifted by that path’s delay. Two frames mark the stretch the receiver uses. Parts of the last symbol inside the frames are red.', window: 'receiver’s window', first: 'first path', last: 'last path' },
+      caption: 'Low blocks: the symbol before. Middle blocks: the guard. Tall blocks: this symbol. Red: the symbol before, leaking into the window.',
+      plot: { x: `Average ${ebPlot}${back}`, y: 'Bit error rate', now: 'this guard', rayleigh: 'fading only', bars: 'Strength of each carrier, one channel', carrier: 'Carrier', size: 'Gain', first: 'first', last: 'last' },
+      equation: `Δ<i>f</i> = ${frac('1', '<i>T</i>')} , &nbsp; guard ≥ longest echo, &nbsp; <i>D<sub>k</sub></i> = <i>F<sub>k</sub> s<sub>k</sub></i> + <i>n<sub>k</sub></i>`,
+      symbols: [['<i>T</i>', 'length of one symbol, without its guard'], ['Δ<i>f</i>', 'spacing between carriers'], ['<i>s<sub>k</sub></i>', 'what carrier <i>k</i> sent'], ['<i>F<sub>k</sub></i>', 'gain of the channel at carrier <i>k</i>'], ['<i>n<sub>k</sub></i>', 'noise'], ['<i>D<sub>k</sub></i>', 'what the receiver measures']],
+      theory: 'Carriers 1/<i>T</i> apart are orthogonal: over a window of length <i>T</i> each one averages to zero against the others. An echo within the guard only turns and scales each carrier, so the receiver can divide by <i>F<sub>k</sub></i> and undo it. An echo beyond the guard brings in the last symbol and cuts off part of this one, and then the carriers disturb each other. More carriers mean longer symbols, so the same echo matters less.',
+      steps: (s, r, f) => [`${s.carriers} carriers in 160 kHz give a spacing of ${f.n(r.spacing, 1)} kHz and a symbol of ${f.n(r.T, 0)} µs. The highest carrier is at ${f.n(r.highest, 0)} kHz.`, `The guard lasts ${f.n(s.guard, 2)}% of that, or ${f.n(r.guardTime, 2)} µs. The longest echo can be ${f.n(s.delay, 1)} µs late.`, r.covered ? 'The guard covers it, so nothing leaks.' : `Up to ${f.n(r.spill, 2)} µs spills over. On average that puts ${f.n(r.leakPercent, 2)}% of the signal power in the wrong place.`, `The error rate is ${f.ber(r.ber)}. With no noise at all it would be ${r.floor > 0 ? f.ber(r.floor) : '0'}.`],
+      check: { question: 'Echoes last 12.5 µs, so a 100 µs symbol needs a guard of 1/8. In the same bandwidth, how many carriers bring that cost down to 1/32?', options: ['4', '32', '64'], answer: 2, why: 'The symbol must be four times longer, 400 µs. In the same bandwidth that takes 4 × 16 = 64 carriers.' },
+      recap: 'Long symbols and a guard turn a channel full of echoes into many simple ones. A guard that is too short leaves errors that no power removes. Real systems add the codes and the diversity of the last few problems on top.',
+      book: ['Printed: the error rate is about the same for guards of 1/2, 1/4 and 1/8, rises for 1/32, 1/64 and 0, and stays above zero without noise (problems 3.C-2 and 3.C-3, page 322). The model shows all of this.', 'Left blank: the spacing and every error rate. The spacing is 10 kHz and the highest carrier is at 150 kHz.', 'Limits of this model: rates are averages over 240 random channels, so they carry a few percent of random error. Interference is treated as extra noise. A direct simulation of a 1/32 guard without noise gave 0.0103 where this method gives 0.0115. Like the book, it does not charge the guard’s energy to the bits.'],
+    },
+  },
+};
+function list(items) { return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`; }
+function pairs(bits) { let s = ''; for (let i = 0; i < bits.length; i += 2) s += (i ? ' ' : '') + bits[i] + bits[i + 1]; return s; }
+
+return { STRINGS };
+})();
+const T = STRING_MODULE.STRINGS;
+// The page: routing, controls, readouts and plots. No formulas and no wording live here.
+
+
+
+
+const U = T.ui, BOOK_ERRORS = [1, 1, ...Array(12).fill(0)], flips = (...at) => Array.from({ length: 14 }, (_, i) => (at.includes(i) ? 1 : 0));
+
+/* ---------- Formatting ---------- */
+const fmt = {
+  n: (v, d = 2) => { const t = Number(v).toFixed(d); return (Number(t) === 0 ? t.replace('-', '') : t).replace('-', '−'); },
+  ber: (v) => {
+    if (v === 0) return '0';
+    if (v < 1e-30) return U.tooSmall;
+    if (v >= 0.001) return v.toPrecision(3);
+    let e = Math.floor(Math.log10(v)), a = (v / 10 ** e).toFixed(2); if (a === '10.00') { a = '1.00'; e++; }
+    return `${a}\u00a0×\u00a010<sup>−${-e}</sup>`;
+  },
+  big: (v) => { if (v < 1e6) return v < 10 ? fmt.n(v, 1) : Number(Math.round(v).toPrecision(3)).toLocaleString('en-US'); const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(1)} × 10<sup>${e}</sup>`; },
+  oneIn: (v) => (v < 1e-30 ? U.noErrors : v > 0.55 ? U.overHalf : U.oneIn(1 / v < 9.95 ? fmt.n(1 / v, 1).replace('.0', '') : fmt.big(1 / v))),
+};
+const num = (d, unit = '') => (v) => fmt.n(v, d) + (unit && ('%°×'.includes(unit) ? unit : ` ${unit}`));
+const db = num(1, 'dB'), ber = fmt.ber;
+
+/* ---------- Problems: controls with ranges, outputs with formats, plots ---------- */
+const slider = (key, min, max, step, format) => ({ kind: 'slider', key, min, max, step, format });
+const choice = (key) => ({ kind: 'choice', key });
+const line = (fn, from, to, count = 90) => Array.from({ length: count + 1 }, (_, i) => { const x = from + (to - from) * i / count; return [x, fn(x)]; });
+const berAxis = { log: true, min: 1e-6, max: 1 };
+
+const PROBLEMS = [
+  { id: 'sampling', run: m.sampling, start: { fs: 8, duty: 0.1, tone: 3 },
+    controls: [slider('fs', 2, 16, 0.1, num(1, 'kHz')), slider('duty', 0.01, 0.5, 0.01, num(2)), slider('tone', 0.5, 3.9, 0.1, num(1, 'kHz'))],
+    presets: { b8: { fs: 8 }, b64: { fs: 6.4 }, b5: { fs: 5 }, b4: { fs: 4 }, b10: { fs: 10 } },
+    outputs: { overlap: num(1, 'kHz'), aliasPercent: num(1, '%'), highestSafe: num(1, 'kHz'), gain: num(2, '×') },
+    plots: (s, r, w) => [{ x: w.time, y: w.value, xr: [0, 2], yr: [-2.5, 2.5], lines: [{ name: w.input, tone: 'soft', points: line(r.input, 0, 2, 240) }, { name: w.output, tone: 'main', points: line((t) => r.output(t) / s.duty, 0, 2, 240) }] }] },
+  { id: 'detection', run: m.detection, start: { a1: 1, a2: -1, variance: 1.5, p1: 0.5, rule: 'middle' },
+    controls: [slider('a1', 0.5, 10, 0.1, num(1)), slider('a2', -8, 0, 0.1, num(1)), slider('variance', 0.25, 6, 0.05, num(2)), slider('p1', 0.05, 0.95, 0.05, num(2)), choice('rule')],
+    presets: { c0: { a1: 1, a2: -1, variance: 1.5, p1: 0.5 }, c1: { a1: 8, a2: -8, variance: 4, p1: 0.5 }, c2: { a1: 2, a2: -2, variance: 0.25, p1: 0.5 }, c3: { a1: 1, a2: -1, variance: 0.5, p1: 0.5 }, c4: { a1: 4, a2: 0, variance: 0.25, p1: 0.5 }, c5: { a1: 10, a2: -6, variance: 4, p1: 0.5 }, d: { a1: 1, a2: -1, variance: 1.5, p1: 0.1, rule: 'best' } },
+    outputs: { ber, threshold: num(2), missed: ber, falseOne: ber },
+    plots: (s, r, w) => { const lo = s.a2 - 1, hi = s.a1 + 1, inside = (v) => v >= lo && v <= hi; return [{ x: w.x, y: w.y, xr: [lo, hi], log: true, max: 1, min: 10 ** Math.max(-6, Math.min(-2, Math.floor(Math.log10(Math.max(r.berBest, 1e-30))) - 1)), lines: [{ name: w.curve, tone: 'main', points: line(r.errorAt, lo, hi) }], marks: [...(inside(r.best) ? [{ x: r.best, y: r.berBest, name: w.best, tone: 'soft' }] : []), ...(inside(r.threshold) ? [{ x: r.threshold, y: r.ber, name: w.here }] : [])] }]; } },
+  { id: 'pulse', run: m.pulseShaping, start: { rolloff: 0.25, offset: 0, levels: 2 },
+    controls: [slider('rolloff', 0, 1, 0.05, num(2)), slider('offset', -0.5, 0.5, 0.01, num(2, 'T')), choice('levels')],
+    presets: { r0: { rolloff: 0 }, r25: { rolloff: 0.25 }, r50: { rolloff: 0.5 }, r75: { rolloff: 0.75 }, r100: { rolloff: 1 } },
+    outputs: { eyePercent: num(1, '%'), isi: num(3), bandwidth: num(3, '/ T'), twentyDb: num(3, '/ T'), sixDb: num(3, '/ T') },
+    plots: (s, r, w) => { const top = s.levels === 2 ? 3 : 7; return [
+      { x: w.x, y: w.y, xr: [-1, 1], yr: [-top, top], lines: m.eyeTraces(s).map((points) => ({ tone: 'thread', points })), rules: [{ x: s.offset, name: w.here }] },
+      { x: w.fx, y: w.fy, xr: [0, 1.1], yr: [-60, 5], lines: [{ tone: 'main', points: line((f) => Math.max(-60, 2 * m.toDb(Math.max(1e-9, m.raisedCosineSpectrum(f, s.rolloff)))), 0, 1.1, 220) }], marks: s.rolloff > 0 ? [{ x: 0.5, y: 2 * m.toDb(r.atHalfRate), name: w.six }] : [] }]; } },
+  { id: 'filter', run: m.matchedFilter, start: { ebn0: 4, rolloff: 0.5, offset: 0, filter: 'matched' },
+    controls: [slider('offset', 0, 8, 1, num(0)), slider('rolloff', 0.25, 1, 0.05, num(2)), slider('ebn0', 0, 12, 0.5, db), choice('filter')],
+    presets: { t0: { offset: 0 }, t2: { offset: 2 }, t4: { offset: 4 }, t8: { offset: 8 } },
+    outputs: { ber, own: num(3), isi: num(3), sigma: num(3) },
+    plots: (s, r, w) => [{ x: w.x, y: w.y, xr: [0, 8], log: true, min: s.ebn0 > 8 ? 1e-9 : 1e-4, max: 1, lines: [{ tone: 'main', points: line((o) => m.matchedFilter({ ...s, offset: o }).ber, 0, 8, 8) }], marks: [{ x: s.offset, y: r.ber, name: w.here }] }],
+    table: (s, w) => ({ caption: w.caption, head: [w.row, ...[0, 2, 4, 8].map(w.column)], rows: [0.25, 0.5, 0.75].map((r) => [String(r), ...[0, 2, 4, 8].map((o) => fmt.ber(m.matchedFilter({ ebn0: 4, rolloff: r, offset: o, filter: 'matched' }).ber))]) }) },
+  { id: 'psk', run: m.psk, start: { ebn0: 13, phase: 0, scheme: 'qpsk' },
+    controls: [slider('phase', 0, 90, 1, num(0, '°')), slider('ebn0', 0, 30, 0.5, db), choice('scheme')],
+    presets: { p0: { phase: 0 }, p15: { phase: 15 }, p30: { phase: 30 }, p45: { phase: 45 }, p60: { phase: 60 } },
+    outputs: { ber, margin: (v) => `${fmt.n(100 * v, 0)}%`, lossDb: (v) => (v === null ? '–' : db(v)), berAligned: ber },
+    plots: (s, r, w) => { const f = s.scheme === 'qpsk' ? m.qpskBer : m.bpskBer, a = s.phase * Math.PI / 180; return [{ x: w.x, y: w.y, xr: [0, 20], log: true, min: 1e-12, max: 1, lines: [{ name: w.aligned, tone: 'soft', points: line((d) => m.bpskBer(m.fromDb(d)), 0, 20) }, { name: w.now, tone: 'main', points: line((d) => f(m.fromDb(d), a), 0, 20) }], marks: s.ebn0 <= 20 ? [{ x: s.ebn0, y: r.ber }] : [] }]; } },
+  { id: 'qam', run: m.qam, start: { ebn0: 10, gain: 1, order: 16 },
+    controls: [slider('gain', 0.5, 10, 0.1, num(1, '×')), slider('ebn0', 0, 30, 0.5, db), choice('order')],
+    presets: { g1: { gain: 1 }, g10: { gain: 10, ebn0: 30 }, q4: { order: 4, gain: 1 }, q64: { order: 64, gain: 1 } },
+    outputs: { ber, symbolError: ber, bitsPerSymbol: num(0), Eb: num(2) },
+    plots: (s, r, w) => [{ x: w.x, y: w.y, xr: [0, 20], ...berAxis, lines: [4, 16, 64].map((order) => ({ name: w.q(order), tone: order === s.order ? 'main' : { 4: 'soft', 16: 'dots', 64: 'dash' }[order], points: line((d) => m.qam({ ebn0: d, gain: s.gain, order }).ber, 0, 20, 60) })), marks: s.ebn0 <= 20 ? [{ x: s.ebn0, y: r.ber, name: w.now }] : [] }] },
+  { id: 'coding', run: (s) => { const r = m.coding(s); return { ...r, metric: r.result.metric, decodedText: r.result.decoded.slice(0, 5).join('') }; }, start: { message: [1, 0, 1, 1, 0], errors: BOOK_ERRORS },
+    controls: [{ kind: 'bits', key: 'message' }, { kind: 'bits', key: 'errors' }],
+    presets: { e2: { errors: BOOK_ERRORS }, e0: { errors: flips() }, far: { errors: flips(2, 11) }, three: { errors: flips(0, 1, 2) } },
+    outputs: { flipped: num(0), metric: num(0), wrongBits: num(0), decodedText: (v) => v },
+    table: (s, w, r) => ({ caption: w.caption, head: [w.state, ...Array.from({ length: 8 }, (_, t) => w.time(t))], rows: m.STATES.map((st, i) => [st.join(''), ...r.result.history.map((h, t) => (h[i] === Infinity ? '–' : r.result.states[t] === i ? `<b>${h[i]}</b>` : String(h[i])))]) }) },
+  { id: 'fading', run: m.fading, start: { ebn0: 10, strength: 0.2 },
+    controls: [slider('ebn0', 0, 20, 0.5, db), slider('strength', 0, 2, 0.02, num(2))],
+    presets: { d0: { ebn0: 0 }, d10: { ebn0: 10 }, d20: { ebn0: 20 } },
+    outputs: { average: ber, steady: ber, now: ber, shareBelow: (v) => `${fmt.n(100 * v, 1)}%`, chanceBelow: (v) => `${fmt.n(100 * v, 1)}%`, gapDb: db },
+    plots: (s, r, w) => [{ x: w.x, y: w.y, xr: [0, 20], ...berAxis, lines: [{ name: w.fading, tone: 'main', points: line((d) => m.fadingBer(m.fromDb(d)), 0, 20) }, { name: w.steady, tone: 'soft', points: line((d) => m.bpskBer(m.fromDb(d)), 0, 20) }], marks: [{ x: s.ebn0, y: r.average }] }] },
+  { id: 'diversity', run: (s) => m.diversity({ ...s, same: String(s.same) === 'true' }), start: { ebn0: 9, branches: 3, method: 'mrc', same: 'false', draw: 0 },
+    controls: [slider('branches', 1, 5, 1, num(0)), slider('ebn0', 0, 20, 0.5, db), choice('method'), choice('same'), { kind: 'next', key: 'draw' }],
+    presets: { l1: { branches: 1 }, l3: { branches: 3, same: 'false' }, l5: { branches: 5, same: 'false' }, one: { branches: 5, same: 'true' } },
+    outputs: { ber, single: ber, factor: num(2, '×'), now: ber },
+    plots: (s, r, w) => { const L = s.branches, same = s.same === 'true', curve = (method) => line((d) => m.combinedBer(method, m.fromDb(d), L, same), 0, 20, 30); return [{ x: w.x, y: w.y, xr: [0, 20], ...berAxis, lines: [{ name: w.single, tone: 'dash', points: line((d) => m.fadingBer(m.fromDb(d)), 0, 20) }, ...(L > 1 ? m.COMBINERS.map((c) => ({ name: w[c], tone: c === s.method ? 'main' : { sdc: 'soft', egc: 'dots', mrc: 'long' }[c], points: curve(c) })) : [])], marks: [{ x: s.ebn0, y: r.ber }] }]; } },
+  { id: 'ofdm', run: m.ofdm, start: { guard: 25, delay: 12.5, carriers: 16, ebn0: 18 },
+    controls: [slider('guard', 0, 50, 0.125, (v) => `${fmt.n(v, 3).replace(/\.?0+$/, '')}%`), slider('delay', 0, 25, 0.5, num(1, 'µs')), slider('ebn0', 0, 30, 0.5, db), choice('carriers')],
+    presets: { g25: { guard: 25, carriers: 16 }, g125: { guard: 12.5, carriers: 16 }, g3: { guard: 3.125, carriers: 16 }, g0: { guard: 0, carriers: 16 }, n4: { guard: 6.25, carriers: 4 }, n64: { guard: 6.25, carriers: 64 } },
+    outputs: { ber, floor: ber, leakPercent: num(2, '%'), T: num(0, 'µs'), spacing: num(1, 'kHz'), overhead: num(1, '%') },
+    plots: (s, r, w) => [
+      { x: w.x, y: w.y, xr: [0, 30], log: true, min: 1e-4, max: 1, lines: [{ name: w.rayleigh, tone: 'soft', points: line((d) => m.fadingBer(m.fromDb(d)), 0, 30) }, { name: w.now, tone: 'main', points: line((d) => m.ofdmAverage(m.fromDb(d), s.guard / 100, s.delay / r.T, s.carriers).ber, 0, 30, 20) }], marks: [{ x: s.ebn0, y: r.ber }] },
+      { x: w.carrier, y: w.size, title: w.bars, bars: r.perCarrier.map((c) => c.gain), yr: [0, 2.5] }] },
+];
+const NUMERIC = new Set(['levels', 'order', 'carriers']); // choices that are numbers
+const STEPPED = new Set(['levels', 'order', 'carriers', 'branches', 'draw']); // never shown half way
+
+/* ---------- Plots ---------- */
+function ticks(lo, hi) { const raw = (hi - lo) / 5, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((k) => k * p).find((k) => k >= raw), out = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-6; v += step) out.push(Number(v.toFixed(8))); return out; }
+function plotSvg(p, width) {
+  const W = Math.max(260, Math.round(width)), H = Math.round(Math.min(300, Math.max(220, W * 0.5))), box = { l: 46, r: 14, t: 12, b: 42 };
+  const n = p.bars?.length ?? 0, [x0, x1] = p.bars ? [0.5, n + 0.5] : p.xr, [y0, y1] = p.log ? [Math.log10(p.min), Math.log10(p.max)] : p.yr;
+  const X = (v) => box.l + (W - box.l - box.r) * (v - x0) / (x1 - x0), Yv = (v) => (p.log ? Math.log10(Math.max(v, p.min / 1e3)) : v);
+  const Y = (v) => box.t + (H - box.t - box.b) * (1 - (Yv(v) - y0) / (y1 - y0)), id = `clip-${p.key}`;
+  const out = [`<defs><clipPath id="${id}"><rect x="${box.l}" y="${box.t - 1}" width="${W - box.l - box.r}" height="${H - box.t - box.b + 2}"/></clipPath></defs>`];
+  const yTicks = p.log ? Array.from({ length: Math.round(y1 - y0) + 1 }, (_, i) => y0 + i).filter((e) => y1 - y0 < 7 || e % 2 === 0) : ticks(y0, y1);
+  for (const t of yTicks) {
+    const y = Y(p.log ? 10 ** t : t).toFixed(1), text = p.log ? (t === 0 ? '1' : `10<tspan dy="-5" font-size="9">−${-t}</tspan>`) : String(t).replace('-', '−');
+    out.push(`<line class="grid" x1="${box.l}" x2="${W - box.r}" y1="${y}" y2="${y}"/><text x="${box.l - 7}" y="${+y + 4}" text-anchor="end">${text}</text>`);
+  }
+  const xTicks = p.bars ? [1, n / 4, n / 2, 3 * n / 4, n].filter((v, i, a) => a.indexOf(v) === i) : ticks(x0, x1);
+  for (const t of xTicks) out.push(`<text x="${X(t).toFixed(1)}" y="${H - box.b + 18}" text-anchor="middle">${String(t).replace('-', '−')}</text>`);
+  out.push(`<text x="${(box.l + W - box.r) / 2}" y="${H - 6}" text-anchor="middle">${p.x}</text>`, `<g clip-path="url(#${id})">`);
+  if (p.bars) p.bars.forEach((v, i) => { const a = X(i + 0.62), b = X(i + 1.38); out.push(`<rect class="bar" x="${a.toFixed(1)}" width="${(b - a).toFixed(1)}" y="${Y(Math.min(v, y1)).toFixed(1)}" height="${Math.max(0, H - box.b - Y(Math.min(v, y1))).toFixed(1)}"/>`); });
+  for (const r of p.rules ?? []) out.push(`<line class="rule" x1="${X(r.x).toFixed(1)}" x2="${X(r.x).toFixed(1)}" y1="${box.t}" y2="${H - box.b}"/>`);
+  for (const l of p.lines ?? []) out.push(`<path class="curve ${l.tone}" d="M${l.points.map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('L')}"/>`);
+  out.push('</g>');
+  for (const k of p.marks ?? []) if (Yv(k.y) >= y0 - 1e-9 && Yv(k.y) <= y1 + 1e-9) {
+    const right = X(k.x) > W * 0.75; out.push(`<circle class="mark ${k.tone ?? ''}" cx="${X(k.x).toFixed(1)}" cy="${Y(k.y).toFixed(1)}" r="5"/>`);
+    if (k.name) out.push(`<text class="tag" x="${(X(k.x) + (right ? -9 : 9)).toFixed(1)}" y="${(Y(k.y) + (k.tone === 'soft' ? 18 : -9)).toFixed(1)}" text-anchor="${right ? 'end' : 'start'}">${k.name}</text>`);
+  }
+  for (const r of p.rules ?? []) out.push(`<text class="tag" x="${(X(r.x) + 6).toFixed(1)}" y="${box.t + 11}">${r.name}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title ?? p.y}">${out.join('')}</svg>`;
+}
+const plotHtml = (p, width) => {
+  const named = (p.lines ?? []).filter((l) => l.name);
+  return `<figcaption>${p.title ?? p.y}</figcaption>${named.length > 1 ? `<ul class="keys">${named.map((l) => `<li><svg width="26" height="8" aria-hidden="true"><path class="curve ${l.tone}" d="M1 4H25"/></svg>${l.name}</li>`).join('')}</ul>` : ''}${plotSvg(p, width)}`;
+};
+
+/* ---------- Page ---------- */
+function start() {
+  const $ = (s, el = document) => el.querySelector(s), main = $('main'), nav = $('nav'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const memory = {}; let redraw = null;
+  for (const p of PROBLEMS) memory[p.id] = { state: structuredClone(p.start), guess: null, check: null, open: false };
+
+  const labelHtml = (l) => `<span class="${l.tone ?? ''}${l.align === 'end' ? ' end' : ''}" style="left:${l.x.toFixed(2)}%;top:${l.y.toFixed(2)}%">${l.text}</span>`;
+  const drawFigure = (el, id, state, words) => { const f = FIGURES[id](state, words); el.innerHTML = f.svg + `<div class="labels" aria-hidden="true">${f.labels.map(labelHtml).join('')}</div>`; };
+  const table = (t) => `<table><caption>${t.caption}</caption><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+  nav.innerHTML = `<a class="home" href="#">${U.home}</a><ol>${PROBLEMS.map((p) => `<li><a href="#${p.id}">${T.problems[p.id].short}</a></li>`).join('')}</ol>
+    <label><span>${U.choose}</span><select><option value="">${U.home}</option>${PROBLEMS.map((p, i) => `<option value="${p.id}">${i + 1}. ${T.problems[p.id].short}</option>`).join('')}</select></label>`;
+  $('select', nav).addEventListener('change', (e) => { location.hash = e.target.value; });
+
+  function home() {
+    document.title = T.title; redraw = null;
+    main.innerHTML = `<div class="opening"><div><h1 tabindex="-1">${T.title}</h1><p class="lead">${T.intro}</p><p>${T.needs}</p><p><a class="button" href="#${PROBLEMS[0].id}">${U.start}</a></p></div><div class="figure iso" data-theme="light"></div></div>
+      <h2>${U.contents}</h2><ol class="contents">${PROBLEMS.map((p) => `<li><a href="#${p.id}">${T.problems[p.id].title}</a> <span>${T.problems[p.id].short}</span></li>`).join('')}</ol>
+      <section class="about"><p>${T.credit}</p><p>${T.missing}</p><p>${T.learning}</p></section>`;
+    drawFigure($('.figure', main), 'qam', { ebn0: 11, gain: 1, order: 16 }, T.problems.qam.words);
+  }
+
+  function options(name, item, chosen) {
+    return `<div class="options">${item.options.map((o, i) => `<button type="button" data-${name}="${i}" aria-pressed="${chosen === i}">${o}</button>`).join('')}</div><p class="feedback" data-feedback="${name}" role="status">${chosen === null ? '' : feedback(item, chosen)}</p>`;
+  }
+  const feedback = (item, i) => `<b>${i === item.answer ? U.right : U.wrong}</b> ${item.why}`;
+
+  function controlHtml(c, t, id) {
+    if (c.kind === 'slider') return `<div class="control"><label for="${id}-${c.key}">${t.controls[c.key]}</label><output for="${id}-${c.key}" data-out="${c.key}"></output><input type="range" id="${id}-${c.key}" data-key="${c.key}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`;
+    if (c.kind === 'choice') return `<fieldset class="control choice"><legend>${t.controls[c.key]}</legend>${Object.entries(t.choices[c.key]).map(([v, name]) => `<label><input type="radio" name="${id}-${c.key}" data-key="${c.key}" value="${v}"><span>${name}</span></label>`).join('')}</fieldset>`;
+    if (c.kind === 'next') return `<button type="button" class="plain" data-next="${c.key}">${t.controls[c.key]}</button>`;
+    return `<fieldset class="control bits"><legend>${t.controls[c.key]}</legend>${(c.key === 'message' ? [0, 1, 2, 3, 4] : [...Array(14).keys()]).map((i) => `<button type="button" data-bit="${c.key}" data-index="${i}" aria-label="${U.bit(i + 1)}"></button>`).join('')}</fieldset>`;
+  }
+
+  function problem(p, index) {
+    const t = T.problems[p.id], own = memory[p.id], next = PROBLEMS[index + 1], previous = PROBLEMS[index - 1];
+    document.title = `${t.title} · ${T.title}`;
+    main.innerHTML = `<article><header><p class="place">${U.of(index + 1, PROBLEMS.length)}</p><h1 tabindex="-1">${t.title}</h1><p class="lead">${t.situation}</p><p class="source">${t.source}</p></header>
+      <section class="guess"><h2>${U.predict}</h2><p>${t.question}</p>${options('guess', { ...t, options: t.options }, own.guess)}<button type="button" class="plain" data-open ${own.open ? 'hidden' : ''}>${U.showBench}</button></section>
+      <div class="rest" ${own.open ? '' : 'hidden'}>
+      <section class="bench"><h2 tabindex="-1">${U.bench}</h2>
+        <div class="rig"><figure class="drawn"><div class="figure iso" data-theme="light"></div><figcaption>${t.caption}</figcaption></figure>
+        <div class="side"><div class="controls">${p.controls.map((c) => controlHtml(c, t, p.id)).join('')}</div>
+        <p class="presets-name" id="presets">${U.presets}</p><div class="presets" role="group" aria-labelledby="presets">${Object.entries(t.presets).map(([k, n]) => `<button type="button" data-preset="${k}">${n}</button>`).join('')}</div>
+        <button type="button" class="plain" data-reset>${U.reset}</button></div></div>
+        <p class="cause" role="status">${U.atReset}</p>
+        <div class="results"><table class="readouts"><thead><tr><th scope="col">${U.result}</th><th scope="col">${U.now}</th><th scope="col">${U.atBook}</th></tr></thead><tbody>${Object.keys(p.outputs).map((k) => `<tr data-row="${k}"><th scope="row">${t.readouts[k]}</th><td data-now></td><td data-book></td></tr>`).join('')}</tbody></table>
+        <div class="plots"></div>${p.id === 'coding' ? '<div class="live-table"></div>' : ''}</div>
+      </section>
+      <section class="theory"><h2>${U.theory}</h2><p>${t.theory}</p><p class="equation">${t.equation}</p><dl>${t.symbols.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
+      <section class="steps"><h2>${U.steps}</h2><p>${U.stepsNote}</p><ol></ol></section>
+      <section class="check"><h2>${U.check}</h2><p>${t.check.question}</p>${options('check', t.check, own.check)}</section>
+      <section class="book"><h2>${U.book}</h2>${t.book.map((b) => `<p>${b}</p>`).join('')}${p.id === 'filter' ? `<div class="wide">${table(p.table(null, t.table))}</div>` : ''}</section>
+      <section class="recap"><h2>${U.recap}</h2><p>${t.recap}</p></section></div>
+      <nav class="turn" aria-label="${U.contents}">${previous ? `<a href="#${previous.id}">${U.previous(T.problems[previous.id].short)}</a>` : ''}${next ? `<a class="button" href="#${next.id}">${U.next(T.problems[next.id].short)}</a>` : `<a class="button" href="#">${U.end}</a>`}</nav></article>`;
+    const figure = $('.figure', main), bookOut = p.run(p.start); let shown = structuredClone(own.state), frame = 0, base = null, baseKey = null;
+
+    const drawAt = (s) => { drawFigure(figure, p.id, p.id === 'diversity' ? { ...s, same: s.same === 'true' } : s, t.words); shown = structuredClone(s); };
+    function moveFigure(ease) {
+      cancelAnimationFrame(frame); const from = shown, to = own.state;
+      if (!ease || still.matches || p.id === 'coding') { drawAt(to); return; }
+      const t0 = performance.now(), step = (now) => {
+        const u = Math.max(0, Math.min(1, (now - t0) / 260)), e = 1 - (1 - u) ** 3, mid = structuredClone(to);
+        for (const k of Object.keys(to)) if (typeof to[k] === 'number' && !STEPPED.has(k)) mid[k] = from[k] + (to[k] - from[k]) * e;
+        drawAt(u < 1 ? mid : to); if (u < 1) frame = requestAnimationFrame(step);
+      }; frame = requestAnimationFrame(step);
+    }
+    function update({ what = null, dir = '', ease = false } = {}) {
+      const s = own.state, r = p.run(s);
+      for (const c of p.controls) {
+        if (c.kind === 'slider') { const i = $(`#${p.id}-${c.key}`), text = c.format(s[c.key]); i.value = s[c.key]; i.setAttribute('aria-valuetext', text); $(`[data-out="${c.key}"]`, main).textContent = text; }
+        if (c.kind === 'choice') for (const i of main.querySelectorAll(`input[data-key="${c.key}"]`)) i.checked = i.value === String(s[c.key]);
+        if (c.kind === 'bits') for (const b of main.querySelectorAll(`[data-bit="${c.key}"]`)) { const v = s[c.key][b.dataset.index]; b.setAttribute('aria-pressed', String(v === 1)); b.textContent = c.key === 'message' ? v : Number(b.dataset.index) + 1; }
+      }
+      const ups = [], downs = [], same = [];
+      for (const [k, format] of Object.entries(p.outputs)) {
+        const row = $(`[data-row="${k}"]`, main), text = format(r[k]); $('[data-now]', row).innerHTML = text; $('[data-book]', row).innerHTML = format(bookOut[k]); row.classList.toggle('differs', text !== format(bookOut[k]));
+        if (base) { const name = t.readouts[k].replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase()); (text === format(base[k]) || typeof r[k] !== 'number' || typeof base[k] !== 'number' ? (text === format(base[k]) ? same : []) : r[k] > base[k] ? ups : downs).push(name); }
+      }
+      if (what) $('.cause', main).innerHTML = (ups.length || downs.length ? U.changed(what, dir, ups, downs) : U.nothing(what)) + (ups.length + downs.length && same.length ? U.sameList(same) : '');
+      $('.steps ol', main).innerHTML = t.steps(s, r, fmt).map((x) => `<li>${x}</li>`).join('');
+      if (p.plots) { const holder = $('.plots', main), list = p.plots(s, r, t.plot), width = holder.clientWidth; const cols = width > 760 && list.length > 1 ? 2 : 1; holder.dataset.cols = cols; holder.innerHTML = list.map((q, i) => `<figure>${plotHtml({ ...q, key: i }, (width - (cols - 1) * 32) / cols)}</figure>`).join(''); }
+      if ($('.live-table', main)) $('.live-table', main).innerHTML = table(p.table(s, t.table, r));
+      moveFigure(ease);
+    }
+    redraw = () => { if (own.open) update(); };
+    const begin = (key) => { if (baseKey !== key) { base = p.run(own.state); baseKey = key; base.from = structuredClone(own.state); } };
+    const set = (key, value, ease) => {
+      begin(key); const before = base.from[key]; own.state[key] = value;
+      const dir = typeof value === 'number' && !NUMERIC.has(key) && key !== 'draw' ? (value > before ? U.up : value < before ? U.down : U.same) : U.changedWord;
+      update({ what: U.names[key], dir, ease });
+    };
+    let pending = 0;
+    main.oninput = (e) => { const k = e.target.dataset?.key; if (!k || e.target.type !== 'range') return; const v = Number(e.target.value); cancelAnimationFrame(pending); pending = requestAnimationFrame(() => set(k, v, false)); };
+    main.onchange = (e) => {
+      const k = e.target.dataset?.key; if (!k) return;
+      if (e.target.type === 'range') { cancelAnimationFrame(pending); set(k, Number(e.target.value), false); } else set(k, NUMERIC.has(k) ? Number(e.target.value) : e.target.value, true);
+      baseKey = null;
+    };
+    const open = () => { if (own.open) return; own.open = true; $('.rest', main).hidden = false; $('[data-open]', main).hidden = true; update(); };
+    main.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+      for (const [name, item] of [['guess', t], ['check', t.check]]) if (d[name] !== undefined) {
+        own[name] = Number(d[name]); for (const o of main.querySelectorAll(`[data-${name}]`)) o.setAttribute('aria-pressed', String(o === b));
+        $(`[data-feedback="${name}"]`, main).innerHTML = feedback(item, own[name]); if (name === 'guess') open();
+      }
+      if (d.open !== undefined) { open(); $('.bench h2', main).focus(); }
+      if (d.bit) { const list = [...own.state[d.bit]]; list[d.index] ^= 1; baseKey = null; set(d.bit, list, false); baseKey = null; }
+      if (d.next) { baseKey = null; set(d.next, own.state[d.next] + 1, false); baseKey = null; }
+      if (d.preset || d.reset !== undefined) {
+        base = p.run(own.state); own.state = d.preset ? { ...structuredClone(own.state), ...structuredClone(p.presets[d.preset]) } : structuredClone(p.start); baseKey = null;
+        update({ what: d.preset ? U.preset(b.textContent) : null, ease: true }); if (!d.preset) $('.cause', main).textContent = U.atReset; base = null;
+      }
+    };
+    if (own.open) update();
+  }
+
+  function route(first) {
+    const id = location.hash.slice(1), index = PROBLEMS.findIndex((p) => p.id === id);
+    main.onclick = main.oninput = main.onchange = null;
+    if (index < 0) home(); else problem(PROBLEMS[index], index);
+    for (const a of nav.querySelectorAll('a')) a.toggleAttribute('aria-current', a.getAttribute('href') === `#${index < 0 ? '' : id}`);
+    for (const a of nav.querySelectorAll('[aria-current]')) a.setAttribute('aria-current', 'page');
+    $('select', nav).value = index < 0 ? '' : id;
+    if (first !== true) { scrollTo(0, 0); $('h1', main).focus({ preventScroll: true }); }
+  }
+  addEventListener('hashchange', route); let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; redraw?.(); } });
+  document.documentElement.lang = T.lang; $('.skip').textContent = U.skip; $('.skip').onclick = (e) => { e.preventDefault(); $('h1', main).focus(); }; route(true);
+}
+if (typeof document !== 'undefined') start();
+
+})();
+</script>
+</body>
+</html>
