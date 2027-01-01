@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signals, sampled and filtered</title>
+<meta name="claude:search" content="Interactive digital signal processing lesson built around worked examples from the textbook DSP First, Chapters 2 to 10. Nine working machines with sliders cover phasor addition, beat notes, sampling and aliasing with a strobe, FIR averages, frequency response, windowed filter design, DFT resolution, z-plane zeros and IIR poles. Each has a prediction, live worked steps, plots and a check question.">
+<style>
+/*ISO_CSS*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#15171c,#ececef);--soft:light-dark(#565a66,#a6a9b4);--line:light-dark(#d9dbe1,#30333b);--field:light-dark(#f3f4f7,#181a1f);--now:light-dark(#2438d6,#98a5ff);--wash:light-dark(#e9ebff,#20243f);--cover:light-dark(#2438d6,#1b2894);--ok:light-dark(#0b6b57,#6fd0b8);--no:light-dark(#a8321a,#ff9d86);--b:light-dark(#b0530c,#eda163)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ol,table{margin:0}h1,h2{font-weight:750;font-stretch:88%;letter-spacing:-.01em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(28px,4vw,42px);max-width:22em}h3{font-size:19px;font-weight:700;line-height:1.25}
+.in-w{max-width:1200px;margin:0 auto;padding-inline:max(16px,3vw)}
+.scroll{overflow-x:auto}sub,sup{line-height:0;font-size:.74em}.ref,.small,figcaption{color:var(--soft);font-size:15px}
+button,select{font:600 16px/1.25 Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--now);color:var(--now)}:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--cover);color:#fff;padding-top:clamp(28px,5vw,56px)}.top p{max-width:39em;margin-top:16px;color:#fff}
+#cover{display:block;width:100%;margin-top:18px}#cover path,#cover line{fill:none;stroke:#fff;stroke-width:2}#cover .outp{stroke-width:5}#cover line{stroke-width:1;opacity:.7}#cover circle{fill:#fff}#cover text{fill:#fff;font:600 15px Archivo,Arial,sans-serif}
+nav{border-bottom:1px solid var(--line)}nav ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}nav a{display:block;padding:14px 12px 16px 0;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}nav a:hover{color:var(--now)}nav span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+@media(max-width:1080px){nav ol{grid-template-columns:repeat(3,minmax(0,1fr))}nav li:nth-child(n+4){border-top:1px solid var(--line)}}
+</style>
+<div class="top"><div class="in-w"><h1>Signals, sampled and filtered</h1><p>Nine problems from the textbook <i>DSP First</i>, each built as a machine you can adjust. Together they go from adding pure tones to designing filters. You need basic algebra and a little trigonometry.</p></div><svg id="cover" role="img" aria-label="A jagged two-tone signal becomes a row of samples, then comes out of an averaging filter as a smooth wave"></svg></div>
+<nav aria-label="Problems"><div class="in-w"><ol>
+<li><a href="#phasor"><span>Ch 2</span>Adding tones</a></li><li><a href="#beat"><span>Ch 3</span>Beats and spectrum</a></li><li><a href="#strobe"><span>Ch 4</span>Sampling</a></li><li><a href="#fir"><span>Ch 5</span>FIR filters</a></li><li><a href="#rule"><span>Ch 6</span>Frequency response</a></li><li><a href="#lpf"><span>Ch 7</span>Filter design</a></li><li><a href="#dft"><span>Ch 8</span>The DFT</a></li><li><a href="#zeros"><span>Ch 9</span>Zeros</a></li><li><a href="#poles"><span>Ch 10</span>Poles</a></li></ol></div></nav>
+<style>
+.lab{max-width:1200px;margin:0 auto;padding:clamp(44px,7vw,84px) max(16px,3vw) 0}.lab header .ref{margin-bottom:8px}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(24px,5vw,64px);margin-top:20px}.ask p+p{margin-top:12px}.lead{font-size:19px;line-height:1.5}
+.q{margin-top:6px}.opts{display:grid;gap:8px;margin-top:12px}.opts button{text-align:start;font-weight:500}.opts .ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);color:var(--ok)}.opts .no{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no);color:var(--no)}.fb{margin-top:10px;min-height:1.55em}
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);background:var(--field);margin-top:28px;border-radius:6px}
+figure.iso{padding:16px 18px;overflow:hidden}figure.iso[data-theme]{--anatomy-paper:var(--field);--anatomy-lit:var(--now)}figure.iso[data-theme=light]{--anatomy-halo-opacity:.22;--anatomy-lo:#a2a4ac;--anatomy-mid:#74767f;--anatomy-faint:#cbcdd3}figure.iso[data-theme=dark]{--anatomy-face:#24272e;--anatomy-top:#272a31;--anatomy-shade-0:#15171b;--anatomy-shade-1:#1a1c21;--anatomy-shade-2:#1f2127;--anatomy-shade-3:#24262c;--anatomy-mid:#8a8d98;--anatomy-lo:#5a5d68;--anatomy-faint:#3b3e47}
+.iso .accent>.iso-shade{fill:color-mix(in srgb,var(--now) 82%,#000)}.iso .accent>.iso-top,.iso .accent>.iso-fill{fill:var(--now)}.iso .accent .iso-crease{stroke:color-mix(in srgb,var(--now) 60%,#fff)}
+.iso .needle{stroke-width:2.2px}.iso .trace{stroke-width:2px}.iso .hole{fill:var(--anatomy-lo);stroke:var(--anatomy-mid);stroke-width:.6}.iso .ghost{fill:var(--now);fill-opacity:.25;stroke:var(--now);stroke-width:1}.iso .true{fill:none;stroke:var(--anatomy-hi);stroke-width:1.4;stroke-dasharray:3 2.4}.iso .beam{fill:var(--now);opacity:calc(.12 + .8*var(--glow))}.iso .lens{fill:var(--bg);stroke:var(--anatomy-mid);stroke-width:1}.iso .links{fill:none;stroke:var(--anatomy-hi);stroke-width:2.4;stroke-linejoin:round}.iso .joint{fill:var(--bg);stroke:var(--anatomy-hi);stroke-width:1}.iso .rod{fill:none;stroke:var(--now);stroke-width:3.4;stroke-linecap:round}.iso .tip{fill:var(--now)}.iso .idealline{fill:none;stroke:var(--anatomy-hi);stroke-width:1.2;stroke-dasharray:4 3}.iso .profile{stroke-width:1.6}.iso .strip{stroke:none}.iso .clear .iso-shade,.iso .clear .iso-top{fill-opacity:.45}.iso .cross{stroke-width:1.5}.iso .future{opacity:.28}.iso .glass{opacity:.32}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.cap span{color:var(--now);font-weight:650}figure.iso figcaption{max-width:44em}
+.panel{padding:18px clamp(16px,2vw,24px) 18px 6px}.ctls{display:grid;gap:9px}.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:16px;line-height:1.3}.ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.pick{display:grid;gap:5px;font-size:16px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--now) var(--at,0%),var(--line) var(--at,0%))}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--now) var(--at,0%),var(--line) var(--at,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--now);border:3px solid var(--field)}input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--now);border:3px solid var(--field)}
+.chips,.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{flex-basis:100%;font-size:15px;color:var(--soft)}.panel .small{margin-top:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:7px 8px 7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;vertical-align:top}thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:500}.panel table{margin-top:14px}.panel td{white-space:nowrap}.panel td:nth-child(2){font-weight:700}.panel tr.diff td:nth-child(2){color:var(--now)}.panel td:last-child{color:var(--soft);padding-right:0}
+.effect{grid-column:1/-1;background:var(--wash);padding:13px 18px;border-radius:0 0 6px 6px;min-height:3.9em}
+.plots{display:grid;gap:22px 32px;margin-top:24px}.plots.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.plots svg{display:block;width:100%;margin-top:6px}.plots text{fill:var(--soft);font:14px Archivo,Arial,sans-serif}
+.plots path,.plots line{fill:none;stroke-width:1.6;stroke:var(--soft)}.plots .grid{stroke:var(--line);stroke-width:1}.plots .axis{stroke:var(--soft);stroke-width:1}.plots .cur{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}.plots .b{stroke:var(--b)}.plots .now{stroke:var(--now);stroke-width:2.6}.plots .thin{stroke-width:1.3}.plots .book{stroke:var(--ink);stroke-dasharray:6 5;stroke-width:1.4}.plots .shade{fill:var(--line);opacity:.5}
+.plots circle{fill:var(--now);stroke:var(--now)}.plots circle.hollow{fill:var(--bg);stroke:var(--soft);stroke-width:1.6}.plots line.bookstem{stroke:var(--ink);stroke-dasharray:4 4;stroke-width:1.2}.plots circle.bookstem,.plots circle.bookdot{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+.learn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px clamp(24px,5vw,64px);margin-top:36px}.theory p{margin-top:10px;max-width:38em}.eq{font-size:21px;line-height:1.7;padding:6px 0;overflow-wrap:anywhere}.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.25;font-size:.9em}.frac span+span{border-top:1px solid}.parts{margin-top:8px}
+.work ol{padding-inline-start:1.3em;margin-top:10px;display:grid;gap:10px}.m{display:block;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--now)}.work .small{margin-top:14px}
+.check{margin-top:40px;border-top:2px solid var(--ink);padding-top:16px}.check .q{font-size:19px;max-width:42em}.check .opts{grid-template-columns:repeat(3,minmax(0,1fr))}.check .fb{max-width:44em}.recap{margin-top:12px;font-size:19px;font-weight:600;max-width:38em}
+footer{margin-top:80px;background:var(--field);padding:32px 0 48px}footer p{max-width:44em;color:var(--soft)}footer p+p{margin-top:10px}
+@media(max-width:900px){.intro,.bench,.learn,.plots.n2{grid-template-columns:minmax(0,1fr)}.panel{padding:4px 16px 18px}.check .opts{grid-template-columns:1fr}figure.iso{padding:14px 10px}figure.iso figcaption,.cap{padding-inline:6px}}
+</style>
+<main id="labs"></main>
+<footer><div class="in-w"><p>Problem values and page numbers are from J. H. McClellan, R. W. Schafer and M. A. Yoder, <i>DSP First</i>, 2nd edition, Pearson, 2016. The explanations, machines and drawings here were made for this lesson. Answers to the check questions were worked out here, because the book’s own answers to those problems are on its companion website.</p><p>Each chapter is represented by one main problem. Not covered: Fourier series and chirps (Ch 3), interpolation (Ch 4), linearity and cascades (Ch 5), autocorrelation (Ch 7), spectrograms over time and the FFT algorithm (Ch 8), and inverse z-transforms and block diagrams (Ch 9 and 10).</p></div></footer>
+<script>
+{
+/*APP*/
+}
+</script></body></html>
